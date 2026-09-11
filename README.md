@@ -10,7 +10,7 @@
 ## Group Members
 
 > [!IMPORTANT]
-> Follow this format: `[Full Name] - @[GitHubUsername] - [HW Matriculation Number]`
+> Follow this format: `[Full Name] - HW username`
 
 1.
 2.
