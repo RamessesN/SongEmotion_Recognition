@@ -10,7 +10,7 @@
 ## Group Members
 
 > [!IMPORTANT]
-> Follow this format: `[Full Name] - HW username`
+> Follow this format: `[Full Name] - [HW username]`
 
 1.
 2.
