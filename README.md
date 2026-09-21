@@ -80,4 +80,4 @@
 
 ## Documentation
 
-Weekly updates are kept in the `documentation/` directory.
+You should weekly update the `documentation/` directory.
