@@ -1,18 +1,12 @@
 # Data Mining and Machine Learning Group Coursework
 
-> [!TIP]
-> You should update and customize this README as the project progresses.
-
-> [!IMPORTANT]
-> You should complete this README as soon as possible and then delete all messages like this one. This is your first task as a group. Your project should not contain any of these ["alerts"](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) by Week 4.
-
 
 ## Group Members
 
 > [!IMPORTANT]
 > Follow this format: `[Full Name] - [HW username]`
 
-1.
+1.Liangkun Chen - H00460464
 2.
 3.
 4.
@@ -21,15 +15,6 @@
 ## Initial Project Proposal
 
 
-### [MSc Students Only] Research objectives
-
-> [!CAUTION]
-> Delete this "Research objectives" subsection if you are *not* an MSc student. You don't need it.
-
-> [!IMPORTANT]
-> What are the questions you are trying to answer? What are the goals of your project? What are your hypotheses?
-
--
 
 ### Source of Datasets
 > [!IMPORTANT]
@@ -42,8 +27,8 @@
 > [!IMPORTANT]
 > Create a bullet list of the key milestones for your project. Discuss these with your group. You may need to update these as the project progresses.
 
-1.
-
+1.Determined the project topic and database, and checked the database license. 
+ 
 
 ## Installing the project
 
