@@ -1,4 +1,4 @@
-#Meeting Record Week1
+# Meeting Record Week1
 
 ## Completed tasks
 Determind the general direction.
