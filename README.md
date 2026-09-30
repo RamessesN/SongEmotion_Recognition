@@ -6,11 +6,11 @@
 > [!IMPORTANT]
 > Follow this format: `[Full Name] - [HW username]`
 
-1.Liangkun Chen - H00460464
-2.
+1. Liangkun Chen - H00460464
+2. Yuwei Zhao - H00460398
 3.
 4.
-5.Guandu ZHAO - H00460397
+5. Guandu ZHAO - H00460397
 
 ## Initial Project Proposal
 
