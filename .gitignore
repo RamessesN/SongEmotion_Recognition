@@ -409,6 +409,7 @@ pyrightconfig.json
 ### MERGE dataset (CC BY-NC 4.0) -- never commit raw data or archives ###
 # See project plan section 4.3: the repository ships a download script, not the data.
 data/raw/
+data/processed/metadata.csv
 *.zip
 *.mp3
 *.wav
