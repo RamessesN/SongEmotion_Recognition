@@ -405,3 +405,11 @@ pyrightconfig.json
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/python,visualstudiocode,intellij+all,direnv,dotenv,virtualenv,microsoftoffice,data,images,video
+
+### MERGE dataset (CC BY-NC 4.0) -- never commit raw data or archives ###
+# See project plan section 4.3: the repository ships a download script, not the data.
+data/raw/
+*.zip
+*.mp3
+*.wav
+*.flac
