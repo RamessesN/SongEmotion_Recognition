@@ -55,6 +55,7 @@
 
 # Portable Network Graphics
 *.png
+!reports/data_preparation/*.png
 
 # Animated Portable Network Graphics
 *.apng
