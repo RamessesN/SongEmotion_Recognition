@@ -415,5 +415,4 @@ data/processed/metadata.csv
 *.mp3
 *.wav
 *.flac
-documentation/song-emotion-project-plan-v1.1.md
-R1-R2-five-member-task-allocation.md
+doc/
