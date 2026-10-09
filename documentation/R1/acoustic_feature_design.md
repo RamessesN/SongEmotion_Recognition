@@ -1,61 +1,58 @@
-# 研究假设与传统特征设计（成员 D · R1）
+# Research Hypotheses and Traditional Feature Design (Liankun Chen · R1)
 
-**项目：** 基于音频频谱图与 Metadata 的歌曲情绪识别
-**数据集：** MERGE Audio Complete（3,554 条 30 秒音频片段）
-**依据：** song-emotion-project-plan-v1.1.md；F20DL 2026–2027 Group Coursework（R1）
-**论文依据：** Louro et al., *MERGE: A Bimodal Audio-Lyrics Dataset For Static Music Emotion Recognition*, arXiv:2407.06060v3（`doc/2407.06060v3.pdf`）
-**整理：** 成员 D，2026-10
-
-> 本文档只负责 **R1**：论文 baseline 对照、声学特征含义、可检验假设。
-> 特征提取代码、特征表、分布与相关性分析属于 **R2**（见第 4 节"R2 衔接"）。
+**Project:** Song emotion recognition based on Matadata and specturm graph
+**Dataset:** MERGE Audio Complete (3,554 30-second audio clips)
+**Paper** Louro et al., *MERGE: A Bimodal Audio-Lyrics Dataset For Static Music Emotion Recognition*, arXiv:2407.06060v3
+**Writer** Liangkun, Chen
 
 ---
 
-## 1. MERGE 论文的纯音频 baseline（方法与结果对照）
+## 1.Pure audio baseline (methods and results comparison)
 
-论文（第 IV–V 节）为音频模态做了两组 baseline：**特征工程 + 传统机器学习（CML）** 与 **深度学习（DL）**。
-下表先给方法与结果，再逐条说明与本项目实现的差异（这是本节的交付重点）。
+Paper(IV-V) makes 2 baselines for audio: **Feature engineer + Classic Machine Learning(CML)** and **Deep Learning(DL)**
+The table followed will show the method and result and then gives out the implementation differences compared to our project.
 
-### 1.1 论文的做法
+### 1.1 Paper
 
-| 维度 | 论文 CML（classical ML）路线 | 论文 DL 路线 |
+| Dimension | CML | DL |
 |---|---|---|
-| 输入表示 | 手工声学特征（handcrafted features） | wav2vec2 large 音频嵌入 |
-| 具体特征 | 覆盖 8 个标准音乐维度：melody、harmony、rhythm、dynamics、expressivity、texture、form（细节见论文引用的 [7]） | 25 层 × 1024 维、对时间步求平均 → 1024×25 矩阵 → Conv1D + flatten → 1024 维向量 |
-| 特征选择 | ReliefF 特征排序/选择（CORElearn R 包的 attrEval，无 Python 等价实现） | 无（端到端） |
-| 分类器 | SVM，RBF 核；超参数由 Bayesian search 调优（C 搜 [1e-6, 1500]，gamma 搜 [1e-6, 100]，对数均匀步长） | 两层 dense（1024→…→4），Optuna Bayesian 调优（optimizer ∈ {SGD, Adam, Adamax}、lr ∈ [1e-5, 1e-2]、batch ∈ [32, 256]） |
-| 回归路线 | SVR（RBF 核），同样 Bayesian 调参 | 同网络输出连续 A/V |
-| 早停 | —（SVM 不适用） | 验证准确率 15 epoch 无明显提升即停止 |
-| 实现 | scikit-learn（SVM + Bayesian search）；ReliefF 用 R | Optuna |
+| Input representation | handcrafted features | wav2vec2 large  |
+| Specific features | melody, harmony, rhythm, dynamics, expressivity, texture, form (Details see reference[7] in the paper) | 25 layers × 1024 dimensions, average over time steps → 1024×25 matrix → Conv1D + flatten → 1024-dimensional vector |
+| Feature selection | ReliefF | none |
+| Classifier | SVM, RBF kernel; Bayesian search is used for hyper param | 2 layers dense (1024→…→4), optimized: Optuna Bayesian ∈ {SGD, Adam, Adamax}, lr ∈ [1e-5, 1e-2], batch ∈ [32, 256]) |
+| Regression | SVR (RBF kernel) Bayesian  | Same network A/V |
+| Early stopping | — | 15 epoch |
+| Implementation | scikit-learn (SVM + Bayesian search); ReliefF in R | Optuna |
 
-论文也测试过其它传统分类器（KNN、Random Forest），但 **SVM 结果最好**，因此论文只报告 SVM（脚注 12）。
+Try other method (KNN, Random Forest), but **SVM shows the best**.
 
-### 1.2 论文的评价方式
+### 1.2 Evaluation
 
-- 两条评价路线：**分层 10×10 折交叉验证（10x10-fold CV）**，以及官方 **TVT split（70-15-15 与 40-30-30）**。
-- 超参数通过 Bayesian search 优化；论文对分类结果做了统计显著性检验（p < 0.05）。
-- 论文建议后续研究者**直接使用官方 TVT split 而不是自建划分**，以保证结果可复现——这与本项目 R1/R2 的协议一致。
+- **10x10-fold Cross Validation**, **TVT split (70-15-15 and 40-30-30)**.
+- Optimize the hyper param by Bayesian search method; The paper did a statistical significance test on the classification results (p < 0.05).
+- Suggestion: **Use TVT spilt** to ensure the results are reproducible. -- This is agree in our project.
 
-### 1.3 论文结果（MERGE Audio Complete 为重点）
 
-**Table III（论文第 14 页，Audio Best Results）——与本项目直接相关的行：**
+### 1.3 Result (MERGE Audio Complete)
 
-| 数据集 | 方法 | CV F1 | TVT 70-15-15 F1 | TVT 40-30-30 F1 |
+**Table III (Page 14, Audio Best Results):**
+
+| Dataset | Method | CV F1 | TVT 70-15-15 F1 | TVT 40-30-30 F1 |
 |---|---|---:|---:|---:|
-| 4QAED（旧基线数据集） | HF + SVM (CML) | 71.71% ± 4.50 | — | — |
+| 4QAED ( | HF + SVM (CML) | 71.71% ± 4.50 | — | — |
 | **MERGE Audio Complete** | **HF + SVM (CML)** | **71.01% ± 2.31** | **70.12%** | 66.38% |
 | MERGE Audio Complete | AE + DNN (DL) | 67.88% ± 3.04 | 68.90% | 64.69% |
 
-**A/V 回归（仅 TVT 70-15-15，Table III）：**
+**A/V Regression (TVT 70-15-15, Table III):**
 
-| 数据集 | 方法 | 回归 F1 | R² (A / V) | RMSE (A / V) |
+| Dataset | Method | Rg F1 | R² (A / V) | RMSE (A / V) |
 |---|---|---:|---|---|
 | MERGE Audio Complete | HF + SVM | 70.18% | 0.479 / 0.364 | 0.281 / 0.375 |
 | MERGE Audio Complete | AE + DNN | 66.71% | 0.475 / 0.314 | 0.241 / 0.390 |
 
-**其它数据集（Table III，供对照）：**
+**Other Dataset (Table III):**
 
-| 数据集 | 方法 | CV F1 | TVT 70-15-15 F1 | TVT 40-30-30 F1 |
+| Dataset | Method | CV F1 | TVT 70-15-15 F1 | TVT 40-30-30 F1 |
 |---|---|---:|---:|---:|
 | MERGE Audio Balanced | HF + SVM (CML) | 70.91% ± 2.32 | 68.52% | 68.20% |
 | MERGE Audio Balanced | AE + DNN (DL) | 67.12% ± 2.26 | 66.75% | 67.79% |
@@ -64,190 +61,188 @@
 | MERGE Bimodal Balanced | HF + SVM (CML) | 71.02% ± 2.79 | 66.13% | 67.70% |
 | MERGE Bimodal Balanced | AE + DNN (DL) | 65.38% ± 4.81 | 66.81% | 68.84% |
 
-**论文的关键结论（V-A 节）：**
+**Conclusion (V-A):**
 
-1. 音频模态上，**传统手工特征 + SVM 整体优于 wav2vec2 嵌入 + DNN**（多数设置下）；两者最好成绩接近（CML 最高 71.03%，DL 最高 70.84%）。论文认为音频嵌入仍有改进空间（如 fine-tuning）。
-2. **TVT 略低于 CV 但可比**（如 71.03% vs 70.84%），说明官方 split 稳健、适合 benchmarking；70-15-15 优于 40-30-30（训练集更大）。
-3. **A/V 回归整体比直接分类低约 2–3%**；valence 明显比 arousal 难预测（R² 0.255–0.379 vs 0.475–0.538）。
-4. **无类别不平衡带来的明显影响**：Complete 与 Balanced 四个数据集结果相近。
 
-**Table IV（论文第 14 页）——主 profile（MERGE BC + TVT 70-15-15，DL）的音频混淆矩阵：**
+1. **Handdraft feature + SVM is better than wav2vec2 embed + DNN**(In most config) on audio. There remain improvement space for embed method.
 
-| 实际 \ 预测 | Q1 | Q2 | Q3 | Q4 |
+2. **TVT is a little lower than CV**(For example, 71.03% vs 70.84%), this shows the official split is stable and good for benchmarking; 70-15-15 is better than 40-30-30 (bigger training set). 
+3. **A/V regression is about 2–3% lower than classification**; valence is harder to predict than arousal (R² 0.255–0.379 vs 0.475–0.538).
+4. **The obvious impact of class imbalance**: The results for the Complete and Balanced datasets are similar.
+
+
+**Table IV (Page 14) — A udio Confusion Matrix(MERGE BC + TVT 70-15-15, DL)**
+
+| actual \ predict | Q1 | Q2 | Q3 | Q4 |
 |---|---:|---:|---:|---:|
 | Q1 | 76.3% | 5.0% | 5.0% | 13.8% |
 | Q2 | 7.0% | **93.0%** | 0.0% | 0.0% |
 | Q3 | 6.9% | 0.0% | **55.5%** | 37.6% |
 | Q4 | 9.8% | 2.0% | 33.3% | **54.9%** |
 
-Q2 最好（93.0%），其次是 Q1；**Q3 与 Q4 相互混淆严重**（Q3 有 37.6% 被判为 Q4，Q4 有 33.3% 被判为 Q3）。论文的解释是：**仅凭声学信息难以区分低 arousal 区域的 valence**，这与文献 [7] 的观察一致。→ 这条直接支撑第 3 节的可检验假设 H2。
+Q2 is the best (93.0%), followed by Q1; **Q3 and Q4 are heavily confused with each other** (37.6% of Q3 was judged as Q4, and 33.3% of Q4 was judged as Q3). The paper explains this as: **it's hard to tell the valence of low arousal areas using only acoustic information**, which matches what was observed in reference [7]. → This directly supports the testable hypothesis H2 in Section 3.
 
-### 1.4 与本项目实现的差异（必写，避免被质疑"复现失败"）
+### 1.4 Difference 
 
-| 对比项 | MERGE 论文 | 本项目（R1–R3） | 影响 |
+| Compare | MERGE  | This project(R1–R3) | Influence |
 |---|---|---|---|
-| 特征集 | 覆盖 8 个音乐维度的**专用声学特征（论文提及约 1,700 个）**，[7] 中定义 | 较紧凑的 **librosa** 特征集：MFCC、chroma、RMS、ZCR、spectral centroid/bandwidth/contrast/rolloff、tempo（mean/std 聚合） | 我们**不声称复现论文分数**；论文分数只作为"参考锚点"（plan v1.1 §7.3） |
-| 特征选择 | ReliefF（CORElearn R 包） | R2 由成员 B 比较"不筛选 / 低方差 / mutual information"，用小型 Logistic Regression 在 train 内 CV 评价 | 选择算法不同，不能直接比绝对值 |
-| 分类器 | 仅 SVM（RBF），Bayesian 调参 | 至少 4 种传统分类器（Decision Tree / Gaussian NB / Logistic Regression / RBF SVM），用于 R3 的"实际应用讨论" | 分类器更多，但均需统一评价协议 |
-| 深度学习对照 | wav2vec2 预训练嵌入 + dense | 本项目频谱图路线为 **从零训练的 2D CNN**（E 负责），不做预训练/自监督 | 结构完全不同，DL 对比不构成复现 |
-| 任务输出 | 四象限分类 **+** 连续 A/V 回归 | **只做四象限离散分类** | 论文的 R²/RMSE 行不适用 |
-| 评价 | 10×10-fold CV + 官方 TVT | **只用官方 TVT 70-15-15**（validation 调参、冻结后用 test），主指标 Macro-F1 | 我们的 test 结果只报告一次 |
-| 归一化/读取 | 论文未完整公开标准化细节 | 统一用 C 的 loader（mono、16 kHz、30 s）+ 明确记录的归一化策略 | 需要 D 在 R2 记录"RMS 在何种归一化之前提取" |
-
-⚠️ **可复现性警示（论文脚注 21）：** 论文指出，即使实现完全相同，也无法重现 [7] 中 4QAED 的 76.4%，只能得到 71.71%——原因是**底层特征提取框架更新导致部分特征值改变**。
-→ 对我们的直接教训：**特征定义、库版本、计算参数必须写进特征字典**，否则结果不可复现（也正对应 D 的 R2 验收标准"能从音频 + 配置重新生成特征表"）。
+| Feature | Dedicated acoustic features covering 8 music dimensions (**about 1,700 mentioned in the paper**), defined in [7] | A more compact **librosa** feature set: MFCC, chroma, RMS, ZCR, spectral centroid/bandwidth/contrast/rolloff, tempo (mean/std aggregation) | **We don't reproduce the result of the paper**. It's for reference only |
+| Feature choose | ReliefF (CORElearn R ) | Compared by Kaiyuan Zhang between 'no filtering / low variance / mutual information', evaluated with a small Logistic Regression using CV within the train set | Different selection algorithms that can't just compare absolute values directly |
+| Classifier | SVM(RBF)| At least 4 traditional classifiers (Decision Tree / Gaussian NB / Logistic Regression / RBF SVM) are used for the 'practical application discussion' of R3. | There are more classifiers, but they all need a unified evaluation protocol. |
+| DeepLearning | wav2vec2 + dense |  **2D CNN**(Yiheng Wang), no pretrain/self-supervised | The structure is completely different, so DL comparison doesn’t count as replication |
+| Output | Four-quadrant classification **+** continuous A/V regression | **Only do four-quadrant discrete classification** |  R²/RMSE is not suitable |
+| Evaluaiton | 10×10-fold CV +  TVT | **TVT 70-15-15** (validation parameter tuning, freezing then using test), main metric Macro-F1 | One last evaluaiton on test |
+|  Standardization | The paper doesn't fully disclose the standardization details | Loader (mono, 16 kHz, 30 s) + Clearly recorded normalization strategy |   |
 
 ---
 
-## 2. 传统声学特征的含义、单位与预期作用
+## 2. Meaning, units, and intended function of traditional acoustic features
 
-本节回答 R1 的第 2 条：**每个特征族描述什么**，以及它们在 valence–arousal 平面上的**预期作用方向**。
-具体计算参数（`n_fft`、`hop_length`、`n_mfcc` 等）在 R2 的特征字典中固化；下表参数为 **librosa 默认值**，仅作为起点，**不代表最终配置**。
+**What each feature group describes** and their **expected direction of effect** on the valence–arousal plane.
+The specific calculation parameters (`n_fft`, `hop_length`, `n_mfcc`, etc.) are fixed in the feature dictionary of R2; the parameters in the table below are **librosa's default values**, just as a starting point, **not the final configuration**.
 
-### 2.1 总览表
+### 2.1 Overall
 
-| 特征族 | 描述的音乐/物理属性 | 单位（librosa 默认） | 与 arousal 的预期 | 与 valence 的预期 | 主要风险 |
+| Feature group | Music/Physic Feature | units | Expectations with arousal | Expectations with valence | Main risks |
 |---|---|---|---|---|---|
-| MFCC | 短时频谱包络 → 音色 / 乐器质感 | 无量纲系数（`c0` 近似总能量） | 中等（`c0`/`c1` 与能量相关） | 弱（经音色间接） | 对录音与母带差异敏感；系数间高度相关 |
-| chroma | 12 音级能量 → 和声 / 调性 | 归一化能量（`norm=inf` 时 0–1） | 弱 | **中等到强**（大调↔正、小调↔负） | 打击乐与强压缩使音级能量"糊"在一起 |
-| RMS energy | 短时响度 / 动态强度 | 线性幅度（float 音频 0–1） | **强** | 弱 | 与母带响度混淆；**归一化后该特征失效** |
-| ZCR | 波形过零频率 → 噪声性 / 打击性 | 每样本过零率（无量纲） | 中等 | 弱 | 易受背景噪声影响；对低频内容不敏感 |
-| spectral centroid | 频谱"重心" → 明亮度 | Hz | **强** | 中等 | 受高频嘶声 / 编码伪影影响 |
-| spectral bandwidth | 频谱围绕重心的展宽 | Hz（`p=2`） | 中等 | 弱 | 与 centroid 高度共线（冗余） |
-| spectral contrast | 各倍频程子带峰谷差 → 谐波 vs 打击/噪声 | dB（`norm=1`） | 中等 | 中等（协和/不协和） | 维度较高；对混响敏感 |
-| spectral rolloff | 累积能量达 85% 处的频率上限 | Hz | 中等偏强 | 弱 | 与 centroid 共线；受 16 kHz 上限约束 |
-| tempo | 主导节拍速率 | BPM | **强** | 弱 | **倍频/半频误差**；30 s 片段估计不稳 |
-| （可选）tonnetz | 音调网络 → 和声关系 | 无量纲 | 弱 | 中等 | 依赖调性估计质量 |
+| MFCC | Short-time spectral envelope → Timbre / Instrument texture | Dimensionless coefficients (`c0` approximates total energy) | Medium (`c0`/`c1` related to energy) | Weak (indirect through timbre) | Sensitive to recording and mastering differences; coefficients highly correlated |
+| chroma | 12 pitch-class energies → Harmony / Tonality | Normalized energy (0–1 when `norm=inf`) | Weak | **Medium to strong** (Major ↔ positive, Minor ↔ negative) | Percussion and heavy compression can make pitch-class energies "blur" together |
+| RMS energy | Short-time loudness / Dynamic intensity | Linear amplitude (float audio 0–1) | **Strong** | Weak | Confused with mastering loudness; **feature fails after normalization** |
+| ZCR | Zero-crossing rate → Noisiness / Percussiveness | Zero-cross rate per sample (dimensionless) | Medium | Weak | Easily affected by background noise; insensitive to low-frequency content |
+| spectral centroid | Spectral "center of mass" → Brightness | Hz | **Strong** | Medium | Affected by high-frequency hiss / encoding artifacts |
+| spectral bandwidth | Spread of spectrum around centroid | Hz (`p=2`) | Medium | Weak | Highly collinear with centroid (redundant) |
+| spectral contrast | Peak-to-valley differences in sub-bands → Harmonic vs Percussive/Noise | dB (`norm=1`) | Medium | Medium (Consonant/Dissonant) | High dimensionality; sensitive to reverb |
+| spectral rolloff | Frequency at which cumulative energy reaches 85% | Hz | Medium to strong | Weak | Collinear with centroid; limited by 16 kHz upper bound |
+| tempo | Dominant beat rate | BPM | **Strong** | Weak | **Octave/half-octave errors**; unstable estimation for 30 s clips |
+| (optional) tonnetz | Tonal network → Harmonic relationships | Dimensionless | Weak | Medium | Depends on the quality of key estimation |
 
-> 方向性是**预期**，不是结论：R2 的分布图与相关性热图、R3 的逐类指标才是验证它的证据（见第 3 节）。
+> Expectation is a predict not a conclusion.
 
-### 2.2 MFCC（Mel-frequency cepstral coefficients）
+### 2.2 MFCC (Mel-frequency cepstral coefficients)
 
-- **描述什么：** 对 log-Mel 频谱做 DCT 后得到的一组系数，刻画**短时频谱包络**，即音色、乐器编制与音质。它是"频谱形状"的紧凑压缩表示，不是音高也不是节奏。
-- **单位与参数：** 无量纲（系数）。`c0` 近似反映该帧总能量（与响度相关），高阶系数反映更细的谱形起伏。起点配置：`n_mfcc=13`（或 20）、`n_mels=128`、`n_fft=1024–2048`、`hop_length=512`、窗口 25 ms。
-- **与情绪：** 音色与编制（原声/电声、配器密度）与 arousal 有中等关联；对 valence 只有间接影响。因此**不预期 MFCC 是 valence 的主要判别来源**。
-- **局限：** 对录音条件、母带处理、位深/码率差异敏感（同一首歌不同版本系数会变）；系数之间高度相关，直接喂给线性模型会产生共线问题——这正是相关性热图要暴露的东西。
+- **What:** The set of coefficients obtained by applying DCT to the log-Mel spectrogram describes the **short-term spectral envelope**, which means the timbre, instrumentation, and sound quality. It's a compact, compressed representation of the 'spectral shape,' not pitch or rhythm.
+- **Units and Param:** Dimensionless (coefficients). `c0` roughly reflects the total energy of the frame (related to loudness), while higher-order coefficients capture finer spectral shape fluctuations. Typical settings: `n_mfcc=13` (or 20), `n_mels=128`, `n_fft=1024–2048`, `hop_length=512`, 25 ms window.
+- **Relation to Emotions:** Timbre and arrangement (acoustic/electric, instrumentation density) have a moderate correlation with arousal, but only an indirect effect on valence. So, MFCCs aren't expected to be the main source for distinguishing valence.
+- **Limitation:** Sensitive to recording conditions, mastering, bit depth/bitrate differences (the coefficient changes for different versions of the same song); the coefficients are highly correlated.
 
-### 2.3 Chroma（chroma STFT / CQT）
+### 2.3 Chroma (chroma STFT / CQT)
 
-- **描述什么：** 把频谱能量折叠到 **12 个音级（pitch class）** 上，刻画和声内容与调性（哪些音级占主导），与八度无关。
-- **单位与参数：** 归一化能量（`chroma_stft` 默认 `n_chroma=12`）；用 CQT 计算（`bins_per_octave=12`）对音乐的频率分辨率更合适，但成本更高。
-- **与情绪：** 这是我们特征集里**唯一直接指向 valence 的一族**——大调/协和和声通常对应正性、小调/不协和对应负性。这是"纯声学信息为什么还能预测 valence"的主要假设来源，也是 H2 的核心。
-- **局限：** 打击乐密集或强动态压缩的曲目，音级能量会被"抹平"；A 小调与 C 大调音级集合相同（相对大小调歧义）；chord progression 的**时间演化**在 mean/std 聚合后基本丢失。
+- **What:** Fold the energy into **12 pitch class**. It describes the harmonic content and tonality (which scale degrees are dominant), and it has nothing to do with octaves.
+
+- **Units and parameters:** Normalized energy (`chroma_stft` defaults to `n_chroma=12`); computing it with CQT (`bins_per_octave=12`) gives better frequency resolution for music, but costs more.
+- **Relation to emotion:** This is the **only family in our feature set that points directly at valence** — major/consonant harmony usually corresponds to positive valence, minor/dissonant to negative. It is the main source of the assumption "why purely acoustic information can still predict valence", and it is the core of H2.
+- **Limitations:** For tracks with dense percussion or heavy dynamic compression, the pitch-class energies get "smoothed out"; A minor and C major share the same set of pitch classes (relative major/minor ambiguity); and the **temporal evolution** of the chord progression is essentially lost after mean/std aggregation.
 
 ### 2.4 RMS energy
 
-- **描述什么：** 每帧采样值的均方根，是**响度/动态强度**的直接度量。
-- **单位与参数：** 线性幅度，float 音频下范围约 0–1；`frame_length=2048`、`hop_length=512`。
-- **与情绪：** 预期是**最强的 arousal 相关特征之一**（响 ↔ 激烈），与 valence 关系弱。
-- **局限与关键约定：** ⚠️ 如果音频做了 **RMS/peak 归一化**，响度信息被消除，RMS 特征随之失效或退化。因此**必须明确记录 RMS 是在归一化之前还是之后提取**——这与 C 的验收标准"用于分析响度的 RMS 特征，明确是在何种归一化之前提取"是同一条要求，需在 R2 与 C 对齐后写入特征字典。此外，母带响度战争（loudness war）会让 RMS 部分反映制作年代而非情绪，这是要在 limitation 中承认的混淆因素。
+- **What:** The root mean square of the per-frame sample values — a direct measure of **loudness / dynamic intensity**.
+- **Units and parameters:** Linear amplitude, roughly 0–1 for float audio; `frame_length=2048`, `hop_length=512`.
+- **Relation to emotion:** Expected to be **one of the strongest arousal-correlated features** (loud ↔ intense), with a weak relationship to valence.
+- **Limitations and a key convention:** ⚠️ If the audio has been **RMS/peak normalized**, the loudness information has been removed and the RMS feature becomes invalid or degraded. It **must therefore be recorded explicitly whether RMS was extracted before or after normalization** — this is the same requirement as C's acceptance criterion "the RMS feature used to analyse loudness must state which normalization it was extracted before", and it has to be written into the feature dictionary once R2 has aligned with C. In addition, the mastering loudness war makes RMS partly reflect the production era rather than the emotion, a confounding factor that must be acknowledged in the limitations.
 
-### 2.5 ZCR（zero-crossing rate）
+### 2.5 ZCR (zero-crossing rate)
 
-- **描述什么：** 每帧波形穿过零点的次数，反映信号在时域上的"抖动程度"，与高频成分和噪声性/打击性相关。
-- **单位与参数：** 每样本过零率（无量纲）；`frame_length=2048`、`hop_length=512`。
-- **与情绪：** 噪声性/打击性上升通常伴随 arousal 上升（如摇滚、电子、激烈段落）；对 valence 预期很弱。
-- **局限：** 对背景噪声（底噪、观众声、编码噪声）非常敏感；纯低频信号（贝斯主导）ZCR 很低，容易被误读为"平静"。
+- **What:** The number of times the waveform crosses zero per frame — it reflects how "jittery" the signal is in the time domain, and is related to high-frequency content and to noisiness/percussiveness.
+- **Units and parameters:** Zero-crossings per sample (dimensionless); `frame_length=2048`, `hop_length=512`.
+- **Relation to emotion:** Rising noisiness/percussiveness usually comes with rising arousal (e.g. rock, electronic, intense passages); the expectation for valence is very weak.
+- **Limitations:** Very sensitive to background noise (hiss, audience noise, codec noise); a purely low-frequency signal (bass-led) has a very low ZCR and can easily be misread as "calm".
 
-### 2.6 谱形三件套：spectral centroid / bandwidth / rolloff
+### 2.6 The spectral trio: spectral centroid / bandwidth / rolloff
 
-- **spectral centroid（Hz）**：频谱的一阶矩，即"重心"，听觉上对应**明亮度**。预期与 arousal 强相关，与 valence 中等；局限是容易被高频噪声/编码伪影拉高。
-- **spectral bandwidth（Hz, `p=2`）**：频谱围绕重心的加权标准差，即**频谱展宽程度**。宽（钹、噪声、失真）↔ 高 arousal；窄（纯音、人声独唱）↔ 低 arousal。**与 centroid 高度共线**，是热图中最可能被标为冗余的一对。
-- **spectral rolloff（Hz, 默认 `roll_percent=0.85`）**：累积能量达到 85% 的频率点，衡量高频能量占比。高 rolloff ↔ 明亮、嘈杂、激烈。
-- **共同的关键限制（本项目的采样率约束）：** C 的 loader 统一为 **16 kHz**，奈奎斯特上限只有 **8 kHz**，而低码率 MP3 本身在高频段有低通截断。因此 centroid / rolloff 的**取值上限被硬件与编码共同限制**，不同来源的曲目会带上与情绪无关的高频差异。这一条必须写进特征字典的 limitation，避免把编码伪影当成情绪特征。
+- **spectral centroid (Hz)**: The first moment of the spectrum, i.e. its "centre of mass", which corresponds perceptually to **brightness**. Expected to correlate strongly with arousal and moderately with valence; the limitation is that it is easily pushed up by high-frequency noise or codec artifacts.
+- **spectral bandwidth (Hz, `p=2`)**: The weighted standard deviation of the spectrum around the centroid, i.e. **how spread out the spectrum is**. Wide (cymbals, noise, distortion) ↔ high arousal; narrow (pure tones, solo voice) ↔ low arousal. **Highly collinear with centroid** — the pair most likely to be flagged as redundant in the heatmap.
+- **spectral rolloff (Hz, default `roll_percent=0.85`)**: The frequency at which cumulative energy reaches 85%, a measure of the share of high-frequency energy. High rolloff ↔ bright, noisy, intense.
+- **Shared key limitation (this project's sample-rate constraint):** C's loader standardizes on **16 kHz**, so the Nyquist limit is only **8 kHz**, and low-bitrate MP3s are themselves low-pass filtered in the high band. The **upper range of centroid / rolloff is therefore constrained by both hardware and codec**, and tracks from different sources carry high-frequency differences unrelated to emotion. This must go into the feature dictionary's limitations, to avoid mistaking codec artifacts for emotion features.
 
 ### 2.7 Spectral contrast
 
-- **描述什么：** 把频谱按倍频程划分为若干子带，计算每个子带内**峰值与谷值的差**，从而区分**谐波性（有清晰峰）**与**打击性/噪声性（频谱平坦）**的内容。
-- **单位与参数：** dB（`norm=1`）或幅度；`n_bands=6`、`fmin=200`，输出维度为 **7**（`n_bands+1`）。
-- **与情绪：** 谐波清晰、音程协和的音乐通常与大调/正性相关，因此它是**除 chroma 之外少数可能对 valence 有贡献的一族**；同时强峰也随 arousal 上升。
-- **局限：** 维度偏高（7 个子带 × 聚合统计量），且对混响与混音方式敏感。
+- **What:** The spectrum is divided into octave sub-bands, and the **difference between peak and valley** within each sub-band is computed, distinguishing **harmonic content (clear peaks)** from **percussive/noisy content (flat spectrum)**.
+- **Units and parameters:** dB (`norm=1`) or amplitude; `n_bands=6`, `fmin=200`, giving an output dimension of **7** (`n_bands+1`).
+- **Relation to emotion:** Music with clear harmonics and consonant intervals usually correlates with major/positive, so this is **one of the few families besides chroma that may contribute to valence**; at the same time, strong peaks also rise with arousal.
+- **Limitations:** Fairly high dimensionality (7 sub-bands × aggregation statistics), and sensitive to reverb and mixing style.
 
 ### 2.8 Tempo
 
-- **描述什么：** 由 onset strength 的自相关/节拍跟踪估计出的**主导节拍速率**（每分钟拍数），是我们特征集中唯一的节奏特征。
-- **单位与参数：** BPM（标量，每首歌一个）。⚠️ librosa 的 tempo 接口在版本间有变动（`librosa.beat.tempo` 已迁移到 `librosa.feature.rhythm.tempo`），并且 `start_bpm`/`prior`/`normalize` 等参数会改变输出尺度——**必须在特征字典中记录 librosa 版本与全部参数**，否则绝对 BPM 不可比（呼应第 1.4 节的库版本警示）。
-- **与情绪：** 预期是**arousal 的强预测因子**（快 ↔ 有能量），对 valence 预期弱。
-- **局限：** ①**倍频/半频误差（octave error）**是节奏估计的经典问题，会让 70 BPM 与 140 BPM 混淆；②30 秒片段（尤其是 intro/fade 段落）节奏估计不稳定；③安静或无明显节拍的曲目可能给出退化值（如 0 或先验值）。→ 需要在 R2 检查 tempo 的异常分布，而不是静默接受。
+- **What:** The **dominant beat rate** (beats per minute) estimated by autocorrelation of the onset strength / beat tracking — the only rhythmic feature in our feature set.
+- **Units and parameters:** BPM (a scalar, one per song). ⚠️ librosa's tempo interface has changed between versions (`librosa.beat.tempo` has moved to `librosa.feature.rhythm.tempo`), and parameters such as `start_bpm`/`prior`/`normalize` change the output scale — **the librosa version and all parameters must be recorded in the feature dictionary**, otherwise absolute BPM values are not comparable (echoing the library-version warning in Section 1.4).
+- **Relation to emotion:** Expected to be a **strong predictor of arousal** (fast ↔ energetic), with a weak expectation for valence.
+- **Limitations:** ① **Octave error** (double/half tempo) is a classic problem in rhythm estimation and can confuse 70 BPM with 140 BPM; ② tempo estimation is unstable for 30-second clips (especially intro/fade sections); ③ quiet tracks, or ones with no clear beat, may yield degenerate values (such as 0 or a prior value). → R2 needs to check the anomalous distribution of tempo rather than silently accepting it.
 
-### 2.9 （可选）Tonnetz
+### 2.9 (Optional) Tonnetz
 
-- **描述什么：** 基于调性估计的和声关系表示，刻画音级之间的功能关系（五度、三度圈）。
-- **与情绪：** 与 chroma 类似，主要指向和声/valence 方向。
-- **局限：** 依赖调性估计质量，在无调性或强打击曲目上不可靠。**列为可选**，仅当时间允许且 validation 上确有增益时纳入。
+- **What:** A representation of harmonic relationships based on key estimation, characterizing the functional relationships between pitch classes (circles of fifths and thirds).
+- **Relation to emotion:** Similar to chroma, it mainly points in the harmony/valence direction.
+- **Limitations:** Depends on the quality of key estimation, and is unreliable on atonal or heavily percussive tracks. **Listed as optional**, to be included only if time allows and it genuinely helps on validation.
 
-### 2.10 聚合方式与维度估算
+### 2.10 Aggregation and dimensionality estimate
 
-- **帧级特征**（MFCC、chroma、RMS、ZCR、centroid、bandwidth、contrast、rolloff）先按时间轴聚合成每首歌一个定长向量：计划对 **MFCC 与 chroma 使用 mean + std**（plan v1.1 §7.1），其余特征是否同样加 std 需在 R2 中确定并记录。
-- **歌曲级特征**（tempo）本身就是标量，不参与时间聚合。
-- **维度估算：** MFCC 13×2=26、chroma 12×2=24、RMS 2、ZCR 2、centroid 2、bandwidth 2、contrast 7（或 14）、rolloff 2、tempo 1 → **约 60–80 维**。最终维度在 R2 特征字典中确定，并交给 B 做特征选择。
-- **已知取舍（必须写进 limitation）：** mean/std 聚合**丢弃了时间演化信息**（副歌 vs 主歌、情绪转折），这是纯表格特征相对频谱图 CNN 的固有劣势；同时它也让 tempo 之外的特征对"结构"完全不敏感。
+- **Frame-level features** (MFCC, chroma, RMS, ZCR, centroid, bandwidth, contrast, rolloff) are first aggregated along the time axis into one fixed-length vector per song: the plan is to use **mean + std for MFCC and chroma** (plan v1.1 §7.1); whether the remaining features also get std has to be settled and recorded in R2.
+- **Song-level features** (tempo) are scalars to begin with and do not take part in temporal aggregation.
+- **Dimensionality estimate:** MFCC 13×2=26, chroma 12×2=24, RMS 2, ZCR 2, centroid 2, bandwidth 2, contrast 7 (or 14), rolloff 2, tempo 1 → **about 60–80 dimensions**. The final dimensionality is settled in the R2 feature dictionary and handed to B for feature selection.
+- **Known trade-off (must go into the limitations):** mean/std aggregation **discards temporal evolution information** (chorus vs verse, emotional turning points), which is the inherent disadvantage of purely tabular features relative to spectrogram CNNs; it also makes every feature other than tempo completely insensitive to "structure".
 
-### 2.11 为什么预期 valence 更难（对 H2 的解释）
+### 2.11 Why valence is expected to be harder (the explanation for H2)
 
-纯声学特征里，**指向 arousal 的证据远多于指向 valence 的证据**：响度（RMS）、明亮度（centroid/rolloff）、节奏（tempo）都有明确的心理学依据，而 valence 只通过 chroma/contrast 的调性线索间接体现。
-这就从**特征层面**解释了论文的观察（第 1.3 节）：低 arousal 区域（Q3/Q4）的 valence 最难判别，因为此时响度与节奏都低、只剩下不稳定的调性线索可用。→ 该推理构成假设 H2 的理论基础。
+Among purely acoustic features, **the evidence pointing to arousal far outweighs the evidence pointing to valence**: loudness (RMS), brightness (centroid/rolloff) and tempo all have clear psychological grounding, whereas valence shows up only indirectly through the tonal cues of chroma/contrast.
+This explains the paper's observation (Section 1.3) at the **feature level**: in the low-arousal region (Q3/Q4) valence is the hardest to discriminate, because there both loudness and tempo are low and only unstable tonal cues remain. → This reasoning forms the theoretical basis of hypothesis H2.
 
 ---
 
-## 3. 可检验假设
+## 3. Hypothesis
 
-每条假设都给出**可证伪的预期**、**验证它们的具体实验/图**，以及**若假设不成立说明什么**。所有 R2/R3 验证只用 train/validation；test 只在设计冻结后评估一次。
+Every hypothesis gives **Falsifiable expectations**, **Experiment and Figure for verify** and **Demostration**.
 
-| 编号 | 假设（可证伪的预期） | 验证方式 | 论文证据 / 依据 | 若不成立说明什么 |
+| Number | Hypothesis | Verify | Evidence | Demostraion |
 |---|---|---|---|---|
-| **H1** | 传统声学特征在 Q1–Q4 分类上显著优于随机基线（Macro-F1 ≫ 25%），但四类表现不均衡 | R3 的 Macro-F1 + 逐类指标；R2 各类特征分布图 | 论文 CML 在 MERGE AC 上 CV 71.01% | 若接近随机，说明特征或标签映射有问题，应回到 A 的 manifest 与 C 的预处理排查，而不是继续调模型 |
-| **H2** | **Q3 与 Q4 最难区分**（低 arousal 区域缺少可靠的 valence 声学线索），**Q2 最容易**，错误以 Q3↔Q4 双向混淆为主 | R3 混淆矩阵（必做）；R2 类间重叠分析与 PCA（E） | 论文 Table IV：Q3↔Q4 互混 33–38%，Q2 达 93%；第 2.11 节的机理解释 | 若混淆集中在其它象限对，说明线索来自不同特征族，需重做特征解释与 limitation |
-| **H3** | arousal 相关特征（RMS、tempo、spectral centroid/rolloff）的判别力/重要性高于 valence 相关特征（chroma、contrast） | R2 相关性热图 + 特征重要性排序；R3 逐类指标 | 论文回归中 arousal R²（0.48–0.54）远高于 valence（0.26–0.38） | 若 chroma/contrast 反而最强，说明本数据集的 valence 可由和声信息较好捕捉，需重新评估和声特征的预处理（如 CQT vs STFT） |
-| **H4** | 紧凑 librosa 特征集 + 传统分类器**未必**达到论文的约 70–71%；**差距的方向与幅度本身是结论的一部分** | R3 结果表与论文 Table III 的对照，并在报告中说明差异来源（特征数量、ReliefF vs 我们的筛选、库版本） | 论文用约 1,700 个专用特征 + ReliefF；论文自身也因库更新从 76.4% 降到 71.71%（脚注 21） | 若反而更高，需要检查是否发生泄漏（如用 test 调参、标准化在全量数据上拟合），而不是当作好消息 |
-| **H5** | 频谱图 CNN 与传统特征 + 传统模型的差异**方向未定**——不预设 CNN 更好 | R4 与 R3 在同一 manifest / split / 评价协议下对比 | 论文中音频 DL（68.90%）并未优于 CML（70.12%） | 无论方向如何都是有效结论；关键是误差模式对比（如 CNN 是否也混淆 Q3/Q4，对应 RQ2） |
-| **H6**（次要） | 特征集内部存在成组冗余（centroid↔bandwidth↔rolloff、MFCC 系数之间），去掉它们几乎不损失 Macro-F1 | R2 相关性热图；R3 比较"全特征 vs 过滤后特征"的 validation Macro-F1 | 第 2.6 节的共线性说明 | 若去掉后明显变差，说明这些特征各自携带独立信息，筛选策略需要更保守（影响 B 的选择结果） |
+| **H1** | Traditional acoustic features perform significantly better than the random baseline in Q1–Q4 classification (Macro-F1 ≫ 25%), but the performance across the four categories is uneven. |  Macro-F1 + Category-wise indicators; Distribution charts for each category's features | The paper's CML reaches 71.01% CV on MERGE AC | If it is close to random, the features or the label mapping have a problem; we should go back and check A's manifest and C's preprocessing rather than keep tuning the model |
+| **H2** | **Q3 and Q4 are the hardest to distinguish** (the low-arousal region lacks reliable acoustic cues for valence), **Q2 is the easiest**, and the errors consist mainly of two-way Q3↔Q4 confusion | R3 confusion matrix (mandatory); R2 inter-class overlap analysis and PCA (E) | Paper Table IV: Q3↔Q4 mutual confusion 33–38%, Q2 reaches 93%; the mechanism explanation in Section 2.11 | If the confusion is concentrated in other quadrant pairs, the cues come from different feature families, and the feature interpretation and limitations need to be redone |
+| **H3** | Arousal-related features (RMS, tempo, spectral centroid/rolloff) have higher discriminative power / importance than valence-related features (chroma, contrast) | R2 correlation heatmap + feature importance ranking; R3 per-class metrics | In the paper's regression, arousal R² (0.48–0.54) is far higher than valence (0.26–0.38) | If chroma/contrast turn out to be the strongest instead, then valence in this dataset can be captured well by harmonic information, and the preprocessing of the harmonic features needs to be re-evaluated (e.g. CQT vs STFT) |
+| **H4** | A compact librosa feature set + traditional classifiers will **not necessarily** reach the paper's ~70–71%; **the direction and magnitude of the gap are themselves part of the conclusion** | Compare the R3 results table against the paper's Table III, and explain the sources of difference in the report (number of features, ReliefF vs our selection, library versions) | The paper uses about 1,700 dedicated features + ReliefF; the paper itself also dropped from 76.4% to 71.71% because of library updates (footnote 21) | If it is higher instead, we need to check whether leakage occurred (e.g. tuning on test, fitting standardization on the full dataset) rather than treating it as good news |
+| **H5** | The direction of the difference between the spectrogram CNN and traditional features + traditional models **is not fixed** — we do not presuppose that the CNN is better | Compare R4 and R3 under the same manifest / split / evaluation protocol | In the paper, audio DL (68.90%) was not better than CML (70.12%) | Either direction is a valid conclusion; the key is comparing error patterns (e.g. whether the CNN also confuses Q3/Q4, corresponding to RQ2) |
+| **H6** (secondary) | The feature set contains group-wise redundancy (centroid↔bandwidth↔rolloff, and among the MFCC coefficients), and removing it costs almost no Macro-F1 | R2 correlation heatmap; R3 compares the validation Macro-F1 of "all features vs filtered features" | The collinearity discussion in Section 2.6 | If performance clearly degrades after removal, these features each carry independent information, and the selection strategy needs to be more conservative (affecting B's selection results) |
 
-**两条设计约束（写进结论口径）：**
+**Two design constraints (to be written into the conclusion framing):**
 
-1. 假设 H1–H6 的验证**不使用 test 结果**——特征选择、参数、k 值都在 train/fold 内决定。
-2. H5 是**对称假设**：本项目不认为 CNN 一定赢，也不认为传统方法一定赢。
-
----
-
-## 4. R1 到 R2 的衔接（接口约定）
-
-- **输入接口**：使用 **C 的 audio loader**（mono、16 kHz、固定 30 秒；明确裁剪/padding 与幅度归一化规则）。⚠️ 该 loader **目前尚未在仓库中**（`scripts/` 只有 download/index），需先与 C 确认接口签名。
-- **对齐键**：所有特征通过 **Song ID** 与 A 的 manifest 对齐（`data/processed/manifest.csv`，已就绪）。
-- **输出**：每首歌一行的定长特征表 `audio_features`（含特征字典：字段名、定义、单位、计算参数、库版本）。
-- **下游**：B（特征选择）与 E（PCA）**直接复用**该特征表，不重复实现提取逻辑。
-- **数据卫生**：模型输入不含标签派生字段；`label`、`split`、`song_id` 只用于对应与管理。
-- **泄漏规则**：任何拟合型变换（标准化等）只在 train 或其 fold 内拟合；统计分析原则上以 train 为主。
+1. Verification of hypotheses H1–H6 **does not use the test results** — feature selection, parameters, and the k value are all decided inside train/fold.
+2. H5 is a **symmetric hypothesis**: this project does not assume the CNN must win, nor that the traditional method must win.
 
 ---
 
-## 5. 交付物与验收清单（D · R1）
+## 4. API
 
-交付物：
+- **Input**: Use **audio loader**(Yuwei Zhao).
+- **Manifest**: All features align with manifest(Guandu ZHao) by **Song ID**
+- **Output**:The feature table of each song `audio_features`(Including feature dictionary: field name, definition, unit, calculation parameters, library version).
+- **Downstream**: Kaiyuan Zhang(Feature selection), Yiheng, Wang (PCA
+- **Data security**: `label`, `split`, `song_id` exclude from input
+- Raw dataset.
+---
 
-- [x] `documentation/R1/acoustic_feature_design.md`（本文档）
-- [ ] 特征提取模块（R2，建议 `scripts/audio_features.py`）
-- [ ] `audio_features` 表 + 特征字典（R2）
-- [ ] 声学特征分布图、相关性热图与分析说明（R2）
+## 5. Deliverable (Liangkun Chen · R1)
 
-R1 自检：
+Deliverable:
 
-- [x] 整理 MERGE 论文纯音频 baseline 的方法与结果，并注明与本项目实现的差异
-- [x] 解释 MFCC、chroma、RMS、tempo 与 spectral features 各自描述什么（第 2 节，含单位、参数与局限）
-- [x] 提出可检验假设，并说明用哪些实验验证；不预设 CNN 一定更好（第 3 节，H1–H6）
+- [x] `documentation/R1/acoustic_feature_design.md`
+- [ ] feature moudle (`scripts/audio_features.py`)
+- [ ] `audio_features` table + feature dict
+- [ ] Distribution map of acoustic features, correlation heatmap, and analysis explanation
 
-**R1 阶段遗留事项（转入 R2/R3 处理，不影响本 R1 交付）：**
+R1:
 
-- 与 **C** 确认 audio loader 接口（含 RMS 归一化时点），再固化特征字典中的参数；
-- 与 **B** 确认特征筛选接口（特征表列名与对齐键）；
-- 与 **E** 确认相关性热图与 PCA 的图规范（统一配色、坐标轴、类别颜色仅用于展示）。
+- [x] Organize the methods and results of the MERGE paper's pure audio baseline, and note the differences from the implementation in this project.
+- [x] Explain what MFCC, chroma, RMS, tempo, and spectral features each describe (Section 2, including units, parameters, and limitations)
+- [x] Come up with testable hypotheses and explain which experiments will be used to verify them; don’t assume CNN is always better (Section 3, H1–H6)
 
-## 6. 引用
+**R1 Phase Pending Items (to be handled in R2/R3, won’t affect this R1 delivery):**
+
+- Confirm the audio loader interface with **YuWei Zhao** (including RMS normalization timing) and then finalize the parameters in the feature dictionary;
+- Confirm the feature selection interface with **Kaiyuan Zhang** (feature table column names and alignment keys);
+- Confirm the correlation heatmap and PCA chart specifications with **Yiheng Wang** (unified colors, axes, category colors only for display).
+
+## 6. Reference
 
 - Louro, P. L., Redinho H., Ribeiro T., Santos R., Malheiro R., Panda R. & Paiva R. P. (2026). "MERGE: A Bimodal Audio-Lyrics Dataset For Static Music Emotion Recognition". *IEEE Transactions on Affective Computing* (early access). DOI: 10.1109/TAFFC.2026.3668037. arXiv:2407.06060v3.
-- 论文第 IV-B/IV-C 节（方法）、第 V-A 节与 Table III/IV（结果）、脚注 12/21、Figure 2。
-- 本项目：`song-emotion-project-plan-v1.1.md`；`documentation/R1-R2-five-member-task-allocation.md`；`documentation/R1/problem_definition.md`。
 
-## 7. 确认记录
+## 7. Confirmation
 
-- [ ] 本文档已与 A（问题定义）、C（音频接口）、B（特征选择）、E（评价协议）核对无冲突
+- [ ] This document has been checked with A (problem definition), C (audio interface), B (feature selection), and E (evaluation protocol) with no conflicts.
