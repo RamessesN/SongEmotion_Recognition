@@ -57,6 +57,7 @@
 *.png
 !reports/data_preparation/*.png
 !reports/audio_quality/*.png
+!reports/audio_features/*.png
 
 # Animated Portable Network Graphics
 *.apng
