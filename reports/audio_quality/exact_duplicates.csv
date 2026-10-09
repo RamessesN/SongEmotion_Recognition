@@ -1,0 +1,9 @@
+content_md5,song_id,label,split,cross_split,label_conflict
+7267269e6845d1afe2283bf2adcb13c8,A114-120,Q1,test,True,False
+7267269e6845d1afe2283bf2adcb13c8,MT0011933875,Q1,validation,True,False
+ce5927b10a6832ba961dd287418bfa8d,A066-140,Q4,test,True,False
+ce5927b10a6832ba961dd287418bfa8d,MT0009795009,Q4,validation,True,False
+d72f8e2e9647d083c1de66e28ca5718d,A028,Q2,test,False,False
+d72f8e2e9647d083c1de66e28ca5718d,MT0003503243,Q2,test,False,False
+d9035e965239a9d623d5a1b41d962e5e,A051,Q2,train,False,False
+d9035e965239a9d623d5a1b41d962e5e,MT0028810869,Q2,train,False,False
