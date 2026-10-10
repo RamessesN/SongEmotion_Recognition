@@ -1,0 +1,7 @@
+split,field,missing_or_invalid,valid_min,valid_max,valid_median,train_iqr_lower,train_iqr_upper
+train,Duration,256,30.0,3273.0,217.0,32.0,408.0
+train,ActualYear,114,1947.0,2015.0,1998.0,1968.0,2024.0
+validation,Duration,45,40.0,1359.0,218.0,32.0,408.0
+validation,ActualYear,20,1953.0,2010.0,1998.0,1968.0,2024.0
+test,Duration,64,29.0,1018.0,221.0,32.0,408.0
+test,ActualYear,27,1952.0,2014.0,1998.0,1968.0,2024.0
