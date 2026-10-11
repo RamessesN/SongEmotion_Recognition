@@ -1,0 +1,8 @@
+prepared -> C:\Users\12592\Desktop\mechine learning\gitlab-e-submit-5a44f8825fe8\.test-temp\a-index-review
+  labels.csv        3554 rows
+  splits.csv        3554 rows
+  metadata.csv      copy of merge_audio_complete_metadata.csv
+  audio_listing.txt 3554 entries
+  prepare_report.md summary
+  - 6 metadata rows have AllMusic Id == 'not_found'; use the Song column as the primary key (it is the one that matches the audio file names and the official split files)
+Failed to find real location of D:\anaconda\python.exe

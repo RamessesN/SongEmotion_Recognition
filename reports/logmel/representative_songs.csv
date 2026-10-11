@@ -1,0 +1,5 @@
+song_id,audio_path,label,split
+A014,data/raw/MERGE_Audio_Complete/Q1/A014.mp3,Q1,train
+A020,data/raw/MERGE_Audio_Complete/Q2/A020.mp3,Q2,train
+A083-158,data/raw/MERGE_Audio_Complete/Q3/A083-158.mp3,Q3,train
+A002,data/raw/MERGE_Audio_Complete/Q4/A002.mp3,Q4,train

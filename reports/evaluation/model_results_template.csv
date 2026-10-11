@@ -1,0 +1,13 @@
+model,input_type,split,seed,run_count,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Decision Tree,acoustic_features,validation,,,,,,,
+Gaussian Naive Bayes,acoustic_features,validation,,,,,,,
+Logistic Regression,acoustic_features,validation,,,,,,,
+RBF SVM,acoustic_features,validation,,,,,,,
+CNN,logmel,validation,,,,,,,
+Metadata MLP,safe_metadata,validation,,,,,,,
+Decision Tree,acoustic_features,test,,,,,,,
+Gaussian Naive Bayes,acoustic_features,test,,,,,,,
+Logistic Regression,acoustic_features,test,,,,,,,
+RBF SVM,acoustic_features,test,,,,,,,
+CNN,logmel,test,,,,,,,
+Metadata MLP,safe_metadata,test,,,,,,,
