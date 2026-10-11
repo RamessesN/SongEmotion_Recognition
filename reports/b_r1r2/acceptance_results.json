@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "array_files_checked": 12,
+  "fold_states_checked": 15,
+  "metadata_fit_statistics": "train-only verified",
+  "grouped_folds": "passed",
+  "saved_predictions_reproduce_scores": true,
+  "source_and_output_hashes": "passed",
+  "metadata_and_acoustic_json_roundtrip": "passed",
+  "unit_tests": 10,
+  "loader_tests": 5,
+  "separate_full_rerun_equal": true,
+  "holdout_scored": false,
+  "verifier_sha256": "2946e2c6e8aaec695faf6cdc96348ea6f52d9ecbb0b12f2869463adfe32b8c42",
+  "tests_sha256": "16d716cc0ab06f3c195ec810e2128655cd4bae0d8912afaa2809587764842510",
+  "environment_scope": "Windows Python 3.12.5; macOS/Linux not executed",
+  "human_review": "Guandu review and Yuwei/team confirmations still external"
+}
