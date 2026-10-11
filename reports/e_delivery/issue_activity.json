@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-11",
+  "actor": "Yiheng Wang (E)",
+  "authenticated_username": "yw2092",
+  "comments": {
+    "8": {
+      "note_id": 28740,
+      "url": "https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/issues/8#note_28740"
+    },
+    "6": {
+      "note_id": 28742,
+      "url": "https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/issues/6#note_28742"
+    },
+    "2": {
+      "note_id": 28745,
+      "url": "https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/issues/2#note_28745"
+    },
+    "3": {
+      "note_id": 28746,
+      "url": "https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/issues/3#note_28746"
+    }
+  },
+  "independent_review_issue": {
+    "iid": 10,
+    "url": "https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/work_items/10",
+    "assignee": "lc2108",
+    "state": "opened"
+  },
+  "published_contents_read_back_verified": true,
+  "shared_issues_closed": false,
+  "independent_review_completed": false,
+  "whole_team_confirmation_completed": false
+}

@@ -17,13 +17,13 @@
     },
     {
       "path": "documentation/E-submit-notes.md",
-      "size": 4079,
-      "sha256": "954a2a00e824eaeaee71ee06014d61ac08126c2fbff5dd394ce3e294b22b68fa"
+      "size": 5201,
+      "sha256": "624b6a3a1fb1071a36fce0539070554d4d994d4dff0856870f4585c0fc7e4b04"
     },
     {
       "path": "documentation/E-work-guide.md",
-      "size": 6060,
-      "sha256": "ee9b0b5e346a309e641f0ce79f8b4162a4f187a33a5457c47ac6db1b76690740"
+      "size": 6482,
+      "sha256": "80045b09614f2e8d109b9b5e896afbd9336d868201614a8a4ca0d65d8049ba72"
     },
     {
       "path": "documentation/R1/evaluation_protocol.md",
@@ -49,6 +49,11 @@
       "path": "reports/e_delivery/full_verification.json",
       "size": 2283,
       "sha256": "d57c71720abc59d9b101d50a67d8d014ad7d8ccb6dac91f8ba68c65b8f67b112"
+    },
+    {
+      "path": "reports/e_delivery/issue_activity.json",
+      "size": 1123,
+      "sha256": "e30ebda5b38e1413120570d0f45bbec42a075c873c66fc9e5dc80ca8e33e3082"
     },
     {
       "path": "reports/e_delivery/logmel_check_held_out.log",
@@ -277,5 +282,7 @@
     "authenticated_username": "yw2092"
   },
   "documentation_updated": "2026-10-11",
-  "documentation_language": "English"
+  "documentation_language": "English",
+  "issue_handover_completed_for_E": true,
+  "independent_review_issue": 10
 }
