@@ -77,7 +77,9 @@ Four spectrogram examples do not establish class-wide properties. PCA omits 57.8
 
 ## Review and team actions
 
-Liangkun reviews E's log-Mel configuration, standardisation and PCA fit scope. Guandu responds to E's review of A. The team confirms the evaluation protocol and issue #2 policies. E supports no per-song amplitude normalisation, official-split retention and train-only final training, while keeping whole-team approval explicitly pending.
+Liangkun's independent review of E's log-Mel configuration, standardisation and PCA fit scope is assigned in [issue #10](https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/issues/10). Guandu responds to E's review of A. The team confirms the evaluation protocol and issue #2 policies. E supports no per-song amplitude normalisation, official-split retention and train-only final training, while keeping whole-team approval explicitly pending.
+
+E's English replies have been posted to issues #8, #6, #2 and #3. Direct comment links and the verified review-task assignment are saved in `reports/e_delivery/issue_activity.json` and the submission notes. Shared issues remain open where author responses or team approval are still required.
 
 The branch contains E's small outputs and evidence. Raw audio, dataset archives, bulk spectrogram caches, environments and temporary directories remain local. Submission history and issue records are listed in [E submission notes](E-submit-notes.md).
 
