@@ -1,0 +1,16 @@
+Training spectrograms: 1/1
+Training spectrograms: 1/1
+Failed to find real location of D:\anaconda\python.exe
+test_changed_training_split_rejects_saved_statistics (test_logmel.LogMelTests.test_changed_training_split_rejects_saved_statistics) ... ok
+test_fixed_shape_silence_and_loudness (test_logmel.LogMelTests.test_fixed_shape_silence_and_loudness) ... ok
+test_moment_merging_matches_direct_population_statistics (test_logmel.LogMelTests.test_moment_merging_matches_direct_population_statistics) ... ok
+test_only_training_rows_enter_statistics (test_logmel.LogMelTests.test_only_training_rows_enter_statistics) ... ok
+test_padding_is_excluded_from_statistics (test_logmel.LogMelTests.test_padding_is_excluded_from_statistics) ... ok
+test_held_out_values_and_labels_cannot_change_fit (test_pca_analysis.PCAAnalysisTests.test_held_out_values_and_labels_cannot_change_fit) ... ok
+test_input_schema_rejects_label_as_feature_and_duplicate_ids (test_pca_analysis.PCAAnalysisTests.test_input_schema_rejects_label_as_feature_and_duplicate_ids) ... ok
+test_non_finite_train_value_is_rejected (test_pca_analysis.PCAAnalysisTests.test_non_finite_train_value_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 7.038s
+
+OK

@@ -1,0 +1,102 @@
+{
+  "mode": "full",
+  "all_steps_passed": true,
+  "steps": [
+    {
+      "step": "unit_tests",
+      "arguments": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_[lp]*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "wall_time_seconds": 4.369864899999811
+    },
+    {
+      "step": "review_a",
+      "arguments": [
+        "scripts/review_a.py"
+      ],
+      "exit_code": 0,
+      "wall_time_seconds": 2.010993799995049
+    },
+    {
+      "step": "pca",
+      "arguments": [
+        "scripts/pca_analysis.py"
+      ],
+      "exit_code": 0,
+      "wall_time_seconds": 2.657715900000767
+    },
+    {
+      "step": "logmel_fit_stats",
+      "arguments": [
+        "scripts/logmel.py",
+        "fit-stats",
+        "--jobs",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_time_seconds": 31.675179700003355
+    },
+    {
+      "step": "logmel_plot",
+      "arguments": [
+        "scripts/logmel.py",
+        "plot"
+      ],
+      "exit_code": 0,
+      "wall_time_seconds": 5.422709699996631
+    },
+    {
+      "step": "logmel_check_held_out",
+      "arguments": [
+        "scripts/logmel.py",
+        "check-held-out",
+        "--jobs",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_time_seconds": 16.28556010000466
+    }
+  ],
+  "on_demand_split_smoke_checks": {
+    "train": {
+      "song_id": "A002",
+      "shape": [
+        128,
+        938
+      ],
+      "finite": true
+    },
+    "validation": {
+      "song_id": "A021",
+      "shape": [
+        128,
+        938
+      ],
+      "finite": true
+    },
+    "test": {
+      "song_id": "A001",
+      "shape": [
+        128,
+        938
+      ],
+      "finite": true
+    }
+  },
+  "saved_pca_reproduces_training_coordinates": true,
+  "source_sha256": {
+    "scripts/logmel.py": "2bc1dc76cfe4fa2e0a2ff7ca4a07db9eac81c5fbf90a5577c7ec399785c76d06",
+    "scripts/pca_analysis.py": "acac29c0dadde76e46ce132dfd7d2a6d077477a0a45070792f0e98e8f6c61735",
+    "scripts/review_a.py": "84b85139181ee1f51b244b148ea79e0c470624300f341846aefef0187127f8e7",
+    "configs/logmel.yaml": "ca169ea2b7d7a237d89609badbda294c76b0b6a62e6993926269bc78e4040491",
+    "configs/audio_preprocessing.yaml": "059d698565dc87f25410ea95f23acc6440385da08bceca7fbbb2140ac6e898f7"
+  }
+}

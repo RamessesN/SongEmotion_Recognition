@@ -1,0 +1,72 @@
+{
+  "reviewer": "Yiheng Wang (E)",
+  "reviewee": "Guandu (A)",
+  "review_date": "2026-10-11",
+  "index_command_exit_code": 0,
+  "rows": 3554,
+  "source_anomalies": 0,
+  "missing_audio_paths": 0,
+  "official_source_split_intersections": {
+    "train/validation": 0,
+    "train/test": 0,
+    "validation/test": 0
+  },
+  "manifest_equal_to_reproduction": true,
+  "official_ids_labels_splits_match": true,
+  "split_counts": {
+    "train": 2490,
+    "test": 532,
+    "validation": 532
+  },
+  "artist_overlap": [
+    {
+      "split_a": "train",
+      "split_b": "validation",
+      "shared_artists": 230,
+      "pct_of_train": 16.5,
+      "pct_of_validation": 53.4,
+      "pct_of_test": null
+    },
+    {
+      "split_a": "train",
+      "split_b": "test",
+      "shared_artists": 217,
+      "pct_of_train": 15.6,
+      "pct_of_validation": null,
+      "pct_of_test": 53.4
+    },
+    {
+      "split_a": "validation",
+      "split_b": "test",
+      "shared_artists": 119,
+      "pct_of_train": null,
+      "pct_of_validation": 27.6,
+      "pct_of_test": 29.3
+    }
+  ],
+  "notebook_distribution_tests": {
+    "class_chi2": {
+      "chi2": 0.524,
+      "p": 0.9975,
+      "dof": 6
+    },
+    "genre_chi2": {
+      "chi2": 724.275,
+      "p": 0.0,
+      "dof": 62,
+      "n_genres": 32
+    }
+  },
+  "genre_chi2_unrounded": {
+    "chi2": 724.2754953437135,
+    "p": 1.2751654726958082e-113,
+    "dof": 62
+  },
+  "genre_expected_cells_below_5": 24,
+  "genre_expected_cell_count": 96,
+  "source_sha256": {
+    "index_data.py": "8ec376cdaea98057a8ae352b3228e84f6fa46c542848bcb12e6a661b11d64227",
+    "split_audit.ipynb": "1a400899e9a88d0b81b3e0e831304a5cf54ab0ea82d851812fb5176d4d46463f"
+  },
+  "review_scope": "index script and eight original notebook functions; original outputs preserved"
+}

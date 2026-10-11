@@ -1,0 +1,21 @@
+{
+  "checked_date": "2026-10-11",
+  "original_development_base": "f6f9d8d1fc5212182048523c62bffb707cd3a411",
+  "submission_main_base": "5a44f8825fe8112695b707f9ea78eb3b8639f2f4",
+  "all_E_input_dependencies_unchanged": true,
+  "dependency_sha256": {
+    "scripts/audio_loader.py": "c0f3454dd2743fcfc10abba5f5c94700ba382a29589b6c5daedc1643f7dadc01",
+    "configs/audio_preprocessing.yaml": "059d698565dc87f25410ea95f23acc6440385da08bceca7fbbb2140ac6e898f7",
+    "data/processed/manifest.csv": "eadec500c21c9c57a8929e442e7115c0b715953faaca28d32ea0a0044646d161",
+    "data/processed/audio_features.csv": "30c59de9e8eb3d86126c91896b1f8b7cfc9000190bcaf690ca05caf12940ad6e",
+    "scripts/index_data.py": "8ec376cdaea98057a8ae352b3228e84f6fa46c542848bcb12e6a661b11d64227",
+    "notebooks/split_audit.ipynb": "1a400899e9a88d0b81b3e0e831304a5cf54ab0ea82d851812fb5176d4d46463f",
+    "data/processed/labels.csv": "54d44bbf96fa282ef7f8e8b48359fd23653513946b40331acd0f48665d284c05",
+    "data/processed/splits.csv": "0f047c5b40d8943e74460978c526ba20b0d5bced8d12c4a10db68361d8f5aaf3"
+  },
+  "changed_existing_main_files": [
+    ".gitignore",
+    "README.md"
+  ],
+  "README_Complete_description_corrected_on_main": true
+}
