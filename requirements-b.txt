@@ -1,4 +1,0 @@
-# Reuse C/D's tested numerical stack, plus B's evaluator and thread control.
--r requirements-audio.txt
-scikit-learn==1.9.1
-threadpoolctl==3.7.0

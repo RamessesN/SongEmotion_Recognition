@@ -18,19 +18,19 @@
 
 ### Source of Datasets
 
-- **Dataset:** MERGE Audio Complete, from MERGE Dataset version 1.1.0.
+- **Dataset:** MERGE Audio Balanced, from MERGE Dataset version 1.1.0.
 - **Creators:** Pedro Lima Louro, Hugo Redinho, Ricardo Santos,
   Ricardo Malheiro, Renato Panda, and Rui Pedro Paiva.
 - **Source:** https://zenodo.org/records/13939205
 - **Dataset DOI:** https://doi.org/10.5281/zenodo.13939205
-- **Archive:** `MERGE_Audio_Complete.zip`
-- **Archive MD5:** `167f7ba80ab8eca8eee5a8668498a419`
+- **Archive:** `MERGE_Audio_Balanced.zip`
+- **Archive MD5:** `bbca042c520fd16bca74b572ac6c88e3`
 - **Licence:** Creative Commons Attribution–NonCommercial 4.0
   International (CC BY-NC 4.0):
   https://creativecommons.org/licenses/by-nc/4.0/
 
-The dataset contains 3,554 nominally 30-second audio excerpts,
-with 875/915/808/956 examples in Q1/Q2/Q3/Q4 respectively.
+The dataset contains 3,232 approximately 30-second audio excerpts,
+with 808 examples in each of Russell's four emotion quadrants.
 The supplied metadata and official train/validation/test CSV files
 will support audio classification and a separate metadata experiment.
 
@@ -48,10 +48,10 @@ song-level annotations.
 
 | Split | Q1 | Q2 | Q3 | Q4 | Total |
 |---|---:|---:|---:|---:|---:|
-| Training | 609 | 641 | 562 | 678 | 2,490 |
-| Validation | 133 | 137 | 123 | 139 | 532 |
-| Test | 133 | 137 | 123 | 139 | 532 |
-| Total | 875 | 915 | 808 | 956 | 3,554 |
+| Training | 566 | 566 | 566 | 566 | 2,264 |
+| Validation | 121 | 121 | 121 | 121 | 484 |
+| Test | 121 | 121 | 121 | 121 | 484 |
+| Total | 808 | 808 | 808 | 808 | 3,232 |
 
 All models will use these existing splits. We will not generate a
 new random split for the main experiments.
@@ -64,7 +64,7 @@ new random split for the main experiments.
 | A003 | Stevie Wonder | Lately | Q3 | `Q3/A003.mp3` |
 
 These examples were checked against
-`merge_audio_complete_metadata.csv` and the corresponding audio files.
+`merge_audio_balanced_metadata.csv` and the corresponding audio files.
 Artist and title are included for documentation only, not as model inputs.
 
 **Research reference**
@@ -87,7 +87,7 @@ derived audio representations will remain outside the public repository.
 
 - [x] **M0 — Confirm the project scope and download the dataset.**
   Select four-quadrant song emotion classification using MERGE Audio
-  Complete. Establish the planned comparison between traditional audio
+  Balanced. Establish the planned comparison between traditional audio
   classifiers, our spectrogram CNN, and a separate metadata MLP.
 
 - [ ] **M1 — Establish reproducible installation and data validation.**
@@ -128,35 +128,7 @@ settings, and remaining tasks. Optional extensions will follow completion
 of the core experiments.
  
 
-## B implementation status (2026-10-10)
-
-Kaiyuan's R1/R2 work now uses **MERGE Audio Complete**. Metadata encoding and
-acoustic feature selection are implemented and acceptance-tested locally.
-See [B handoff](documentation/R2/B_HANDOFF.md),
-[dataset rationale](documentation/R1/dataset_rationale.md),
-[processing protocol](documentation/R2/metadata_selection_protocol.md), and
-[actual results](reports/b_r1r2/results.md).
-The shared loader currently uses centre cropping, end padding and no per-clip
-normalisation. The broader bootstrap/prepare_data interfaces below remain planned.
-
-中文：B 部分已在本地实现并验收，正式数据为 Complete；完整项目的自动安装和总流水线仍是计划，
-不能将这些计划接口误认为已经实现。团队人工审核仍需单独完成。
-
 ## Installing the project
-
-**Implemented B workflow** (project root; Python 3.12 environment):
-
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-b.txt
-.\.venv\Scripts\python.exe -X utf8 scripts/b_metadata_selection.py --self-test
-.\.venv\Scripts\python.exe -X utf8 scripts/b_metadata_selection.py --output-root review_evidence/my-b-reproduction
-.\.venv\Scripts\python.exe -X utf8 scripts/verify_b_outputs.py --output-root review_evidence/my-b-reproduction
-```
-
-On macOS/Linux, use `.venv/bin/python`; those platforms have not yet been tested.
-The supplied output folder must be new. Refer to the handoff for inputs and reuse APIs.
-
-**Broader installation plan**
 
 > [!NOTE]
 > Installation support is planned. The dependency file and bootstrap script
@@ -258,7 +230,7 @@ availability, rather than infer GPU support from the operating system.
 
 The current Windows dataset root is:
 
-`C:/zky/DL/MERGE_Audio_Complete`
+`C:/zky/DL/MERGE_Audio_Balanced`
 
 Each user will supply their own dataset root through `--data-root`.
 Paths will be handled with `pathlib`; no Windows-specific absolute path
@@ -278,13 +250,13 @@ will be excluded from Git.
 The pipeline will read the following files from `--data-root`:
 
 - `Q1/`, `Q2/`, `Q3/`, and `Q4/`: MP3 excerpts.
-- `merge_audio_complete_metadata.csv`: metadata and quadrant labels.
-- `merge_audio_complete_av_values.csv`: annotation information for auditing,
+- `merge_audio_balanced_metadata.csv`: metadata and quadrant labels.
+- `merge_audio_balanced_av_values.csv`: annotation information for auditing,
   not predictive input.
 - `tvt_dataframes/tvt_70_15_15/`:
-  - `tvt_70_15_15_train_audio_complete.csv`
-  - `tvt_70_15_15_validate_audio_complete.csv`
-  - `tvt_70_15_15_test_audio_complete.csv`
+  - `tvt_70_15_15_train_audio_balanced.csv`
+  - `tvt_70_15_15_validate_audio_balanced.csv`
+  - `tvt_70_15_15_test_audio_balanced.csv`
 
 **1. Validate and index the dataset**
 
@@ -292,8 +264,8 @@ Join records using `Song`, construct relative audio paths, and verify
 unique IDs, valid labels, file existence, and agreement between metadata,
 folder labels, and split labels.
 
-Require 3,554 unique songs and non-overlapping official Song ID splits of
-2,490/532/532 songs. Known content-level duplicates are documented separately. Verify the published archive MD5 when the original
+Require 3,232 unique songs and non-overlapping official splits of
+2,264/484/484 songs. Verify the published archive MD5 when the original
 ZIP is supplied. Keep source files unchanged.
 
 Attempt to decode every MP3 and record its actual duration, sample rate,
@@ -306,7 +278,7 @@ Suspected duplicate audio and artist overlap will be reported for review.
 
 Decode audio, convert it to mono, and resample to 16,000 Hz using a
 fixed resampling method. Represent each excerpt as 480,000 float32
-samples: retain the middle 30 seconds of longer clips and zero-pad
+samples: retain the first 30 seconds of longer clips and zero-pad
 shorter clips at the end. Record all cropping and padding.
 
 Preserve decoded amplitude in the initial configuration, with no
@@ -377,7 +349,7 @@ fingerprints match.
 After activating the project environment:
 
 ```bash
-python scripts/prepare_data.py --data-root "C:/zky/DL/MERGE_Audio_Complete" --output-root "data/processed" --config "configs/preprocessing.yaml" --seed 42
+python scripts/prepare_data.py --data-root "C:/zky/DL/MERGE_Audio_Balanced" --output-root "data/processed" --config "configs/preprocessing.yaml" --seed 42
 ```
 
 On macOS and Linux, replace `--data-root` with the local dataset path.
@@ -404,14 +376,6 @@ byte-for-byte equality.
 > Include a short description (100 words max.) of each Coursework Requirement (R2-R5) and their location within your repository.
 
 ### R2. Data Analysis and Exploration
-
-Kaiyuan's metadata audit, safe train-fitted encoding, and grouped train-CV comparison
-of all features, low variance and mutual information are implemented in
-`scripts/metadata_preprocessing.py`, `scripts/feature_selection.py`, and
-`scripts/b_metadata_selection.py`. Results and acceptance evidence are under
-`reports/b_r1r2/`; reuse instructions are in `documentation/R2/B_HANDOFF.md`.
-No validation/test model scores are used for feature selection. Other members'
-work is recorded in their respective documentation and reports.
 
 ### R3.	Baseline Training and Evaluation Experiments
 
