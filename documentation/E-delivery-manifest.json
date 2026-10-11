@@ -17,18 +17,18 @@
     },
     {
       "path": "documentation/E-submit-notes.md",
-      "size": 4637,
-      "sha256": "986d52cb75f6e6ceacd76d16a97bcc599604dacd975a76dfefa4e431898612a5"
+      "size": 4079,
+      "sha256": "954a2a00e824eaeaee71ee06014d61ac08126c2fbff5dd394ce3e294b22b68fa"
     },
     {
       "path": "documentation/E-work-guide.md",
-      "size": 4001,
-      "sha256": "adca4028812355510423d2802229ad9a2a6c5bae7b32a071036f33bf324b3a2c"
+      "size": 6060,
+      "sha256": "ee9b0b5e346a309e641f0ce79f8b4162a4f187a33a5457c47ac6db1b76690740"
     },
     {
       "path": "documentation/R1/evaluation_protocol.md",
-      "size": 10623,
-      "sha256": "caca503a6b9796b629d6209ea278b0df7997e337763d7cf2faaead96e6ed2965"
+      "size": 10613,
+      "sha256": "1da35c4e57f2986227fc74eb3e21f4489293e0e4038bbe28881181196ba3663f"
     },
     {
       "path": "documentation/R2/logmel_design.md",
@@ -39,6 +39,11 @@
       "path": "reports/e_delivery/check_verification.json",
       "size": 1541,
       "sha256": "89ce580501758518855b89ef22c00b50a6e3dbc6b17231b30ee3acc8cca5a22d"
+    },
+    {
+      "path": "reports/e_delivery/feature_interface_check.json",
+      "size": 494,
+      "sha256": "4f30dc2a4369ef829db6fba0351fce228591bb5b53d495e3ea806880cea0c329"
     },
     {
       "path": "reports/e_delivery/full_verification.json",
@@ -102,8 +107,8 @@
     },
     {
       "path": "reports/e_review_a/review_notes.md",
-      "size": 3444,
-      "sha256": "bb42c6101c538c7a4d7c395bbadc74fb6b109320d89d03ebb9936e5a5d35d9e9"
+      "size": 3863,
+      "sha256": "05fa4378319e1a2630d6ddbdc5415de7537dc65555b3caba0ad39a52d7f10fe0"
     },
     {
       "path": "reports/e_review_a/review_results.json",
@@ -270,5 +275,7 @@
     "date": "2026-10-11",
     "mechanism": "GitLab Commits API",
     "authenticated_username": "yw2092"
-  }
+  },
+  "documentation_updated": "2026-10-11",
+  "documentation_language": "English"
 }

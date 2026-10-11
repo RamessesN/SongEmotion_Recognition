@@ -1,148 +1,141 @@
-# 歌曲情绪识别评价协议与成功标准
+# Evaluation protocol and success criteria
 
-**负责人：** Yiheng Wang（成员 E）  
-**日期：** 2026-10-10  
-**状态：** E 的交付方案，待全组确认采用
+**Owner:** Yiheng Wang (member E)  
+**Updated:** 2026-10-11  
+**Status:** E's proposed protocol; whole-team confirmation pending in issue #2 and issue #6.
 
-本项目预测歌曲的 Q1–Q4 情绪类别。本协议统一传统声学特征模型、Log-Mel 频谱图 CNN 和 metadata 模型的评价方式，使结果能够回答项目的研究问题：各类输入具有怎样的预测能力、模型容易混淆哪些情绪，以及效果和计算成本有何差异。三组模型独立运行，不进行融合。
+The project predicts Q1–Q4 song-emotion quadrants using three independent input routes: handcrafted acoustic features, a log-Mel CNN, and safe metadata. This protocol makes their results comparable and supports analysis of predictive performance, class confusion and computational cost. The routes are evaluated separately without fusion.
 
-## 数据划分与使用
+## Data splits and permitted use
 
-所有模型通过 A 提供的 `data/processed/manifest.csv` 获取 Song ID、音频路径、标签和官方 split，不自行重新随机划分。
+All models obtain Song IDs, audio paths, labels and official splits from A's `data/processed/manifest.csv`. The MERGE Audio Complete split contains 2,490 train songs, 532 validation songs and 532 test songs, totalling 3,554. Do not create a new random split for the main comparison.
 
-项目方案的官方划分为 train 2,490 首、validation 532 首、test 532 首，共 3,554 首。执行时核对 manifest 中的数量；如果全组决定处理重复录音并改变 validation 样本范围，应记录排除的 Song ID、原因和处理后的数量，并对所有模型一致执行。
+The delivered baseline retains the official split. Final models are trained on **train only**, without combining train and validation. Validation is used for model selection. Known cross-split duplicate recordings and artist overlap are reported as limitations. Any agreed exclusion must record the Song IDs, reasons and resulting counts, and apply identically to every model.
 
-本交付采用的基线方案是保留当前官方划分，最终训练只使用 train，不把 validation 加入最终训练。validation 用于模型选择。跨 split 的内容重复和歌手重叠作为评价限制明确报告；全组如改变处理方案，需要统一更新样本清单和协议。
-
-| 数据部分 | 用途 | 使用限制 |
+| Split | Purpose | Restriction |
 |---|---|---|
-| Train | 学习模型参数，拟合预处理参数 | 训练内部交叉验证时，预处理只在当前 training fold 拟合 |
-| Validation | 选择超参数、模型配置和 CNN checkpoint | 不把 validation 的统计量用于拟合预处理 |
-| Test | 配置冻结后的最终评价 | 不用于特征选择、调参、选择随机种子或修改模型 |
+| Train | Learn model parameters and fit preprocessing | Within cross-validation, fit preprocessing on the current training fold only |
+| Validation | Select hyperparameters, model settings and CNN checkpoints | Do not fit preprocessing using validation statistics |
+| Test | Final evaluation after configurations are frozen | Do not select features, hyperparameters, seeds or model changes using test results |
 
-在每个预先确定的最终模型及运行配置上进行一次最终 test 评价。不得根据 test 结果调整设计，再反复评价以选择成绩更好的方案。多随机种子实验的种子集合应在查看 test 结果前固定。
+Evaluate each predeclared final model and run configuration on test after freezing it. Do not redesign a model in response to test scores and repeatedly evaluate it to select the best result. Fix the seed set before inspecting test outcomes. Log failed inputs rather than silently removing a different set of songs for each model.
 
-所有模型使用一致的评价样本范围。读取或处理失败的样本必须记录，不得由各模型静默删除不同的歌曲。
+## Preprocessing and leakage control
 
-## 预处理与数据泄漏控制
+Fit missing-value imputation, scaling, metadata vocabularies, feature selection and PCA using train only. During cross-validation, fit these operations inside the current training fold and apply the fitted rules to the corresponding held-out fold. Reuse fitted preprocessing unchanged on validation and test.
 
-数据泄漏是指训练或模型选择过程使用了本应留给独立评价的信息，会使结果高估模型对新数据的预测能力。
+E's log-Mel statistics are computed from train only. Both StandardScaler and PCA are fitted on train only; emotion labels colour the plot but are not fitting inputs. Test projections do not determine PCA settings.
 
-缺失值填补、标准化、metadata 词表、特征选择和 PCA 等需要拟合的处理，只能使用 train；在交叉验证中，只能使用当前 training fold。拟合后的处理原样应用于 validation 和 test。
+The current log-Mel baseline uses C's `normalize=none`, a fixed Mel-power dB reference of 1.0, and one global mean and population standard deviation computed from fully valid training windows. Its settings are `n_fft=2048`, `hop_length=512`, `n_mels=128` and `center=True`, producing **128 × 938** arrays. Parameter changes require regenerated training statistics, and the input configuration must be frozen before final test evaluation. Shape and finiteness checks of held-out inputs are validity checks, not model comparisons or tuning evidence.
 
-E 的 Log-Mel 标准化统计量只从 train 计算；PCA 的 StandardScaler 和 PCA 只从 train 拟合。PCA 类别颜色只用于展示，不作为拟合输入，也不通过 test 投影决定参数。
+Song ID, label and split are correspondence and evaluation fields, not predictors. Metadata inputs follow B's safe-field policy.
 
-当前 E 的 log-Mel 基线使用 C 的 `normalize=none`、固定 Mel-power dB 参考值 1.0，以及从 train 的有效时间窗口计算的一组全局均值和标准差。默认参数为 `n_fft=2048`、`hop_length=512`、`n_mels=128`、`center=True`，输出形状为 128 × 938。改变参数后重新生成 train 统计量，模型输入配置在最终 test 评价前冻结。验证或测试音频的大小和有限值检查属于输入有效性审计，不用于比较模型成绩或修改输入参数。
+## Metrics and model selection
 
-标签、split 和 Song ID 用于管理、对应与评价，不作为模型输入。Metadata 输入字段遵循 B 的安全字段清单。
+**Macro-F1 is the primary metric.** Compute F1 separately for Q1–Q4 and average the four values, giving every quadrant equal weight. For one class, TP counts correct predictions of that class, FP counts incorrect predictions of it, and FN counts its missed examples.
 
-## 评价指标与模型选择
+- Precision = TP / (TP + FP).
+- Recall = TP / (TP + FN).
+- F1 = 2 × Precision × Recall / (Precision + Recall).
+- Macro-F1 = (F1_Q1 + F1_Q2 + F1_Q3 + F1_Q4) / 4.
+- Accuracy = correctly classified songs / evaluated songs.
 
-以 **Macro-F1** 为主要评价指标。先分别计算 Q1–Q4 的 F1，再取平均，使每个情绪类别具有相同权重。
+Fix class order as Q1, Q2, Q3, Q4. Use `zero_division=0` when a denominator is zero, and explain absent predictions or absent evaluation examples for an affected class.
 
-对任意一个类别，TP 表示正确预测为该类的歌曲数，FP 表示错误预测为该类的歌曲数，FN 表示真正属于该类但未被识别的歌曲数。
+Select settings primarily by **validation Macro-F1** within the documented tuning budget. Use the same criterion for CNN checkpoint selection. Test metrics do not participate in either decision. Training loss need not be Macro-F1: the CNN can use the planned cross-entropy loss and be selected and evaluated using Macro-F1.
 
-- Precision = TP / (TP + FP)：预测为该类的歌曲中，有多少真正属于该类。
-- Recall = TP / (TP + FN)：真正属于该类的歌曲中，模型识别出了多少。
-- F1 = 2 × Precision × Recall / (Precision + Recall)：综合该类的 Precision 和 Recall。
-- Macro-F1 = (F1_Q1 + F1_Q2 + F1_Q3 + F1_Q4) / 4。
-- Accuracy = 预测正确的歌曲数 / 全部评价歌曲数。
+Also report Accuracy, Balanced Accuracy, Macro Precision, Macro Recall, and per-class Precision, Recall, F1 and support. In this four-class task with all classes represented, Balanced Accuracy is the mean of the four class recalls.
 
-指标实现固定类别顺序为 Q1、Q2、Q3、Q4。若某项指标分母为零，采用 `zero_division=0`，并在解释中说明有关类别未被预测或没有评价样本。
+## Confusion matrices and error analysis
 
-各模型在允许的调参范围内，以 **validation Macro-F1** 为主要配置选择依据。CNN 的 checkpoint 选择同样以 validation Macro-F1 为依据。Test 指标不参与这些选择。
+For each final model, report raw-count and row-normalised confusion matrices. Rows represent actual classes and columns represent predicted classes, both ordered Q1–Q4. Each row-normalised row shows how examples of that actual class are distributed across predicted classes.
 
-同时报告 Accuracy、Balanced Accuracy、Macro Precision、Macro Recall，以及每类 Precision、Recall、F1 和样本数。Balanced Accuracy 在本四分类任务中等于四个类别 Recall 的平均值，用于补充观察各类识别情况。
+Analyse:
 
-Macro-F1 用于评价结果，不必作为训练损失。CNN 可使用项目方案规定的交叉熵训练，再使用 Macro-F1 进行模型选择和评价。
+1. Q3-to-Q4 and Q4-to-Q3 errors, with counts and proportions of the respective actual classes.
+2. Differences in class Precision and Recall, including poorly recognised classes.
+3. Whether traditional acoustic models and the CNN fail on the same songs, using Song ID aligned predictions.
+4. Artist overlap, genre shifts and duplicate recordings as evaluation limitations. A confusion matrix alone does not establish the cause of an error.
 
-## 混淆矩阵与错误分析
+Assess metadata dependence on genre through a preplanned input comparison rather than a causal claim based only on its total score.
 
-每个最终模型报告混淆矩阵，行表示真实类别，列表示预测类别，行列均按 Q1、Q2、Q3、Q4 排列。展示原始样本数量，并附按真实类别归一化的版本；归一化后的每一行展示该类歌曲被预测为各类别的比例。
+## Fair comparison and reproducibility
 
-错误分析重点包括：
+Share official splits, class definitions, evaluation sample scope and metric conventions across models. Record the tuning ranges and compute budgets; differences between input types are part of the research design.
 
-1. Q3 与 Q4 是否容易互相混淆，分别有多少误判、占各自真实类别的比例是多少。
-2. 四个类别的识别表现是否均衡，哪些类别的 Precision 或 Recall 较低。
-3. 传统声学特征模型与 CNN 是否在同一批歌曲上出现错误，通过 Song ID 对照预测记录。
-4. 结合团队的 artist overlap、genre 分布和重复录音审计说明评价限制。混淆矩阵本身不能证明错误产生的原因。
+Retain model name, input type, final configuration, preprocessing configuration, software and code versions, seed and device for every run. Save true and predicted labels aligned by Song ID so metrics and error analysis can be recomputed.
 
-Metadata 是否依赖 genre 信息，需要通过预先安排的输入对照实验分析，不能仅凭总分作出因果判断。
+The project plan proposes at least three predeclared CNN seeds, reporting mean and standard deviation. If resources permit fewer runs, record the actual count and limitation. Distinguish individual results from multi-run summaries and do not select seeds using test performance.
 
-## 公平比较与复现记录
+Record preprocessing, training and prediction time separately. Prediction measurements include song count, batch size and device. Hardware differences limit direct algorithm-speed comparisons. For neural networks, also record the trainable parameter count.
 
-所有模型共享官方数据划分、类别定义和指标计算规则。不同输入类型是研究设计的一部分；调参范围和计算预算需要记录，以便解释比较的实际条件。
+## Result templates
 
-每次运行保留模型名称、输入类型、最终配置、预处理配置、软件版本、代码版本、随机种子和运行设备。保存按 Song ID 对齐的真实标签和预测类别，使指标和错误分析能够重新计算。
+Use separate validation and final test tables. Fill values only from actual classifier runs; multi-seed summaries also retain individual-run results. The templates in `reports/evaluation/` are currently blank because this R1/R2 delivery does not train classifiers.
 
-按照项目方案，CNN 计划报告至少 3 个预先固定随机种子的均值和标准差；若计算资源不足，应注明实际运行次数和限制。结果表明确区分单次运行与多次运行的汇总，不根据 test 成绩选择种子。
+| Template | Contents |
+|---|---|
+| `model_results_template.csv` | Overall metrics for six models and both evaluation splits |
+| `per_class_template.csv` | Precision, Recall, F1 and support for Q1–Q4 |
+| `compute_cost_template.csv` | Device, seeds, run count, timings, batch size and parameters |
+| `predictions_template.csv` | Predictions aligned by Song ID |
+| `confusion_matrix_template.csv` | Fixed Q1–Q4 class order |
 
-分别记录预处理时间、训练时间和预测时间。预测时间注明样本数量、批量大小和设备；涉及不同硬件时，不把时间差直接解释为算法本身的优劣。神经网络同时记录可训练参数量。
+### Overall metrics
 
-## 模型结果表模板
-
-以下模板分别用于 validation 和最终 test 结果。所有数值由实际运行填写，多种子实验采用均值和标准差，并另存各次运行结果。
-
-可填写的 CSV 模板位于 `reports/evaluation/`：`model_results_template.csv`、`per_class_template.csv`、`compute_cost_template.csv`、`predictions_template.csv` 和 `confusion_matrix_template.csv`。目前没有分类模型结果，数值保持空白。
-
-### 总体指标
-
-| 模型 | 输入 | Macro-F1 | Accuracy | Balanced Accuracy | Macro Precision | Macro Recall |
+| Model | Input | Macro-F1 | Accuracy | Balanced Accuracy | Macro Precision | Macro Recall |
 |---|---|---|---|---|---|---|
-| Decision Tree | 声学特征 | 待填 | 待填 | 待填 | 待填 | 待填 |
-| Gaussian Naive Bayes | 声学特征 | 待填 | 待填 | 待填 | 待填 | 待填 |
-| Logistic Regression | 声学特征 | 待填 | 待填 | 待填 | 待填 | 待填 |
-| RBF SVM | 声学特征 | 待填 | 待填 | 待填 | 待填 | 待填 |
-| CNN | Log-Mel 频谱图 | 待填 | 待填 | 待填 | 待填 | 待填 |
-| Metadata MLP | 安全 metadata | 待填 | 待填 | 待填 | 待填 | 待填 |
+| Decision Tree | Acoustic features | Pending | Pending | Pending | Pending | Pending |
+| Gaussian Naive Bayes | Acoustic features | Pending | Pending | Pending | Pending | Pending |
+| Logistic Regression | Acoustic features | Pending | Pending | Pending | Pending | Pending |
+| RBF SVM | Acoustic features | Pending | Pending | Pending | Pending | Pending |
+| CNN | Log-Mel | Pending | Pending | Pending | Pending | Pending |
+| Metadata MLP | Safe metadata | Pending | Pending | Pending | Pending | Pending |
 
-### 每类指标
+### Per-class metrics
 
-每个模型分别填写以下表格，并附混淆矩阵。
+Fill this table for each model and attach both confusion matrices.
 
-| 类别 | Precision | Recall | F1 | 真实样本数 |
+| Class | Precision | Recall | F1 | Support |
 |---|---|---|---|---|
-| Q1 | 待填 | 待填 | 待填 | 待填 |
-| Q2 | 待填 | 待填 | 待填 | 待填 |
-| Q3 | 待填 | 待填 | 待填 | 待填 |
-| Q4 | 待填 | 待填 | 待填 | 待填 |
+| Q1 | Pending | Pending | Pending | Pending |
+| Q2 | Pending | Pending | Pending | Pending |
+| Q3 | Pending | Pending | Pending | Pending |
+| Q4 | Pending | Pending | Pending | Pending |
 
-### 计算成本
+### Computational cost
 
-| 模型与配置 | 设备 | 种子与运行次数 | 预处理时间 | 训练时间 | 预测时间及样本数 | 预测批量大小 | 可训练参数量 |
+| Model and configuration | Device | Seeds and run count | Preprocessing time | Training time | Prediction time and song count | Batch size | Trainable parameters |
 |---|---|---|---|---|---|---|---|
-| 待填 | 待填 | 待填 | 待填 | 待填 | 待填 | 待填 | 待填或不适用 |
+| Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending or not applicable |
 
-## 项目成功标准
+## Project success criteria
 
-本项目不预设必须达到某个准确率，也不要求 CNN 必须优于传统方法。成功标准为：
+Success does not require a predetermined accuracy or a CNN victory over traditional models. The project succeeds when:
 
-- 数据处理、预处理和实验可根据记录的代码、配置及运行方法复现。
-- 模型比较遵循统一划分、评价样本范围和指标，不使用 test 作设计决策。
-- 总体指标、逐类指标、混淆矩阵和计算成本完整，能够解释结果及主要错误。
-- 结论由实验支持，明确数据分布、重复录音、artist overlap 和计算资源等限制。
+- Data preparation, preprocessing and experiments can be reproduced from the recorded code, configuration and commands.
+- Comparisons use consistent splits, evaluation samples and metrics, with no test-driven design decisions.
+- Overall and per-class metrics, confusion matrices and compute costs support a clear analysis of results and errors.
+- Conclusions match the experiments and acknowledge distribution shifts, duplicate recordings, artist overlap and resource constraints.
 
-## 待全组确认的事项
+## Team confirmation
 
-### 响度归一化
+### Loudness policy
 
-2026-10-09 的进展记录说明 C 的 loader 当前默认不做逐样本幅度归一化，最终策略待 issue #2 确认。音频幅度归一化与 Log-Mel 数值标准化是不同步骤；频谱图采用 train 统计量标准化，不代表对每首音频做响度归一化。
+E supports retaining C's default `normalize=none`. Train-global log-Mel standardisation and per-song amplitude normalisation are different operations; the former preserves relative loudness differences. The whole-team decision and configuration version must be recorded in [issue #2](https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/issues/2).
 
-- [ ] 确认是否保持 loader 的默认策略，并记录决定和配置版本。
+- [ ] Whole team confirms the amplitude policy and configuration version.
 
-### 跨划分重复录音
+### Cross-split recordings
 
-进展记录指出存在跨 split 的重复录音。全组需要在 issue #2 确认：保持官方划分并记录限制，或按审计清单从 validation 排除有关副本。
+E supports option (a) in issue #2: retain the official split, report the identified duplicates, and prohibit final retraining on train + validation while validation/test duplicates remain. If the team selects validation-copy exclusions, record the excluded Song IDs and revised sample count for every model. Train-only fitting and frozen-test rules apply under either option.
 
-若选择保持官方划分，按进展文件的建议，最终模型不合并 train 与 validation 重新训练，以避免 validation 与 test 的重复录音进入最终训练数据。
+- [ ] Guandu and the team confirm the duplicate-recording policy and final sample scope.
+- [ ] Whole team confirms this evaluation protocol, recording meeting date and attendees.
 
-若选择排除 validation 副本，应明确排除的 Song ID、判定依据和新样本数量，所有模型使用相同清单。即使排除了副本，仍保留本协议中预处理只在 train 拟合、test 不参与选择的规则。
+## References
 
-- [ ] 确认重复录音处理方案，更新最终训练及评价样本范围。
-- [ ] 全组确认本评价协议，记录日期与参与成员。
+- [Project plan v1.1](../song-emotion-project-plan-v1.1.md): research questions, model scope, splits and evaluation design.
+- [Five-member R1/R2 allocation](../R1-R2-five-member-task-allocation.md): E's responsibilities and review arrangement.
+- [Issue #2](https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13/-/issues/2): amplitude and duplicate-recording decisions.
 
-## 依据
-
-- [项目方案 v1.1](../song-emotion-project-plan-v1.1.md)：研究问题、模型范围、数据划分与评价设计。
-- [R1 R2 五人任务分配](../R1-R2-five-member-task-allocation.md)：成员 E 的职责与交付要求。
-- 《R1/R2 最新进度与下一步》（2026-10-09）：共享接口状态与 issue #2 待决事项。
