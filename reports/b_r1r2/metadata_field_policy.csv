@@ -1,0 +1,27 @@
+field,policy
+Song,alignment key only; excluded from X
+Quadrant,target only; excluded from X
+AllMusic Id,"excluded: identity, memorisation or administrative information"
+AllMusic Extraction Date,excluded: not on the fixed safe-field allowlist
+Artist,"excluded: identity, memorisation or administrative information"
+Title,"excluded: identity, memorisation or administrative information"
+Relevance,excluded: not on the fixed safe-field allowlist
+Year,excluded: not on the fixed safe-field allowlist
+LowestYear,excluded: not on the fixed safe-field allowlist
+Duration,"input: numeric, train-median imputation + standardisation + missing indicator"
+Moods,excluded: emotion/label-derived information
+MoodsAll,excluded: emotion/label-derived information
+MoodsAllWeights,excluded: emotion/label-derived information
+Genres,"input: comma-separated tags, train-frequency-filtered multi-hot"
+GenreWeights,excluded: not on the fixed safe-field allowlist
+Themes,excluded: not on the fixed safe-field allowlist
+ThemeWeights,excluded: not on the fixed safe-field allowlist
+Styles,excluded: not on the fixed safe-field allowlist
+StyleWeights,excluded: not on the fixed safe-field allowlist
+AppearancesTrackIDs,"excluded: identity, memorisation or administrative information"
+AppearancesAlbumIDs,"excluded: identity, memorisation or administrative information"
+Sample,"excluded: identity, memorisation or administrative information"
+SampleURL,"excluded: identity, memorisation or administrative information"
+ActualYear,"input: numeric, train-median imputation + standardisation + missing indicator"
+num_Genres,excluded: not on the fixed safe-field allowlist
+num_MoodsAll,excluded: emotion/label-derived information

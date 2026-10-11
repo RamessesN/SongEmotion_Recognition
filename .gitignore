@@ -58,6 +58,7 @@
 !reports/data_preparation/*.png
 !reports/audio_quality/*.png
 !reports/audio_features/*.png
+!reports/b_r1r2/*.png
 
 # Animated Portable Network Graphics
 *.apng
@@ -418,3 +419,7 @@ data/processed/metadata.csv
 *.wav
 *.flac
 doc/
+
+# B's bulk encoded arrays and local reproduction snapshots are regenerated locally.
+data/processed/b_r1r2/
+review_evidence/
