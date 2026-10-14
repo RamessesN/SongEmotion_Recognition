@@ -1,4 +1,4 @@
-# Group 13 — Week 4 Pitch 演讲稿
+# Group 13 — Week 4 Pitch 
 
 ## Slide 1 — Song Emotion Recognition
 
@@ -62,9 +62,9 @@ Thank you. We'd welcome your feedback, especially on whether this plan covers th
 
 ---
 
-## Q&A 准备（建议每人认领 1–2 题）
+## Q&A prepare
 
-| 可能的问题 | 回答要点 |
+| Q | A |
 |---|---|
 | Why Macro-F1 rather than accuracy? | Classes are slightly imbalanced (808–956). Macro-F1 weights each quadrant equally, so a model can't score well by favouring the largest class. |
 | Why did you drop lyrics? | Scope and time. Lyrics also reduce the dataset to 2,216 songs. Audio-only keeps all 3,554 and lets us focus on a fair comparison. |
