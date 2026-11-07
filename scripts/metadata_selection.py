@@ -1,8 +1,26 @@
-"""Run B's Complete-dataset metadata audit/encoding and train-only feature selection.
+"""
+R2: Metadata encoding and acoustic feature selection (entry point)
+Author: Kaiyuan ZHANG
 
-Run from any working directory. Inputs default to this project; use --output-root
-to reproduce in a separate directory. Refuses existing B output directories to
-avoid combining outputs from different runs.
+@brief Run the whole B pipeline on MERGE Audio Complete: validate inputs, audit
+       metadata, fit the train-only metadata encoder, compare acoustic feature
+       selection candidates in train-only grouped CV, and write result tables, fitted
+       JSON states and NPZ arrays.
+
+@par Usage
+    python scripts/metadata_selection.py --self-test
+    python scripts/metadata_selection.py --output-root review_evidence/run1
+
+@note Inputs default to this project. Use --output-root to write to a separate
+      directory; the run refuses existing B output directories so outputs of
+      different runs are never mixed.
+
+@par Outputs
+    <root>/documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/   tables, figure, run_record.json
+    <root>/data/processed/metadata_selection/                     fitted encoders (JSON) and NPZ arrays
+
+@see scripts/metadata_preprocessing.py, scripts/feature_selection.py,
+     scripts/metadata_selection_verify.py, scripts/configs/metadata_selection.yaml
 """
 from __future__ import annotations
 
@@ -17,6 +35,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 from threadpoolctl import threadpool_limits
 
 try:
@@ -30,16 +49,32 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def sha256(path):
+    """@brief SHA-256 of a file.
+
+    @param path  File path.
+    @return Hex digest.
+    """
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def source_location(path):
-    """Keep project-local provenance portable when the checkout is relocated."""
+    """@brief Keep project-local provenance portable when the checkout is relocated.
+
+    @param path  File path.
+    @return Path relative to the repo root (POSIX style), or the absolute path if outside it.
+    """
     path = Path(path).resolve()
     return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
 
 
 def save_arrays(cache, name, matrix, manifest):
+    """@brief Save X, y and song_id for each split as compressed NPZ files.
+
+    @param cache     Output directory.
+    @param name      File-name prefix.
+    @param matrix    Feature matrix aligned with the manifest.
+    @param manifest  Manifest indexed by song_id.
+    """
     for split in ["train", "validation", "test"]:
         mask = manifest.split.eq(split).to_numpy()
         np.savez_compressed(cache / f"{name}_{split}.npz", X=matrix[mask],
@@ -48,6 +83,14 @@ def save_arrays(cache, name, matrix, manifest):
 
 
 def validate_inputs(args):
+    """@brief Check every input against the official dataset before any fitting.
+
+    Verifies the manifest schema and counts, official split membership and labels,
+    metadata/feature alignment, the 75 acoustic columns and the duplicate review.
+
+    @param args  Parsed command-line arguments.
+    @return Tuple (manifest, metadata, acoustic features, recording groups).
+    """
     m = keyed(args.manifest, "song_id")
     require({"label", "split", "audio_path"} <= set(m.columns), "Invalid manifest schema")
     for c in ["label", "split"]:
@@ -73,6 +116,11 @@ def validate_inputs(args):
 
 
 def validate_config(config):
+    """@brief Validate the parsed metadata_selection.yaml.
+
+    @param config  Parsed configuration.
+    @throws ValueError on unsupported or out-of-range values.
+    """
     require(config["version"] == 1 and config["dataset"] == "MERGE Audio Complete", "Unsupported config/dataset")
     require(config["folds"] == 5, "Protocol specifies five folds")
     require(1 <= config["mi_k"] <= len(FEATURES), "Invalid MI dimension")
@@ -80,73 +128,14 @@ def validate_config(config):
     require(config["max_iter"] > 0 and config["genre_min_count"] >= 1 and config["year_max"] >= 1800, "Invalid parameters")
 
 
-def generate_report(reports, summary, dimensions, metadata_dim, config):
+def plot_comparison(reports, summary):
+    """@brief Draw the comparison figure from the CV summary and name the winner.
+
+    @param reports       Output directory.
+    @param summary       Summary table from evaluate_train().
+    @return Name of the winning method.
+    """
     winner = str(summary.iloc[0]["method"])
-    rows = ["| Method | Train CV Macro-F1 (mean ± SD) | Fold dimensions | Full-train dimensions | Mean fit seconds |",
-            "|---|---:|---:|---:|---:|"]
-    for x in summary.itertuples():
-        rows.append(f"| {x.method} | {x.macro_f1_mean:.6f} ± {x.macro_f1_std:.6f} | "
-                    f"{x.n_features_min}–{x.n_features_max} | {dimensions[x.method]} | {x.fit_seconds_mean:.3f} |")
-    baseline = float(summary.loc[summary.method.eq("none"), "macro_f1_mean"].iloc[0])
-    gain = float(summary.iloc[0].macro_f1_mean)-baseline
-    text = f"""# B: metadata and feature-selection results / 元数据与特征选择结果
-
-Owner: Kaiyuan Zhang. Dataset: **MERGE Audio Complete**. This report is generated by the code.
-
-## Actual comparison / 实际比较
-
-{chr(10).join(rows)}
-
-Selected candidate: **{winner}**, using maximum mean train grouped-CV Macro-F1;
-exact ties use fewer mean features, then method name. Difference from all features:
-**{gain:+.6f} Macro-F1**. This is a descriptive selection result, not a significance claim.
-If all features win, filtering is not adopted for the subsequent baseline.
-
-中文：按训练集内分组五折平均 Macro-F1 选择 **{winner}**，与全部特征相比变化为
-**{gain:+.6f}**。小差异不能证明统计显著；若全部特征获胜，就保留全部特征。
-
-## Protocol / 评价方法
-
-Same five StratifiedGroupKFold folds, seed {config['seed']}, same StandardScaler and
-LogisticRegression(C=1, solver=lbfgs, max_iter={config['max_iter']}). Low variance uses
-fold-fitted MinMaxScaler before VarianceThreshold({config['variance_threshold']});
-mutual information keeps {config['mi_k']} features (tempo discrete, other measurements continuous).
-Every learned preprocessing step is fitted inside fold-train. All fits converged.
-Timing includes preprocessing and classifier fit, with numerical thread pools limited to one;
-it excludes prediction and is machine-dependent. SD is across five folds, not a confidence interval.
-
-中文：各方案使用相同分组与折号，所有需要拟合的处理都在折内执行。报告中的时间包含
-筛选、标准化及分类器拟合，不含预测；限制为单数值计算线程。标准差反映折间波动，
-不是置信区间。低方差阈值和互信息维数来自运行前的协议，没有用测试集调参。
-
-## Outputs and interpretation / 产物与解释
-
-Metadata output: **{metadata_dim} dimensions**. All 3,554 rows are retained, aligned by
-song_id. Official train/validation/test remains 2490/532/532. NPZ stores X float32,
-y int64 (Q1=0,Q2=1,Q3=2,Q4=3), and song_id. JSON encoders fit official train only.
-Validation/test are transformed, never fitted or scored. Both nonselected acoustic
-candidates are saved for reproducibility; recommended_method.json identifies the chosen one.
-
-中文：元数据 {metadata_dim} 维，保留全部歌曲和官方划分；所有最终参数仅从官方训练集拟合。
-验证集、测试集只转换，没有计算模型成绩。保存其他候选仅为复现，不代表都被选用。
-
-CV is used for choosing a preprocessing candidate; its winning score is optimistically
-selected and is not an unbiased test estimate or the final R3 result. Grouping prevents
-known identical recordings in train from crossing CV folds. It does not guarantee
-artist independence, discover unknown duplicates, or remove the official train/validation
-and validation/test overlaps. Keep the official split; do not merge train+validation for
-final training while known validation/test duplicates remain. Team decisions are pending.
-
-中文：本结果属于 R2 特征选择，不是最终测试成绩。录音分组不等于歌手分组，也不能
-保证没有未识别的重复。既有跨划分重复仍需团队处理；在此之前保持官方划分，
-不将 train 与 validation 合并训练。
-
-See metadata_field_audit.csv (types, missingness, unique values), metadata_cleaning_summary.csv,
-metadata_outliers.csv (train-IQR flags; retained, not clipped), genre_coverage_summary.csv,
-feature_selection_folds.csv, cv_predictions.csv, fold_selected_features.csv,
-cv_preprocessor_states.json, and run_record.json for traceable evidence.
-"""
-    (reports / "results.md").write_text(text, encoding="utf-8")
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -165,29 +154,34 @@ cv_preprocessor_states.json, and run_record.json for traceable evidence.
 
 
 def main(argv=None):
+    """@brief Command-line entry point.
+
+    @param argv  Argument list (defaults to sys.argv).
+    @return Process exit code.
+    """
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--metadata", type=Path, default=ROOT/"data/raw/MERGE_Audio_Complete/merge_audio_complete_metadata.csv")
-    p.add_argument("--manifest", type=Path, default=ROOT/"data/processed/manifest.csv")
-    p.add_argument("--features", type=Path, default=ROOT/"data/processed/audio_features.csv")
-    p.add_argument("--duplicates", type=Path, default=ROOT/"reports/audio_quality/duplicate_review.csv")
+    p.add_argument("--manifest", type=Path, default=ROOT/"data/processed/index/manifest.csv")
+    p.add_argument("--features", type=Path, default=ROOT/"data/processed/acoustic_features/audio_features.csv")
+    p.add_argument("--duplicates", type=Path, default=ROOT/"documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv")
     p.add_argument("--official-split-dir", type=Path, default=ROOT/"data/raw/MERGE_Audio_Complete/tvt_dataframes/tvt_70_15_15")
-    p.add_argument("--config", type=Path, default=ROOT/"configs/b_metadata_selection.json")
+    p.add_argument("--config", type=Path, default=ROOT/"scripts/configs/metadata_selection.yaml")
     p.add_argument("--output-root", type=Path, default=ROOT)
     p.add_argument("--self-test", action="store_true")
     args = p.parse_args(argv)
     if args.self_test:
         import unittest
-        suite = unittest.defaultTestLoader.discover(str(ROOT/"tests"), pattern="test_b_pipeline.py")
+        suite = unittest.defaultTestLoader.discover(str(ROOT/"scripts/tests"), pattern="test_metadata_selection.py")
         return 0 if unittest.TextTestRunner(verbosity=2).run(suite).wasSuccessful() else 1
-    config = json.loads(args.config.read_text(encoding="utf-8"))
+    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     validate_config(config)
-    reports = args.output_root.resolve()/"reports/b_r1r2"
-    cache = args.output_root.resolve()/"data/processed/b_r1r2"
+    reports = args.output_root.resolve()/"documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results"
+    cache = args.output_root.resolve()/"data/processed/metadata_selection"
     require(not reports.exists() and not cache.exists(), "B outputs already exist; use --output-root for a fresh run")
     source_paths = [args.metadata, args.manifest, args.features, args.duplicates, args.config]
     source_paths += sorted(args.official_split_dir.glob("*.csv"))
-    source_paths += [ROOT/"scripts"/f for f in ["b_metadata_selection.py","metadata_preprocessing.py","feature_selection.py"]]
-    source_paths += [ROOT/"documentation/R2/feature_dictionary.md", ROOT/"configs/acoustic_features.yaml", ROOT/"configs/audio_preprocessing.yaml", ROOT/"requirements-b.txt", ROOT/"requirements-audio.txt"]
+    source_paths += [ROOT/"scripts"/f for f in ["metadata_selection.py","metadata_preprocessing.py","feature_selection.py"]]
+    source_paths += [ROOT/"documentation/R2-Data_Analysis_and_Exploration/r2_acoustic_features/feature_dictionary.md", ROOT/"scripts/configs/acoustic_features.yaml", ROOT/"scripts/configs/audio_preprocessing.yaml", ROOT/"requirements.txt"]
     hashes = {str(path.resolve()): sha256(path) for path in source_paths}
     start = time.perf_counter()
     m, meta, features, groups = validate_inputs(args)
@@ -226,7 +220,7 @@ def main(argv=None):
             selector = preprocessor.named_steps["select"]
             pd.DataFrame(dict(feature=FEATURES, mutual_information=selector.scores_, selected=selector.get_support())).sort_values(
                 "mutual_information", ascending=False).to_csv(reports/"mutual_information_scores.csv", index=False)
-    winner = generate_report(reports, summary, dimensions, encoded.shape[1], config)
+    winner = plot_comparison(reports, summary)
     write_json(reports/"recommended_method.json", dict(method=winner, selection_basis="train-only grouped CV mean Macro-F1",
         tie_break="fewer mean CV features, then method name", full_train_dimensions=dimensions, validation_and_test_scored=False))
     require(all(sha256(path) == digest for path,digest in hashes.items()), "An input changed during the run")

@@ -1,4 +1,13 @@
-"""Guard E's train-only fitting and strict input schema. No raw audio needed."""
+"""
+R2: Unit tests of the PCA module
+Author: Yiheng WANG
+
+@brief Guard the train-only fitting and the strict input schema of
+       scripts/pca_analysis.py. No raw audio is needed.
+
+@par Usage
+    python -m unittest discover -s scripts/tests -p "test_*.py"
+"""
 import sys
 import tempfile
 import unittest
@@ -7,12 +16,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from pca_analysis import FEATURE_COLUMNS, fit_training_projection, load_inputs
 
 
 class PCAAnalysisTests(unittest.TestCase):
+    """@brief Train-only fitting and input-schema tests of pca_analysis.py."""
     def setUp(self):
+        """@brief Build a random 24-song table (16 train, 4 validation, 4 test)."""
         rng = np.random.default_rng(123)
         self.table = pd.DataFrame(rng.normal(size=(24, 75)), columns=FEATURE_COLUMNS)
         self.table["song_id"] = [f"song{i}" for i in range(24)]
@@ -20,6 +31,7 @@ class PCAAnalysisTests(unittest.TestCase):
         self.table["split"] = ["train"] * 16 + ["validation"] * 4 + ["test"] * 4
 
     def test_held_out_values_and_labels_cannot_change_fit(self):
+        """@brief Changing validation/test values or all labels leaves the scaler, PCA and projection unchanged."""
         original, projected = fit_training_projection(self.table)
         changed = self.table.copy()
         changed.loc[changed["split"].ne("train"), FEATURE_COLUMNS] = 1e9
@@ -37,12 +49,14 @@ class PCAAnalysisTests(unittest.TestCase):
                                    self.table.loc[self.table["split"].eq("train"), FEATURE_COLUMNS].mean())
 
     def test_non_finite_train_value_is_rejected(self):
+        """@brief A NaN in the train features raises ValueError."""
         broken = self.table.copy()
         broken.loc[0, FEATURE_COLUMNS[0]] = np.nan
         with self.assertRaises(ValueError):
             fit_training_projection(broken)
 
     def test_input_schema_rejects_label_as_feature_and_duplicate_ids(self):
+        """@brief A label column in the feature table or duplicate Song IDs raises ValueError."""
         with tempfile.TemporaryDirectory() as folder:
             features_path, manifest_path = Path(folder) / "features.csv", Path(folder) / "manifest.csv"
             feature_table = self.table[["song_id", *FEATURE_COLUMNS]]

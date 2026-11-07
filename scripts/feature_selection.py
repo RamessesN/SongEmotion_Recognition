@@ -1,4 +1,20 @@
-"""Kaiyuan (B): acoustic feature selection on official TRAIN only, grouped CV."""
+"""
+R2: Acoustic feature selection (train-only, grouped cross-validation)
+Author: Kaiyuan ZHANG
+
+@brief Compare three selection candidates on D's 75 acoustic features:
+       "none", "low_variance" and "mutual_information". Each candidate is
+       evaluated by a fixed small Logistic Regression (Macro-F1) in
+       StratifiedGroupKFold cross-validation inside the official train split.
+
+@par Rules
+    - Only official train rows and targets reach cross-validation.
+    - Scaling and selection are fitted inside each training fold.
+    - Confirmed duplicate recordings are kept in the same fold (grouped CV).
+    - Validation/test results are never used to choose a method or its parameters.
+
+@see scripts/metadata_selection.py, scripts/configs/metadata_selection.yaml
+"""
 from __future__ import annotations
 
 import hashlib
@@ -35,11 +51,17 @@ METHODS = ["none", "low_variance", "mutual_information"]
 
 
 def mutual_information_scores(x, y, seed):
-    """Tempo is a discrete grid: encode its observed categories inside this fit.
+    """@brief Mutual-information score function for SelectKBest.
 
-    Integer category IDs avoid sklearn interpreting decimal BPM as a continuous
-    clustering label. This relabelling leaves discrete MI unchanged, and does
-    not change the original tempo feature supplied to the classifier.
+    Tempo is a discrete grid, so its observed categories are re-encoded as integer
+    IDs inside this fit. Integer IDs stop sklearn from reading decimal BPM as a
+    continuous clustering label; the relabelling leaves discrete MI unchanged and
+    does not alter the tempo feature given to the classifier.
+
+    @param x     Feature matrix of the training fold.
+    @param y     Integer class labels.
+    @param seed  Random seed of the MI estimator.
+    @return MI score per feature.
     """
     values = np.array(x, dtype=float, copy=True)
     tempo_index = FEATURES.index("tempo")
@@ -50,9 +72,21 @@ def mutual_information_scores(x, y, seed):
 
 
 def recording_groups(manifest, duplicates):
+    """@brief Group songs that are confirmed duplicate recordings (union-find).
+
+    @param manifest    Manifest indexed by song_id.
+    @param duplicates  Duplicate review table (song_id_a, song_id_b, confirmed_duplicate).
+    @return Array of group IDs aligned with the manifest rows.
+    @throws ValueError on unknown IDs, bad flags or conflicting labels inside a group.
+    """
     require({"song_id_a", "song_id_b", "confirmed_duplicate"} <= set(duplicates.columns), "Invalid duplicate schema")
     parent = {sid: sid for sid in manifest.index}
     def find(sid):
+        """@brief Root lookup with path compression (union-find helper).
+
+        @param sid  Song ID.
+        @return Group root.
+        """
         while parent[sid] != sid:
             parent[sid] = parent[parent[sid]]
             sid = parent[sid]
@@ -71,6 +105,14 @@ def recording_groups(manifest, duplicates):
 
 
 def make_pipeline(method, config):
+    """@brief Build the full pipeline for one selection method.
+
+    Steps: optional MinMax scaling, selector, StandardScaler, Logistic Regression.
+
+    @param method  One of METHODS.
+    @param config  Parsed scripts/configs/metadata_selection.yaml.
+    @return Unfitted sklearn Pipeline.
+    """
     require(method in METHODS, "Unknown feature selection method")
     if method == "low_variance":
         selector = VarianceThreshold(config["variance_threshold"])
@@ -87,6 +129,12 @@ def make_pipeline(method, config):
 
 
 def preprocessor_state(preprocessor, method):
+    """@brief Export a fitted preprocessing pipeline (without the classifier) as plain JSON data.
+
+    @param preprocessor  Fitted pipeline[:-1].
+    @param method        Selection method name.
+    @return Dictionary with selected features and scaling parameters.
+    """
     select = preprocessor.named_steps["select"]
     idx = np.arange(len(FEATURES)) if method == "none" else select.get_support(indices=True)
     scaler, ranges = preprocessor.named_steps["scale"], preprocessor.named_steps["range"]
@@ -99,7 +147,12 @@ def preprocessor_state(preprocessor, method):
 
 
 def transform_acoustic(frame, state):
-    """Apply saved JSON to named columns without fitting or using a pickle."""
+    """@brief Apply a saved preprocessing state to named columns, without fitting or pickles.
+
+    @param frame  Table containing the 75 acoustic feature columns.
+    @param state  Output of preprocessor_state().
+    @return float32 matrix of the selected, standardised features.
+    """
     require(state["version"] == 1 and state["raw_feature_names"] == FEATURES, "Unsupported acoustic state")
     require(set(FEATURES) <= set(frame.columns), "Missing acoustic features")
     x = frame[FEATURES].to_numpy(dtype=float)
@@ -111,7 +164,18 @@ def transform_acoustic(frame, state):
 
 
 def evaluate_train(features, manifest, groups, config, reports):
-    """Only official train rows/targets reach CV; fold parameters are exported."""
+    """@brief Compare all selection methods in train-only grouped CV and export fold details.
+
+    Only official train rows and targets reach cross-validation; fold parameters,
+    predictions and selected features are exported to the reports folder.
+
+    @param features  Acoustic feature table indexed by song_id.
+    @param manifest  Manifest indexed by song_id.
+    @param groups    Recording-group IDs aligned with the manifest.
+    @param config    Parsed metadata_selection.yaml.
+    @param reports   Output directory.
+    @return Summary DataFrame (one row per method), best Macro-F1 first.
+    """
     mask = manifest.split.eq("train").to_numpy()
     x = features.loc[mask, FEATURES].to_numpy(dtype=float)
     y = manifest.loc[mask, "label"].map(CLASSES).to_numpy(dtype=int)

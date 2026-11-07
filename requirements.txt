@@ -1,0 +1,22 @@
+# Single environment for the whole R1/R2 pipeline. Python 3.13 on macOS (arm64).
+#   /opt/homebrew/bin/python3.13 -m venv .venv
+#   .venv/bin/python -m pip install -r requirements.txt
+ipykernel==7.4.0
+ipywidgets==8.1.9
+joblib==1.4.2
+jupyterlab==4.6.6
+librosa==0.11.0
+matplotlib==3.10.7
+nbclient==0.11.0
+nbformat==5.11.1
+numba==0.62.1
+numpy==2.3.5
+pandas==2.3.3
+PyYAML==6.0.2
+requests==2.34.2
+scikit-learn==1.7.2
+scipy==1.16.3
+soundfile==0.13.1
+soxr==1.1.0
+threadpoolctl==3.7.0
+tqdm==4.70.1

@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""Figures and analysis notes for the handcrafted acoustic features (owner: member D, R2).
+"""
+R2: Acoustic feature figures and analysis notes
+Author: Liangkun CHEN
 
-Reads ``data/processed/audio_features.csv`` (joined to the manifest only for
-``label`` / ``split``, correspondence fields) and writes the R2 visual
-deliverables to ``reports/audio_features/``:
+@brief Read data/processed/acoustic_features/audio_features.csv (joined to the manifest only for
+       label/split) and write the R2 visual deliverables to
+       documentation/R2-Data_Analysis_and_Exploration/r2_acoustic_features/results/.
 
+@par Outputs
     feature_distributions_by_class.png  representative features, per quadrant
     correlation_heatmap.png             full 75x75 train correlation + group summary
     q3_q4_separability.png              inter-class overlap evidence (hypothesis H2)
-    analysis_notes.md                   written findings, tied to H1/H2/H3/H6
 
-Rules enforced here:
+@par Rules enforced
+    - Every statistic uses the train split only; the test split is never read.
+    - Values are plotted raw (no standardisation).
+    - The script only describes the features; it does not rank, score, filter
+      or select them (that belongs to scripts/metadata_selection.py).
 
-  * every statistic uses the **train split only** - the test split is never read,
-    so nothing in this report can leak into a later modelling decision;
-  * values are plotted **raw** (no standardisation is applied by this script);
-  * this script only *describes* the features.  It does not rank, score, filter
-    or select them - that is member B's task, and sorting 75 features by some
-    separability score here would duplicate it.
+@par Usage (from the repository root)
+    python scripts/audio_features_plot.py
 
-Usage (run from the repository root):
-    python scripts/plot_audio_features.py
+@see scripts/audio_features.py, documentation/R2-Data_Analysis_and_Exploration/r2_acoustic_features/feature_dictionary.md
 """
 
 from __future__ import annotations
@@ -39,8 +40,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audio_features import FEATURE_COLUMNS, load_feature_table  # noqa: E402
 from audio_loader import REPO_ROOT  # noqa: E402
 
-FEATURES_CSV = REPO_ROOT / "data" / "processed" / "audio_features.csv"
-OUT = REPO_ROOT / "reports" / "audio_features"
+FEATURES_CSV = REPO_ROOT / "data" / "processed" / "acoustic_features" / "audio_features.csv"
+OUT = REPO_ROOT / "documentation" / "R2-Data_Analysis_and_Exploration" / "r2_acoustic_features" / "results"
 
 QUAD_ORDER = ["Q1", "Q2", "Q3", "Q4"]
 QUAD_COLORS = {"Q1": "#d95f02", "Q2": "#7570b3", "Q3": "#1b9e77", "Q4": "#e7298a"}
@@ -48,7 +49,7 @@ QUAD_NAMES = {"Q1": "Q1 (V+, A+)", "Q2": "Q2 (V-, A+)",
               "Q3": "Q3 (V-, A-)", "Q4": "Q4 (V+, A-)"}
 
 # A-priori representatives for the distribution grid, taken from the R1 design
-# (documentation/R1/acoustic_feature_design.md, section 2) - one or two per
+# (documentation/R2-Data_Analysis_and_Exploration/r2_acoustic_features/design.md, section 2) - one or two per
 # feature group.  They are NOT chosen by any discriminative score.
 REPRESENTATIVE = [
     "mfcc01_mean", "mfcc02_mean",
@@ -71,6 +72,10 @@ GROUP_PREFIXES: list[tuple[str, tuple[str, ...]]] = [
 
 
 def group_columns() -> dict[str, list[str]]:
+    """@brief Map each feature group to its column names.
+
+    @return Dictionary {group name: [column names]}.
+    """
     return {name: [c for c in FEATURE_COLUMNS if c.startswith(prefixes)]
             for name, prefixes in GROUP_PREFIXES}
 
@@ -79,7 +84,13 @@ def group_columns() -> dict[str, list[str]]:
 # small helpers (numpy only, no scipy dependency)
 # --------------------------------------------------------------------------- #
 def kde(x: np.ndarray, grid: np.ndarray, bw: float | None = None) -> np.ndarray:
-    """Simple Gaussian KDE with Silverman's rule of thumb."""
+    """@brief Gaussian kernel density estimate with Silverman's rule of thumb.
+
+    @param x     Sample values (non-finite values are dropped).
+    @param grid  Points at which to evaluate the density.
+    @param bw    Optional bandwidth; chosen automatically when None.
+    @return Density values on the grid.
+    """
     x = np.asarray(x, dtype=float)
     x = x[np.isfinite(x)]
     if x.size < 2:
@@ -96,7 +107,13 @@ def kde(x: np.ndarray, grid: np.ndarray, bw: float | None = None) -> np.ndarray:
 
 
 def hist_overlap(a: np.ndarray, b: np.ndarray, bins: int = 40) -> float:
-    """Overlap coefficient of two histograms: 1.0 = identical, 0.0 = disjoint."""
+    """@brief Overlap coefficient of two histograms: 1.0 = identical, 0.0 = disjoint.
+
+    @param a     First sample.
+    @param b     Second sample.
+    @param bins  Number of histogram bins.
+    @return Overlap in [0, 1].
+    """
     a = np.asarray(a, dtype=float)
     b = np.asarray(b, dtype=float)
     lo, hi = min(a.min(), b.min()), max(a.max(), b.max())
@@ -114,6 +131,10 @@ def hist_overlap(a: np.ndarray, b: np.ndarray, bins: int = 40) -> float:
 # figure 1 - representative feature distributions per quadrant
 # --------------------------------------------------------------------------- #
 def fig_distributions(train: pd.DataFrame) -> None:
+    """@brief Violin/box plots of representative features per quadrant.
+
+    @param train  Train-split feature table with a "label" column.
+    """
     fig, axes = plt.subplots(3, 4, figsize=(15, 9))
     for ax, col in zip(axes.ravel(), REPRESENTATIVE):
         data = [train.loc[train["label"] == q, col].to_numpy(dtype=float) for q in QUAD_ORDER]
@@ -139,6 +160,11 @@ def fig_distributions(train: pd.DataFrame) -> None:
 # figure 2 - full correlation heatmap (+ readable group summary)
 # --------------------------------------------------------------------------- #
 def fig_correlation(train: pd.DataFrame) -> pd.DataFrame:
+    """@brief Full train correlation heatmap plus a readable group-level summary.
+
+    @param train  Train-split feature table.
+    @return The 75x75 Pearson correlation matrix.
+    """
     corr = train[FEATURE_COLUMNS].corr(method="pearson")
     gcols = group_columns()
     names = list(gcols)
@@ -200,6 +226,13 @@ def fig_correlation(train: pd.DataFrame) -> pd.DataFrame:
 # figure 3 - inter-class overlap evidence for H2
 # --------------------------------------------------------------------------- #
 def _scatter(ax, train: pd.DataFrame, xcol: str, ycol: str) -> None:
+    """@brief Scatter plot of two features coloured by quadrant.
+
+    @param ax     Matplotlib axes.
+    @param train  Train-split feature table.
+    @param xcol   Column on the x axis.
+    @param ycol   Column on the y axis.
+    """
     for q in QUAD_ORDER:
         sub = train[train["label"] == q]
         ax.scatter(sub[xcol], sub[ycol], s=6, alpha=0.25,
@@ -210,6 +243,14 @@ def _scatter(ax, train: pd.DataFrame, xcol: str, ycol: str) -> None:
 
 
 def _kde_pair(ax, train: pd.DataFrame, col: str, pair: list[str], label: str) -> None:
+    """@brief Overlay the density of one feature for two quadrants.
+
+    @param ax     Matplotlib axes.
+    @param train  Train-split feature table.
+    @param col    Feature column.
+    @param pair   The two quadrant labels to compare.
+    @param label  Panel title.
+    """
     lo = train.loc[train["label"].isin(pair), col].min()
     hi = train.loc[train["label"].isin(pair), col].max()
     grid = np.linspace(float(lo), float(hi), 400)
@@ -226,6 +267,10 @@ def _kde_pair(ax, train: pd.DataFrame, col: str, pair: list[str], label: str) ->
 
 
 def fig_separability(train: pd.DataFrame) -> None:
+    """@brief Inter-class overlap evidence for hypothesis H2 (Q3/Q4 are the hardest pair).
+
+    @param train  Train-split feature table.
+    """
     fig, axes = plt.subplots(2, 2, figsize=(12, 9))
     _scatter(axes[0, 0], train, "rms_mean", "centroid_mean")
     axes[0, 0].set_title("Arousal plane: loudness x brightness", fontsize=10)
@@ -247,118 +292,21 @@ def fig_separability(train: pd.DataFrame) -> None:
 
 
 # --------------------------------------------------------------------------- #
-# analysis notes
-# --------------------------------------------------------------------------- #
-def write_notes(train: pd.DataFrame, corr: pd.DataFrame) -> None:
-    gcols = group_columns()
-    n_per_class = train["label"].value_counts().reindex(QUAD_ORDER)
-
-    med = {q: train.loc[train["label"] == q, ["rms_mean", "centroid_mean", "chroma01_mean"]]
-           .median() for q in QUAD_ORDER}
-
-    def pair_overlap(col: str, a: str, b: str) -> float:
-        return hist_overlap(train.loc[train["label"] == a, col].to_numpy(dtype=float),
-                            train.loc[train["label"] == b, col].to_numpy(dtype=float))
-
-    shape = gcols["spectral shape"]
-    block = np.abs(corr.loc[shape, shape].to_numpy(dtype=float))
-    shape_max = float(block[np.triu_indices_from(block, k=1)].max())
-    mfcc = gcols["MFCC"]
-    mblock = np.abs(corr.loc[mfcc, mfcc].to_numpy(dtype=float))
-    mfcc_max = float(mblock[np.triu_indices_from(mblock, k=1)].max())
-
-    lines: list[str] = []
-    add = lines.append
-    add("# R2 - Acoustic feature statistical analysis (member D)\n")
-    add("Generated by `scripts/plot_audio_features.py` from "
-        "`data/processed/audio_features.csv`. Companion to "
-        "`documentation/R2/feature_dictionary.md`.\n")
-    add("**Scope and rules.** Everything below is computed on the **train split only** "
-        f"(n = {int(n_per_class.sum())}), so it cannot leak into any later modelling "
-        "decision. Values are raw (no standardisation). This is *descriptive* evidence, "
-        "not a model result, and it deliberately contains **no feature ranking or "
-        "selection** - that belongs to member B.\n")
-
-    add("## Train composition\n")
-    add("| Quadrant | Train rows |\n|---|---:|")
-    for q in QUAD_ORDER:
-        add(f"| {QUAD_NAMES[q]} | {int(n_per_class[q])} |")
-    add("")
-
-    add("## Figure 1 - `feature_distributions_by_class.png`\n")
-    add("Violins of the representative features per quadrant (median box inside). "
-        "Reading across the grid shows which families move with emotion and which are "
-        "flat across the four classes.\n")
-
-    add("## Figure 2 - `correlation_heatmap.png`\n")
-    add("Left: group-level mean |r| (diagonal = within-group redundancy). "
-        f"Right: the full {len(FEATURE_COLUMNS)}x{len(FEATURE_COLUMNS)} matrix in feature-table order.\n")
-    add(f"- Spectral shape (centroid / bandwidth / rolloff): max within-group |r| = "
-        f"**{shape_max:.3f}** - effectively one brightness factor.\n")
-    add(f"- MFCC coefficients: max within-group |r| = **{mfcc_max:.3f}** - strong internal "
-        "redundancy, so a filtered subset should lose little.\n")
-    add("This is the collinearity side of hypothesis **H6**; the R3 comparison "
-        "'all features vs filtered features' is what actually tests the cost of removing it.\n")
-
-    add("## Figure 3 - `q3_q4_separability.png`\n")
-    add("Hypothesis **H2** says Q3 and Q4 (the low-arousal pair) are the hardest to tell "
-        "apart. The evidence here is descriptive:\n")
-    add("| Feature | Median Q1 | Q2 | Q3 | Q4 |")
-    add("|---|---:|---:|---:|---:|")
-    for col in ("rms_mean", "centroid_mean", "chroma01_mean"):
-        add(f"| `{col}` | " + " | ".join(f"{med[q][col]:.3f}" for q in QUAD_ORDER) + " |")
-    add("")
-    add("Histogram overlap (1.0 = identical distributions, 0.0 = disjoint):\n")
-    add("| Feature | Q1 vs Q2 | Q3 vs Q4 |")
-    add("|---|---:|---:|")
-    for col in ("rms_mean", "centroid_mean", "chroma01_mean"):
-        add(f"| `{col}` | {pair_overlap(col, 'Q1', 'Q2'):.2f} | "
-            f"{pair_overlap(col, 'Q3', 'Q4'):.2f} |")
-    add("")
-    add("Q1/Q2 are separated mainly along the loudness-brightness (arousal) axis, whereas "
-        "Q3 and Q4 sit in the same low-arousal region and can only be told apart by harmonic "
-        "(chroma) cues - exactly the low-arousal valence difficulty the MERGE paper reports "
-        "(33-38% mutual Q3/Q4 confusion). H2 is consistent with this evidence and is "
-        "confirmed or rejected by the R3 confusion matrix.\n")
-
-    add("## Hypothesis map\n")
-    add("| Hypothesis | Where this report touches it |")
-    add("|---|---|")
-    add("| H1 (features beat the random baseline) | Not testable here: needs a model (R3). "
-        "The distributions show the features are not degenerate and do differ per class. |")
-    add("| H2 (Q3/Q4 overlap) | Figure 3 - descriptive support. |")
-    add("| H3 (arousal features stronger than valence features) | Figures 1-3: loudness / "
-        "brightness separate Q1/Q2 clearly, chroma is the only valence-leaning family. |")
-    add("| H6 (group-wise redundancy) | Figure 2 - numeric redundancy inside the spectral-shape "
-        "and MFCC groups. |")
-    add("")
-
-    add("## Limitations\n")
-    add("- Loudness (`rms_*`) partly encodes mastering / production era, not only emotion.\n")
-    add("- `tempo` takes only ~20 distinct values (tempogram grid) - see the feature dictionary.\n")
-    add("- The 16 kHz pipeline caps the usable band at 8 kHz, so `centroid` / `bandwidth` / "
-        "`rolloff` cannot express high-frequency content.\n")
-    add("- mean/std aggregation discards within-song temporal structure.\n")
-    add("- Nothing here selects or ranks features; the table is handed to member B unchanged.\n")
-
-    (OUT / "analysis_notes.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 # --------------------------------------------------------------------------- #
 def main() -> None:
+    """@brief Command-line entry point: draw all figures."""
     OUT.mkdir(parents=True, exist_ok=True)
     table = load_feature_table(FEATURES_CSV)
     train = table[table["split"] == "train"].copy()
     if train.empty:
-        raise SystemExit("no train rows found - check data/processed/audio_features.csv")
+        raise SystemExit("no train rows found - check data/processed/acoustic_features/audio_features.csv")
 
     fig_distributions(train)
     corr = fig_correlation(train)
     fig_separability(train)
-    write_notes(train, corr)
 
     print(f"train rows: {len(train)} | features: {len(FEATURE_COLUMNS)}")
-    print("figures + notes written to", OUT)
+    print("figures written to", OUT)
 
 
 if __name__ == "__main__":

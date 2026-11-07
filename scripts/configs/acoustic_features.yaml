@@ -1,0 +1,38 @@
+# R2: Handcrafted acoustic feature configuration
+# Author: Liangkun CHEN
+#
+# Parameters for scripts/audio_features.py (MFCC, chroma, spectral contrast,
+# rolloff, tempo, ...). Waveform-level parameters live in
+# scripts/configs/audio_preprocessing.yaml and are read through scripts/audio_loader.py;
+# nothing here changes the waveform.
+# Changing any value -> bump `version` and regenerate data/processed/acoustic_features/audio_features.csv.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief STFT shared by the spectral features.
+stft:
+  n_fft: 2048                  ##< window size in samples (128 ms @ 16 kHz)
+  hop_length: 512              ##< hop in samples (32 ms @ 16 kHz)
+
+## @brief MFCC.
+mfcc:
+  n_mfcc: 13                   ##< number of coefficients
+
+## @brief Chroma.
+chroma:
+  n_chroma: 12                 ##< pitch classes
+
+## @brief Spectral contrast.
+contrast:
+  n_bands: 6                   ##< number of sub-bands
+  fmin: 200.0                  ##< lowest band edge in Hz
+
+## @brief Spectral rolloff.
+rolloff:
+  roll_percent: 0.85           ##< energy fraction below the rolloff frequency
+
+## @brief Tempo estimation.
+tempo:
+  start_bpm: 120.0             ##< prior / initial tempo guess
+  max_tempo: 320.0             ##< upper bound of the tempo search

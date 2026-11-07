@@ -1,4 +1,21 @@
-"""Independently check B's persisted outputs; optionally compare a separate full rerun."""
+"""
+R2: Acceptance check of the metadata / feature-selection outputs
+Author: Kaiyuan ZHANG
+
+@brief Independently re-verify B's persisted outputs: source and output hashes,
+       train-only fitting of every encoder and selector, grouped CV folds,
+       reproducibility of the CV scores from saved predictions, JSON round-trips
+       and the unit tests. Optionally compare against a separate full rerun.
+
+@par Usage
+    python scripts/metadata_selection_verify.py --output-root review_evidence/run1
+    python scripts/metadata_selection_verify.py --output-root runA --compare-root runB
+
+@note Writes acceptance_test_log.txt and acceptance_results.json into the
+      reports folder of the checked run.
+
+@see scripts/metadata_selection.py
+"""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -12,17 +29,24 @@ import pandas as pd
 from sklearn.metrics import f1_score
 
 try:
-    from .b_metadata_selection import ROOT, sha256
+    from .metadata_selection import ROOT, sha256
     from .metadata_preprocessing import CLASSES, MetadataEncoder, keyed, align, require, write_json
     from .feature_selection import FEATURES, METHODS, transform_acoustic
 except ImportError:
-    from b_metadata_selection import ROOT, sha256
+    from metadata_selection import ROOT, sha256
     from metadata_preprocessing import CLASSES, MetadataEncoder, keyed, align, require, write_json
     from feature_selection import FEATURES, METHODS, transform_acoustic
 
 
 def verify(root, compare=None):
-    reports, cache = root/"reports/b_r1r2", root/"data/processed/b_r1r2"
+    """@brief Run every acceptance check for one B output root.
+
+    @param root     Output root containing documentation/results/ and data/processed/metadata_selection/.
+    @param compare  Optional second output root from a separate full rerun; the
+                    fitted states and tables must match exactly (timings excluded).
+    @throws ValueError when any check fails.
+    """
+    reports, cache = root/"documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results", root/"data/processed/metadata_selection"
     record = json.loads((reports/"run_record.json").read_text())
     require(record["status"] == "complete", "Incomplete run")
     require(record["validation_and_test_scored"] is False, "Holdout was scored")
@@ -106,7 +130,7 @@ def verify(root, compare=None):
         np.testing.assert_allclose(state["standard_scale"],scales,atol=1e-12)
     reproduced=False
     if compare:
-        other=compare/"reports/b_r1r2"; other_cache=compare/"data/processed/b_r1r2"
+        other=compare/"documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results"; other_cache=compare/"data/processed/metadata_selection"
         for path in cache.iterdir():
             if path.suffix==".npz":
                 with np.load(path,allow_pickle=False) as a,np.load(other_cache/path.name,allow_pickle=False) as b:
@@ -119,8 +143,8 @@ def verify(root, compare=None):
         require((reports/"cv_preprocessor_states.json").read_bytes()==(other/"cv_preprocessor_states.json").read_bytes(),"Fold states differ")
         reproduced=True
     logs=[]
-    for command in [[sys.executable,"-X","utf8",str(ROOT/"scripts/b_metadata_selection.py"),"--self-test"],
-                    [sys.executable,"-X","utf8",str(ROOT/"tests/test_audio_loader.py")]]:
+    for command in [[sys.executable,"-X","utf8",str(ROOT/"scripts/metadata_selection.py"),"--self-test"],
+                    [sys.executable,"-X","utf8",str(ROOT/"scripts/tests/test_audio_loader.py")]]:
         completed=subprocess.run(command,cwd=ROOT,capture_output=True,text=True,encoding="utf-8",timeout=120)
         logs.append(completed.stdout+completed.stderr)
         require(completed.returncode==0,"Tests failed: "+logs[-1])
@@ -129,9 +153,8 @@ def verify(root, compare=None):
         metadata_fit_statistics="train-only verified",grouped_folds="passed",saved_predictions_reproduce_scores=True,
         source_and_output_hashes="passed",metadata_and_acoustic_json_roundtrip="passed",unit_tests=10,loader_tests=5,
         separate_full_rerun_equal=reproduced,holdout_scored=False,
-        verifier_sha256=sha256(__file__),tests_sha256=sha256(ROOT/"tests/test_b_pipeline.py"),
-        environment_scope="Windows Python 3.12.5; macOS/Linux not executed",
-        human_review="Guandu review and Yuwei/team confirmations still external")
+        verifier_sha256=sha256(__file__),tests_sha256=sha256(ROOT/"scripts/tests/test_metadata_selection.py"),
+        environment_scope="macOS arm64, Python 3.13 (see requirements.txt)")
     write_json(reports/"acceptance_results.json",result)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

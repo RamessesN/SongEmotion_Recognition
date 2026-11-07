@@ -1,26 +1,31 @@
 #!/usr/bin/env python3
-"""Build the analysis-ready tables consumed by the R2 audit notebook.
+"""
+R2: Dataset indexing tables (labels, splits, metadata copy, audio listing)
+Author: Guandu ZHAO
 
-Input  : data/raw/MERGE_Audio_Complete/            (produced by download_data.py)
-Output : data/processed/
-             labels.csv          song_id,label       - quadrant labels
-             splits.csv          song_id,split       - official 70/15/15 merged
-             metadata.csv                            - copy of the MERGE metadata
-             audio_listing.txt                       - Q4/MT0002210361.mp3, one per line
-             prepare_report.md                       - sanity-check summary
+@brief Build the analysis-ready tables consumed by the split-audit notebook from
+       the raw MERGE files, after verifying every Song ID against the metadata.
+       Also writes the unified manifest (song_id, audio_path, label, split).
 
-The notebook receives exactly the shape it expects (``song_id`` + ``label`` and
-``song_id`` + ``split``), so its column auto-detection and audit logic are used
-unchanged.
+@par Input
+    data/raw/MERGE_Audio_Complete/   (produced by scripts/data_download.py)
 
-Usage:
+@par Output (data/processed/index/)
+    labels.csv          song_id,label         quadrant labels
+    splits.csv          song_id,split         official 70/15/15 merged
+    metadata.csv                              copy of the MERGE metadata
+    audio_listing.txt                         one relative MP3 path per line, e.g. Q4/A001.mp3
+    manifest.csv        song_id,audio_path,label,split   the single entry point of the whole project
 
-    python scripts/index_data.py
-    python scripts/index_data.py --split-set tvt_40_30_30
-    python scripts/index_data.py --raw data/raw/MERGE_Audio_Complete --out data/processed
+@par Usage
+    python scripts/data_index.py
+    python scripts/data_index.py --split-set tvt_40_30_30
+    python scripts/data_index.py --raw data/raw/MERGE_Audio_Complete --out data/processed
 
-Standard library only - no pandas required. The script never writes raw audio,
-and it verifies every ID against the metadata table before writing anything.
+@note Standard library only (no pandas). The script never writes raw audio and
+      checks every ID against the metadata table before writing anything.
+
+@see notebooks/R2/R2_data_split_audit.ipynb
 """
 
 from __future__ import annotations
@@ -34,7 +39,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_RAW = Path("data/raw/MERGE_Audio_Complete")
-DEFAULT_OUT = Path("data/processed")
+DEFAULT_OUT = Path("data/processed/index")
 
 METADATA_NAME = "merge_audio_complete_metadata.csv"
 QUADRANTS = ("Q1", "Q2", "Q3", "Q4")
@@ -55,30 +60,51 @@ EXPECTED = {
 
 
 def read_csv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+    """@brief Read a CSV file as strings.
+
+    @param path  CSV path.
+    @return Tuple (column names, list of row dictionaries).
+    """
     with path.open(newline="", encoding="utf-8") as fh:
         reader = csv.DictReader(fh)
         return list(reader.fieldnames or []), list(reader)
 
 
 def write_csv(path: Path, fieldnames: list[str], rows: list[dict[str, str]]) -> None:
+    """@brief Write rows to a CSV file with a header.
+
+    @param path        Output path.
+    @param fieldnames  Column order.
+    @param rows        Row dictionaries.
+    """
     with path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=fieldnames)
+        writer = csv.DictWriter(fh, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
 def audio_listing(raw: Path) -> list[str]:
+    """@brief List every MP3 below a directory as sorted relative POSIX paths.
+
+    @param raw  Dataset root.
+    @return Sorted list such as ["Q1/A010.mp3", ...].
+    """
     return sorted(
         p.relative_to(raw).as_posix() for p in raw.rglob("*") if p.suffix.lower() == ".mp3"
     )
 
 
 def main(argv: list[str] | None = None) -> int:
+    """@brief Command-line entry point.
+
+    @param argv  Argument list (defaults to sys.argv).
+    @return Process exit code.
+    """
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     parser.add_argument("--raw", type=Path, default=DEFAULT_RAW, help="extracted dataset directory")
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT, help="output directory for the tables")
     parser.add_argument(
         "--split-set", default="tvt_70_15_15", choices=["tvt_70_15_15", "tvt_40_30_30"],
         help="which official TVT split to use (default: the 70/15/15 set)",
@@ -87,12 +113,13 @@ def main(argv: list[str] | None = None) -> int:
 
     raw = args.raw if args.raw.is_absolute() else REPO_ROOT / args.raw
     out = args.out if args.out.is_absolute() else REPO_ROOT / args.out
+    raw_display = raw.relative_to(REPO_ROOT).as_posix() if raw.is_relative_to(REPO_ROOT) else raw.name
 
     metadata_path = raw / METADATA_NAME
     if not metadata_path.exists():
         sys.exit(
             f"metadata not found: {metadata_path}\n"
-            "run `python scripts/download_data.py` first."
+            "run `python scripts/data_download.py` first."
         )
 
     _, meta_rows = read_csv(metadata_path)
@@ -106,12 +133,12 @@ def main(argv: list[str] | None = None) -> int:
         allmusic_ids.append((row.get("AllMusic Id") or "").strip())
 
     # --- official split files: Song, Quadrant -> merged song_id, split ---------
-    # 「同一首歌只属于一个 split」必须在这里查：一旦压成 song_id -> split 的字典，
-    # 跨 split 的重叠会被静默覆盖，下游（notebook）就再也查不出来了。
+    # "A song belongs to exactly one split" must be checked here: once the rows are
+    # collapsed into a song_id -> split dict, cross-split overlaps are silently
     base = raw / "tvt_dataframes" / args.split_set
     song_to_split: dict[str, str] = {}
     first_split_of_song: dict[str, str] = {}
-    split_overlaps: list[tuple[str, str, str]] = []   # (song_id, 先出现的 split, 又出现的 split)
+    split_overlaps: list[tuple[str, str, str]] = []   # (song_id, first split, second split)
     per_split_classes: dict[str, Counter] = {}
     for file_stub, split_name in SPLIT_FILES:
         path = base / f"{args.split_set}_{file_stub}_audio_complete.csv"
@@ -151,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
             f"split/metadata mismatch: {len(set(song_to_split) ^ set(song_to_label))} IDs differ"
         )
 
-    # 权威的无交集检查（在任何合并/去重之前完成）
+    # Authoritative disjointness check (before any merging or de-duplication)
     if split_overlaps:
         problems.append(
             f"split overlap: {len(split_overlaps)} song(s) appear in more than one split"
@@ -198,68 +225,25 @@ def main(argv: list[str] | None = None) -> int:
     shutil.copyfile(metadata_path, out / "metadata.csv")
     (out / "audio_listing.txt").write_text("\n".join(listing) + "\n", encoding="utf-8")
 
-    lines = [
-        "# 数据准备摘要",
-        "",
-        f"- 数据集目录：`{raw}`",
-        f"- 使用的 split：`{args.split_set}`",
-        f"- 音频文件：{len(listing)} 个 mp3，唯一 Song ID {len(audio_ids)} 个",
-        f"- metadata 行数：{len(meta_rows)}",
-        f"- labels.csv / splits.csv 行数：{len(song_to_label)} / {len(song_to_split)}",
-        "",
-        "## 各 split 类别分布",
-        "",
-        "| split | 合计 | " + " | ".join(QUADRANTS) + " |",
-        "|---|---:|" + "---:|" * len(QUADRANTS),
-    ]
-    for split_name in ("train", "validation", "test"):
-        counts = per_split_classes[split_name]
-        lines.append(
-            f"| {split_name} | {sum(counts.values())} | "
-            + " | ".join(str(counts[q]) for q in QUADRANTS)
-            + " |"
+    # --- unified manifest: the single entry point for every downstream script ---
+    # Only written when the checks above found no problem, so that a broken
+    # download can never produce a manifest that looks valid.
+    if not problems:
+        file_of = {Path(rel).stem: rel for rel in listing}
+        write_csv(
+            out / "manifest.csv",
+            ["song_id", "audio_path", "label", "split"],
+            [{"song_id": song, "audio_path": f"{raw_display}/{file_of[song]}",
+              "label": song_to_label[song], "split": song_to_split[song]}
+             for song in sorted(song_to_label)],
         )
-
-    lines += [
-        "",
-        "## split 无交集检查（合并前的三个原始文件）",
-        "",
-        "- 跨 split 重叠："
-        + (f"{len(split_overlaps)} 条（见上方「发现问题」）" if split_overlaps else "0 条 ✅"),
-        "",
-        "## 校验",
-        "",
-    ]
-    if problems:
-        lines += ["**发现问题：**", ""] + [f"- {p}" for p in problems]
-    else:
-        lines.append("- 音频、metadata、split 三者 Song ID 完全一致 ✅")
-    if notes:
-        lines += ["", "**说明：**", ""] + [f"- {n}" for n in notes]
-    lines += [
-        "",
-        "## 下一步",
-        "",
-        "在 `notebooks/split_audit.ipynb` 的 CONFIG 中使用：",
-        "",
-        "```python",
-        "labels_path   = 'data/processed/labels.csv'",
-        "splits_path   = 'data/processed/splits.csv'",
-        "metadata_path = 'data/processed/metadata.csv'",
-        "audio_dir     = ''",
-        "audio_listing = 'data/processed/audio_listing.txt'",
-        "audio_prefix  = 'data/raw/MERGE_Audio_Complete/'",
-        "DEMO_MODE     = False",
-        "```",
-    ]
-    (out / "prepare_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"prepared -> {out}")
     print(f"  labels.csv        {len(song_to_label)} rows")
     print(f"  splits.csv        {len(song_to_split)} rows")
     print(f"  metadata.csv      copy of {METADATA_NAME}")
     print(f"  audio_listing.txt {len(listing)} entries")
-    print(f"  prepare_report.md summary")
+    print(f"  manifest.csv      {'written' if not problems else 'NOT written (problems found)'}")
     for p in problems:
         print(f"  ! {p}")
     for n in notes:

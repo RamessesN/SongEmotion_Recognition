@@ -1,26 +1,29 @@
 #!/usr/bin/env python3
-"""Download, verify and extract the MERGE dataset (Zenodo record 13939205).
+"""
+R1/R2: MERGE dataset download, checksum verification and extraction
+Author: Guandu ZHAO
 
-MERGE is released under CC BY-NC 4.0. The raw audio and the Zenodo archive
-must NEVER be committed to the course GitLab repository (project plan §4).
+@brief Download the MERGE dataset (Zenodo record 13939205), verify its MD5 and
+       extract it into data/raw/. MERGE is released under CC BY-NC 4.0; the raw
+       audio and the archive must NEVER be committed to the course repository.
 
-Usage (paths are resolved against the repository root, so it works from any cwd):
+@par Usage (paths resolve against the repository root, so any cwd works)
+    python scripts/data_download.py                     # Audio Complete (default)
+    python scripts/data_download.py --variant balanced  # other variant
+    python scripts/data_download.py --no-keep-zip       # drop the archive after unpack
+    python scripts/data_download.py --force             # re-download from scratch
 
-    python scripts/download_data.py                     # Audio Complete (default)
-    python scripts/download_data.py --variant balanced  # other variant
-    python scripts/download_data.py --no-keep-zip       # drop the archive after unpack
-    python scripts/download_data.py --force             # re-download from scratch
+@par Behaviour
+    - Idempotent: an archive that is present and whose MD5 matches is reused.
+    - Resumable: an interrupted download resumes from the sibling *.part file
+      with an HTTP Range request.
+    - A tree that already holds the expected number of MP3 files is not
+      extracted again.
 
-The script is idempotent and resumable:
+@note Only the Python standard library is used, so this runs before any
+      virtual environment is set up.
 
-  * an archive that is already present and whose MD5 matches is reused;
-  * an interrupted download resumes from the sibling ``*.part`` file via a
-    HTTP Range request (Zenodo supports this);
-  * a tree that already contains the expected number of MP3 files is not
-    extracted again.
-
-Only the Python standard library is used, so this runs before any virtual
-environment is set up.
+@see scripts/data_index.py
 """
 
 from __future__ import annotations
@@ -61,7 +64,11 @@ VARIANTS: dict[str, dict] = {
 
 
 def human(n: float) -> str:
-    """Format a byte count for humans."""
+    """@brief Format a byte count for humans.
+
+    @param n  Number of bytes.
+    @return Text such as "1.1 GiB".
+    """
     n = float(n)
     for unit in ("B", "KiB", "MiB", "GiB"):
         if n < 1024 or unit == "GiB":
@@ -71,6 +78,11 @@ def human(n: float) -> str:
 
 
 def md5_file(path: Path) -> str:
+    """@brief MD5 digest of a file, read in 1 MiB blocks.
+
+    @param path  File path.
+    @return Hex digest.
+    """
     digest = hashlib.md5()
     with path.open("rb") as fh:
         for block in iter(lambda: fh.read(CHUNK), b""):
@@ -79,6 +91,13 @@ def md5_file(path: Path) -> str:
 
 
 def _progress(done: int, total: int | None, elapsed: float, final: bool = False) -> None:
+    """@brief Print a single-line download progress indicator.
+
+    @param done     Bytes received so far.
+    @param total    Expected total bytes, if known.
+    @param elapsed  Seconds since the transfer started.
+    @param final    Finish the line when true.
+    """
     if total:
         pct = done / total * 100
         speed = done / elapsed if elapsed > 0 else 0.0
@@ -89,6 +108,11 @@ def _progress(done: int, total: int | None, elapsed: float, final: bool = False)
 
 
 def _backoff(attempt: int, exc: BaseException) -> None:
+    """@brief Report a transient error and sleep with exponential back-off (max 30 s).
+
+    @param attempt  Number of failed attempts so far.
+    @param exc      The exception that caused the retry.
+    """
     delay = min(2 ** attempt, 30)
     print(f"\n  ! {type(exc).__name__}: {exc}; retrying in {delay}s")
     time.sleep(delay)
@@ -101,7 +125,14 @@ def download(
     expected_md5: str | None = None,
     retries: int = 5,
 ) -> None:
-    """Resumable download of ``url`` to ``dest`` (via a sibling ``.part`` file)."""
+    """@brief Resumable download of a URL to a file (via a sibling .part file) with MD5 check.
+
+    @param url            Source URL.
+    @param dest           Destination file path.
+    @param expected_size  Expected size in bytes, if known.
+    @param expected_md5   Expected MD5; a mismatch keeps the .part file and exits.
+    @param retries        Maximum number of retries on transient errors.
+    """
     part = dest.with_name(dest.name + ".part")
     attempt = 0
 
@@ -172,7 +203,13 @@ def download(
 
 
 def extract(archive: Path, dest: Path, expected_mp3: int | None = None) -> int:
-    """Extract ``archive`` into ``dest`` (with a Zip-Slip guard)."""
+    """@brief Extract a ZIP archive into a directory, with a Zip-Slip guard.
+
+    @param archive       ZIP path.
+    @param dest          Destination directory.
+    @param expected_mp3  Expected number of MP3 files (a warning is printed on mismatch).
+    @return Number of MP3 files found after extraction.
+    """
     dest.mkdir(parents=True, exist_ok=True)
     root = dest.resolve()
     with zipfile.ZipFile(archive) as zf:
@@ -191,6 +228,11 @@ def extract(archive: Path, dest: Path, expected_mp3: int | None = None) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """@brief Command-line entry point.
+
+    @param argv  Argument list (defaults to sys.argv).
+    @return Process exit code.
+    """
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -259,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
         print("  removed the archive (--no-keep-zip)")
 
     print("\ndone.")
-    print("next: python scripts/index_data.py")
+    print("next: python scripts/data_index.py")
     return 0
 
 

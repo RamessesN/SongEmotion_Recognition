@@ -1,4 +1,15 @@
-"""B acceptance checks: field leakage, holdout immutability, grouped folds and reuse."""
+"""
+R2: Unit tests of metadata encoding and feature selection
+Author: Kaiyuan ZHANG
+
+@brief Acceptance tests of scripts/metadata_preprocessing.py and
+       scripts/feature_selection.py: field leakage, held-out immutability,
+       grouped folds and reuse of the saved JSON states.
+
+@par Usage
+    python -m unittest discover -s scripts/tests -p "test_*.py"
+    python scripts/metadata_selection.py --self-test
+"""
 import contextlib
 import io
 import json
@@ -12,18 +23,21 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from scripts.metadata_preprocessing import MetadataEncoder, keyed
-from scripts.feature_selection import FEATURES, recording_groups, evaluate_train, make_pipeline, preprocessor_state, transform_acoustic, mutual_information_scores
+from metadata_preprocessing import MetadataEncoder, keyed
+from feature_selection import FEATURES, recording_groups, evaluate_train, make_pipeline, preprocessor_state, transform_acoustic, mutual_information_scores
 
 CONFIG = dict(folds=5, seed=42, variance_threshold=.01, mi_k=30, max_iter=10000)
 
 
 class BPipelineTests(unittest.TestCase):
+    """@brief Tests of the metadata encoder and the train-only feature selection."""
     def setUp(self):
+        """@brief Build a tiny train metadata table with missing, invalid and repeated values."""
         self.train = pd.DataFrame(dict(Duration=["100","200","0"], ActualYear=["2000","2010","195?"],
                                       Genres=["Rock, Rock","Rock, Jazz",""]))
 
     def test_missing_unknown_rare_genres_and_fixed_shape(self):
+        """@brief Medians are fitted on train, unseen genres are ignored and the output width is fixed."""
         e = MetadataEncoder().fit(self.train)
         self.assertEqual(e.state_["median"], [150, 2005])
         x = e.transform(pd.DataFrame(dict(Duration=["0"], ActualYear=["196?"], Genres=["Jazz, Unseen"])))
@@ -31,6 +45,7 @@ class BPipelineTests(unittest.TestCase):
         self.assertEqual(e.state_["genre_train_counts"]["Rock"], 2)
 
     def test_forbidden_columns_and_extreme_holdout_do_not_change_fit(self):
+        """@brief Forbidden columns are ignored and extreme held-out values never change the fitted state."""
         e = MetadataEncoder().fit(self.train)
         before = json.dumps(e.state_, sort_keys=True)
         dirty = self.train.assign(Quadrant="Q4", Moods="Q4", Artist="Answer", Arousal=999, Song="id")
@@ -41,10 +56,12 @@ class BPipelineTests(unittest.TestCase):
         self.assertEqual(before, json.dumps(e.state_, sort_keys=True))
 
     def test_missing_entire_numeric_field_fails(self):
+        """@brief A numeric field that is entirely missing in train raises ValueError."""
         with self.assertRaisesRegex(ValueError, "entirely missing"):
             MetadataEncoder().fit(self.train.assign(Duration=""))
 
     def test_encoder_json_roundtrip_and_shuffled_columns(self):
+        """@brief A saved and reloaded encoder gives identical output, even with shuffled columns."""
         e = MetadataEncoder().fit(self.train)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)/"encoder.json"; e.save(path)
@@ -52,11 +69,13 @@ class BPipelineTests(unittest.TestCase):
             np.testing.assert_array_equal(e.transform(self.train), restored.transform(self.train[self.train.columns[::-1]]))
 
     def test_invalid_years_and_nonfinite_duration(self):
+        """@brief Out-of-range years and non-finite durations become missing and set the missing flags."""
         e = MetadataEncoder().fit(self.train)
         frame = pd.DataFrame(dict(Duration=["inf","-1","nan"], ActualYear=["1799","2027","2000.5"], Genres=["","",""]))
         np.testing.assert_array_equal(e.transform(frame)[:,2:4], np.ones((3,2)))
 
     def test_csv_duplicate_headers_and_ids_rejected(self):
+        """@brief CSV files with duplicate headers or duplicate IDs are rejected."""
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/"input.csv"
             p.write_text("song_id,x,x\na,1,2\n")
@@ -65,6 +84,7 @@ class BPipelineTests(unittest.TestCase):
             with self.assertRaises(ValueError): keyed(p,"song_id")
 
     def test_transitive_duplicate_groups_and_label_conflicts(self):
+        """@brief Duplicate recordings form transitive groups, and conflicting labels inside a group are rejected."""
         m=pd.DataFrame(dict(label=["Q1","Q1","Q1"]),index=["a","b","c"])
         d=pd.DataFrame(dict(song_id_a=["a","b"],song_id_b=["b","c"],confirmed_duplicate=[True,True]))
         self.assertEqual(len(set(recording_groups(m,d))),1)
@@ -72,6 +92,7 @@ class BPipelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"conflicting"): recording_groups(m,d)
 
     def test_acoustic_json_reuse_matches_pipeline_for_all_methods(self):
+        """@brief The saved JSON state reproduces the fitted pipeline exactly for every selection method."""
         rng=np.random.default_rng(42); x=pd.DataFrame(rng.normal(size=(80,75)),columns=FEATURES)
         x.tempo=np.tile([60,90,120,150],20); y=np.tile(np.arange(4),20)
         for method in ["none","low_variance","mutual_information"]:
@@ -81,6 +102,7 @@ class BPipelineTests(unittest.TestCase):
                 transform_acoustic(x[x.columns[::-1]],json.loads(json.dumps(state))))
 
     def test_decimal_tempo_is_discrete_without_warning_or_mutation(self):
+        """@brief Decimal tempo values are handled as discrete without warnings and without modifying the input."""
         rng=np.random.default_rng(8); x=rng.normal(size=(80,75)); y=np.tile(np.arange(4),20)
         x[:,-1]=np.tile([117.1875,125,133.928571,110.294118],20)
         before=x.copy()
@@ -92,6 +114,7 @@ class BPipelineTests(unittest.TestCase):
         np.testing.assert_array_equal(x,before)
 
     def test_cv_ignores_holdout_features_labels_and_keeps_duplicates_together(self):
+        """@brief Cross-validation ignores held-out rows and keeps duplicate recordings in the same fold."""
         rng=np.random.default_rng(11); ids=[f"s{i}" for i in range(100)]
         m=pd.DataFrame(dict(label=np.tile(["Q1","Q2","Q3","Q4"],25),split=["train"]*80+["test"]*20),index=ids)
         x=pd.DataFrame(rng.normal(size=(100,75)),columns=FEATURES,index=ids)

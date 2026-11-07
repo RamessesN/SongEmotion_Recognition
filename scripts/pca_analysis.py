@@ -1,10 +1,27 @@
 #!/usr/bin/env python3
-"""Member E: reproducible, train-only PCA of D's 75 acoustic features.
+"""
+R2: Train-only PCA exploration of the acoustic features
+Author: Yiheng WANG
 
-Run from the project root: python scripts/pca_analysis.py
-No raw audio is required. Labels only colour the plot. Test and validation
-features never enter fitting or this exploratory report. The saved pipeline
-can later transform held-out rows in the same feature order without refitting.
+@brief Fit StandardScaler + 2-component PCA on the train split of D's 75
+       acoustic features, plot the 2-D projection and report explained
+       variance and class overlap. No raw audio is required.
+
+@par Rules
+    - Labels only colour the plot; they never enter fitting.
+    - Validation and test features never enter fitting or this report.
+    - The saved pipeline can later transform held-out rows in the same feature
+      order without refitting.
+
+@par Usage (from the project root)
+    python scripts/pca_analysis.py
+
+@par Outputs (documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/pca/)
+    train_projection.csv, explained_variance.csv, component_weights.csv,
+    scaler_statistics.csv, pca_pipeline.joblib, run_summary.json,
+    pca_train.png/.svg, pca_by_class.png
+
+@see scripts/audio_features.py
 """
 from __future__ import annotations
 
@@ -27,7 +44,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
-# Fixed input whitelist from documentation/R2/feature_dictionary.md, section 6.
+# Fixed input whitelist from documentation/R2-Data_Analysis_and_Exploration/r2_acoustic_features/feature_dictionary.md, section 6.
 # This describes the existing table; it does not re-extract audio features.
 FEATURE_COLUMNS = (
     [f"mfcc{i:02d}_{stat}" for i in range(1, 14) for stat in ("mean", "std")]
@@ -41,6 +58,13 @@ COLORS = {"Q1": "#d95f02", "Q2": "#7570b3", "Q3": "#1b9e77", "Q4": "#e7298a"}
 
 
 def load_inputs(features_path: Path, manifest_path: Path) -> pd.DataFrame:
+    """@brief Load the feature table and manifest and join them on song_id.
+
+    @param features_path  audio_features.csv path.
+    @param manifest_path  manifest.csv path.
+    @return DataFrame with the 75 features plus label and split.
+    @throws ValueError on schema, ID or value problems.
+    """
     features = pd.read_csv(features_path, dtype={"song_id": str})
     manifest = pd.read_csv(manifest_path, dtype={"song_id": str})
     if list(features.columns) != ["song_id", *FEATURE_COLUMNS]:
@@ -61,6 +85,13 @@ def load_inputs(features_path: Path, manifest_path: Path) -> pd.DataFrame:
 
 
 def fit_training_projection(table: pd.DataFrame) -> tuple[Pipeline, pd.DataFrame]:
+    """@brief Fit the scaler and PCA on the train rows only and project them to 2-D.
+
+    Only the train feature matrix is passed to fit; no label or held-out row.
+
+    @param table  Joined feature table.
+    @return Tuple (fitted Pipeline, DataFrame with song_id, label, split, PC1, PC2).
+    """
     train = table.loc[table["split"].eq("train")].copy()
     x_train = train[FEATURE_COLUMNS].astype(float)
     if len(train) < 3 or not np.isfinite(x_train.to_numpy()).all():
@@ -79,6 +110,12 @@ def fit_training_projection(table: pd.DataFrame) -> tuple[Pipeline, pd.DataFrame
 
 
 def plot_projection(projected: pd.DataFrame, ratios: np.ndarray, output: Path) -> None:
+    """@brief Draw the 2-D projection (overall and per class).
+
+    @param projected  Output of fit_training_projection().
+    @param ratios     Explained-variance ratios of the two components.
+    @param output      Output directory.
+    """
     fig, ax = plt.subplots(figsize=(9, 6.5))
     # Deterministic shuffle prevents one class being drawn over all the others.
     display = projected.sample(frac=1, random_state=42)
@@ -118,93 +155,12 @@ def plot_projection(projected: pd.DataFrame, ratios: np.ndarray, output: Path) -
     plt.close(fig)
 
 
-def write_report(output: Path, projected: pd.DataFrame, ratios: np.ndarray) -> None:
-    counts = projected["label"].value_counts()
-    rows = "\n".join(f"| {q} | {int(counts.get(q, 0))} |" for q in COLORS)
-    text = f"""# Acoustic feature PCA exploration
-
-Member E uses D's 75-feature table to show how the training songs are distributed
-in a two-dimensional projection. PC1 explains {ratios[0]:.2%} and PC2 explains
-{ratios[1]:.2%} of the standardised training variance, giving {ratios.sum():.2%}
-combined. This percentage describes preserved feature variation, not accuracy.
-
-## Input and fitting scope
-
-`data/processed/audio_features.csv` is joined to `data/processed/manifest.csv`
-by unique `song_id`. All 75 feature columns are retained; `song_id`, `label`,
-`split` and audio paths are excluded from the numeric input. StandardScaler
-and PCA fit only the {len(projected):,} official training rows. Validation and test
-rows are excluded from this exploratory report. Labels only colour the figures.
-
-| Quadrant | Train songs |
-|---|---:|
-{rows}
-
-## Method
-
-StandardScaler subtracts each feature's training mean and divides by its
-training standard deviation (population variance, ddof=0). This places values
-such as tempo, spectral frequencies and RMS on comparable scales. Constant
-columns, if any, use the scaler's scale of 1.
-
-PCA produces two weighted combinations of the standardised features. The
-first captures the greatest variance; the second captures the greatest
-remaining variance in an orthogonal direction. Two components are specified
-for plotting before inspecting the results. Settings are `n_components=2`,
-`svd_solver="full"`, `whiten=False`; this solver requires no random seed.
-The display order alone uses seed 42 to reduce class overplotting bias.
-
-## Reading the figures
-
-`pca_train.png` shows one point per training song, coloured Q1 to Q4.
-`pca_by_class.png` highlights each quadrant separately using identical axes.
-Nearby points have similar coordinates in this projection, but proximity
-does not guarantee similarity in all 75 original dimensions. Overlap suggests
-that these two unsupervised coordinates alone do not cleanly separate the
-quadrants; it cannot establish a classifier's performance.
-
-The two-dimensional view omits {1-ratios.sum():.2%} of standardised training
-variance. Relevant class information may be present in discarded components.
-PCA optimises variance without seeing labels, so its components are not
-necessarily the directions that best distinguish emotions. Q3 and Q4 overlap
-must be examined descriptively here and assessed later with model errors.
-
-## Outputs and reproduction
-
-From the project root, run:
-
-```powershell
-python -m pip install -r requirements-pca.txt
-python scripts/pca_analysis.py
-```
-
-| Output in `reports/pca/` | Use |
-|---|---|
-| `pca_train.png`, `pca_train.svg` | Main training projection, raster and vector |
-| `pca_by_class.png` | Per-quadrant view with consistent axes |
-| `train_projection.csv` | Song IDs, labels and the two coordinates |
-| `explained_variance.csv` | Variance and ratio for the two components |
-| `component_weights.csv` | Weights of all 75 features on PC1 and PC2 |
-| `scaler_statistics.csv` | Training mean, population variance and scale |
-| `pca_pipeline.joblib` | Fitted StandardScaler and two-component PCA |
-| `run_summary.json` | Input hashes, feature order, versions and checks |
-
-For future validation/test transformation, load the saved pipeline and call
-`pipeline.transform(frame[feature_columns])` with the saved feature order.
-Do not call `fit` or `fit_transform` on held-out data. This exploration makes
-no feature-selection or downstream classifier choice and reports no test metric.
-
-Method references: [StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html)
-and [PCA](https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html).
-"""
-    (output / "analysis_notes.md").write_text(text, encoding="utf-8")
-
-
 def main() -> None:
+    """@brief Command-line entry point: fit PCA, save tables, pipeline and figures."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--features", type=Path, default=ROOT / "data/processed/audio_features.csv")
-    parser.add_argument("--manifest", type=Path, default=ROOT / "data/processed/manifest.csv")
-    parser.add_argument("--output", type=Path, default=ROOT / "reports/pca")
+    parser.add_argument("--features", type=Path, default=ROOT / "data/processed/acoustic_features/audio_features.csv")
+    parser.add_argument("--manifest", type=Path, default=ROOT / "data/processed/index/manifest.csv")
+    parser.add_argument("--output", type=Path, default=ROOT / "documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/pca")
     args = parser.parse_args()
     table = load_inputs(args.features, args.manifest)
     pipeline, projected = fit_training_projection(table)
@@ -240,10 +196,9 @@ def main() -> None:
     }
     (args.output / "run_summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     plot_projection(projected, ratios, args.output)
-    write_report(args.output, projected, ratios)
     print(f"Train rows: {len(projected)}; features: {len(FEATURE_COLUMNS)}")
     print(f"PC1: {ratios[0]:.4%}; PC2: {ratios[1]:.4%}; combined: {ratios.sum():.4%}")
-    print(f"Saved PCA report to: {args.output}")
+    print(f"Saved PCA outputs to: {args.output}")
 
 
 if __name__ == "__main__":

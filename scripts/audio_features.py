@@ -1,33 +1,35 @@
 #!/usr/bin/env python3
-"""Handcrafted acoustic feature extraction for the MERGE coursework.
+"""
+R1/R2: Handcrafted acoustic feature extraction
+Author: Liangkun CHEN
 
-Owner: Liangkun CHEN (member D, R1/R2 acoustic features).
+@brief Extract a fixed-length handcrafted feature vector (75 features) per song:
+       MFCC, chroma, RMS, ZCR, spectral centroid/bandwidth/rolloff/contrast and
+       tempo, as time-wise mean/std. One row per song, aligned with
+       data/processed/index/manifest.csv by song_id.
 
-One row per song, aligned with ``data/processed/manifest.csv`` by ``song_id``.
+@par Rules
+    - Audio is read ONLY through scripts/audio_loader.py (never librosa.load).
+    - The amplitude policy is the config default normalize="none", so loudness
+      and dynamics information survives (the RMS features depend on it).
+    - Time-averaged statistics use the REAL audio y[:info["n_valid_samples"]],
+      so zero padding is not mixed into the means/standard deviations.
+    - No feature scaling here: StandardScaler/PCA/selection are fitted by the
+      downstream consumers on the train split only.
+    - Parameters come from scripts/configs/acoustic_features.yaml and are read
+      at import time; editing the YAML requires re-running the extraction.
 
-Agreed rules (confirmed with C, the audio-loader owner):
+@par Outputs
+    data/processed/acoustic_features/audio_features.csv       song_id + feature columns (model input)
+    data/processed/acoustic_features/audio_features_diag.csv  per-song traceability / diagnostics
 
-  * audio is read ONLY through ``scripts/audio_loader.py`` (never ``librosa.load``);
-  * the amplitude policy is the config default ``normalize="none"`` so loudness /
-    dynamics information survives (the RMS features depend on it);
-  * time-averaged statistics are computed on the REAL audio segment
-    ``y[:info["n_valid_samples"]]`` so zero-padding is not mixed into the
-    means / standard deviations;
-  * no feature scaling is done here.  StandardScaler / PCA are fitted by the
-    downstream consumers (B: feature selection, E: PCA) on the train split only;
-  * D's extraction parameters live in ``configs/acoustic_features.yaml`` (single
-    source of truth, version-stamped).  They are read at import time, so editing
-    the YAML requires re-running the extraction.
+@par Usage (from the repository root)
+    python scripts/audio_features.py --limit 20      # quick smoke run
+    python scripts/audio_features.py                 # full 3,554 songs
+    python scripts/audio_features.py --jobs 8        # parallel
+    python scripts/audio_features.py --describe      # print the feature schema
 
-Outputs
-  data/processed/audio_features.csv       song_id + feature columns (model input)
-  data/processed/audio_features_diag.csv  per-song traceability / diagnostics
-
-Usage (run from the repository root)
-  python scripts/audio_features.py --limit 20      # quick smoke run
-  python scripts/audio_features.py                 # full 3,554 songs
-  python scripts/audio_features.py --jobs 8        # parallel
-  python scripts/audio_features.py --describe      # print the feature schema
+@see scripts/audio_loader.py, scripts/configs/acoustic_features.yaml
 """
 
 from __future__ import annotations
@@ -56,22 +58,31 @@ import librosa  # noqa: E402  (imported after the sys.path fix)
 # --------------------------------------------------------------------------- #
 # extraction parameters
 #
-# Single source of truth: configs/acoustic_features.yaml (owner: member D).
+# Single source of truth: scripts/configs/acoustic_features.yaml.
 # Waveform-level parameters (sample rate, mono, length, normalisation) live in
-# configs/audio_preprocessing.yaml and are read through scripts/audio_loader.py.
+# scripts/configs/audio_preprocessing.yaml and are read through scripts/audio_loader.py.
 # --------------------------------------------------------------------------- #
 DEFAULT_FEATURE_CONFIG = (Path(__file__).resolve().parent.parent
-                          / "configs" / "acoustic_features.yaml")
+                          / "scripts" / "configs" / "acoustic_features.yaml")
 
 
 @functools.lru_cache(maxsize=4)
 def _read_feature_config(path: str) -> dict:
+    """@brief Read and parse the acoustic-feature YAML (cached by path).
+
+    @param path  Config file path as a string.
+    @return Parsed config dictionary.
+    """
     with open(path, encoding="utf-8") as fh:
         return yaml.safe_load(fh)
 
 
 def load_feature_config(path: str | Path | None = None) -> dict:
-    """Return the acoustic-feature config (cached; a fresh copy each call)."""
+    """@brief Return the acoustic-feature config (cached; a fresh copy each call).
+
+    @param path  Optional config path; defaults to acoustic_features.yaml.
+    @return Config dictionary.
+    """
     cfg = _read_feature_config(str(Path(path) if path else DEFAULT_FEATURE_CONFIG))
     return {k: (dict(v) if isinstance(v, dict) else v) for k, v in cfg.items()}
 
@@ -91,12 +102,15 @@ TEMPO_MAX_BPM = float(_FEATURE_CFG["tempo"]["max_tempo"])
 # standard deviation at or below which a column is flagged as constant
 CONSTANT_STD_EPS = 1e-12
 
-DEFAULT_OUT = Path("data/processed/audio_features.csv")
-DEFAULT_DIAG_OUT = Path("data/processed/audio_features_diag.csv")
+DEFAULT_OUT = Path("data/processed/acoustic_features/audio_features.csv")
+DEFAULT_DIAG_OUT = Path("data/processed/acoustic_features/audio_features_diag.csv")
 
 
 def _feature_names() -> list[str]:
-    """Ordered list of feature column names (the whitelist handed to B and E)."""
+    """@brief Ordered list of feature column names (the whitelist handed to B and E).
+
+    @return List of 75 column names.
+    """
     names: list[str] = []
     for i in range(1, N_MFCC + 1):
         names += [f"mfcc{i:02d}_mean", f"mfcc{i:02d}_std"]
@@ -146,7 +160,13 @@ FEATURE_GROUPS: list[tuple[str, str, str, str]] = [
 # aggregation helpers
 # --------------------------------------------------------------------------- #
 def _agg_band(out: dict, prefix: str, matrix: np.ndarray, width: int = 2) -> None:
-    """Aggregate a 2-D (k, frames) feature matrix to mean/std per row."""
+    """@brief Aggregate a 2-D (k, frames) feature matrix to mean/std per row.
+
+    @param out     Dictionary that receives the aggregated values.
+    @param prefix  Column-name prefix, e.g. "mfcc".
+    @param matrix  Feature matrix of shape (k, frames).
+    @param width   Zero-padding width of the row index in the column name.
+    """
     for i in range(matrix.shape[0]):
         key = f"{prefix}{i + 1:0{width}d}"
         out[f"{key}_mean"] = float(np.mean(matrix[i]))
@@ -154,6 +174,12 @@ def _agg_band(out: dict, prefix: str, matrix: np.ndarray, width: int = 2) -> Non
 
 
 def _agg_scalar(out: dict, name: str, series: np.ndarray) -> None:
+    """@brief Aggregate a 1-D frame series to mean/std.
+
+    @param out     Dictionary that receives the aggregated values.
+    @param name    Column-name prefix, e.g. "rms".
+    @param series  Per-frame values.
+    """
     out[f"{name}_mean"] = float(np.mean(series))
     out[f"{name}_std"] = float(np.std(series))
 
@@ -163,10 +189,14 @@ def _agg_scalar(out: dict, name: str, series: np.ndarray) -> None:
 # --------------------------------------------------------------------------- #
 def extract_features_from_waveform(y: np.ndarray, sr: int,
                                    n_valid: int | None = None) -> tuple[dict, int]:
-    """Extract the feature vector from a standardised waveform.
+    """@brief Extract the feature vector from a standardised waveform.
 
-    ``n_valid`` restricts the time-averaged statistics to the real audio segment
-    (excluding trailing zero padding).  It defaults to the whole array.
+    @param y        Standardised mono waveform.
+    @param sr       Sampling rate in Hz.
+    @param n_valid  Restrict the statistics to y[:n_valid] (excludes trailing zero
+                    padding); defaults to the whole array.
+    @return Tuple (feature dictionary, number of frames).
+    @throws ValueError if the segment is shorter than n_fft.
     """
     seg = y if n_valid is None else y[:n_valid]
     if seg.shape[0] < N_FFT:
@@ -211,7 +241,13 @@ def extract_features_from_waveform(y: np.ndarray, sr: int,
 
 def extract_song(song_id: str, cfg: dict | None = None,
                  manifest: str | Path | None = None) -> tuple[dict, dict, int]:
-    """Extract one song through the shared loader; returns (features, diag, n_frames)."""
+    """@brief Extract one song through the shared loader.
+
+    @param song_id   Song ID.
+    @param cfg       Preprocessing config (optional).
+    @param manifest  Optional manifest path.
+    @return Tuple (features, diagnostics, number of frames).
+    """
     cfg = cfg or load_config()
     path = resolve_audio_path(song_id, manifest)
     y, native, info = load_audio_with_info(path, cfg)   # normalize="none" (config default)
@@ -234,13 +270,22 @@ def extract_song(song_id: str, cfg: dict | None = None,
 # batch driver
 # --------------------------------------------------------------------------- #
 def manifest_song_ids(manifest: str | Path | None = None) -> list[str]:
-    """Song IDs in manifest order (the shared data contract)."""
+    """@brief Song IDs in manifest order (the shared data contract).
+
+    @param manifest  Optional manifest path.
+    @return List of Song IDs.
+    """
     manifest = Path(manifest) if manifest else DEFAULT_MANIFEST
     with open(manifest, newline="", encoding="utf-8") as fh:
         return [row["song_id"] for row in csv.DictReader(fh)]
 
 
 def _worker(task: tuple[str, str]) -> tuple[dict | None, dict, bool]:
+    """@brief Process-pool task: extract one song without ever raising.
+
+    @param task  Tuple (song_id, manifest path).
+    @return Tuple (row or None, diagnostics, failed flag).
+    """
     song_id, manifest = task
     try:
         feats, diag, _ = extract_song(song_id, manifest=manifest)
@@ -256,7 +301,14 @@ def _worker(task: tuple[str, str]) -> tuple[dict | None, dict, bool]:
 def build_table(song_ids: list[str], manifest: str | Path | None = None,
                 jobs: int = 1, verbose: bool = True
                 ) -> tuple[list[dict], list[dict], list[tuple[str, str]]]:
-    """Extract every song; returns (rows, diag_rows, failures)."""
+    """@brief Extract every song, serially or with a process pool.
+
+    @param song_ids  Song IDs to process.
+    @param manifest  Optional manifest path.
+    @param jobs      Number of worker processes (1 = serial).
+    @param verbose   Print progress to stderr.
+    @return Tuple (rows, diagnostic rows, failures).
+    """
     manifest = str(Path(manifest) if manifest else DEFAULT_MANIFEST)
     tasks = [(sid, manifest) for sid in song_ids]
     rows: list[dict] = []
@@ -265,6 +317,11 @@ def build_table(song_ids: list[str], manifest: str | Path | None = None,
     start = time.time()
 
     def _collect(result: tuple[dict | None, dict, bool], i: int) -> None:
+        """@brief Store one worker result and print progress.
+
+        @param result  Output of _worker().
+        @param i       1-based index of the finished task.
+        """
         row, diag, failed = result
         if failed:
             failures.append((diag["song_id"], diag.get("error", "unknown")))
@@ -290,11 +347,15 @@ def build_table(song_ids: list[str], manifest: str | Path | None = None,
 # public helpers for downstream consumers (B: selection, E: PCA)
 # --------------------------------------------------------------------------- #
 def load_feature_table(path: str | Path | None = None, aligned: bool = True):
-    """Load the feature table for downstream use.
+    """@brief Load the feature table for downstream use (B: selection, E: PCA).
 
-    Returns a DataFrame with ``song_id`` plus the whitelisted feature columns.
-    With ``aligned=True`` the manifest columns (``label``, ``split``) are joined
-    on for correspondence only - they are NOT model inputs.
+    The table has song_id plus the whitelisted feature columns. With aligned=True
+    the manifest columns (label, split) are joined for correspondence only; they
+    are NOT model inputs.
+
+    @param path     Optional feature CSV path.
+    @param aligned  Join the manifest columns.
+    @return pandas DataFrame.
     """
     import pandas as pd
 
@@ -307,7 +368,11 @@ def load_feature_table(path: str | Path | None = None, aligned: bool = True):
 
 
 def summarise(rows: list[dict]) -> dict:
-    """Basic validity report: NaN / Inf and constant columns."""
+    """@brief Basic validity report: NaN/Inf cells and constant columns.
+
+    @param rows  Feature rows (dictionaries).
+    @return Dictionary with counts and the list of constant columns.
+    """
     import pandas as pd
 
     df = pd.DataFrame(rows)
@@ -328,6 +393,7 @@ def summarise(rows: list[dict]) -> dict:
 # CLI
 # --------------------------------------------------------------------------- #
 def _print_schema() -> None:
+    """@brief Print the feature groups, units, parameters and column names."""
     print(f"librosa {librosa.__version__}  |  {len(FEATURE_COLUMNS)} features per song\n")
     print(f"{'group':<10} {'unit':<24} parameters")
     print("-" * 100)
@@ -340,6 +406,11 @@ def _print_schema() -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """@brief Command-line entry point.
+
+    @param argv  Argument list (defaults to sys.argv).
+    @return Process exit code (0 = success, 1 = some songs failed).
+    """
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out", default=str(DEFAULT_OUT), help="feature table CSV")

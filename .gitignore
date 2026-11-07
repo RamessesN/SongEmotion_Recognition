@@ -55,10 +55,8 @@
 
 # Portable Network Graphics
 *.png
-!reports/data_preparation/*.png
-!reports/audio_quality/*.png
-!reports/audio_features/*.png
-!reports/b_r1r2/*.png
+!documentation/R2-Data_Analysis_and_Exploration/r2_*/results/*.png
+!documentation/R2-Data_Analysis_and_Exploration/r2_*/results/*/*.png
 
 # Animated Portable Network Graphics
 *.apng
@@ -413,7 +411,7 @@ pyrightconfig.json
 ### MERGE dataset (CC BY-NC 4.0) -- never commit raw data or archives ###
 # See project plan section 4.3: the repository ships a download script, not the data.
 data/raw/
-data/processed/metadata.csv
+data/processed/index/metadata.csv
 *.zip
 *.mp3
 *.wav
@@ -421,5 +419,5 @@ data/processed/metadata.csv
 doc/
 
 # B's bulk encoded arrays and local reproduction snapshots are regenerated locally.
-data/processed/b_r1r2/
+data/processed/metadata_selection/
 review_evidence/
