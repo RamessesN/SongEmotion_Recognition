@@ -20,12 +20,15 @@ Author: Yuwei ZHAO
 @par Steps (in order)
     download, index, genre_split, audio_quality, audio_quality_plot,
     audio_features, audio_features_plot, logmel_stats, logmel_plot, pca,
-    clustering, eda
+    clustering, eda, metadata_cache
 
 @note The download step is skipped when the raw metadata file already exists.
-      Metadata selection refuses to overwrite existing outputs, so it only
-      runs when --metadata-root names a new folder; its own verifier is run
-      afterwards.
+      The metadata_cache step rebuilds the arrays and fitted states in
+      data/processed/metadata_selection/ (they are not committed) and checks them
+      against the committed run record; it does nothing when they are present.
+      A complete rerun of the metadata selection refuses to overwrite existing
+      outputs, so it only runs when --metadata-root names a new folder; its own
+      verifier is run afterwards.
 @note Checksums are exact only for the pinned environment (requirements.txt).
       PNG, SVG and joblib files are not listed because they are not guaranteed
       to be byte-identical.
@@ -61,6 +64,7 @@ STEPS: list[tuple[str, str, list[str]]] = [
     ("pca", "pca_analysis.py", []),
     ("clustering", "clustering_analysis.py", []),
     ("eda", "eda_plot.py", []),
+    ("metadata_cache", "metadata_selection.py", ["--restore-cache"]),
 ]
 
 ## @brief Deterministic outputs that are checksummed (paths relative to the repository root).

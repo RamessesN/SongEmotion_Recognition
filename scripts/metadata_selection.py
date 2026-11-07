@@ -2,7 +2,7 @@
 R2: Metadata encoding and acoustic feature selection (entry point)
 Author: Kaiyuan ZHANG
 
-@brief Run the whole B pipeline on MERGE Audio Complete: validate inputs, audit
+@brief Run the metadata and feature-selection step on MERGE Audio Complete: validate inputs, audit
        metadata, fit the train-only metadata encoder, compare acoustic feature
        selection candidates in train-only grouped CV, and write result tables, fitted
        JSON states and NPZ arrays.
@@ -10,7 +10,11 @@ Author: Kaiyuan ZHANG
 @par Usage
     python scripts/metadata_selection.py --self-test
     python scripts/metadata_selection.py --output-root review_evidence/run1
+    python scripts/metadata_selection.py --restore-cache    # fresh clone: rebuild the arrays in place
 
+@note The arrays and fitted states in data/processed/metadata_selection/ are not
+      committed (see .gitignore); --restore-cache rebuilds them and checks every
+      array against the hashes in the committed run_record.json.
 @note Inputs default to this project. Use --output-root to write to a separate
       directory; the run refuses existing B output directories so outputs of
       different runs are never mixed.
@@ -153,6 +157,64 @@ def plot_comparison(reports, summary):
     return winner
 
 
+RECORD = ROOT/"documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/run_record.json"
+CACHE_PREFIX = "data/processed/metadata_selection/"
+
+
+def cache_hashes(cache, root):
+    """@brief Hash the files of a cache folder exactly as run_record.json records them.
+
+    NPZ files are hashed array by array, every other file by its bytes.
+
+    @param cache  Folder with the arrays and fitted states.
+    @param root   Output root the recorded paths are relative to.
+    @return {relative path: digest, or {array name: digest} for NPZ files}.
+    """
+    hashes = {}
+    for path in sorted(Path(cache).iterdir()):
+        key = str(path.relative_to(root))
+        if path.suffix == ".npz":
+            with np.load(path, allow_pickle=False) as data:
+                hashes[key] = {name: hashlib.sha256(data[name].tobytes()).hexdigest() for name in data.files}
+        else:
+            hashes[key] = sha256(path)
+    return hashes
+
+
+def restore_cache(args):
+    """@brief Rebuild data/processed/metadata_selection/ in place on a fresh clone.
+
+    The arrays and fitted states are not committed, but the committed run_record.json
+    holds their hashes. The whole selection is rerun into a temporary root; only when
+    every array and state matches the committed record is the result moved into place,
+    and the committed reports are left untouched.
+
+    @param args  Parsed command-line arguments (input paths are reused).
+    @return 0 on success.
+    """
+    import json, shutil, tempfile
+    cache = ROOT/CACHE_PREFIX.rstrip("/")
+    require(RECORD.exists(), f"missing committed record: {RECORD}")
+    recorded = {k: v for k, v in json.loads(RECORD.read_text())["output_hashes"].items() if k.startswith(CACHE_PREFIX)}
+    if cache.exists():
+        require(cache_hashes(cache, ROOT) == recorded, f"{cache} differs from the committed record; delete it and run --restore-cache again")
+        print(f"{cache.relative_to(ROOT)} is present and matches the committed record.")
+        return 0
+    with tempfile.TemporaryDirectory(prefix="metadata_restore_") as tmp:
+        argv = ["--output-root", tmp]
+        for name in ["metadata", "manifest", "features", "duplicates", "official_split_dir", "config"]:
+            argv += ["--" + name.replace("_", "-"), str(getattr(args, name))]
+        require(main(argv) == 0, "the temporary run failed")
+        fresh = Path(tmp)/CACHE_PREFIX.rstrip("/")
+        regenerated = cache_hashes(fresh, Path(tmp))
+        mismatch = sorted(k for k in set(recorded) | set(regenerated) if regenerated.get(k) != recorded.get(k))
+        require(not mismatch, "regenerated files differ from the committed record (are the pinned versions installed?): " + ", ".join(mismatch))
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(fresh), str(cache))
+    print(f"Restored {len(recorded)} files into {cache.relative_to(ROOT)}; they match the committed record.")
+    return 0
+
+
 def main(argv=None):
     """@brief Command-line entry point.
 
@@ -168,7 +230,10 @@ def main(argv=None):
     p.add_argument("--config", type=Path, default=ROOT/"scripts/configs/metadata_selection.yaml")
     p.add_argument("--output-root", type=Path, default=ROOT)
     p.add_argument("--self-test", action="store_true")
+    p.add_argument("--restore-cache", action="store_true", help="rebuild data/processed/metadata_selection/ and check it against the committed run record")
     args = p.parse_args(argv)
+    if args.restore_cache:
+        return restore_cache(args)
     if args.self_test:
         import unittest
         suite = unittest.defaultTestLoader.discover(str(ROOT/"scripts/tests"), pattern="test_metadata_selection.py")

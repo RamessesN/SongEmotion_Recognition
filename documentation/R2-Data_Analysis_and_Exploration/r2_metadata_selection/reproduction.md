@@ -36,6 +36,7 @@ From the project root (environment setup: see the README):
 
 - A run writes `documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/` and `data/processed/metadata_selection/` under the output root. Existing output directories cause an explicit error.
 - `run_record.json` and `run_status.json` must both say complete before use. A failed partial run is kept for diagnosis and rerun into a new output root.
+- On a fresh clone the arrays and fitted states in `data/processed/metadata_selection/` do not exist (they are not committed). `python scripts/metadata_selection.py --restore-cache` rebuilds them and moves them into place only when every array and state matches the hashes in the committed `run_record.json`; the committed reports are not touched. `scripts/run_pipeline.py` runs this step automatically.
 - To compare a new full run with the committed results, run the verifier with `--compare-root review_evidence/run1` instead of `--output-root`.
 - `run_record.json` records the SHA-256 hashes of its source files (scripts, config, `feature_dictionary.md`, `duplicate_review.csv`, `requirements.txt`). After editing any of them, refresh the hashes and rerun the verifier.
 - Inputs: the metadata is read from `data/raw/MERGE_Audio_Complete`; other locations can be passed with `--metadata`. Other options: `--manifest`, `--features`, `--duplicates`, `--official-split-dir`, `--config`. Defaults work from any current working directory; relative paths, including the output root, resolve against the caller's working directory.

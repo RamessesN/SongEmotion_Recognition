@@ -1,5 +1,7 @@
 test_acoustic_json_reuse_matches_pipeline_for_all_methods (test_metadata_selection.BPipelineTests.test_acoustic_json_reuse_matches_pipeline_for_all_methods)
 @brief The saved JSON state reproduces the fitted pipeline exactly for every selection method. ... ok
+test_cache_hashes_match_the_recorded_scheme (test_metadata_selection.BPipelineTests.test_cache_hashes_match_the_recorded_scheme)
+@brief NPZ files are hashed per array and other files by bytes, with root-relative keys. ... ok
 test_csv_duplicate_headers_and_ids_rejected (test_metadata_selection.BPipelineTests.test_csv_duplicate_headers_and_ids_rejected)
 @brief CSV files with duplicate headers or duplicate IDs are rejected. ... ok
 test_cv_ignores_holdout_features_labels_and_keeps_duplicates_together (test_metadata_selection.BPipelineTests.test_cv_ignores_holdout_features_labels_and_keeps_duplicates_together)
@@ -20,7 +22,7 @@ test_transitive_duplicate_groups_and_label_conflicts (test_metadata_selection.BP
 @brief Duplicate recordings form transitive groups, and conflicting labels inside a group are rejected. ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.699s
+Ran 11 tests in 0.599s
 
 OK
 
@@ -36,6 +38,6 @@ test_target_length (__main__.AudioLoaderTests.test_target_length)
 @brief A standard 30 s clip at 16 kHz has 480000 samples. ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.858s
+Ran 5 tests in 1.032s
 
 OK

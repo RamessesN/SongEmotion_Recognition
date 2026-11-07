@@ -24,6 +24,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from metadata_preprocessing import MetadataEncoder, keyed
+from metadata_selection import cache_hashes
 from feature_selection import FEATURES, recording_groups, evaluate_train, make_pipeline, preprocessor_state, transform_acoustic, mutual_information_scores
 
 CONFIG = dict(folds=5, seed=42, variance_threshold=.01, mi_k=30, max_iter=10000)
@@ -100,6 +101,18 @@ class BPipelineTests(unittest.TestCase):
             state=preprocessor_state(pre,method)
             np.testing.assert_array_equal(pre.transform(x.to_numpy()).astype(np.float32),
                 transform_acoustic(x[x.columns[::-1]],json.loads(json.dumps(state))))
+
+    def test_cache_hashes_match_the_recorded_scheme(self):
+        """@brief NPZ files are hashed per array and other files by bytes, with root-relative keys."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); cache = root / "data/processed/metadata_selection"; cache.mkdir(parents=True)
+            np.savez(cache / "x.npz", X=np.arange(4, dtype=np.float32), y=np.arange(2))
+            (cache / "state.json").write_text("{}")
+            hashes = cache_hashes(cache, root)
+            self.assertEqual(set(hashes), {"data/processed/metadata_selection/x.npz", "data/processed/metadata_selection/state.json"})
+            self.assertEqual(set(hashes["data/processed/metadata_selection/x.npz"]), {"X", "y"})
+            (cache / "state.json").write_text('{"a": 1}')
+            self.assertNotEqual(cache_hashes(cache, root)["data/processed/metadata_selection/state.json"], hashes["data/processed/metadata_selection/state.json"])
 
     def test_decimal_tempo_is_discrete_without_warning_or_mutation(self):
         """@brief Decimal tempo values are handled as discrete without warnings and without modifying the input."""

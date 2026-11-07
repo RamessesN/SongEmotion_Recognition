@@ -111,8 +111,9 @@ It runs the steps below in order and then verifies the output checksums.
 | audio_features (+ plot) | `audio_features.py`, `audio_features_plot.py` | 75 handcrafted features per clip and the analysis figures |
 | logmel_stats (+ plot) | `logmel_spectrogram.py` | Train-only log-Mel statistics (128 × 938 input) and example spectrograms |
 | pca, clustering, eda | `pca_analysis.py`, `clustering_analysis.py`, `eda_plot.py` | PCA, K-Means/EM clustering and the label and metadata EDA figures |
+| metadata_cache | `metadata_selection.py --restore-cache` | Rebuilds the metadata encoder states and the NPZ arrays of the metadata and acoustic-selection variants in `data/processed/metadata_selection/` (not committed) and checks every array against the committed run record; nothing happens when they are present |
 
-Metadata encoding and feature selection (`metadata_selection.py`) refuse to overwrite existing results, so they run only on request into a new folder, followed by their own independent verifier. `--steps` runs a subset of the steps above:
+The committed metadata and feature-selection results are not overwritten. To rerun the whole selection and check it with its own independent verifier, write it to a new folder (`--steps` runs a subset of the steps above):
 
 ```bash
 .venv/bin/python scripts/run_pipeline.py --metadata-root review_evidence/run1

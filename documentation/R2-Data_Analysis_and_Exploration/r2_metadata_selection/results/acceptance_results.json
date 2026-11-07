@@ -12,6 +12,6 @@
   "separate_full_rerun_equal": false,
   "holdout_scored": false,
   "verifier_sha256": "ad017191dfbdb9509c007ed33fb7496c7a1c14ca3a593d6a69551cc9a5047d3a",
-  "tests_sha256": "f2adf1f9eedf8948e9010fb1a59d0b9f3da957c635733574d031c372282c2781",
+  "tests_sha256": "ff37f9d8f32010f693ac474386c9c8f8d7e1049d881c141a3244d7546cdc1285",
   "environment_scope": "macOS arm64, Python 3.13 (see requirements.txt)"
 }
