@@ -1,4 +1,0 @@
-split_a,split_b,shared_artists,pct_of_train,pct_of_validation,pct_of_test
-train,validation,230,16.5,53.4,
-train,test,217,15.6,,53.4
-validation,test,119,,27.6,29.3

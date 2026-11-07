@@ -1,0 +1,79 @@
+split,field,storage_type,inferred_type,rows,raw_missing,raw_missing_rate,unique_nonmissing,unique_including_missing,policy
+train,Song,string,string,2490,0,0.0,2490,2490,alignment key only; excluded from X
+train,Quadrant,string,string,2490,0,0.0,4,4,target only; excluded from X
+train,AllMusic Id,string,string,2490,0,0.0,2485,2485,"excluded: identity, memorisation or administrative information"
+train,AllMusic Extraction Date,string,string,2490,0,0.0,2,2,excluded: not on the fixed safe-field allowlist
+train,Artist,string,string,2490,2,0.0008032128514056225,1391,1392,"excluded: identity, memorisation or administrative information"
+train,Title,string,string,2490,0,0.0,2416,2416,"excluded: identity, memorisation or administrative information"
+train,Relevance,string,numeric,2490,44,0.017670682730923693,2433,2434,excluded: not on the fixed safe-field allowlist
+train,Year,string,string,2490,136,0.05461847389558233,924,925,excluded: not on the fixed safe-field allowlist
+train,LowestYear,string,string,2490,598,0.24016064257028114,762,763,excluded: not on the fixed safe-field allowlist
+train,Duration,string,numeric,2490,102,0.04096385542168675,404,405,"input: numeric, train-median imputation + standardisation + missing indicator"
+train,Moods,string,string,2490,44,0.017670682730923693,1812,1813,excluded: emotion/label-derived information
+train,MoodsAll,string,string,2490,26,0.010441767068273093,1911,1912,excluded: emotion/label-derived information
+train,MoodsAllWeights,string,string,2490,29,0.011646586345381526,1421,1422,excluded: emotion/label-derived information
+train,Genres,string,multi-label string (comma-separated),2490,32,0.01285140562248996,191,192,"input: comma-separated tags, train-frequency-filtered multi-hot"
+train,GenreWeights,string,string,2490,32,0.01285140562248996,94,95,excluded: not on the fixed safe-field allowlist
+train,Themes,string,string,2490,454,0.1823293172690763,1341,1342,excluded: not on the fixed safe-field allowlist
+train,ThemeWeights,string,string,2490,454,0.1823293172690763,437,438,excluded: not on the fixed safe-field allowlist
+train,Styles,string,string,2490,65,0.02610441767068273,1297,1298,excluded: not on the fixed safe-field allowlist
+train,StyleWeights,string,string,2490,65,0.02610441767068273,426,427,excluded: not on the fixed safe-field allowlist
+train,AppearancesTrackIDs,string,string,2490,125,0.050200803212851405,2365,2366,"excluded: identity, memorisation or administrative information"
+train,AppearancesAlbumIDs,string,string,2490,125,0.050200803212851405,2196,2197,"excluded: identity, memorisation or administrative information"
+train,Sample,string,numeric,2490,44,0.017670682730923693,2,3,"excluded: identity, memorisation or administrative information"
+train,SampleURL,string,string,2490,50,0.020080321285140562,2440,2441,"excluded: identity, memorisation or administrative information"
+train,ActualYear,string,string,2490,113,0.04538152610441767,64,65,"input: numeric, train-median imputation + standardisation + missing indicator"
+train,num_Genres,string,numeric,2490,2481,0.9963855421686747,3,4,excluded: not on the fixed safe-field allowlist
+train,num_MoodsAll,string,numeric,2490,2481,0.9963855421686747,7,8,excluded: emotion/label-derived information
+validation,Song,string,string,532,0,0.0,532,532,alignment key only; excluded from X
+validation,Quadrant,string,string,532,0,0.0,4,4,target only; excluded from X
+validation,AllMusic Id,string,string,532,0,0.0,532,532,"excluded: identity, memorisation or administrative information"
+validation,AllMusic Extraction Date,string,string,532,0,0.0,2,2,excluded: not on the fixed safe-field allowlist
+validation,Artist,string,string,532,2,0.0037593984962406013,431,432,"excluded: identity, memorisation or administrative information"
+validation,Title,string,string,532,0,0.0,524,524,"excluded: identity, memorisation or administrative information"
+validation,Relevance,string,numeric,532,22,0.041353383458646614,508,509,excluded: not on the fixed safe-field allowlist
+validation,Year,string,string,532,40,0.07518796992481203,354,355,excluded: not on the fixed safe-field allowlist
+validation,LowestYear,string,string,532,151,0.28383458646616544,280,281,excluded: not on the fixed safe-field allowlist
+validation,Duration,string,numeric,532,20,0.03759398496240601,237,238,"input: numeric, train-median imputation + standardisation + missing indicator"
+validation,Moods,string,string,532,22,0.041353383458646614,461,462,excluded: emotion/label-derived information
+validation,MoodsAll,string,string,532,1,0.0018796992481203006,486,487,excluded: emotion/label-derived information
+validation,MoodsAllWeights,string,string,532,1,0.0018796992481203006,394,395,excluded: emotion/label-derived information
+validation,Genres,string,multi-label string (comma-separated),532,0,0.0,143,143,"input: comma-separated tags, train-frequency-filtered multi-hot"
+validation,GenreWeights,string,string,532,0,0.0,70,70,excluded: not on the fixed safe-field allowlist
+validation,Themes,string,string,532,82,0.15413533834586465,393,394,excluded: not on the fixed safe-field allowlist
+validation,ThemeWeights,string,string,532,82,0.15413533834586465,183,184,excluded: not on the fixed safe-field allowlist
+validation,Styles,string,string,532,24,0.045112781954887216,416,417,excluded: not on the fixed safe-field allowlist
+validation,StyleWeights,string,string,532,24,0.045112781954887216,206,207,excluded: not on the fixed safe-field allowlist
+validation,AppearancesTrackIDs,string,string,532,38,0.07142857142857142,494,495,"excluded: identity, memorisation or administrative information"
+validation,AppearancesAlbumIDs,string,string,532,38,0.07142857142857142,486,487,"excluded: identity, memorisation or administrative information"
+validation,Sample,string,numeric,532,22,0.041353383458646614,2,3,"excluded: identity, memorisation or administrative information"
+validation,SampleURL,string,string,532,23,0.043233082706766915,509,510,"excluded: identity, memorisation or administrative information"
+validation,ActualYear,string,string,532,19,0.03571428571428571,56,57,"input: numeric, train-median imputation + standardisation + missing indicator"
+validation,num_Genres,string,numeric,532,531,0.9981203007518797,1,2,excluded: not on the fixed safe-field allowlist
+validation,num_MoodsAll,string,numeric,532,531,0.9981203007518797,1,2,excluded: emotion/label-derived information
+test,Song,string,string,532,0,0.0,532,532,alignment key only; excluded from X
+test,Quadrant,string,string,532,0,0.0,4,4,target only; excluded from X
+test,AllMusic Id,string,string,532,0,0.0,532,532,"excluded: identity, memorisation or administrative information"
+test,AllMusic Extraction Date,string,string,532,0,0.0,2,2,excluded: not on the fixed safe-field allowlist
+test,Artist,string,string,532,0,0.0,406,406,"excluded: identity, memorisation or administrative information"
+test,Title,string,string,532,0,0.0,529,529,"excluded: identity, memorisation or administrative information"
+test,Relevance,string,numeric,532,119,0.2236842105263158,413,414,excluded: not on the fixed safe-field allowlist
+test,Year,string,string,532,145,0.2725563909774436,288,289,excluded: not on the fixed safe-field allowlist
+test,LowestYear,string,string,532,233,0.43796992481203006,222,223,excluded: not on the fixed safe-field allowlist
+test,Duration,string,numeric,532,46,0.08646616541353383,233,234,"input: numeric, train-median imputation + standardisation + missing indicator"
+test,Moods,string,string,532,119,0.2236842105263158,384,385,excluded: emotion/label-derived information
+test,MoodsAll,string,string,532,10,0.018796992481203006,495,496,excluded: emotion/label-derived information
+test,MoodsAllWeights,string,string,532,10,0.018796992481203006,390,391,excluded: emotion/label-derived information
+test,Genres,string,multi-label string (comma-separated),532,0,0.0,219,219,"input: comma-separated tags, train-frequency-filtered multi-hot"
+test,GenreWeights,string,string,532,0,0.0,99,99,excluded: not on the fixed safe-field allowlist
+test,Themes,string,string,532,79,0.14849624060150377,397,398,excluded: not on the fixed safe-field allowlist
+test,ThemeWeights,string,string,532,79,0.14849624060150377,177,178,excluded: not on the fixed safe-field allowlist
+test,Styles,string,string,532,121,0.2274436090225564,330,331,excluded: not on the fixed safe-field allowlist
+test,StyleWeights,string,string,532,121,0.2274436090225564,168,169,excluded: not on the fixed safe-field allowlist
+test,AppearancesTrackIDs,string,string,532,143,0.26879699248120303,389,390,"excluded: identity, memorisation or administrative information"
+test,AppearancesAlbumIDs,string,string,532,143,0.26879699248120303,382,383,"excluded: identity, memorisation or administrative information"
+test,Sample,string,numeric,532,119,0.2236842105263158,2,3,"excluded: identity, memorisation or administrative information"
+test,SampleURL,string,string,532,126,0.23684210526315788,406,407,"excluded: identity, memorisation or administrative information"
+test,ActualYear,string,numeric,532,27,0.05075187969924812,60,61,"input: numeric, train-median imputation + standardisation + missing indicator"
+test,num_Genres,string,empty,532,532,1.0,0,1,excluded: not on the fixed safe-field allowlist
+test,num_MoodsAll,string,empty,532,532,1.0,0,1,excluded: emotion/label-derived information

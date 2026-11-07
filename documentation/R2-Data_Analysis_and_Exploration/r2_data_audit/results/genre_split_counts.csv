@@ -1,0 +1,152 @@
+genre,train,validation,test,total
+Pop/Rock,1125,292,297,1714
+Electronic,386,93,64,543
+Jazz,393,53,52,498
+R&B,299,69,57,425
+Country,250,56,57,363
+International,276,50,30,356
+Rap,212,47,44,303
+Vocal,202,43,42,287
+Blues,205,31,26,262
+Latin,123,18,19,160
+Folk,87,33,19,139
+Stage & Screen,61,27,17,105
+Reggae,61,22,19,102
+New Age,52,15,20,87
+Religious,51,16,17,84
+Holiday,44,19,20,83
+Easy Listening,46,13,18,77
+Comedy/Spoken,17,16,8,41
+Contemporary Pop/Rock,1,5,30,36
+Avant-Garde,15,12,6,33
+Heavy Metal,5,9,11,25
+Alternative/Indie Rock,1,1,23,25
+Classical,4,6,10,20
+Children's,5,5,7,17
+Adult Alternative Pop/Rock,1,1,12,14
+Rock & Roll,1,2,10,13
+Early Pop/Rock,0,2,9,11
+Adult Contemporary,0,2,9,11
+Album Rock,1,1,9,11
+Club/Dance,0,2,9,11
+Hardcore Rap,0,1,10,11
+Hard Rock,0,2,8,10
+Soft Rock,1,2,6,9
+Alternative Metal,0,4,5,9
+Alternative Pop/Rock,0,0,9,9
+Speed/Thrash Metal,4,3,2,9
+Gangsta Rap,0,0,8,8
+Vocal Jazz,0,0,7,7
+Golden Age,0,0,7,7
+Urban,0,1,6,7
+Dance-Pop,0,0,7,7
+British Invasion,0,1,6,7
+Disco,0,3,4,7
+Traditional Pop,0,0,6,6
+Soul,0,0,6,6
+West Coast Rap,0,0,6,6
+Contemporary R&B,3,0,3,6
+Prog-Rock,0,0,5,5
+Punk/New Wave,0,0,4,4
+Vocal Pop,0,0,4,4
+Psychedelic/Garage,0,0,4,4
+Celtic,0,1,3,4
+Contemporary Celtic,0,1,3,4
+Singer/Songwriter,0,0,4,4
+New Wave,0,0,3,3
+Art Rock,0,0,3,3
+Adult Alternative,0,0,3,3
+Celtic New Age,0,1,2,3
+Merseybeat,0,0,3,3
+Funk,1,0,2,3
+Heartland Rock,0,1,2,3
+British Metal,0,1,2,3
+Pop-Soul,0,0,3,3
+East Coast Rap,0,0,3,3
+Rockabilly,0,0,2,2
+Blue-Eyed Soul,0,0,2,2
+Neo-Prog,0,0,2,2
+British Psychedelia,0,0,2,2
+Post-Grunge,0,0,2,2
+British Punk,0,0,2,2
+Baroque Pop,0,0,2,2
+Industrial Metal,0,0,2,2
+Quiet Storm,0,0,2,2
+Pop,2,0,0,2
+Punk,0,0,2,2
+Gospel,0,0,2,2
+Contemporary Singer/Songwriter,0,0,2,2
+Teen Pop,0,0,2,2
+Ethnic Fusion,0,0,2,2
+Arena Rock,0,0,2,2
+Alternative Rap,0,0,2,2
+Folk-Rock,0,0,2,2
+Country-Pop,0,0,2,2
+College Rock,0,0,2,2
+Alternative Dance,0,0,1,1
+Waltz,0,0,1,1
+Punk Revival,0,0,1,1
+Americana,0,0,1,1
+Rap-Metal,0,0,1,1
+Rave,0,0,1,1
+Uptown Soul,0,0,1,1
+Brill Building Pop,0,0,1,1
+Trip-Hop,0,0,1,1
+Standards,0,0,1,1
+Roots Rock,0,0,1,1
+Spirituals,0,0,1,1
+Traditional Gospel,0,0,1,1
+Sadcore,0,0,1,1
+Screamo,0,0,1,1
+Show Tunes,0,0,1,1
+Traditional Country,0,0,1,1
+Smooth Soul,0,0,1,1
+Black Gospel,0,0,1,1
+Techno,0,0,1,1
+Swedish Pop/Rock,0,0,1,1
+Southern Gospel,0,0,1,1
+Southern Soul,0,0,1,1
+Sunshine Pop,0,0,1,1
+Aussie Rock,0,0,1,1
+Dance-Rock,0,0,1,1
+Proto-Punk,0,0,1,1
+Industrial,0,0,1,1
+Holidays,0,0,1,1
+Christmas,0,0,1,1
+Healing,0,0,1,1
+Classic Female Blues,0,0,1,1
+Grunge,0,0,1,1
+Goth Metal,0,0,1,1
+Glam Rock,0,0,1,1
+Girl Groups,0,0,1,1
+Contemporary Country,0,0,1,1
+Folk-Pop,0,0,1,1
+Contemporary Jazz,0,0,1,1
+Euro-Pop,0,0,1,1
+Euro-Dance,0,0,1,1
+Electronica,0,0,1,1
+Dream Pop,0,0,1,1
+Doom Metal,0,0,1,1
+Country-Rock,0,0,1,1
+House,0,0,1,1
+Instrumental Rock,0,0,1,1
+Progressive Metal,0,0,1,1
+Celtic Rock,0,0,1,1
+Progressive Electronic,0,0,1,1
+Post-Punk,0,0,1,1
+Post-Hardcore,0,0,1,1
+Britpop,0,0,1,1
+Pop Punk,0,0,1,1
+Deep Soul,0,0,1,1
+Political Rap,0,0,1,1
+Outlaw Country,0,0,1,1
+New Wave of British Heavy Metal,0,0,1,1
+Cast Recordings,0,0,1,1
+Neo-Traditionalist Country,0,0,1,1
+Neo-Classical,0,0,1,1
+Nashville Sound/Countrypolitan,0,0,1,1
+Motown,0,0,1,1
+Meditation/Relaxation,0,0,1,1
+Latin Pop,0,0,1,1
+Jazz Blues,0,0,1,1
+AM Pop,0,0,1,1

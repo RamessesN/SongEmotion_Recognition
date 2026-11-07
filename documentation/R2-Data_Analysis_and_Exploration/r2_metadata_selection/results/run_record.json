@@ -1,0 +1,144 @@
+{
+  "status": "complete",
+  "dataset": "MERGE Audio Complete",
+  "config": {
+    "version": 1,
+    "dataset": "MERGE Audio Complete",
+    "seed": 42,
+    "folds": 5,
+    "max_iter": 10000,
+    "genre_min_count": 2,
+    "year_max": 2026,
+    "variance_threshold": 0.01,
+    "mi_k": 30
+  },
+  "python": "3.13.16 (main, Sep 30 2026, 18:57:20) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.7",
+    "scipy": "1.16.3",
+    "threadpoolctl": "3.7.0"
+  },
+  "numerical_threads": 1,
+  "elapsed_seconds": 2.1484827080275863,
+  "sources_sha256": {
+    "data/raw/MERGE_Audio_Complete/merge_audio_complete_metadata.csv": "a870e42186ca057dab706866c1ea871c27b00928bed02ccc4e334dcb1152ff4d",
+    "data/processed/index/manifest.csv": "eadec500c21c9c57a8929e442e7115c0b715953faaca28d32ea0a0044646d161",
+    "data/processed/acoustic_features/audio_features.csv": "115cd99325d2de22f4b4d20839fd92a6e4c439f87f9e553a4563928fd3684c54",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv": "6bb24b1c7a7f69d43645daa433b6caec60401b7b89312acba37fdfcf9e992708",
+    "scripts/configs/metadata_selection.yaml": "912ad4609e9056e602e2d05574bf6dd0c0eec1a41f9882afa07c7a9b204b07bd",
+    "data/raw/MERGE_Audio_Complete/tvt_dataframes/tvt_70_15_15/tvt_70_15_15_test_audio_complete.csv": "155c835f6f068f2a9690541d54bd554a5c0b2def8639bdb7386079f75891006f",
+    "data/raw/MERGE_Audio_Complete/tvt_dataframes/tvt_70_15_15/tvt_70_15_15_train_audio_complete.csv": "99254fd9655c63d3a275a2f033f71273d4c011fe7eb9a33f07bfb6703f54cd12",
+    "data/raw/MERGE_Audio_Complete/tvt_dataframes/tvt_70_15_15/tvt_70_15_15_validate_audio_complete.csv": "96b941b61a174367f6757ae6fa52d804a5687e7afe2f73075b9705381eaaff68",
+    "scripts/metadata_selection.py": "c59aa15f7f4529a45f7bf03090eb33333296ea2941c904aaa51f9eede408b682",
+    "scripts/metadata_preprocessing.py": "2bf43c378224f6c8b58328cd4e32ebe9f76d71c1d5aa630746fe0d13608a59c6",
+    "scripts/feature_selection.py": "581431dfc5e865ef94b43d83d10e3c81ff43a043fe9450cd33ea336b44392171",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_acoustic_features/feature_dictionary.md": "42728a5958e302a8ec83b7fbd2ee0225da48f03feae556ca3d550d659abadfaa",
+    "scripts/configs/acoustic_features.yaml": "1131a79637fe7c605a29a6c4a52b6ea77e08880751e06152221d71831a5183e2",
+    "scripts/configs/audio_preprocessing.yaml": "81cdedf8ebdd42792e9089503a023331102d0485a25844d4938c1bb84295d42d",
+    "requirements.txt": "0e53f003f917e6c6bb2dd4ea9e195d22505cd836644fa219afb68a0a2a573fee"
+  },
+  "input_paths": {
+    "manifest": "data/processed/index/manifest.csv",
+    "metadata": "data/raw/MERGE_Audio_Complete/merge_audio_complete_metadata.csv",
+    "features": "data/processed/acoustic_features/audio_features.csv",
+    "duplicates": "documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv"
+  },
+  "output_hashes": {
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/acoustic_input_audit.csv": "36a1ab6d57c66b7487f9d4f0d5f43b7a6e314781103873fdfded1b091568aaf8",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/cv_folds.csv": "4cd33b37b118d4107293a5048078d72252e6b113285a54dd46db2e8175912f6d",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/cv_predictions.csv": "d994d34c522877d5b77ab94688924a4617377261ccfd54ed3e2316dd037eea66",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/cv_preprocessor_states.json": "ba1dd8d01cf4084234e7a448d36f7620619f9ad8a99e7a529821571ccaa6438a",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/feature_selection_comparison.png": "fa8b11b55cd3a0c56af7850d3860bd13994dda2812a089e7a4f9fbec78c3af82",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/feature_selection_folds.csv": "45c6139af9ba41e5c61c593b374a32ed3041dd7c918073ce1f753eebe35032e1",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/feature_selection_summary.csv": "457ce0360bd5806a67047a61abc65f4cd8ae106a42659c9f66129859e7b6231d",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/fold_selected_features.csv": "5644ced78bf3090c4c046abde00e76fceda4590671294c626fe1dcafbe2d6e30",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/genre_coverage_by_song.csv": "77f3c6b053b2e3dba01973ac38137d4d4b7eb78174dfc38c22d3e860a2258b4b",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/genre_coverage_summary.csv": "ad794b540ebc157f46dcb04ecb747be8514d13c3b6d4e5518b39e2f6016e9c02",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/genre_train_vocabulary.csv": "ed58f400c5b35428337712ba5f7d9466fee23da777ab21e1b013af37f95b30fd",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/metadata_cleaning_summary.csv": "e2aaa0fb6dee73471e08b44bb6d540bad86ea94400e8a27ad62b316bf33aa3ad",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/metadata_field_audit.csv": "46b86209e30c04dc57f6a6e579313d7624c6aa46a5f98de2a9e292ce1fff379b",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/metadata_field_policy.csv": "b33379c3bc8b9e5766c26084ae946991901f90eca6ed955760b0813fea23d0f6",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/metadata_invalid_values.csv": "a4d1de87bf0b72d8c121fb1c6b68b044f51fde4d78752e0d4fc558d082f26d5b",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/metadata_outliers.csv": "c774ddabe1965f1f80f26a3042f8e8216ed4edf3a73e37d125af4944c80d37b7",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/mutual_information_scores.csv": "73086a66ea1f0824d53df6653c57ce66f3757b40e2b37ea5760515bbca721515",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/recommended_method.json": "0ad57b92ad49e1bae935121f0c200d25e3ca9ac84f01191326d23f56ea124b9c",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/recording_groups.csv": "5e45f686ad006a30a3de149e71b247eabad56fac8949a67a5e0a9a354337abaa",
+    "data/processed/metadata_selection/acoustic_low_variance_state.json": "9064d82282f56a267631fea48a3656088a5b733d7dfe0d975c1f468cba7d292d",
+    "data/processed/metadata_selection/acoustic_low_variance_test.npz": {
+      "X": "9882991578555d4a4f7c9b24c8eafbc32c5087e1c105c86d5af49c424807330e",
+      "y": "510415b2770bd07264ae2e7e32c66018592a7ed57a99e58aaeafbeca33e7fa6e",
+      "song_id": "2a97a3b79d1ed5353fc8623fada0921f9cbe8e5ba581cda1b7d79351bb600375"
+    },
+    "data/processed/metadata_selection/acoustic_low_variance_train.npz": {
+      "X": "a3828f73ba430aa9b754e4b4e3836fb97e6cbaa96fe26bcfd3d7d3031f7d5890",
+      "y": "211caa388406cd9d836fa334029d4b1e1435f21a50e0a5870d43e4c2cf99f64f",
+      "song_id": "48017bd2cc668e87674dae4f45910c18fdbbfc31d5ec01a918ca00a6c4ecec16"
+    },
+    "data/processed/metadata_selection/acoustic_low_variance_validation.npz": {
+      "X": "2c57f2315dff82131d9544b88b7230822c0c2fd6495d67d6c03b26b991f3b443",
+      "y": "cd11faf23d7c0092e706fc79d30534088e661f16657ee13827678a23d23218dd",
+      "song_id": "62ef7bb56b865463c4e4618db081586f2ee55c8d840a23ac2b66a0572e860a60"
+    },
+    "data/processed/metadata_selection/acoustic_mutual_information_state.json": "287f6cc0a8fae19bc586a8445738225e3786e4b47a43f8fbc8335391040c4a30",
+    "data/processed/metadata_selection/acoustic_mutual_information_test.npz": {
+      "X": "686cbde059bd508da67116b111aa8b4faf2330e46c23a47db8df41473758d5f1",
+      "y": "510415b2770bd07264ae2e7e32c66018592a7ed57a99e58aaeafbeca33e7fa6e",
+      "song_id": "2a97a3b79d1ed5353fc8623fada0921f9cbe8e5ba581cda1b7d79351bb600375"
+    },
+    "data/processed/metadata_selection/acoustic_mutual_information_train.npz": {
+      "X": "1eafdb503ff7d98dda6d5feaed9740645a6c304c7342be60972bfe48a6ab5b9a",
+      "y": "211caa388406cd9d836fa334029d4b1e1435f21a50e0a5870d43e4c2cf99f64f",
+      "song_id": "48017bd2cc668e87674dae4f45910c18fdbbfc31d5ec01a918ca00a6c4ecec16"
+    },
+    "data/processed/metadata_selection/acoustic_mutual_information_validation.npz": {
+      "X": "d9243fc2a7dc0a0e1e5619ae777f973a2eb5c3260679003de7ef0029960e5fef",
+      "y": "cd11faf23d7c0092e706fc79d30534088e661f16657ee13827678a23d23218dd",
+      "song_id": "62ef7bb56b865463c4e4618db081586f2ee55c8d840a23ac2b66a0572e860a60"
+    },
+    "data/processed/metadata_selection/acoustic_none_state.json": "a17c9ed28d5630153bd2d485c5ce20f62327a035aacb02e7dfd2c0b23826d3ea",
+    "data/processed/metadata_selection/acoustic_none_test.npz": {
+      "X": "33a468446d1d0c1077f1056860905752e060aa17cd4d4427cdc571a2529a0126",
+      "y": "510415b2770bd07264ae2e7e32c66018592a7ed57a99e58aaeafbeca33e7fa6e",
+      "song_id": "2a97a3b79d1ed5353fc8623fada0921f9cbe8e5ba581cda1b7d79351bb600375"
+    },
+    "data/processed/metadata_selection/acoustic_none_train.npz": {
+      "X": "440650393ae2927c31f6c1bf2a72a723a0d0f7323b3e276d062e9a0b4746b1fe",
+      "y": "211caa388406cd9d836fa334029d4b1e1435f21a50e0a5870d43e4c2cf99f64f",
+      "song_id": "48017bd2cc668e87674dae4f45910c18fdbbfc31d5ec01a918ca00a6c4ecec16"
+    },
+    "data/processed/metadata_selection/acoustic_none_validation.npz": {
+      "X": "b5d8e18bbbbc97263a5328f7a49deba8cd1358498093f7ce3600162bdc4f966e",
+      "y": "cd11faf23d7c0092e706fc79d30534088e661f16657ee13827678a23d23218dd",
+      "song_id": "62ef7bb56b865463c4e4618db081586f2ee55c8d840a23ac2b66a0572e860a60"
+    },
+    "data/processed/metadata_selection/metadata_state.json": "8a0133c2c007af84daa628bd2f2c2c9ed474a8c2d0df18983208368683ace682",
+    "data/processed/metadata_selection/metadata_test.npz": {
+      "X": "f479c6e396d78b85f5344dcd3dc66d48ff64c094978f2c1ec747168c9c402806",
+      "y": "510415b2770bd07264ae2e7e32c66018592a7ed57a99e58aaeafbeca33e7fa6e",
+      "song_id": "2a97a3b79d1ed5353fc8623fada0921f9cbe8e5ba581cda1b7d79351bb600375"
+    },
+    "data/processed/metadata_selection/metadata_train.npz": {
+      "X": "5f36313fba68adc0e3287b72bfabebbd5a095b8ab019408e1f5484d46c1560cd",
+      "y": "211caa388406cd9d836fa334029d4b1e1435f21a50e0a5870d43e4c2cf99f64f",
+      "song_id": "48017bd2cc668e87674dae4f45910c18fdbbfc31d5ec01a918ca00a6c4ecec16"
+    },
+    "data/processed/metadata_selection/metadata_validation.npz": {
+      "X": "a5eb6a6caca413b9973056f69451aee34bd4c05d1f6dcc0c60f3ed00fa74534b",
+      "y": "cd11faf23d7c0092e706fc79d30534088e661f16657ee13827678a23d23218dd",
+      "song_id": "62ef7bb56b865463c4e4618db081586f2ee55c8d840a23ac2b66a0572e860a60"
+    }
+  },
+  "metadata_dimensions": 29,
+  "acoustic_dimensions": {
+    "none": 75,
+    "low_variance": 67,
+    "mutual_information": 30
+  },
+  "recommended_method": "low_variance",
+  "validation_and_test_scored": false,
+  "source_files_unchanged": true
+}

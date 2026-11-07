@@ -1,0 +1,9 @@
+song_id_a,song_id_b,detected_by,evidence,review,split_a,label_a,split_b,label_b,confirmed_duplicate,cross_split,involves_train_copy,label_conflict,action
+A114-120,MT0011933875,exact_bytes,identical file (MD5 match),auto,test,Q1,validation,Q1,True,True,False,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"
+A066-140,MT0009795009,exact_bytes,identical file (MD5 match),auto,test,Q4,validation,Q4,True,True,False,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"
+A028,MT0003503243,exact_bytes,identical file (MD5 match),auto,test,Q2,test,Q2,True,False,False,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"
+A051,MT0028810869,exact_bytes,identical file (MD5 match),auto,train,Q2,train,Q2,True,False,False,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"
+MT0002308613,MT0008990300,near_duplicate,fingerprint cosine 0.999775,"listened: same recording (reviewer: Yuwei, 09/10/2026)",train,Q1,train,Q1,True,False,False,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"
+MT0010670378,MT0027023212,near_duplicate,fingerprint cosine 0.999758,"listened: same recording (reviewer: Yuwei, 09/10/2026)",validation,Q4,train,Q4,True,True,True,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"
+MT0009996318,MT0009996323,near_duplicate,fingerprint cosine 0.999531,"listened: same recording (reviewer: Yuwei, 09/10/2026)",train,Q3,train,Q3,True,False,False,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"
+MT0000110175,MT0010574326,near_duplicate,fingerprint cosine 0.999506,"listened: same recording (reviewer: Yuwei, 09/10/2026)",validation,Q1,train,Q1,True,True,True,False,"kept in manifest; flagged only (kept by decision of 07/11/2026, see design doc §8)"

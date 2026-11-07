@@ -1,0 +1,15 @@
+{
+  "checked_songs": 1064,
+  "shape": [
+    128,
+    938
+  ],
+  "finite_raw_and_standardized": true,
+  "statistics_refitted": false,
+  "split_counts": {
+    "test": 532,
+    "validation": 532
+  },
+  "signature": "7084cc8529f20c27f3732751bddfec3d31e986f600ee16b7c645c518aa0fdc4c",
+  "train_statistics_sha256": "79d722771f8baac40a346d2093ded185aacf20e66fb7eb73a2f007f88511b536"
+}
