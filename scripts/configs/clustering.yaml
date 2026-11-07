@@ -1,0 +1,29 @@
+# R2: Clustering configuration
+# Author: Yuwei ZHAO
+#
+# Parameters for scripts/clustering_analysis.py: K-Means and Gaussian-mixture
+# (EM) clustering of the 75 acoustic features, fitted on the train split only.
+# Changing any value -> bump `version` and regenerate the results folder.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Reproducibility.
+seed: 42                       ##< base seed for every random step
+
+## @brief Dimensionality reduction before clustering (fitted on train only).
+pca_variance: 0.90             ##< keep the fewest components explaining this share of train variance
+
+## @brief Model-order search (labels are never used here).
+k_min: 2                       ##< smallest number of clusters tried
+k_max: 10                      ##< largest number of clusters tried
+kmeans_n_init: 20              ##< K-Means restarts per k
+gmm_covariance: diag           ##< Gaussian-mixture covariance type (EM)
+gmm_n_init: 5                  ##< EM restarts per k
+
+## @brief Stability of the chosen K-Means solution.
+stability_runs: 20             ##< number of random-restart / subsample comparisons
+stability_fraction: 0.8        ##< share of train songs kept in each subsample
+
+## @brief Reference comparison with the four emotion quadrants.
+reference_k: 4                 ##< extra K-Means run with k = 4; reported separately, never used to choose k
