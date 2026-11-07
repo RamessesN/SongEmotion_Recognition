@@ -1,5 +1,9 @@
-true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
-Q1,,,,
-Q2,,,,
-Q3,,,,
-Q4,,,,
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+,,,,count,Q1,,,,
+,,,,count,Q2,,,,
+,,,,count,Q3,,,,
+,,,,count,Q4,,,,
+,,,,row_normalised,Q1,,,,
+,,,,row_normalised,Q2,,,,
+,,,,row_normalised,Q3,,,,
+,,,,row_normalised,Q4,,,,

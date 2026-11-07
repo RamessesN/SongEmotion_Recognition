@@ -75,15 +75,15 @@ Record preprocessing, training and prediction time separately. Prediction measur
 
 ## 6. Result templates
 
-Use separate validation and final test tables. Fill values only from actual classifier runs; multi-seed summaries also retain individual-run results. The templates in [`templates/`](./templates/) are currently blank because R1/R2 does not train classifiers.
+The R3 files are written by `scripts/baseline_common.py`; every row is identified by `model`, `feature_set`, `split` and `seed`. Use separate validation and final test tables. Fill values only from actual classifier runs; multi-seed summaries also retain individual-run results. The templates in [`templates/`](./templates/) are currently blank because R1/R2 does not train classifiers.
 
 | Template | Contents |
 |---|---|
-| `model_results_template.csv` | Overall metrics for six models and both evaluation splits |
+| `model_results_template.csv` | Overall metrics for every model, feature set, seed and both evaluation splits |
 | `per_class_template.csv` | Precision, Recall, F1 and support for Q1–Q4 |
 | `compute_cost_template.csv` | Device, seeds, run count, timings, batch size and parameters |
 | `predictions_template.csv` | Predictions aligned by Song ID |
-| `confusion_matrix_template.csv` | Fixed Q1–Q4 class order |
+| `confusion_matrix_template.csv` | Fixed Q1–Q4 class order; raw counts and row-normalised values |
 
 ### 6.1 Overall metrics
 
