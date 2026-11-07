@@ -1,4 +1,19 @@
-"""Kaiyuan (B): reusable, train-fitted safe metadata encoder; JSON persistence."""
+"""
+R2: Metadata audit and train-fitted safe encoder
+Author: Kaiyuan ZHANG
+
+@brief Reusable metadata preprocessing: a fixed allowlist of safe fields
+       (Duration, ActualYear, Genres), a descriptive audit of every field, and
+       a MetadataEncoder that is fitted on train only and persisted as JSON.
+
+@par Rules
+    - Labels, IDs, moods, artist/title and other leaking fields are never inputs.
+    - Median imputation, scaling and the genre vocabulary are fitted on the
+      official train split (or a training fold) only.
+    - transform() never mutates the learned state.
+
+@see scripts/metadata_selection.py, documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/design.md
+"""
 from __future__ import annotations
 
 import copy
@@ -17,12 +32,22 @@ MISSING = {"", "nan", "none", "null", "n/a", "na", "unknown", "-", "?"}
 
 
 def require(condition, message):
+    """@brief Raise ValueError when a condition does not hold.
+
+    @param condition  Condition that must be true.
+    @param message    Error message.
+    @throws ValueError if the condition is false.
+    """
     if not condition:
         raise ValueError(message)
 
 
 def read_csv(path):
-    """Preserve raw strings and detect duplicate headers before pandas renames them."""
+    """@brief Read a CSV as raw strings, rejecting duplicate headers before pandas renames them.
+
+    @param path  CSV path.
+    @return DataFrame of strings.
+    """
     with Path(path).open(encoding="utf-8-sig", newline="") as handle:
         header = next(csv.reader(handle), [])
     require(bool(header) and len(header) == len(set(header)), f"Invalid headers: {path}")
@@ -30,6 +55,12 @@ def read_csv(path):
 
 
 def keyed(path, key):
+    """@brief Read a CSV and index it by a unique, non-empty key (renamed to "song_id").
+
+    @param path  CSV path.
+    @param key   Name of the key column.
+    @return DataFrame indexed by song_id.
+    """
     frame = read_csv(path)
     require(key in frame, f"Missing key {key}: {path}")
     frame[key] = frame[key].str.strip()
@@ -40,16 +71,34 @@ def keyed(path, key):
 
 
 def align(frame, ids, name):
+    """@brief Reorder a table to a given Song ID order and require identical ID sets.
+
+    @param frame  Table indexed by song_id.
+    @param ids    Reference Song IDs.
+    @param name   Table name used in the error message.
+    @return Reordered copy.
+    """
     require(set(frame.index) == set(ids), f"Song ID mismatch: {name}")
     return frame.loc[ids].copy()
 
 
 def write_json(path, value):
+    """@brief Write a JSON file (UTF-8, indented, no NaN).
+
+    @param path   Output path.
+    @param value  JSON-serialisable object.
+    """
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
                           encoding="utf-8")
 
 
 def numeric_values(frame, year_max=2026):
+    """@brief Parse Duration and ActualYear, turning invalid values into NaN.
+
+    @param frame     Metadata table.
+    @param year_max  Years above this value are invalid.
+    @return Float DataFrame with the two numeric fields.
+    """
     require(set(ALLOWLIST) <= set(frame.columns), "Missing safe metadata columns")
     values = frame[NUMERIC].apply(pd.to_numeric, errors="coerce").astype(float)
     d, y = values.Duration, values.ActualYear
@@ -59,23 +108,39 @@ def numeric_values(frame, year_max=2026):
 
 
 def genre_list(value):
+    """@brief Split a comma-separated Genres string into a sorted set of tags.
+
+    @param value  Raw Genres value (may be missing).
+    @return Sorted list of unique tags.
+    """
     if value is None or pd.isna(value):
         return []
     return sorted({g.strip() for g in str(value).split(",") if g.strip().casefold() not in MISSING})
 
 
 class MetadataEncoder:
-    """Call fit on official train only (or fold-train for future metadata CV).
+    """@brief Train-fitted safe metadata encoder.
 
-    Extra columns are ignored by a fixed allowlist, including labels, IDs and moods.
-    No transform call mutates learned medians, scales or vocabulary.
+    Call fit() on the official train split only (or a training fold). Extra columns
+    are ignored by a fixed allowlist, including labels, IDs and moods. No
+    transform() call mutates the learned medians, scales or vocabulary.
     """
     def __init__(self, min_genre_count=2, year_max=2026):
+        """@brief Create an unfitted encoder.
+
+        @param min_genre_count  A genre needs at least this many train songs to be kept.
+        @param year_max         ActualYear above this value is treated as invalid.
+        """
         require(min_genre_count >= 1 and year_max >= 1800, "Invalid metadata parameters")
         self.min_genre_count, self.year_max = min_genre_count, year_max
         self.state_ = None
 
     def fit(self, train):
+        """@brief Learn medians, scales and the genre vocabulary from the train rows.
+
+        @param train  Train-split metadata table.
+        @return self.
+        """
         values = numeric_values(train, self.year_max)
         require(len(train) > 0 and values.notna().any().all(), "Numeric field entirely missing in train")
         medians = values.median()
@@ -97,6 +162,13 @@ class MetadataEncoder:
         return self
 
     def transform(self, frame):
+        """@brief Encode metadata with the fitted state (never refits).
+
+        Columns: Duration_z, ActualYear_z, two missing indicators, then genre multi-hot.
+
+        @param frame  Metadata table to encode.
+        @return float32 matrix of shape (rows, features).
+        """
         require(self.state_ is not None, "Fit or load the encoder before transform")
         s = self.state_
         values = numeric_values(frame, s["year_max"])
@@ -114,11 +186,20 @@ class MetadataEncoder:
         return result
 
     def save(self, path):
+        """@brief Persist the fitted state as JSON.
+
+        @param path  Output path.
+        """
         require(self.state_ is not None, "Encoder is not fitted")
         write_json(path, self.state_)
 
     @classmethod
     def load(cls, path):
+        """@brief Restore an encoder from a saved JSON state (validated).
+
+        @param path  JSON state path.
+        @return Fitted MetadataEncoder.
+        """
         s = json.loads(Path(path).read_text(encoding="utf-8"))
         require(s["version"] == 1 and s["allowlist"] == ALLOWLIST and s["numeric_fields"] == NUMERIC,
                 "Unsupported metadata state schema")
@@ -134,6 +215,11 @@ class MetadataEncoder:
 
 
 def field_policy(field):
+    """@brief Human-readable policy for one metadata field (input, target or excluded and why).
+
+    @param field  Column name.
+    @return Policy string.
+    """
     if field in NUMERIC:
         return "input: numeric, train-median imputation + standardisation + missing indicator"
     if field == "Genres":
@@ -150,7 +236,17 @@ def field_policy(field):
 
 
 def audit_metadata(meta, manifest, encoder, reports):
-    """Descriptive split checks; only train determines cleaning/outlier thresholds."""
+    """@brief Descriptive per-split metadata audit; only train determines cleaning/outlier thresholds.
+
+    Writes field audit, cleaning summary, invalid values, outliers, field policy,
+    genre vocabulary and genre coverage tables into the reports folder.
+
+    @param meta      Metadata table indexed by song_id.
+    @param manifest  Manifest indexed by song_id (with a split column).
+    @param encoder   Fitted MetadataEncoder.
+    @param reports   Output directory.
+    @return DataFrame summarising genre coverage per split.
+    """
     reports = Path(reports)
     raw = meta.reset_index().rename(columns={"song_id": "Song"})
     audit, invalid, numeric_summary, outliers = [], [], [], []

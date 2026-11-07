@@ -1,423 +1,180 @@
 # Data Mining and Machine Learning Group Coursework
 
+**Group:** Group 13
+**Project:** Song emotion recognition: predicting the valence–arousal quadrant (Q1–Q4) of a 30-second clip from audio and metadata.
 
 ## Group Members
 
-> [!IMPORTANT]
-> Follow this format: `[Full Name] - [HW username]`
-
-1. Liangkun Chen - H00460464
-2. Yuwei Zhao - H00460398
-3. Yiheng Wang - H00460378
-4. Kaiyuan Zhang - H00460468
-5. Guandu ZHAO - H00460397
+1. Liangkun Chen - lc2108
+2. Yuwei Zhao - yz2135
+3. Yiheng Wang - yw2092
+4. Kaiyuan Zhang - kz2021
+5. Guandu Zhao - gz2007
 
 ## Initial Project Proposal
 
-
-
 ### Source of Datasets
 
-- **Dataset:** MERGE Audio Complete, from MERGE Dataset version 1.1.0.
-- **Creators:** Pedro Lima Louro, Hugo Redinho, Ricardo Santos,
-  Ricardo Malheiro, Renato Panda, and Rui Pedro Paiva.
-- **Source:** https://zenodo.org/records/13939205
-- **Dataset DOI:** https://doi.org/10.5281/zenodo.13939205
-- **Archive:** `MERGE_Audio_Complete.zip`
-- **Archive MD5:** `167f7ba80ab8eca8eee5a8668498a419`
-- **Licence:** Creative Commons Attribution–NonCommercial 4.0
-  International (CC BY-NC 4.0):
-  https://creativecommons.org/licenses/by-nc/4.0/
+1. **MERGE Audio Complete** (MERGE Dataset v1.1.0), one dataset in total.
+   - **Source:** [Zenodo record 13939205](https://zenodo.org/records/13939205), DOI [10.5281/zenodo.13939205](https://doi.org/10.5281/zenodo.13939205). Creators: Pedro Lima Louro, Hugo Redinho, Ricardo Santos, Ricardo Malheiro, Renato Panda and Rui Pedro Paiva.
+   - **Licence:** [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). Attribution and the changes this project makes to the data are collected in [`data/DATA_LICENSE.md`](data/DATA_LICENSE.md).
+   - **Archive:** `MERGE_Audio_Complete.zip`, 1,162,604,519 bytes, MD5 `167f7ba80ab8eca8eee5a8668498a419`. The audio is **not** stored in this repository; `scripts/data_download.py` downloads, verifies and extracts it.
+   - **Content:** 3,554 nominally 30-second MP3 excerpts, each labelled with one of four Russell valence–arousal quadrants, plus song metadata and the official 70/15/15 train/validation/test split.
+   - **Reference paper:** Louro et al. (2026), *MERGE: A Bimodal Audio-Lyrics Dataset For Static Music Emotion Recognition*, IEEE Transactions on Affective Computing, [DOI 10.1109/TAFFC.2026.3668037](https://doi.org/10.1109/TAFFC.2026.3668037).
+   - **Expanding the dataset:** no additional data was collected; we only derive features from the original files.
 
-The dataset contains 3,554 nominally 30-second audio excerpts,
-with 875/915/808/956 examples in Q1/Q2/Q3/Q4 respectively.
-The supplied metadata and official train/validation/test CSV files
-will support audio classification and a separate metadata experiment.
+| Quadrant | Valence | Arousal | Illustrative emotion | Clips | Train | Validation | Test |
+|---|---|---|---|---:|---:|---:|---:|
+| Q1 | Positive | High | Excited, enthusiastic | 875 | 609 | 133 | 133 |
+| Q2 | Negative | High | Angry, anxious | 915 | 641 | 137 | 137 |
+| Q3 | Negative | Low | Sad, melancholic | 808 | 562 | 123 | 123 |
+| Q4 | Positive | Low | Calm, content | 956 | 678 | 139 | 139 |
+| **Total** | | | | **3,554** | **2,490** | **532** | **532** |
 
-| Label | Valence | Arousal | Illustrative emotional meaning |
-|---|---|---|---|
-| Q1 | Positive | High | Excited or enthusiastic |
-| Q2 | Negative | High | Angry or anxious |
-| Q3 | Negative | Low | Sad or melancholic |
-| Q4 | Positive | Low | Calm or content |
+**Two examples from the dataset**
 
-These descriptions explain the quadrants; they are not additional
-song-level annotations.
+| Song ID | Song | Quadrant | Year | Genres | Audio file |
+|---|---|---|---:|---|---|
+| A001 | *What a Wonderful World* — Louis Armstrong | Q4 (calm, content) | 1968 | Jazz, Vocal Jazz, Traditional Pop, Early Pop/Rock, Pop/Rock, Vocal, Vocal Pop | `Q4/A001.mp3` |
+| A003 | *Lately* — Stevie Wonder | Q3 (sad, melancholic) | 1980 | Soul, Pop-Soul, Smooth Soul, R&B | `Q3/A003.mp3` |
 
-**Official 70/15/15 split**
-
-| Split | Q1 | Q2 | Q3 | Q4 | Total |
-|---|---:|---:|---:|---:|---:|
-| Training | 609 | 641 | 562 | 678 | 2,490 |
-| Validation | 133 | 137 | 123 | 139 | 532 |
-| Test | 133 | 137 | 123 | 139 | 532 |
-| Total | 875 | 915 | 808 | 956 | 3,554 |
-
-All models will use these existing splits. We will not generate a
-new random split for the main experiments.
-
-**Two examples from the downloaded dataset**
-
-| Song ID | Artist | Title | Label | Relative audio path |
-|---|---|---|---|---|
-| A001 | Louis Armstrong | What a Wonderful World | Q4 | `Q4/A001.mp3` |
-| A003 | Stevie Wonder | Lately | Q3 | `Q3/A003.mp3` |
-
-These examples were checked against
-`merge_audio_complete_metadata.csv` and the corresponding audio files.
-Artist and title are included for documentation only, not as model inputs.
-
-**Research reference**
-
-Louro et al. (2026), *MERGE: A Bimodal Audio-Lyrics Dataset For Static
-Music Emotion Recognition*, IEEE Transactions on Affective Computing.
-
-- IEEE Xplore: https://ieeexplore.ieee.org/document/11410537
-- Paper DOI: https://doi.org/10.1109/TAFFC.2026.3668037
-
-We use the paper to understand the dataset and its evaluation protocol.
-We will implement our own classifiers, spectrogram CNN, and metadata MLP.
-
-The dataset will be used for non-commercial educational research.
-We will credit its creators, link the licence, and document preprocessing
-changes. As a project policy, raw audio, dataset archives, and bulk
-derived audio representations will remain outside the public repository.
+Artist and title are shown for documentation only; they are never model inputs (see [`dataset_rationale.md`](documentation/R1-Project_Topic_and_Direction/r1_project_definition/dataset_rationale.md)).
 
 ### Milestones
 
-- [x] **M0 — Confirm the project scope and download the dataset.**
-  Select four-quadrant song emotion classification using MERGE Audio
-  Complete. Establish the planned comparison between traditional audio
-  classifiers, our spectrogram CNN, and a separate metadata MLP.
+Weeks follow the coursework calendar (Week 1 starts on 14/09/2026; report deadline 27/11/2026, Week 11).
 
-- [ ] **M1 — Establish reproducible installation and data validation.**
-  Implement setup support for Windows, macOS, and Linux; record dependency
-  versions; verify the archive checksum, audio files, metadata, and official
-  splits. Deliver installation instructions, a dataset audit report,
-  `.gitignore`, and `DATA_LICENSE.md`.
+- [x] **Week 4 (w/c 05/10/2026) — M0: project pitch.** Scope (four-quadrant classification on MERGE Audio Complete), three independent model routes, evaluation plan ([`week4-Presentation.md`](documentation/meetings/week4-Presentation.md)).
+- [x] **M1 — Reproducible installation and data validation.** Pinned dependencies, archive checksum, audio and metadata checks, official split, licence file.
+- [x] **Week 8 (w/c 02/11/2026) — M2: data preparation and exploration (R2).** Quality audit, standardisation, 75 acoustic features, log-Mel statistics, metadata encoding, EDA, PCA, clustering and train-only feature selection; one-command pipeline with MD5 verification.
+- [ ] **Week 9 (w/c 09/11/2026) — M3: traditional baselines (R3).** Decision Tree, Gaussian Naive Bayes, Logistic Regression and RBF SVM on the acoustic features; tuning on validation or grouped cross-validation.
+- [ ] **Week 10 (w/c 16/11/2026) — M4: neural networks (R4).** Log-Mel CNN and an independent metadata MLP (with and without Genres); three fixed seeds where resources permit.
+- [ ] **Week 11 (w/c 23/11/2026) — M5: final evaluation and report.** Freeze configurations, evaluate the test split once, add the two duplicate sensitivity checks, finish the 6-page report; the repository is final on 27/11/2026.
+- [ ] **Week 12 (w/c 30/11/2026) — presentation and peer assessment.**
 
-- [ ] **M2 — Complete data preparation and exploration (R2).**
-  Implement the preparation pipeline and cache acoustic features and
-  log-Mel spectrograms. Analyse class distributions, audio properties,
-  missing metadata, feature correlations, and artist overlap across splits.
-  Deliver reproducible figures, prepared inputs, and an exploratory notebook.
-  Any feature-selection experiments must fit selectors inside training folds.
+The weeks for M3 to M5 are our plan and will be updated as the project progresses.
 
-- [ ] **M3 — Train and evaluate traditional baselines (R3).**
-  Implement Decision Tree, Gaussian Naive Bayes, Logistic Regression,
-  and RBF SVM classifiers using handcrafted acoustic features.
-  Tune models using validation data or cross-validation within the training
-  set. Deliver saved pipelines, validation results, and model interpretation.
+## Project status
 
-- [ ] **M4 — Develop our neural networks (R4).**
-  Implement a log-Mel spectrogram CNN and an independent metadata MLP.
-  Use validation Macro-F1 for checkpoint selection and early stopping.
-  Compare metadata inputs with and without Genres, and evaluate optional
-  training augmentation. Repeat neural-network experiments with three
-  fixed seeds where resources permit; otherwise document the limitation.
+R1 (topic and direction) and R2 (data analysis and exploration) are done; R3 (baselines) and R4 (neural networks) are not started. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocation and what each task delivered is [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md).
 
-- [ ] **M5 — Freeze experiments and complete final evaluation.**
-  Freeze preprocessing choices, model settings, and seeds before evaluating
-  the test set. Report Macro-F1, accuracy, balanced accuracy, per-class
-  precision/recall/F1, confusion matrices, and computational cost.
-  Discuss Q3/Q4 errors, metadata proxy effects, artist overlap, and relevant
-  paper results. Deliver the final report and reproduction instructions.
+## Repository layout
 
-Update `documentation/` weekly with completed work, decisions, experiment
-settings, and remaining tasks. Optional extensions will follow completion
-of the core experiments.
- 
-
-## B implementation status (2026-10-10)
-
-Kaiyuan's R1/R2 work now uses **MERGE Audio Complete**. Metadata encoding and
-acoustic feature selection are implemented and acceptance-tested locally.
-See [B handoff](documentation/R2/B_HANDOFF.md),
-[dataset rationale](documentation/R1/dataset_rationale.md),
-[processing protocol](documentation/R2/metadata_selection_protocol.md), and
-[actual results](reports/b_r1r2/results.md).
-The shared loader currently uses centre cropping, end padding and no per-clip
-normalisation. The broader bootstrap/prepare_data interfaces below remain planned.
-
-中文：B 部分已在本地实现并验收，正式数据为 Complete；完整项目的自动安装和总流水线仍是计划，
-不能将这些计划接口误认为已经实现。团队人工审核仍需单独完成。
+| Path | Content |
+|---|---|
+| `documentation/` | `overview/` (plan, task allocation), `R1-Project_Topic_and_Direction/`, `R2-Data_Analysis_and_Exploration/` (one folder per stage with `design.md`, `summary.md` and a `results/` folder of generated files) and `meetings/` |
+| `scripts/` | Pipeline code (flat on purpose: modules import each other), `configs/*.yaml` (all parameters), `tests/` (unit tests) |
+| `notebooks/` | `R1/` and `R2/`: one notebook per stage; they display saved results and do not recompute them |
+| `data/` | `raw/` (downloaded dataset, never committed), `processed/` (manifest, features, statistics, arrays), `checksums.md5`, `DATA_LICENSE.md` |
+| `requirements.txt` | The single dependency file, with exact versions |
 
 ## Installing the project
 
-**Implemented B workflow** (project root; Python 3.12 environment):
+Tested on macOS (Apple silicon) with Python 3.13. Every dependency appears once in `requirements.txt` with its exact version.
 
-```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements-b.txt
-.\.venv\Scripts\python.exe -X utf8 scripts/b_metadata_selection.py --self-test
-.\.venv\Scripts\python.exe -X utf8 scripts/b_metadata_selection.py --output-root review_evidence/my-b-reproduction
-.\.venv\Scripts\python.exe -X utf8 scripts/verify_b_outputs.py --output-root review_evidence/my-b-reproduction
-```
-
-On macOS/Linux, use `.venv/bin/python`; those platforms have not yet been tested.
-The supplied output folder must be new. Refer to the handoff for inputs and reuse APIs.
-
-**Broader installation plan**
-
-> [!NOTE]
-> Installation support is planned. The dependency file and bootstrap script
-> described below must be implemented and tested before these instructions
-> can be treated as a working installation procedure.
-
-**Target environment**
-
-- Python 3.12.
-- Windows, macOS, and Linux.
-- CPU support as the common baseline.
-- Optional NVIDIA CUDA acceleration on supported Windows/Linux systems
-  and optional MPS acceleration on supported Macs.
-
-**Dependencies**
-
-Create `requirements-core.txt` containing the following initial dependencies:
-
-```text
-numpy
-pandas
-scipy
-scikit-learn
-librosa==0.11.0
-soundfile==0.13.1
-matplotlib
-seaborn
-PyYAML
-tqdm
-joblib
-```
-
-Install PyTorch separately for the selected operating system and backend.
-After compatibility testing, record exact dependency versions in
-platform-specific lock files and use those files for reproducible runs.
-
-**Manual setup**
-
-Run the following commands from the repository root after creating the
-dependency file.
-
-Windows — PowerShell:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements-core.txt
-.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-```
-
-macOS:
+macOS / Linux:
 
 ```bash
-python3.12 -m venv .venv
-./.venv/bin/python -m pip install --upgrade pip
-./.venv/bin/python -m pip install -r requirements-core.txt
-./.venv/bin/python -m pip install torch
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s scripts/tests -p "test_*.py"
 ```
 
-Linux — CPU:
-
-```bash
-python3.12 -m venv .venv
-./.venv/bin/python -m pip install --upgrade pip
-./.venv/bin/python -m pip install -r requirements-core.txt
-./.venv/bin/python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-```
-
-Python 3.12 must already be installed. On some Linux distributions,
-the corresponding Python venv package must also be installed.
-
-These commands use the virtual environment's interpreter directly;
-shell activation is optional.
-
-**Planned automatic setup**
-
-We will implement `scripts/bootstrap.py` to detect the operating system
-and architecture, create `.venv`, select its interpreter, and install
-the appropriate dependencies. The default backend will be CPU.
-CUDA installation will require an explicitly selected compatible build.
-
-Planned commands:
+Windows (PowerShell):
 
 ```powershell
-# Windows
-py -3.12 scripts/bootstrap.py --backend cpu
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m unittest discover -s scripts/tests -p "test_*.py"
 ```
 
-```bash
-# macOS / Linux
-python3.12 scripts/bootstrap.py --backend cpu
-```
-
-The script will report installed versions and perform import, tensor,
-and MP3-decoding checks. Runtime device selection will check backend
-availability, rather than infer GPU support from the operating system.
-
-**Dataset location**
-
-The current Windows dataset root is:
-
-`C:/zky/DL/MERGE_Audio_Complete`
-
-Each user will supply their own dataset root through `--data-root`.
-Paths will be handled with `pathlib`; no Windows-specific absolute path
-will be hard-coded into processing scripts.
-
-Raw data, `.venv`, feature caches, spectrogram caches, and model checkpoints
-will be excluded from Git.
+The unit tests need no dataset; all of them should pass. To open the notebooks, select the `.venv` interpreter as the kernel (VS Code) or run `.venv/bin/jupyter lab` (JupyterLab 4.1 or newer is pinned, which renders the Mermaid diagrams).
 
 ## Data Preparation Pipeline
 
-> [!NOTE]
-> This section specifies the planned pipeline. `scripts/prepare_data.py`
-> and `configs/preprocessing.yaml` are not yet implemented.
+**Load, clean, preprocess.** The pipeline downloads the dataset and builds one manifest (load); audits audio and metadata and flags problems without deleting anything (clean); standardises the audio, extracts the features and encodes the metadata, fitting every learned step on the training split only (preprocess).
 
-**Input files**
-
-The pipeline will read the following files from `--data-root`:
-
-- `Q1/`, `Q2/`, `Q3/`, and `Q4/`: MP3 excerpts.
-- `merge_audio_complete_metadata.csv`: metadata and quadrant labels.
-- `merge_audio_complete_av_values.csv`: annotation information for auditing,
-  not predictive input.
-- `tvt_dataframes/tvt_70_15_15/`:
-  - `tvt_70_15_15_train_audio_complete.csv`
-  - `tvt_70_15_15_validate_audio_complete.csv`
-  - `tvt_70_15_15_test_audio_complete.csv`
-
-**1. Validate and index the dataset**
-
-Join records using `Song`, construct relative audio paths, and verify
-unique IDs, valid labels, file existence, and agreement between metadata,
-folder labels, and split labels.
-
-Require 3,554 unique songs and non-overlapping official Song ID splits of
-2,490/532/532 songs. Known content-level duplicates are documented separately. Verify the published archive MD5 when the original
-ZIP is supplied. Keep source files unchanged.
-
-Attempt to decode every MP3 and record its actual duration, sample rate,
-channel count, and silence statistics. Structural inconsistencies,
-missing files, and decoding failures will stop the pipeline with an
-audit report; records will not be silently removed or reassigned.
-Suspected duplicate audio and artist overlap will be reported for review.
-
-**2. Standardise audio deterministically**
-
-Decode audio, convert it to mono, and resample to 16,000 Hz using a
-fixed resampling method. Represent each excerpt as 480,000 float32
-samples: retain the middle 30 seconds of longer clips and zero-pad
-shorter clips at the end. Record all cropping and padding.
-
-Preserve decoded amplitude in the initial configuration, with no
-per-clip peak normalisation or automatic silence trimming.
-Any later change will be versioned and validated.
-
-The metadata field `Duration` describes the full song and must not
-be used as the decoded excerpt duration.
-
-**3. Extract handcrafted features for traditional classifiers**
-
-Create one fixed-length feature vector per song using MFCC and chroma
-statistics, RMS energy, zero-crossing rate, spectral centroid, bandwidth,
-contrast, rolloff, and tempo.
-
-Cache these raw features. Fit imputation, scaling, and feature selection
-inside each model's training pipeline, including inside training folds
-during cross-validation. Apply fitted transformations to validation
-and test data without refitting.
-
-**4. Generate log-Mel spectrograms for the CNN**
-
-Use the following initial configuration:
-
-- Sample rate: 16,000 Hz.
-- Duration: 30 seconds.
-- FFT size: 1,024.
-- Hop length: 512.
-- Mel bands: 128.
-- Power spectrogram followed by dB conversion.
-
-Fix the window, centring, frequency limits, and dB conversion settings
-in the configuration file. Estimate spectrogram normalisation statistics
-from the training split only and reuse them for validation and test.
-
-Random augmentation will occur only during training, outside the
-deterministic preparation pipeline.
-
-**5. Prepare metadata for the independent MLP**
-
-Use an explicit input allowlist: `Duration`, `ActualYear`, and `Genres`.
-
-Fit numerical median imputation and scaling on training records only.
-Parse Genres as comma-separated tags and fit a multi-hot vocabulary
-and minimum-frequency filter on the training split. Ignore unseen
-validation/test genres and report their frequency.
-
-Use `Quadrant` only as the target. Exclude all other fields from model
-inputs, including moods, arousal, valence, relevance, themes, artist,
-title, identifiers, and sample URLs. Song IDs and artist names may be
-retained separately for indexing and auditing.
-
-The metadata MLP will remain independent of the audio models.
-
-**6. Save reproducible outputs**
-
-Save a sorted song manifest, split indices, acoustic feature tables,
-spectrogram arrays, fitted training-only metadata transformations,
-and preprocessing statistics under `data/processed/`.
-
-Save the dataset audit, configuration, dependency versions, and a
-checksum manifest under `reports/data_preparation/`.
-Cached outputs will be reused only when their input and configuration
-fingerprints match.
-
-**Planned single-command interface**
-
-After activating the project environment:
+**One command**, from the repository root (the first run also downloads 1.1 GB; after that it takes about two minutes):
 
 ```bash
-python scripts/prepare_data.py --data-root "C:/zky/DL/MERGE_Audio_Complete" --output-root "data/processed" --config "configs/preprocessing.yaml" --seed 42
+.venv/bin/python scripts/run_pipeline.py
 ```
 
-On macOS and Linux, replace `--data-root` with the local dataset path.
-The processing rules and official split membership will remain unchanged.
+It runs the steps below in order and then verifies the output checksums.
 
-**Reproducibility verification**
+| Step | Script | Result |
+|---|---|---|
+| download | `data_download.py` | Downloads, MD5-verifies and extracts the archive to `data/raw/` (skipped when present) |
+| index | `data_index.py` | `labels.csv`, `splits.csv`, `metadata.csv`, `audio_listing.txt` and the unified `manifest.csv` in `data/processed/index/` |
+| genre_split | `data_genre_split.py` | Genre distribution across the splits |
+| audio_quality (+ plot) | `audio_quality.py`, `audio_quality_plot.py` | Decodes every clip; quality table, anomaly and duplicate lists, figures |
+| audio_features (+ plot) | `audio_features.py`, `audio_features_plot.py` | 75 handcrafted features per clip and the analysis figures |
+| logmel_stats (+ plot) | `logmel_spectrogram.py` | Train-only log-Mel statistics (128 × 938 input) and example spectrograms |
+| pca, clustering, eda | `pca_analysis.py`, `clustering_analysis.py`, `eda_plot.py` | PCA, K-Means/EM clustering and the label and metadata EDA figures |
 
-Repeat preparation into a separate output directory using the same
-inputs, configuration, seed, and dependency versions.
+Metadata encoding and feature selection (`metadata_selection.py`) refuse to overwrite existing results, so they run only on request into a new folder, followed by their own independent verifier. `--steps` runs a subset of the steps above:
 
-Compare song IDs, split membership, labels, shapes, and checksums of
-deterministic outputs. Exclude timestamps and machine-specific absolute
-paths from checksummed content.
+```bash
+.venv/bin/python scripts/run_pipeline.py --metadata-root review_evidence/run1
+```
 
-Exact checksums are expected within a fixed software environment.
-Across platforms, compare floating-point arrays using documented
-numerical tolerances and report differences; do not assume universal
-byte-for-byte equality.
+**Verifying the pipeline.** [`data/checksums.md5`](data/checksums.md5) holds the MD5 of the 20 deterministic outputs (tables, statistics and clustering results). Check them at any time without rerunning anything:
 
+```bash
+.venv/bin/python scripts/run_pipeline.py --verify
+```
+
+Two complete runs on 07/11/2026 produced identical checksums. The checksums are exact for the pinned environment only; image files are not listed because they are not guaranteed to be byte-identical. If a change is deliberate, refresh the file with `--update-checksums`.
+
+Other notes:
+
+- `documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv` is a hand-maintained listening review, not a script output; metadata selection reads it to keep duplicate recordings in the same cross-validation fold.
+- Every parameter lives in `scripts/configs/`; changing one means bumping its `version` and rerunning the pipeline.
+
+**Pipeline changes**
+
+| Date | Change | Reason |
+|---|---|---|
+| 07/11/2026 | `manifest.csv` is written by `scripts/data_index.py` (it was built in a notebook) | The whole pipeline now runs from the command line |
+| 07/11/2026 | Amplitude policy `normalize=none` confirmed for every consumer | Clip loudness is an arousal cue; normalising would remove it |
+| 07/11/2026 | Added `clustering_analysis.py`, `eda_plot.py`, `run_pipeline.py` and `data/checksums.md5` | Clustering and EDA for R2; single command with MD5 verification |
+| 07/11/2026 | Clustering outputs are rounded to 6 decimals | The last float digits varied with thread order, which broke exact checksums |
 
 ## Coursework Requirements
 
-> [!IMPORTANT]
-> Include a short description (100 words max.) of each Coursework Requirement (R2-R5) and their location within your repository.
+### R1. Project Topic and Direction
+
+**What is predicted:** the emotion quadrant Q1–Q4 of a song. **Predicting from:** audio (handcrafted features, log-Mel spectrograms) and safe metadata, on three independent routes that are compared without fusion. Research questions, scope, dataset rationale and the evaluation protocol are in [`documentation/R1-Project_Topic_and_Direction/`](documentation/R1-Project_Topic_and_Direction/); the audio and feature design documents are in the R2 stage folders; the plan is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md).
 
 ### R2. Data Analysis and Exploration
 
-Kaiyuan's metadata audit, safe train-fitted encoding, and grouped train-CV comparison
-of all features, low variance and mutual information are implemented in
-`scripts/metadata_preprocessing.py`, `scripts/feature_selection.py`, and
-`scripts/b_metadata_selection.py`. Results and acceptance evidence are under
-`reports/b_r1r2/`; reuse instructions are in `documentation/R2/B_HANDOFF.md`.
-No validation/test model scores are used for feature selection. Other members'
-work is recorded in their respective documentation and reports.
+**What is predicted:** nothing yet; R2 prepares the inputs of the Q1–Q4 classifiers (clustering is unsupervised). **Predicting from:** the 3,554 clips and their metadata. **Contents:** manifest, audio quality audit, standardised audio, 75 acoustic features, log-Mel statistics, 29 metadata dimensions, EDA, PCA, K-Means/EM clustering and train-only feature selection, all fitted on the training split. **Location:** `scripts/`, `notebooks/R2/` and [`documentation/R2-Data_Analysis_and_Exploration/`](documentation/R2-Data_Analysis_and_Exploration/).
 
-### R3.	Baseline Training and Evaluation Experiments
+| Result | Value | Details |
+|---|---|---|
+| Clips decoded; anomalies flagged; duplicate groups | 3,554 of 3,554; 536; 8 (4 across splits) | [`audio_quality/summary.md`](documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/summary.md) |
+| Feature selection, train grouped-CV Macro-F1 (all 75 / low variance / mutual information) | 0.627 / 0.630 / 0.622 | [`metadata_selection/summary.md`](documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/summary.md) |
+| PCA, variance of the first two components | 42.2% | [`pca_summary.md`](documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/pca_summary.md) |
+| K-Means best k (silhouette 0.197) | 2: loud-bright against quiet-dark clusters, matching high against low arousal for 81% of train songs | [`clustering/summary.md`](documentation/R2-Data_Analysis_and_Exploration/r2_clustering/summary.md) |
+
+![K-Means clusters and emotion quadrants in PCA space](documentation/R2-Data_Analysis_and_Exploration/r2_clustering/results/cluster_projection.png)
+
+### R3. Baseline Training and Evaluation Experiments
+
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** the 75 handcrafted acoustic features, optionally filtered. **Plan:** Decision Tree, Gaussian Naive Bayes, Logistic Regression and RBF SVM (optional kNN and Random Forest), tuned on validation or grouped cross-validation, with the test split evaluated once. **Status:** not started (Week 9). **Location:** `notebooks/R3/`; protocol and result templates in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+
+| Model | Validation Macro-F1 | Test Macro-F1 |
+|---|---|---|
+| Decision Tree, Gaussian Naive Bayes, Logistic Regression, RBF SVM | Pending | Pending |
 
 ### R4. Neural Networks
 
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN, and 29 encoded safe metadata dimensions for the MLP. **Plan:** early stopping on validation Macro-F1, three fixed seeds where resources permit, and a metadata ablation with and without Genres. **Status:** not started (Week 10). **Location:** `notebooks/R4/`; protocol in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+
+| Model | Validation Macro-F1 | Test Macro-F1 |
+|---|---|---|
+| Log-Mel CNN, Metadata MLP | Pending | Pending |
 
 ## Documentation
 
-You should weekly update the `documentation/` directory.
+The `documentation/` directory is updated weekly with completed work, decisions, experiment settings and remaining tasks: [`overview/`](documentation/overview/) (plan and task allocation), [`R1-Project_Topic_and_Direction/`](documentation/R1-Project_Topic_and_Direction/), [`R2-Data_Analysis_and_Exploration/`](documentation/R2-Data_Analysis_and_Exploration/) and the weekly [`meetings/`](documentation/meetings/).

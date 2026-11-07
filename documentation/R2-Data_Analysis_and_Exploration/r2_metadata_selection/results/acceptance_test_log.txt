@@ -1,0 +1,41 @@
+test_acoustic_json_reuse_matches_pipeline_for_all_methods (test_metadata_selection.BPipelineTests.test_acoustic_json_reuse_matches_pipeline_for_all_methods)
+@brief The saved JSON state reproduces the fitted pipeline exactly for every selection method. ... ok
+test_csv_duplicate_headers_and_ids_rejected (test_metadata_selection.BPipelineTests.test_csv_duplicate_headers_and_ids_rejected)
+@brief CSV files with duplicate headers or duplicate IDs are rejected. ... ok
+test_cv_ignores_holdout_features_labels_and_keeps_duplicates_together (test_metadata_selection.BPipelineTests.test_cv_ignores_holdout_features_labels_and_keeps_duplicates_together)
+@brief Cross-validation ignores held-out rows and keeps duplicate recordings in the same fold. ... ok
+test_decimal_tempo_is_discrete_without_warning_or_mutation (test_metadata_selection.BPipelineTests.test_decimal_tempo_is_discrete_without_warning_or_mutation)
+@brief Decimal tempo values are handled as discrete without warnings and without modifying the input. ... ok
+test_encoder_json_roundtrip_and_shuffled_columns (test_metadata_selection.BPipelineTests.test_encoder_json_roundtrip_and_shuffled_columns)
+@brief A saved and reloaded encoder gives identical output, even with shuffled columns. ... ok
+test_forbidden_columns_and_extreme_holdout_do_not_change_fit (test_metadata_selection.BPipelineTests.test_forbidden_columns_and_extreme_holdout_do_not_change_fit)
+@brief Forbidden columns are ignored and extreme held-out values never change the fitted state. ... ok
+test_invalid_years_and_nonfinite_duration (test_metadata_selection.BPipelineTests.test_invalid_years_and_nonfinite_duration)
+@brief Out-of-range years and non-finite durations become missing and set the missing flags. ... ok
+test_missing_entire_numeric_field_fails (test_metadata_selection.BPipelineTests.test_missing_entire_numeric_field_fails)
+@brief A numeric field that is entirely missing in train raises ValueError. ... ok
+test_missing_unknown_rare_genres_and_fixed_shape (test_metadata_selection.BPipelineTests.test_missing_unknown_rare_genres_and_fixed_shape)
+@brief Medians are fitted on train, unseen genres are ignored and the output width is fixed. ... ok
+test_transitive_duplicate_groups_and_label_conflicts (test_metadata_selection.BPipelineTests.test_transitive_duplicate_groups_and_label_conflicts)
+@brief Duplicate recordings form transitive groups, and conflicting labels inside a group are rejected. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.699s
+
+OK
+
+test_default_keeps_loudness_and_peak_changes_it (__main__.AudioLoaderTests.test_default_keeps_loudness_and_peak_changes_it)
+@brief The default keeps loudness; "peak" and "rms" rescale the clip. ... ok
+test_exact_length_untouched_and_deterministic (__main__.AudioLoaderTests.test_exact_length_untouched_and_deterministic)
+@brief Loading the same exact-length file twice gives identical arrays. ... ok
+test_long_stereo_44k_is_cropped_to_standard_shape (__main__.AudioLoaderTests.test_long_stereo_44k_is_cropped_to_standard_shape)
+@brief A 31 s stereo 44.1 kHz clip becomes a finite float32 array of the standard length. ... ok
+test_short_clip_is_zero_padded_at_end (__main__.AudioLoaderTests.test_short_clip_is_zero_padded_at_end)
+@brief A 10 s clip is zero-padded at the end and reported as "pad". ... ok
+test_target_length (__main__.AudioLoaderTests.test_target_length)
+@brief A standard 30 s clip at 16 kHz has 480000 samples. ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.858s
+
+OK

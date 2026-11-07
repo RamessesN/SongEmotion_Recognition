@@ -1,21 +1,25 @@
 #!/usr/bin/env python3
-"""Batch audio quality audit (owner: Yuwei ZHAO, R2).
+"""
+R2: Batch audio quality audit
+Author: Yuwei ZHAO
 
-Reads ``data/processed/manifest.csv`` and, for every song, records whether it
-decodes and its measured properties.  Nothing is ever deleted or relabelled:
-problems are only *listed* so the decision can be made and traced.
+@brief For every song in data/processed/index/manifest.csv, record whether it decodes
+       and its measured properties (duration, sample rate, silence, clipping,
+       duplicates). Nothing is ever deleted or relabelled: problems are only
+       listed so the decision can be made and traced.
 
-Outputs (paths relative to the repo root):
-    data/processed/audio_quality.csv                 one row per song
-    reports/audio_quality/anomalies.csv              songs breaking a threshold
-    reports/audio_quality/near_duplicate_candidates.csv   pairs to eyeball
-    reports/audio_quality/exact_duplicates.csv       identical audio content
-    reports/audio_quality/audit_summary.md           human readable summary
+@par Outputs (relative to the repo root)
+    data/processed/audio_quality/audio_quality.csv                          one row per song
+    documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/anomalies.csv                  songs breaking a threshold
+    documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/near_duplicate_candidates.csv  pairs to check by ear
+    documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/exact_duplicates.csv           identical audio content
 
-Usage:
+@par Usage
     python scripts/audio_quality.py                  # all songs, all cores
     python scripts/audio_quality.py --limit 50       # smoke test
     python scripts/audio_quality.py --workers 4
+
+@see scripts/audio_loader.py, scripts/configs/audio_preprocessing.yaml
 """
 
 from __future__ import annotations
@@ -36,14 +40,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from audio_loader import (DEFAULT_MANIFEST, REPO_ROOT, decode_native, load_config,  # noqa: E402
                           rms_dbfs, standardise)
 
-OUT_CSV = REPO_ROOT / "data" / "processed" / "audio_quality.csv"
-REPORT_DIR = REPO_ROOT / "reports" / "audio_quality"
+OUT_CSV = REPO_ROOT / "data" / "processed" / "audio_quality" / "audio_quality.csv"
+REPORT_DIR = REPO_ROOT / "documentation" / "R2-Data_Analysis_and_Exploration" / "r2_audio_quality" / "results"
 
 N_FP_BANDS = 64   # bands of the near-duplicate fingerprint
 _EPS = 1e-12
 
 
 def _md5(path: Path) -> str:
+    """@brief MD5 digest of a file, read in 1 MiB blocks.
+
+    @param path  File path.
+    @return Hex digest.
+    """
     h = hashlib.md5()
     with path.open("rb") as fh:
         for block in iter(lambda: fh.read(1 << 20), b""):
@@ -52,15 +61,25 @@ def _md5(path: Path) -> str:
 
 
 def _frame_rms_db(y: np.ndarray, frame: int, hop: int) -> np.ndarray:
+    """@brief Frame-wise RMS level in dBFS.
+
+    @param y      Mono waveform.
+    @param frame  Frame length in samples.
+    @param hop    Hop length in samples.
+    @return Array of per-frame RMS levels in dBFS.
+    """
     rms = librosa.feature.rms(y=y, frame_length=frame, hop_length=hop, center=True)[0]
     return 20.0 * np.log10(np.maximum(rms, _EPS))
 
 
 def _fingerprint(y: np.ndarray) -> np.ndarray:
-    """Compact, level-independent spectral fingerprint (64 log-band means).
+    """@brief Compact, level-independent spectral fingerprint (64 log-band means).
 
     Two clips of the same recording give almost the same vector, so a very high
-    cosine similarity flags *candidates* for manual review; it is not proof.
+    cosine similarity flags candidates for manual review; it is not proof.
+
+    @param y  Standardised waveform.
+    @return float32 vector of length N_FP_BANDS.
     """
     s = np.abs(librosa.stft(y, n_fft=1024, hop_length=512)) ** 2
     mel = librosa.feature.melspectrogram(S=s, sr=16000, n_mels=N_FP_BANDS)
@@ -70,7 +89,11 @@ def _fingerprint(y: np.ndarray) -> np.ndarray:
 
 
 def audit_one(args: tuple[str, str, dict]) -> dict:
-    """Audit a single song.  Never raises: failures are recorded in the row."""
+    """@brief Audit a single song. Never raises: failures are recorded in the row.
+
+    @param args  Tuple (song_id, audio_path, cfg) so it can be mapped across processes.
+    @return Dictionary with one row of audio_quality.csv (plus a private "_fp" fingerprint).
+    """
     song_id, audio_path, cfg = args
     path = Path(audio_path)
     if not path.is_absolute():
@@ -123,7 +146,13 @@ def audit_one(args: tuple[str, str, dict]) -> dict:
 
 # --------------------------------------------------------------------------- #
 def find_near_duplicates(fps: np.ndarray, ids: list[str], threshold: float) -> pd.DataFrame:
-    """Pairs of different songs whose fingerprint cosine similarity >= threshold."""
+    """@brief Pairs of different songs whose fingerprint cosine similarity >= threshold.
+
+    @param fps        Fingerprint matrix, one row per song.
+    @param ids        Song IDs matching the rows of fps.
+    @param threshold  Cosine-similarity threshold.
+    @return DataFrame (song_id_a, song_id_b, cosine), sorted by similarity.
+    """
     x = fps - fps.mean(axis=1, keepdims=True)
     x /= np.maximum(np.linalg.norm(x, axis=1, keepdims=True), _EPS)
     out = []
@@ -139,6 +168,12 @@ def find_near_duplicates(fps: np.ndarray, ids: list[str], threshold: float) -> p
 
 
 def build_anomalies(q: pd.DataFrame, au: dict) -> pd.DataFrame:
+    """@brief List every song that breaks an audit threshold (flagged only, never removed).
+
+    @param q   Per-song audit table.
+    @param au  The "audit" section of the preprocessing config.
+    @return DataFrame (song_id, anomaly, value, action).
+    """
     rules = []
 
     def add(mask, kind, detail):
@@ -168,59 +203,9 @@ def build_anomalies(q: pd.DataFrame, au: dict) -> pd.DataFrame:
     return pd.DataFrame(rules, columns=cols)
 
 
-def write_summary(q: pd.DataFrame, anomalies: pd.DataFrame, exact: pd.Series,
-                  exact_df: pd.DataFrame, near: pd.DataFrame, manifest: pd.DataFrame,
-                  elapsed: float, cfg: dict) -> None:
-    ok = q[q["decode_ok"]]
-    dups_cross = exact_df.groupby("content_md5")["cross_split"].first().sum() if len(exact_df) else 0
-    dups_conflict = exact_df.groupby("content_md5")["label_conflict"].first().sum() if len(exact_df) else 0
-    L = ["# Audio quality audit summary", "",
-         f"- Songs in manifest: {len(manifest)}; audited: {len(q)}; decoded OK: "
-         f"{int(q['decode_ok'].sum())}; decode failures: {int((~q['decode_ok']).sum())}",
-         f"- Audit time: {elapsed:.0f} s ({elapsed / max(len(q), 1) * 1000:.0f} ms/clip, "
-         "wall-clock over all worker processes)",
-         f"- Config: `configs/audio_preprocessing.yaml` v{cfg['version']}", ""]
-    if len(ok):
-        L += ["## Decoded properties", "",
-              "| Metric | min | median | max |", "|---|---:|---:|---:|"]
-        for col, name in [("duration_s", "Actual duration (s)"), ("rms_dbfs", "RMS (dBFS)"),
-                          ("silence_ratio", "Silence ratio"), ("clip_ratio", "Clipped-sample ratio"),
-                          ("peak_native", "Native peak")]:
-            L.append(f"| {name} | {ok[col].min():.4g} | {ok[col].median():.4g} | {ok[col].max():.4g} |")
-        n_dual_mono = int(((ok["native_channels"] > 1) & ok["channels_identical"]).sum())
-        L += ["",
-              "- Native sample rates: " + "; ".join(f"{k} Hz x {v}" for k, v in
-                                                   ok["native_sample_rate"].value_counts().items()),
-              "- Native channel counts: " + "; ".join(f"{k} ch x {v}" for k, v in
-                                                     ok["native_channels"].value_counts().items()),
-              f"- Multi-channel clips whose channels are identical (effectively mono): {n_dual_mono}",
-              f"- Length adjustment: cropped {int((ok['length_action'] == 'crop').sum())}, "
-              f"zero-padded {int((ok['length_action'] == 'pad').sum())}, "
-              f"unchanged {int((ok['length_action'] == 'none').sum())} "
-              f"(deviations > {cfg['audit']['duration_tolerance_s']} s are listed as `duration_off` anomalies)",
-              ""]
-    L += ["## Anomalies", ""]
-    if anomalies.empty:
-        L.append("- None.")
-    else:
-        for k, v in anomalies["anomaly"].value_counts().items():
-            L.append(f"- {k}: {v} clips (details in `anomalies.csv`)")
-    n_file_dup = int(q["file_md5"].duplicated(keep=False).sum())
-    L += ["", "## Duplicate checks", "",
-          f"- Identical decoded content (standardised-waveform MD5): {len(exact)} groups "
-          f"({int(dups_cross)} cross-split, {int(dups_conflict)} with conflicting labels; "
-          "see `exact_duplicates.csv`)",
-          f"- Byte-identical files (file MD5): {n_file_dup} files",
-          f"- Near-duplicate candidates (fingerprint cosine >= {cfg['audit']['near_duplicate_cosine']}): "
-          f"{len(near)} pairs (includes the {len(exact)} identical-content groups above); "
-          "manual listening review is recorded in `duplicate_review.csv` when that file exists",
-          "", "> All anomalies are flagged only: no song is deleted and no label is changed. "
-          "Handling decisions are in `documentation/R1/audio_processing_design.md`."]
-    (REPORT_DIR / "audit_summary.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-
-
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    """@brief Command-line entry point: audit all songs and write the tables."""
+    ap = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
     ap.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     ap.add_argument("--limit", type=int, default=None, help="only the first N songs (smoke test)")
     ap.add_argument("--workers", type=int, default=None)
@@ -270,7 +255,6 @@ def main() -> None:
 
     anomalies = build_anomalies(q, cfg["audit"])
     anomalies.to_csv(REPORT_DIR / "anomalies.csv", index=False)
-    write_summary(q, anomalies, exact_groups, dup, near, work, elapsed, cfg)
     print(f"done in {elapsed:.0f}s -> {args.out}\n"
           f"  decode ok {int(q['decode_ok'].sum())}/{len(q)}, anomalies {len(anomalies)}, "
           f"exact dup groups {len(exact_groups)}, near-dup pairs {len(near)}")

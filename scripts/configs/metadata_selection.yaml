@@ -1,0 +1,24 @@
+# R2: Metadata encoding and acoustic feature selection configuration
+# Author: Kaiyuan ZHANG
+#
+# Parameters for scripts/metadata_selection.py: train-only metadata encoding
+# and the "none / low variance / mutual information" feature-selection
+# comparison, evaluated by a fixed Logistic Regression in train-only grouped CV.
+# Changing any value -> bump `version` and rerun the script into a new folder.
+
+## @brief Config identity.
+version: 1                     ##< schema version; the script only accepts 1
+dataset: MERGE Audio Complete  ##< must match the dataset used by the script
+
+## @brief Reproducibility and evaluation protocol.
+seed: 42                       ##< seed for fold assignment and Logistic Regression
+folds: 5                       ##< StratifiedGroupKFold splits inside train (fixed to 5)
+max_iter: 10000                ##< Logistic Regression iteration cap; must converge
+
+## @brief Metadata encoding (fitted on train only).
+genre_min_count: 2             ##< a genre needs >= this many train songs to enter the vocabulary
+year_max: 2026                 ##< ActualYear above this value is treated as invalid
+
+## @brief Acoustic feature selection candidates.
+variance_threshold: 0.01       ##< low-variance filter, applied after a fold-fitted MinMaxScaler
+mi_k: 30                       ##< mutual information keeps the top-k features (1..75)

@@ -1,0 +1,46 @@
+{
+  "config_version": 1,
+  "seed": 42,
+  "train_rows": 2490,
+  "pca_components": 30,
+  "pca_explained_variance": 0.901056,
+  "chosen_k": {
+    "kmeans": 2,
+    "gmm_em": 5
+  },
+  "kmeans": {
+    "k": 2,
+    "silhouette": 0.197442,
+    "davies_bouldin": 1.654965,
+    "calinski_harabasz": 757.983598,
+    "ari": 0.232429,
+    "nmi": 0.268471,
+    "purity": 0.483936,
+    "ari_vs_arousal": 0.393283,
+    "sizes": [
+      986,
+      1504
+    ]
+  },
+  "gmm_em": {
+    "k": 5,
+    "bic": 222539.969764,
+    "ari": 0.136401,
+    "nmi": 0.199683,
+    "purity": 0.47992
+  },
+  "reference_k4": {
+    "k": 4,
+    "silhouette": 0.126751,
+    "davies_bouldin": 2.226627,
+    "calinski_harabasz": 447.613636,
+    "ari": 0.226465,
+    "nmi": 0.261981,
+    "purity": 0.502008
+  },
+  "chance_purity": 0.272289,
+  "stability_ari_mean": 0.978634,
+  "stability_ari_min": 0.93073,
+  "test_split_used": false,
+  "validation_split_used": false
+}

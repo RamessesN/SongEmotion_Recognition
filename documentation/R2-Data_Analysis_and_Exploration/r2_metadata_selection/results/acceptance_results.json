@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "array_files_checked": 12,
+  "fold_states_checked": 15,
+  "metadata_fit_statistics": "train-only verified",
+  "grouped_folds": "passed",
+  "saved_predictions_reproduce_scores": true,
+  "source_and_output_hashes": "passed",
+  "metadata_and_acoustic_json_roundtrip": "passed",
+  "unit_tests": 10,
+  "loader_tests": 5,
+  "separate_full_rerun_equal": false,
+  "holdout_scored": false,
+  "verifier_sha256": "ad017191dfbdb9509c007ed33fb7496c7a1c14ca3a593d6a69551cc9a5047d3a",
+  "tests_sha256": "f2adf1f9eedf8948e9010fb1a59d0b9f3da957c635733574d031c372282c2781",
+  "environment_scope": "macOS arm64, Python 3.13 (see requirements.txt)"
+}

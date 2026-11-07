@@ -1,0 +1,44 @@
+# R1/R2: Shared audio preprocessing and quality-audit configuration
+# Author: Yuwei ZHAO
+#
+# Single source of truth for waveform standardisation (mono, 16 kHz, fixed
+# 30 s) and the audio quality-audit thresholds. Every consumer reads it through
+# scripts/audio_loader.py; never hard-code these values elsewhere.
+# Changing any value changes every downstream feature -> bump `version` and
+# regenerate the feature tables, log-Mel statistics and reports.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Waveform standardisation (applied to every clip).
+sample_rate: 16000             ##< Hz; every clip is resampled to this rate
+mono: true                     ##< channels averaged: (L + R) / 2
+duration_s: 30.0               ##< fixed clip length in seconds
+resample_type: soxr_hq         ##< deterministic high-quality librosa resampler
+
+## @brief Length rule (clips are nominally 30 s, so this is mostly a safeguard).
+## @note longer than duration_s -> centre crop (keep the middle part);
+##       shorter than duration_s -> zero-pad at the end, never loop or stretch.
+crop: center                   ##< crop strategy for longer clips
+pad: end_zero                  ##< padding strategy for shorter clips
+
+## @brief Amplitude policy.
+## @note "none": keep native level, float32 in [-1, 1] (DEFAULT);
+##       "peak": divide by max(|x|); "rms": scale to rms_target_dbfs.
+##       peak/rms remove clip-level loudness, which is an arousal cue, so RMS and
+##       dynamics features MUST be extracted with "none".
+normalize: none                ##< amplitude policy, see note above
+rms_target_dbfs: -20.0         ##< target level, used only when normalize == "rms"
+
+## @brief Quality-audit thresholds (used by scripts/audio_quality.py).
+audit:
+  frame_length: 2048           ##< samples @ 16 kHz (128 ms) per analysis frame
+  hop_length: 512              ##< samples @ 16 kHz (32 ms) between frames
+  silence_threshold_dbfs: -50.0  ##< a frame with RMS below this counts as silent
+  clip_threshold: 0.999        ##< |sample| >= this on the native decode counts as clipped
+  expected_duration_s: 30.0    ##< expected native clip duration
+  duration_tolerance_s: 0.5    ##< |duration - expected| above this is an anomaly
+  min_rms_dbfs: -50.0          ##< whole-clip RMS below this is a "near silent" anomaly
+  max_silence_ratio: 0.5       ##< silence ratio above this is reported
+  max_clip_ratio: 0.01         ##< clipped-sample ratio above this is reported
+  near_duplicate_cosine: 0.9995  ##< fingerprint cosine similarity for the near-duplicate review list
