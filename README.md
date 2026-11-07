@@ -88,7 +88,7 @@ py -3.13 -m venv .venv
 .venv\Scripts\python.exe -m unittest discover -s scripts/tests -p "test_*.py"
 ```
 
-The unit tests need no dataset; all of them should pass. To open the notebooks, select the `.venv` interpreter as the kernel (VS Code) or run `.venv/bin/jupyter lab` (JupyterLab 4.1 or newer is pinned, which renders the Mermaid diagrams).
+The unit tests need no dataset; all of them should pass. To open the notebooks, select the `.venv` interpreter as the kernel (VS Code) or run `.venv/bin/jupyter lab`. The pipeline diagram in each notebook is an embedded SVG, built by `notebooks/diagrams/build_diagrams.py` (needs Graphviz), because GitLab's notebook viewer does not render Mermaid.
 
 ## Data Preparation Pipeline
 
