@@ -1,6 +1,10 @@
 # Single environment for the whole R1/R2 pipeline. Python 3.13 on macOS (arm64).
 #   /opt/homebrew/bin/python3.13 -m venv .venv
 #   .venv/bin/python -m pip install -r requirements.txt
+# R4 (PyTorch). On macOS the line below installs the CPU/MPS build from PyPI. On Windows with an NVIDIA GPU
+# (RTX 50 series needs CUDA 12.8 or newer) install the CUDA build first, then the rest:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+#   pip install -r requirements.txt
 ipykernel==7.4.0
 ipywidgets==8.1.9
 joblib==1.4.2
@@ -19,4 +23,5 @@ scipy==1.16.3
 soundfile==0.13.1
 soxr==1.1.0
 threadpoolctl==3.7.0
+torch==2.11.0
 tqdm==4.70.1

@@ -39,7 +39,7 @@
     "documentation/R2-Data_Analysis_and_Exploration/r2_acoustic_features/feature_dictionary.md": "42728a5958e302a8ec83b7fbd2ee0225da48f03feae556ca3d550d659abadfaa",
     "scripts/configs/acoustic_features.yaml": "1131a79637fe7c605a29a6c4a52b6ea77e08880751e06152221d71831a5183e2",
     "scripts/configs/audio_preprocessing.yaml": "81cdedf8ebdd42792e9089503a023331102d0485a25844d4938c1bb84295d42d",
-    "requirements.txt": "0e53f003f917e6c6bb2dd4ea9e195d22505cd836644fa219afb68a0a2a573fee"
+    "requirements.txt": "2e1c2ad37e484698ae2fc0fb196a1dc0d72b06a94ed71b58c3bcf60b7aa55ba0"
   },
   "input_paths": {
     "manifest": "data/processed/index/manifest.csv",

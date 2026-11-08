@@ -23,7 +23,7 @@ The four member tasks run **in parallel** on the shared module and on reference 
 
 ### 1.1 Compute budget
 
-Final training runs on a **Windows machine with an NVIDIA RTX 5070 Ti GPU** (PyTorch `cuda` device), which is much faster than the Yuwei's Apple-silicon laptop (`mps`). The laptop is used for development, unit tests and short smoke runs only. Log-Mel spectrograms are generated on demand (no bulk cache), so Yuwei measures the cost of one CNN epoch and of the input pipeline **on the Windows machine** in the prerequisites (the CPU-side spectrogram generation, not the GPU, may be the bottleneck; a cache outside git is allowed if it is, and is described in `design.md`) and writes it into `r4_cnn/design.md`. The grids below are sized for a small number of runs and may be reduced (never enlarged) if the measured cost is too high, with Yuwei's approval and a note in `design.md`. CNN runs from different members are queued on the GPU, not run at the same time.
+Final training runs on a **Windows machine with an NVIDIA RTX 5070 Ti GPU** (PyTorch `cuda` device), which is much faster than Yuwei's Apple-silicon laptop (`mps`). The laptop is used for development, unit tests and short smoke runs only. Log-Mel spectrograms are read from a float16 cache of the standardised train and validation spectrograms (`python scripts/nn_common.py --build-cache --jobs 4`; about 0.7 GB, not committed, one build per machine), so the CPU-side audio decoding is not the bottleneck. Yuwei measures the cost of one CNN epoch **on the Windows machine** with `scripts/nn_benchmark.py` in the prerequisites and writes it into `r4_cnn/design.md` (a first measurement on the laptop gave about 35-40 seconds per epoch of the reference CNN on `mps`, so a 40-epoch run takes under half an hour there). The grids below are sized for a small number of runs and may be reduced (never enlarged) if the measured cost is too high, with Yuwei's approval and a note in `design.md`. CNN runs from different members are queued on the GPU, not run at the same time.
 
 ### 1.2 Running on the Windows GPU machine
 
@@ -53,7 +53,6 @@ Yuwei's prerequisites (finished before the tasks start):
 - [ ] The environment set up and checked on the Windows GPU machine (`torch.cuda.is_available()`, data restored), and a timing benchmark of the reference CNN there (seconds per epoch, input pipeline cost) written into `r4_cnn/design.md` (section 1.1).
 - [ ] `.gitignore` exceptions for the R4 result figures, and rules that keep checkpoints (`*.pt`, `*.pth`) out of git.
 - [ ] The empty stage folders and `notebooks/R4/`, so that nobody creates folders by hand.
-- [ ] The result templates in `r1_evaluation/templates/` extended where R4 needs it (section 9, last row).
 
 ## 3. Guandu: CNN Architecture and Training
 
@@ -157,7 +156,7 @@ Yuwei's prerequisites (finished before the tasks start):
 - [ ] Implement `scripts/nn_common.py` (interface in section 9): train and validation datasets (the test split is refused), seeding and device selection, the training loop with early stopping and checkpointing on validation Macro-F1, the reference CNN and reference MLP builders, parameter counting, and result writing through `ResultWriter`.
 - [ ] Fix the reference settings in `scripts/configs/nn_common.yaml` (reference CNN, augmentation, class weights, patience, maximum epochs) from a short smoke run, so that Guandu's grid and Liangkun's ablation do not depend on each other.
 - [ ] Set up the Windows GPU machine, check that `torch.cuda.is_available()` is true and that the data is restored, and measure the seconds per epoch and the cost of the on-demand log-Mel pipeline there (section 1.1); write the result into `r4_cnn/design.md`.
-- [ ] Prepare `.gitignore` rules (R4 result figures in, checkpoints out), the empty stage folders and `notebooks/R4/`, and the template changes listed in section 9.
+- [ ] Prepare `.gitignore` rules (R4 result figures in, checkpoints out), and the empty stage folders and `notebooks/R4/`.
 
 ### R4: Integration (after all tasks)
 
@@ -166,7 +165,7 @@ Done as described in section 13: merge requests, test evaluation once, combined 
 ### Deliverables
 
 - `scripts/nn_common.py`; `scripts/configs/nn_common.yaml`; `scripts/tests/test_nn_common.py`
-- Updated `requirements.txt`, `.gitignore`, result templates and `run_record.json` hashes; the stage folders and `notebooks/R4/`
+- Updated `requirements.txt`, `.gitignore` and `run_record.json` hashes; `scripts/nn_benchmark.py`; the stage folders and `notebooks/R4/`
 - The timing benchmark in `r4_cnn/design.md`; the combined R3 and R4 results and the cross-model summary at integration
 
 ### Acceptance Criteria
@@ -196,7 +195,7 @@ The rules of the evaluation protocol hold for R4 unchanged (Macro-F1 primary, tr
 | R3 shared module | Yuwei | all | `evaluate`, `ResultWriter`, `timer`, `CLASSES`, `SEEDS`; read, never edited | `scripts/baseline_common.py` |
 | R4 shared module | Yuwei | CNN, ablation, MLP | Dataset for the train and validation splits only (the test split is refused), seeding (`torch`, `numpy`, `random`) and device selection, the training loop with early stopping and checkpoint on validation Macro-F1, reference CNN and reference MLP builders, parameter counting; writes results through `ResultWriter` | `scripts/nn_common.py` |
 | Reference settings | Yuwei | CNN, ablation | The reference CNN (blocks, channels, dropout, learning rate, batch size, patience) and the reference augmentation and class-weight setting, declared once | `scripts/configs/nn_common.yaml` |
-| Result templates | R1 | all | Five CSV formats of the protocol; R4 adds `epochs_run` and `best_epoch` to the compute-cost file | `r1_evaluation/templates/` |
+| Result templates | R1 | all | Five CSV formats of the protocol, unchanged; R4 stages also write `training_curves.csv` (one row per epoch) and `training_runs.csv` (epochs run, best epoch, device, parameters) through `nn_common.write_training_tables` | `r1_evaluation/templates/` |
 | Predictions | each member | evaluation | `song_id, split, y_true, y_pred, model, seed, config_id` for validation | `r4_<stage>/results/predictions.csv` |
 | Frozen configuration | each member | Yuwei | Selected settings, seeds, `frozen: true` once delivered | `scripts/configs/nn_<model>.yaml` |
 
@@ -239,7 +238,7 @@ R4 adds two stages to the master-plan pipeline after the R2 outputs: log-Mel spe
 After all merge requests are ready, Yuwei:
 
 - [ ] Reviews and merges the merge requests one by one (CNN, ablation and MLP first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
-- [ ] Decides whether the ablation result changes the CNN's frozen configuration. If it does, the CNN is rerun once with the new setting under the Yuwei's note; the grid is not searched again.
+- [ ] Decides whether the ablation result changes the CNN's frozen configuration. If it does, the CNN is rerun once with the new setting under Yuwei's note; the grid is not searched again.
 - [ ] Verifies the frozen configurations, runs the test evaluation **once** for the R3 and R4 models, and adds the test predictions to the evaluation tooling.
 - [ ] Produces the combined tables, confusion matrices, Q3/Q4 analysis and the two sensitivity checks, and writes the cross-model summary (R3 against R4).
 - [ ] Adds the pipeline diagram to the R4 notebooks, runs them in a kernel and checks the outputs.

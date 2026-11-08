@@ -84,6 +84,8 @@ Windows (PowerShell):
 
 ```powershell
 py -3.13 -m venv .venv
+# NVIDIA GPU (RTX 50 series needs CUDA 12.8 or newer): install the CUDA build of PyTorch first (R4)
+.venv\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 .venv\Scripts\python.exe -m pip install -r requirements.txt
 .venv\Scripts\python.exe -m unittest discover -s scripts/tests -p "test_*.py"
 ```
