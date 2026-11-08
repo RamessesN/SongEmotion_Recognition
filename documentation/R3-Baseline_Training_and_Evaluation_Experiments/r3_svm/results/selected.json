@@ -1,0 +1,40 @@
+{
+  "per_feature_set": {
+    "none": {
+      "feature_set": "none",
+      "C": 1.0,
+      "gamma": "scale",
+      "n_features": 75,
+      "train_macro_f1": 0.8120281438089422,
+      "val_macro_f1": 0.628128050600688,
+      "val_accuracy": 0.6353383458646616,
+      "n_support": 1909,
+      "fit_seconds": 0.0943698330083862,
+      "predict_seconds": 0.04210975009482354
+    },
+    "low_variance": {
+      "feature_set": "low_variance",
+      "C": 10.0,
+      "gamma": 0.01,
+      "n_features": 67,
+      "train_macro_f1": 0.9497653597495093,
+      "val_macro_f1": 0.6425761874464848,
+      "val_accuracy": 0.6447368421052632,
+      "n_support": 1808,
+      "fit_seconds": 0.11131370801012963,
+      "predict_seconds": 0.03819854196626693
+    }
+  },
+  "overall": {
+    "feature_set": "low_variance",
+    "C": 10.0,
+    "gamma": 0.01,
+    "n_features": 67,
+    "train_macro_f1": 0.9497653597495093,
+    "val_macro_f1": 0.6425761874464848,
+    "val_accuracy": 0.6447368421052632,
+    "n_support": 1808,
+    "fit_seconds": 0.11131370801012963,
+    "predict_seconds": 0.03819854196626693
+  }
+}

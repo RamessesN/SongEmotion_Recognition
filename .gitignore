@@ -57,6 +57,8 @@
 *.png
 !documentation/R2-Data_Analysis_and_Exploration/r2_*/results/*.png
 !documentation/R2-Data_Analysis_and_Exploration/r2_*/results/*/*.png
+!documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_*/results/*.png
+!documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_*/results/*/*.png
 
 # Animated Portable Network Graphics
 *.apng

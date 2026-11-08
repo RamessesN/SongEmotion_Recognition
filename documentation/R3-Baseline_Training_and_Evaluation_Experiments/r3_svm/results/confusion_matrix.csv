@@ -1,0 +1,17 @@
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+RBF SVM,none,validation,42,count,Q1,98.0,10.0,14.0,11.0
+RBF SVM,none,validation,42,count,Q2,22.0,108.0,6.0,1.0
+RBF SVM,none,validation,42,count,Q3,19.0,5.0,48.0,51.0
+RBF SVM,none,validation,42,count,Q4,21.0,1.0,33.0,84.0
+RBF SVM,none,validation,42,row_normalised,Q1,0.736842,0.075188,0.105263,0.082707
+RBF SVM,none,validation,42,row_normalised,Q2,0.160584,0.788321,0.043796,0.007299
+RBF SVM,none,validation,42,row_normalised,Q3,0.154472,0.04065,0.390244,0.414634
+RBF SVM,none,validation,42,row_normalised,Q4,0.151079,0.007194,0.23741,0.604317
+RBF SVM,low_variance,validation,42,count,Q1,95.0,10.0,10.0,18.0
+RBF SVM,low_variance,validation,42,count,Q2,25.0,105.0,6.0,1.0
+RBF SVM,low_variance,validation,42,count,Q3,19.0,5.0,59.0,40.0
+RBF SVM,low_variance,validation,42,count,Q4,17.0,0.0,38.0,84.0
+RBF SVM,low_variance,validation,42,row_normalised,Q1,0.714286,0.075188,0.075188,0.135338
+RBF SVM,low_variance,validation,42,row_normalised,Q2,0.182482,0.766423,0.043796,0.007299
+RBF SVM,low_variance,validation,42,row_normalised,Q3,0.154472,0.04065,0.479675,0.325203
+RBF SVM,low_variance,validation,42,row_normalised,Q4,0.122302,0.0,0.273381,0.604317
