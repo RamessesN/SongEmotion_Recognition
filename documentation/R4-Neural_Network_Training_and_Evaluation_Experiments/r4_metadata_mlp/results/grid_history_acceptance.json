@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "grid_trials_checked": 216,
+  "saved_predictions_reproduce_all_trial_scores": true,
+  "all_epoch_losses_finite": true,
+  "earliest_best_epochs_verified": true,
+  "patience_rule_verified": true,
+  "no_training_warnings": true
+}
