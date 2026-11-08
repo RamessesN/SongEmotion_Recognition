@@ -19,7 +19,7 @@ All numbers are validation scores from `results/`; the grid and the selection ru
 | `none` | 75 | 1 | `scale` | 0.6281 | 0.6353 | 1,909 |
 | **`low_variance`** | 67 | **10** | **0.01** | **0.6426** | **0.6447** | 1,808 |
 
-The overall best configuration, **`low_variance` with `C = 10` and `gamma = 0.01`**, is frozen in the config for the single test evaluation by the project owner. Its validation Macro-F1 is 0.0145 higher than the best of the full set. The two feature sets are close, so this is a descriptive choice, in line with the R2 finding that filtering changes little (+0.003 in R2's Logistic Regression cross-validation); it is not a significance claim.
+The overall best configuration, **`low_variance` with `C = 10` and `gamma = 0.01`**, is frozen in the config for the single test evaluation by Yuwei. Its validation Macro-F1 is 0.0145 higher than the best of the full set. The two feature sets are close, so this is a descriptive choice, in line with the R2 finding that filtering changes little (+0.003 in R2's Logistic Regression cross-validation); it is not a significance claim.
 
 ## 2. Behaviour over the grid
 
@@ -74,7 +74,7 @@ The comparison is context only and makes no claim of reproduction. The test resu
 
 ## 7. Limitations and hand-over
 
-- The settings were chosen on validation, so the validation scores are optimistic; the unbiased result is the test evaluation, done once by the project owner on the frozen configuration.
+- The settings were chosen on validation, so the validation scores are optimistic; the unbiased result is the test evaluation, done once by Yuwei on the frozen configuration.
 - The validation split contains 4 songs whose recording also occurs in another split; the sensitivity check without them is produced by the evaluation tooling.
 - Only one seed (42) is recorded, because `SVC` without probabilities is deterministic.
 - The grid is coarse and was declared in advance; a finer grid could move the selected values a little.

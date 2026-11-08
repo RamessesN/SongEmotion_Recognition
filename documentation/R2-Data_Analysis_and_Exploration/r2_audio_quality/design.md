@@ -201,4 +201,4 @@ The representative clips are chosen from songs in the train set with a normal du
 - [x] RMS features must be extracted under `normalize="none"`, which has been made explicit
 - [x] Distribution plots and a representative waveform for each quadrant have been generated
 - [x] Near-duplicate candidates have been manually listened to (all 4 pairs confirmed to be the same recording)
-- [x] Decisions in §3 and §5 are confirmed by the project owner (06/11/2026)
+- [x] Decisions in §3 and §5 are confirmed by Yuwei (06/11/2026)

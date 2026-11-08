@@ -140,7 +140,7 @@ class BaselineCommonTests(unittest.TestCase):
     def test_result_writer_refuses_test_unless_the_owner_allows_it(self):
         """@brief Writing test results needs allow_test=True."""
         args = ("M", "none", "test", 42, [0, 1], [0, 1], ["a", "b"])
-        with self.assertRaisesRegex(ValueError, "project owner"):
+        with self.assertRaisesRegex(ValueError, "Yuwei"):
             bc.ResultWriter(self.root / "r").add_run(*args)
         bc.ResultWriter(self.root / "r", allow_test=True).add_run(*args)
 

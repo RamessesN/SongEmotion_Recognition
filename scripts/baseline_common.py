@@ -14,7 +14,7 @@ Author: Yuwei ZHAO
     timer()                          wall-clock timing for the compute-cost table
 
 @par Rules enforced here
-    - The test split is never returned. Only the project owner may pass
+    - The test split is never returned. Only Yuwei may pass
       allow_test=True when writing the final evaluation.
     - Classes are Q1, Q2, Q3, Q4 = 0, 1, 2, 3 everywhere; zero_division = 0.
     - Arrays come from the train-fitted R2 variants (none, low_variance,
@@ -122,7 +122,7 @@ def load_split(feature_set: str, split: str, scaled: bool = True, root: Path = R
     @return Split object.
     """
     if split == "test":
-        raise ValueError("the test split is not available to members; only the project owner evaluates it, once, on frozen configurations")
+        raise ValueError("the test split is not available to members; only Yuwei evaluates it, once, on frozen configurations")
     if split not in SPLITS:
         raise ValueError(f"split must be one of {SPLITS}")
     if feature_set not in FEATURE_SETS:
@@ -213,7 +213,7 @@ class ResultWriter:
 
     def __init__(self, out_dir, allow_test: bool = False):
         """@param out_dir     Results folder of the stage.
-        @param allow_test  Only the project owner passes True, for the final evaluation.
+        @param allow_test  Only Yuwei passes True, for the final evaluation.
         """
         self.out_dir, self.allow_test = Path(out_dir), allow_test
         self.rows = {name: [] for name in ("results", "per_class", "confusion", "cost", "predictions")}
@@ -232,7 +232,7 @@ class ResultWriter:
         @return The overall metrics of the run.
         """
         if split == "test" and not self.allow_test:
-            raise ValueError("the test split can only be written by the project owner (allow_test=True)")
+            raise ValueError("the test split can only be written by Yuwei (allow_test=True)")
         if split not in SPLITS + ("test",):
             raise ValueError("unknown split")
         result = evaluate(y_true, y_pred)

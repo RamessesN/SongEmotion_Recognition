@@ -13,7 +13,7 @@ Author: Yuwei ZHAO
     - Only the train and validation splits are read (scripts/baseline_common.py refuses test).
     - Settings are chosen on validation Macro-F1 from the grid declared in the config and in
       r3_svm/design.md; ties go to fewer support vectors, then smaller C, then grid order.
-    - The project owner evaluates the frozen configuration on the test split once, later.
+    - Yuwei evaluates the frozen configuration on the test split once, later.
 
 @par Usage (from the repository root)
     python scripts/baseline_svm.py

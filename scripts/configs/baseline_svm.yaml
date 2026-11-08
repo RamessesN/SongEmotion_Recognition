@@ -4,7 +4,7 @@
 # Parameters for scripts/baseline_svm.py. The grid below is declared before the first run
 # (see documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_svm/design.md) and
 # must not be changed after the results have been seen. Settings are chosen on the
-# validation split only; the test split is evaluated once by the project owner.
+# validation split only; the test split is evaluated once by Yuwei.
 
 ## @brief Config identity.
 version: 1                     ##< bump on every change
@@ -32,7 +32,7 @@ svc:
 ##        ties go to fewer support vectors, then smaller C, then the order above.
 selection: validation_macro_f1
 
-## @brief Freezing. The project owner evaluates a frozen configuration on test exactly once.
+## @brief Freezing. Yuwei evaluates a frozen configuration on test exactly once.
 frozen: true                   ##< selection made on validation Macro-F1 (08/11/2026); do not change after the test evaluation
 selected:                      ##< {feature_set, C, gamma} of the chosen configuration
   feature_set: low_variance

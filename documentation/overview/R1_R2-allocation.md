@@ -23,10 +23,9 @@ According to page 4 of the Coursework original text:
 |---|---|---|---|
 | Guandu | Problem definition and scope | Data index audit; split and distribution audit | Done |
 | Kaiyuan | Dataset selection and rationale for its use | Metadata cleaning and encoding; feature selection and evaluation | Done |
-| Yuwei | Audio processing design and feasibility | Audio quality checks; waveform standardisation | Done |
+| Yuwei | Audio processing design and feasibility; decisions on open items | Audio quality checks; waveform standardisation; clustering; label and metadata EDA figures; reproducibility (README, pinned dependencies, one-command pipeline with MD5 verification) | Done |
 | Liangkun | Research hypotheses and handcrafted feature design | Acoustic feature extraction; feature statistical analysis | Done |
 | Yiheng | Evaluation protocol and success criteria | log-Mel generation; PCA exploration and visualisation | Done |
-| Project owner (added) | Decisions on open items | Clustering; label and metadata EDA figures; reproducibility (README, pinned dependencies, one-command pipeline with MD5 verification) | Done |
 
 Paths below are relative to `documentation/` unless they start with `scripts/`, `notebooks/` or `data/`. R1 documents are in `R1-Project_Topic_and_Direction/`, R2 documents and results in `R2-Data_Analysis_and_Exploration/`; every R2 stage keeps hand-written `design.md` / `summary.md` documents next to a generated `results/` folder.
 
@@ -226,7 +225,7 @@ Planned order:
 
 Each member should clearly document the inputs, outputs, parameters, how to run and the limitations of their own module.
 
-Actual: the order above was followed. Afterwards the project owner closed the open items (clustering, EDA figures, duplicate and normalisation decisions, `data/DATA_LICENSE.md`, README commands, pinned dependencies including the notebook runtime, notebooks executed in a Jupyter kernel). The reproduction commands are in the README section "Data Preparation Pipeline".
+Actual: the order above was followed. Afterwards Yuwei closed the open items (clustering, EDA figures, duplicate and normalisation decisions, `data/DATA_LICENSE.md`, README commands, pinned dependencies including the notebook runtime, notebooks executed in a Jupyter kernel). The reproduction commands are in the README section "Data Preparation Pipeline".
 
 ## 10. Optional Clustering
 

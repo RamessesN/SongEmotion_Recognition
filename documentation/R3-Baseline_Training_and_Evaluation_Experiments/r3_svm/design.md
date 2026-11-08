@@ -34,7 +34,7 @@ The grid below is fixed before the first run.
 
 That is 16 fits per feature set and 32 in total. With standardised features `gamma=scale` equals about 1/75, between 0.01 and 0.1.
 
-**Selection rule:** the configuration with the highest validation Macro-F1 (rounded to 6 decimals). Ties go to fewer support vectors, then to the smaller `C`, then to the order of the grid. The best configuration of each feature set is reported, and the overall best one is frozen in the config (`frozen: true`) for the single test evaluation by the project owner.
+**Selection rule:** the configuration with the highest validation Macro-F1 (rounded to 6 decimals). Ties go to fewer support vectors, then to the smaller `C`, then to the order of the grid. The best configuration of each feature set is reported, and the overall best one is frozen in the config (`frozen: true`) for the single test evaluation by Yuwei.
 
 The validation scores are the scores on which the settings were chosen, so they are optimistic; the test evaluation is the unbiased one. The two duplicate sensitivity checks of the protocol are applied by the evaluation tooling.
 

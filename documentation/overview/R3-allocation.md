@@ -15,7 +15,7 @@ R3 is the baseline training and evaluation requirement of the Coursework:
 - **Inputs:** the 75 handcrafted acoustic features, a tabular dataset derived from the audio (classic models are not run on spectrograms). The teacher supports using one dataset with several modalities.
 - **Models (unchanged from the master plan):** Decision Tree, Gaussian Naive Bayes, Logistic Regression and RBF SVM are required; kNN and Random Forest are optional. Decision Tree, Naive Bayes and Logistic Regression are on the teacher's list, so the minimum of three is met; RBF SVM is an extra reference to the original MERGE paper.
 
-The five tasks are independent and run **in parallel**; nobody needs another member's result to finish their own. Every member trains their model(s) on the train split, selects settings on the validation split from a grid that is declared in advance (this document), and hands over a frozen configuration and validation results. **After all five tasks are done, the project owner integrates them**, runs the test evaluation once, and writes the combined results (section 11), in the same way as for R1 and R2. Each task is estimated at 12–14 hours including code, tests, notebook and interpretation.
+The five tasks are independent and run **in parallel**; nobody needs another member's result to finish their own. Every member trains their model(s) on the train split, selects settings on the validation split from a grid that is declared in advance (this document), and hands over a frozen configuration and validation results. **After all five tasks are done, Yuwei integrates them**, runs the test evaluation once, and writes the combined results (section 11), in the same way as for R1 and R2.
 
 ## 2. Allocation Overview
 
@@ -24,13 +24,12 @@ The five tasks are independent and run **in parallel**; nobody needs another mem
 | Guandu | Tree-based models | Decision Tree (required); Random Forest (optional) | `r3_decision_tree/`, `r3_random_forest/` | Not started |
 | Kaiyuan | Linear model | Logistic Regression, with the feature-selection variants | `r3_logistic_regression/` | Not started |
 | Liangkun | Probabilistic and instance-based models | Gaussian Naive Bayes (required); kNN (optional) | `r3_naive_bayes/`, `r3_knn/` | Not started |
-| Yuwei | Kernel model | RBF SVM, and the comparison with the MERGE paper | `r3_svm/` | Not started |
+| Yuwei | Kernel model; prerequisites before kick-off; integration after all tasks | RBF SVM, and the comparison with the MERGE paper | `r3_svm/`, `r3_*/`, README, plan | Not started |
 | Yiheng | Evaluation and cross-model analysis tooling | none (consumes the others' predictions) | `r3_evaluation/` | Not started |
-| Project owner | Prerequisites before kick-off; integration after all tasks | — | `r3_*/`, README, plan | Not started |
 
 Paths below are relative to `documentation/` unless they start with `scripts/`, `notebooks/` or `data/`. R3 documents and results are in `R3-Baseline_Training_and_Evaluation_Experiments/`; every stage keeps hand-written `design.md` / `summary.md` documents next to a generated `results/` folder, as in R2.
 
-Project owner prerequisites (finished before the five tasks start):
+Yuwei's prerequisites (finished before the five tasks start):
 
 - [x] `scripts/baseline_common.py` and its tests (`scripts/tests/test_baseline_common.py`): the shared interface of section 8.
 - [ ] `.gitignore` exceptions for the R3 result figures (the current rule only lets R2 figures through).
@@ -156,7 +155,7 @@ Project owner prerequisites (finished before the five tasks start):
 
 - [ ] The metrics follow `evaluation_protocol.md` exactly (class order Q1–Q4, `zero_division=0`, Macro-F1 primary, Balanced Accuracy as the mean of class recalls).
 - [ ] A test with hand-computed values checks every metric.
-- [ ] The script runs without the test split and takes test predictions only when the owner passes them at integration.
+- [ ] The script runs without the test split and takes test predictions only when Yuwei passes them at integration.
 - [ ] The sensitivity checks record the excluded Song IDs and the revised sample counts.
 
 ## 8. Shared Interfaces and Dependencies
@@ -166,27 +165,27 @@ Project owner prerequisites (finished before the five tasks start):
 | Manifest | R2 | all | Song ID, labels, file paths, official split | `data/processed/index/manifest.csv` |
 | Feature arrays | R2 | all models | Train-fitted `none` / `low_variance` / `mutual_information` variants, classes Q1–Q4 = 0–3, aligned by `song_id` | `data/processed/metadata_selection/acoustic_<method>_{train,validation}.npz` |
 | Recording-grouped folds | R2 | all models | Any cross-validation inside train uses these folds, so duplicate recordings stay together | `r2_metadata_selection/results/cv_folds.csv` |
-| Shared module | Project owner | all models, evaluation | `load_split(feature_set, split, scaled=True)` (train and validation only; `scaled=False` gives original units), `grouped_cv_splits(song_id)`, `evaluate(y_true, y_pred)`, `ResultWriter(out_dir).add_run(...)` / `.save()` for the five result files, `timer()`; constants `CLASSES`, `FEATURE_SETS`, `SEEDS` | `scripts/baseline_common.py` |
+| Shared module | Yuwei | all models, evaluation | `load_split(feature_set, split, scaled=True)` (train and validation only; `scaled=False` gives original units), `grouped_cv_splits(song_id)`, `evaluate(y_true, y_pred)`, `ResultWriter(out_dir).add_run(...)` / `.save()` for the five result files, `timer()`; constants `CLASSES`, `FEATURE_SETS`, `SEEDS` | `scripts/baseline_common.py` |
 | Result templates | R1 | all models, evaluation | Five CSV formats of the protocol | `r1_evaluation/templates/` |
 | Predictions | each member | evaluation | `song_id, split, y_true, y_pred, model, seed, config_id` for validation | `r3_<stage>/results/predictions.csv` |
-| Frozen configuration | each member | project owner | Selected settings, feature set, seeds, `frozen: true` once delivered | `scripts/configs/baseline_<model>.yaml` |
+| Frozen configuration | each member | Yuwei | Selected settings, feature set, seeds, `frozen: true` once delivered | `scripts/configs/baseline_<model>.yaml` |
 
 Class order is Q1, Q2, Q3, Q4 everywhere. The arrays are restored on a fresh clone by `python scripts/run_pipeline.py` (step `metadata_cache`); the module does not load the `*_test.npz` files.
 
 ## 9. Working Rules for Every Member
 
-These rules keep the repository in the structure agreed in R1 and R2. If a rule does not fit your case, ask the project owner before you break it.
+These rules keep the repository in the structure agreed in R1 and R2. If a rule does not fit your case, ask Yuwei before you break it.
 
 ### 9.1 Branches and commits
 
 - **Nobody commits or pushes directly to `main`.** Create your own branch from the latest `main` (`feat/r3-<stage>`, for example `feat/r3-decision-tree`), commit and push only to that branch, and bring your work into `main` only through a merge request. Never force-push and never rewrite a branch someone else uses.
 - Commits follow Conventional Commits: `type(scope): subject`, imperative, lower case, no final full stop, at most 72 characters; `feat`, `fix`, `docs`, `refactor`, `test` or `chore`; explain *why* in the body when it is not obvious. One logical change per commit, for example `feat(r3): add decision tree baseline` and `docs(r3): document the decision tree design`.
-- Before opening the merge request run `git fetch origin && git rebase origin/main`, then check section 9.9. Open the merge request from your branch into `main`, set the project owner as the **reviewer**, and tick the checklist in its description. **The project owner reviews and merges every merge request**; you do not approve or merge your own, and you do not merge anyone else's. If the owner asks for changes, add commits to the same branch and push again.
+- Before opening the merge request run `git fetch origin && git rebase origin/main`, then check section 9.9. Open the merge request from your branch into `main`, set Yuwei as the **reviewer**, and tick the checklist in its description. **Yuwei reviews and merges every merge request**; you do not approve or merge your own, and you do not merge anyone else's. If the owner asks for changes, add commits to the same branch and push again.
 
 ### 9.2 What you may change
 
 - You may create or edit **only** the files of your own task: `scripts/baseline_<model>.py`, `scripts/configs/baseline_<model>.yaml`, `scripts/tests/test_baseline_<model>.py`, `notebooks/R3/R3_<model>.ipynb` and `R3-.../r3_<model>/`.
-- You may **not** edit: anything in `data/`; the R1 and R2 scripts, configs, tests and documents; `scripts/baseline_common.py` and `scripts/run_pipeline.py`; `requirements.txt`; `README.md`; `documentation/overview/`; `.gitignore`; `data/checksums.md5`; the result templates. If one of them has to change, tell the project owner, who changes it in a separate commit.
+- You may **not** edit: anything in `data/`; the R1 and R2 scripts, configs, tests and documents; `scripts/baseline_common.py` and `scripts/run_pipeline.py`; `requirements.txt`; `README.md`; `documentation/overview/`; `.gitignore`; `data/checksums.md5`; the result templates. If one of them has to change, tell Yuwei, who changes it in a separate commit.
 - Do not move, rename or delete files that already exist, and do not create new top-level folders.
 
 ### 9.3 Names and layout
@@ -211,20 +210,20 @@ These rules keep the repository in the structure agreed in R1 and R2. If a rule 
 ### 9.6 Notebooks
 
 - One notebook per stage in the 8-section format of the R2 notebooks (goal and position, method, how to reproduce, environment setup, results, conclusions, limitations, deliverables) and the `Item | Content` header table.
-- A notebook only reads and displays results saved by the script; it does not train. Leave the pipeline diagram to the project owner, who adds it at integration with `notebooks/diagrams/build_diagrams.py`.
+- A notebook only reads and displays results saved by the script; it does not train. Leave the pipeline diagram to Yuwei, who adds it at integration with `notebooks/diagrams/build_diagrams.py`.
 - Run it top to bottom in a Jupyter kernel with the `.venv` interpreter and commit it **with its outputs**, without errors, warnings or absolute paths (print `ROOT.name`, not `ROOT`). Keep figures small (PNG, dpi 130).
 
 ### 9.7 Data, size and dependencies
 
 - Never commit `data/raw`, `.venv`, `review_evidence/`, model binaries (`.joblib`, `.pkl`) or any file larger than 1 MB; one push must stay under 5 MB (the GitLab limit), so push early and in small commits.
-- Do not install or add packages. The environment is `requirements.txt` as it is; if something is missing, ask the project owner, who pins the version.
+- Do not install or add packages. The environment is `requirements.txt` as it is; if something is missing, ask Yuwei, who pins the version.
 - Do not commit generated files outside your `results/` folder, and do not rerun or edit another stage's results.
 
 ### 9.8 Test split and frozen configurations
 
-- **Nobody except the project owner uses the test split.** The shared module does not return test data, and test labels must not be read, plotted or used for any decision.
-- Select settings only on validation Macro-F1, from the grid declared in your `design.md`. Any change to the grid after seeing results needs the project owner's approval and a note in `design.md`.
-- When you are done, set `frozen: true` in your config. After that the project owner evaluates the frozen configuration on test exactly once; do not tune again.
+- **Nobody except Yuwei uses the test split.** The shared module does not return test data, and test labels must not be read, plotted or used for any decision.
+- Select settings only on validation Macro-F1, from the grid declared in your `design.md`. Any change to the grid after seeing results needs Yuwei's approval and a note in `design.md`.
+- When you are done, set `frozen: true` in your config. After that Yuwei evaluates the frozen configuration on test exactly once; do not tune again.
 
 ### 9.9 Checks before a merge request
 
@@ -238,24 +237,24 @@ These rules keep the repository in the structure agreed in R1 and R2. If a rule 
 ### 9.10 When something goes wrong
 
 - If a push is rejected, do `git fetch origin && git rebase origin/main` and push again; do not use `--force`.
-- If you find a bug in a shared file or in an R1/R2 result, do not fix it yourself: report it to the project owner with the file, the command and the output.
+- If you find a bug in a shared file or in an R1/R2 result, do not fix it yourself: report it to Yuwei with the file, the command and the output.
 - If a decision is not covered by the protocol, ask first and write the answer into your `design.md`.
 
 ## 10. Implementation Order
 
 Planned order (Week 9, w/c 09/11/2026):
 
-1. **By 08/11/2026:** the project owner finishes the prerequisites of section 2 and tells everyone that the five tasks can start.
+1. **By 08/11/2026:** Yuwei finishes the prerequisites of section 2 and tells everyone that the five tasks can start.
 2. **09/11/2026:** each member creates their branch, writes `design.md` with the grid and the feature sets, and commits it before the first run.
 3. **09–12/11/2026:** all five tasks run in parallel: scripts, tests, validation results, interpretation, notebook. Yiheng builds the evaluation tooling on synthetic predictions; the others use the shared module.
-4. **By 12/11/2026:** each member sets `frozen: true` and opens a merge request with the project owner as reviewer.
-5. **13/11/2026:** the project owner integrates (section 11).
+4. **By 12/11/2026:** each member sets `frozen: true` and opens a merge request with Yuwei as reviewer.
+5. **13/11/2026:** Yuwei integrates (section 11).
 
 Each member should clearly document the inputs, outputs, parameters, how to run and the limitations of their own stage.
 
-## 11. Integration by the Project Owner
+## 11. Integration by Yuwei
 
-After all five merge requests are ready, the project owner:
+After all five merge requests are ready, Yuwei:
 
 - [ ] Reviews and merges the merge requests one by one (stages first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
 - [ ] Verifies the frozen configurations, runs the test evaluation **once** for all of them, and adds the test predictions to the evaluation tooling.
@@ -268,7 +267,7 @@ After all five merge requests are ready, the project owner:
 
 - [ ] At least three models from the teacher's list are trained and evaluated (Decision Tree, Gaussian Naive Bayes, Logistic Regression; plus RBF SVM, and kNN and Random Forest if done).
 - [ ] Every model has a declared grid, a frozen configuration and validation results in the template format.
-- [ ] The test split was evaluated once, by the project owner, after freezing.
+- [ ] The test split was evaluated once, by Yuwei, after freezing.
 - [ ] Overall and per-class metrics, confusion matrices and compute cost are reported for all models.
 - [ ] Q3/Q4 confusion, error overlap between models, artist overlap and the two duplicate sensitivity checks are analysed.
 - [ ] The practical applications of decision trees are discussed.
