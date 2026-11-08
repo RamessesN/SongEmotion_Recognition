@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "notebook": "notebooks/R4/R4_metadata_mlp.ipynb",
+  "notebook_sha256": "210e747c94139bc8ddf7b53bed3ac44f7bad07a1563a01ced3fdcf62a5bb1dbc",
+  "executed_code_cells": 8,
+  "saved_outputs": 16,
+  "code_cell_errors": 0,
+  "code_cell_warnings": 0,
+  "absolute_project_paths": false,
+  "bytes": 379648
+}
