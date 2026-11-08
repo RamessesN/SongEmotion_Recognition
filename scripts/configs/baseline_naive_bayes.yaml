@@ -29,8 +29,8 @@ grid:
 selection: validation_macro_f1
 
 ## @brief Freezing. Yuwei evaluates a frozen configuration on test exactly once.
-frozen: false                  ##< set to true when the results are delivered
+frozen: true                  ##< set to true when the results are delivered
 selected:                      ##< {feature_set, var_smoothing, prior} of the chosen configuration
-  feature_set: null
-  var_smoothing: null
-  prior: null
+  feature_set: mutual_information
+  var_smoothing: 0.001
+  prior: uniform
