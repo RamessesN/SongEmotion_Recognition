@@ -16,10 +16,10 @@ R4 is the neural network requirement of the Coursework:
 - **Models (master plan, sections 8 and 9):**
   - **Main model:** a 2D CNN on log-Mel spectrograms (E5, required). Spectrograms are the audio modality the teacher names for CNNs.
   - **Auxiliary model:** an MLP on the 29-dimensional metadata encoding of `Duration`, `ActualYear` and `Genres` (E6, recommended). The three fields are different kinds of information, so the MLP is an auxiliary experiment; its result is compared with Logistic Regression on the same input to show whether a network helps at all. `Styles` and `Themes` stay out (deferred to the evaluation phase).
-- **Framework:** PyTorch. Yuwei pins the version in `requirements.txt` and prepares the shared module (section 2) before the tasks start.
-- **Comparison with other techniques:** all R4 results are compared with the R3 baselines on validation Macro-F1 with the same protocol (section 7).
+- **Framework:** PyTorch. Yuwei pins the version in `requirements.txt` and prepares the shared module (section 7) before the tasks start.
+- **Comparison with other techniques:** all R4 results are compared with the R3 baselines on validation Macro-F1 with the same protocol (section 8).
 
-The four member tasks run **in parallel** on the shared module and on reference settings that are declared in advance (section 8), so nobody waits for another member's result. Each member trains on the train split, selects settings on the validation split from a grid declared in advance (this document), and hands over a frozen configuration and validation results. **After all tasks are done, Yuwei integrates them**, runs the test evaluation once, and writes the combined results (section 12), as for R1, R2 and R3.
+The four member tasks run **in parallel** on the shared module and on reference settings that are declared in advance (section 9), so nobody waits for another member's result. Each member trains on the train split, selects settings on the validation split from a grid declared in advance (this document), and hands over a frozen configuration and validation results. **After all tasks are done, Yuwei integrates them**, runs the test evaluation once, and writes the combined results (section 12), as for R1, R2 and R3.
 
 ### 1.1 Compute budget
 
@@ -49,11 +49,11 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 Yuwei's prerequisites (finished before the tasks start):
 
 - [ ] PyTorch pinned in `requirements.txt` (and installed in `.venv`), the B-stage hashes in `r2_metadata_selection/results/run_record.json` refreshed, and `python scripts/metadata_selection_verify.py` rerun.
-- [ ] `scripts/nn_common.py` and its tests (`scripts/tests/test_nn_common.py`): the shared interface of section 8.
+- [ ] `scripts/nn_common.py` and its tests (`scripts/tests/test_nn_common.py`): the shared interface of section 9.
 - [ ] The environment set up and checked on the Windows GPU machine (`torch.cuda.is_available()`, data restored), and a timing benchmark of the reference CNN there (seconds per epoch, input pipeline cost) written into `r4_cnn/design.md` (section 1.1).
 - [ ] `.gitignore` exceptions for the R4 result figures, and rules that keep checkpoints (`*.pt`, `*.pth`) out of git.
 - [ ] The empty stage folders and `notebooks/R4/`, so that nobody creates folders by hand.
-- [ ] The result templates in `r1_evaluation/templates/` extended where R4 needs it (section 8, last row).
+- [ ] The result templates in `r1_evaluation/templates/` extended where R4 needs it (section 9, last row).
 
 ## 3. Guandu: CNN Architecture and Training
 
@@ -83,11 +83,11 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### R4: Augmentation and class-weight ablation
 
-- [ ] Use the **reference CNN** declared in section 8 (not Guandu's selected architecture, so that the two tasks stay independent) and compare these variants with seeds 42, 43, 44 on validation: (A0) no augmentation; (A1) time masking; (A2) frequency masking; (A3) time masking + frequency masking; (A4) A3 + light random time shift. Mask widths and the shift range are fixed in `design.md` before the first run.
+- [ ] Use the **reference CNN** declared in section 9 (not Guandu's selected architecture, so that the two tasks stay independent) and compare these variants with seeds 42, 43, 44 on validation: (A0) no augmentation; (A1) time masking; (A2) frequency masking; (A3) time masking + frequency masking; (A4) A3 + light random time shift. Mask widths and the shift range are fixed in `design.md` before the first run.
 - [ ] Compare unweighted cross-entropy with inverse-frequency class weights computed on the train split only, for the best augmentation variant (the master plan requires a weighted loss to be compared with the unweighted version).
 - [ ] Measure the effect on the train/validation gap (overfitting) and on the per-class recall of the small classes.
 - [ ] Augmentation is applied only to train batches; validation never uses random augmentation. Implement augmentations as functions of the shared module in a new file of this task and keep them deterministic for a given seed.
-- [ ] Recommend the variant that Guandu's frozen configuration should use only through Yuwei (section 12); Guandu's reference settings are not changed during R4 work.
+- [ ] Recommend the variant that Guandu's frozen configuration should use only through Yuwei (section 13); Guandu's reference settings are not changed during R4 work.
 
 ### Deliverables
 
@@ -149,7 +149,34 @@ Yuwei's prerequisites (finished before the tasks start):
 - [ ] The script runs without the test split and takes test predictions only when Yuwei passes them at integration.
 - [ ] The sensitivity checks record the excluded Song IDs and the revised sample counts.
 
-## 7. Evaluation Protocol for Neural Networks
+## 7. Yuwei: Shared Module, Reference Settings and Integration
+
+### R4: Shared module and reference settings (before kick-off)
+
+- [ ] Pin PyTorch for both platforms (Apple `mps`/`cpu` for development, `cuda` 12.8 or newer for the RTX 5070 Ti), add it to `requirements.txt`, refresh the B-stage hashes in `r2_metadata_selection/results/run_record.json` and rerun `scripts/metadata_selection_verify.py`.
+- [ ] Implement `scripts/nn_common.py` (interface in section 9): train and validation datasets (the test split is refused), seeding and device selection, the training loop with early stopping and checkpointing on validation Macro-F1, the reference CNN and reference MLP builders, parameter counting, and result writing through `ResultWriter`.
+- [ ] Fix the reference settings in `scripts/configs/nn_common.yaml` (reference CNN, augmentation, class weights, patience, maximum epochs) from a short smoke run, so that Guandu's grid and Liangkun's ablation do not depend on each other.
+- [ ] Set up the Windows GPU machine, check that `torch.cuda.is_available()` is true and that the data is restored, and measure the seconds per epoch and the cost of the on-demand log-Mel pipeline there (section 1.1); write the result into `r4_cnn/design.md`.
+- [ ] Prepare `.gitignore` rules (R4 result figures in, checkpoints out), the empty stage folders and `notebooks/R4/`, and the template changes listed in section 9.
+
+### R4: Integration (after all tasks)
+
+Done as described in section 13: merge requests, test evaluation once, combined tables, diagrams, README and plan updates.
+
+### Deliverables
+
+- `scripts/nn_common.py`; `scripts/configs/nn_common.yaml`; `scripts/tests/test_nn_common.py`
+- Updated `requirements.txt`, `.gitignore`, result templates and `run_record.json` hashes; the stage folders and `notebooks/R4/`
+- The timing benchmark in `r4_cnn/design.md`; the combined R3 and R4 results and the cross-model summary at integration
+
+### Acceptance Criteria
+
+- [ ] The shared module never returns test data, runs on `cuda`, `mps` and `cpu`, and its synthetic tests pass on `cpu` without the dataset.
+- [ ] A fixed seed repeats exactly on `cpu` for the reference CNN and MLP.
+- [ ] `python scripts/run_pipeline.py --verify` and `python scripts/metadata_selection_verify.py` still pass after PyTorch is added.
+- [ ] The reference settings are committed before any member starts, and are not changed afterwards.
+
+## 8. Evaluation Protocol for Neural Networks
 
 The rules of the evaluation protocol hold for R4 unchanged (Macro-F1 primary, train-only fitting, tuning on validation, test evaluated once by Yuwei after freezing). In addition:
 
@@ -158,7 +185,7 @@ The rules of the evaluation protocol hold for R4 unchanged (Macro-F1 primary, tr
 - Early stopping, checkpoint selection and all choices use validation Macro-F1 only. Validation is therefore no longer unbiased for the selected model; the test split is the unbiased estimate and is used once by Yuwei.
 - Neural models are compared with the R3 baselines on the same split and the same metrics. The CNN uses the log-Mel modality and the R3 models the acoustic features: the comparison is between modalities as well as models, which `summary.md` says explicitly.
 
-## 8. Shared Interfaces and Dependencies
+## 9. Shared Interfaces and Dependencies
 
 | Shared artefact | Provider | Users | Convention | Location |
 |---|---|---|---|---|
@@ -175,7 +202,7 @@ The rules of the evaluation protocol hold for R4 unchanged (Macro-F1 primary, tr
 
 Class order is Q1, Q2, Q3, Q4 everywhere. The reference settings are fixed by Yuwei before the tasks start, so that Guandu's grid and Liangkun's ablation do not depend on each other.
 
-## 9. Working Rules for Every Member
+## 10. Working Rules for Every Member
 
 The working rules of [R3-allocation.md](./R3-allocation.md), section 9, apply to R4 without change (branches and merge requests, what you may change, names and layout, documents, scripts and tests, notebooks, size limits, the test split and frozen configurations, checks, and what to do when something goes wrong). Replace `R3`/`baseline_<model>` by `R4`/`nn_<model>` in names, for example:
 
@@ -191,23 +218,23 @@ Additional rules for neural networks:
 - **Floats** in saved files are rounded to 6 decimals, and result files stay below 1 MB (the per-epoch curve tables are small CSV files).
 - **Merge request checklist** of R3 section 9.9, plus: the unit tests for your stage pass in less than one minute on a laptop without the dataset, and `python scripts/run_pipeline.py --verify` still reports all checksums matching.
 
-## 10. Implementation Order
+## 11. Implementation Order
 
 Planned order (dates are a draft; Yuwei confirms them when the prerequisites are done):
 
-1. **Prerequisites (Yuwei):** section 2 checklist, then tell everyone that the tasks can start.
+1. **Prerequisites (Yuwei):** the checklist of section 2 and section 7, then tell everyone that the tasks can start.
 2. each member creates their branch, writes `design.md` with the grid and the declared settings, and commits it before the first run.
 3. the four tasks run in parallel: scripts, tests, validation results, interpretation, notebook. Yiheng builds the evaluation tooling on synthetic predictions; Guandu and Liangkun queue their CNN runs on the shared machine; Kaiyuan's MLP runs are cheap.
 4. each member sets `frozen: true` and opens a merge request with Yuwei as reviewer.
-5. Yuwei integrates (section 12).
+5. Yuwei integrates (section 13).
 
 Each member documents the inputs, outputs, parameters, how to run and the limitations of their own stage.
 
-## 11. Pipeline Position
+## 12. Pipeline Position
 
 R4 adds two stages to the master-plan pipeline after the R2 outputs: log-Mel spectrograms → CNN (with the augmentation ablation), and encoded metadata → MLP. Both feed the unified evaluation together with the R3 models. The notebooks keep a placeholder for the shared pipeline diagram, which Yuwei adds at integration (extending `notebooks/diagrams/build_diagrams.py`), as for R3.
 
-## 12. Integration by Yuwei
+## 13. Integration by Yuwei
 
 After all merge requests are ready, Yuwei:
 
@@ -219,7 +246,7 @@ After all merge requests are ready, Yuwei:
 - [ ] Updates `README.md` (R4 section, milestones, pipeline table if a step was added), `Master_Plan-v1.2.md` and this document with the final state of each task.
 - [ ] Runs the unit tests and `python scripts/run_pipeline.py --verify`, refreshes `data/checksums.md5` only if a pipeline output changed on purpose, and pushes.
 
-## 13. R4 Completion Checklist
+## 14. R4 Completion Checklist
 
 - [ ] A CNN and an MLP are implemented in PyTorch, trained, fine-tuned on validation and assessed.
 - [ ] Every model has a declared grid, a frozen configuration and validation results in the template format, with three seeds (or the missing seeds stated).
@@ -231,7 +258,7 @@ After all merge requests are ready, Yuwei:
 - [ ] The results are placed against the MERGE paper reference with the differences stated, without claiming a reproduction.
 - [ ] All code is tested and reproducible, and the documents and notebooks follow the repository format.
 
-## 14. Reference Documents
+## 15. Reference Documents
 
 - [Master plan v1.2](./Master_Plan-v1.2.md), section 8 (CNN), section 9 (metadata MLP), section 10 (evaluation design) and section 12 (Phase 4)
 - [R3-allocation.md](./R3-allocation.md), the allocation and working rules that R4 follows
