@@ -1,0 +1,4 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+Gaussian Naive Bayes,none,validation,42,1,cpu,,0.000711,0.000213,532,,
+Gaussian Naive Bayes,low_variance,validation,42,1,cpu,,0.000824,0.000215,532,,
+Gaussian Naive Bayes,mutual_information,validation,42,1,cpu,,0.000666,0.000151,532,,

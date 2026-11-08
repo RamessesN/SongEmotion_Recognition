@@ -1,0 +1,13 @@
+model,feature_set,split,seed,label,precision,recall,f1,support
+Gaussian Naive Bayes,none,validation,42,Q1,0.474576,0.631579,0.541935,133
+Gaussian Naive Bayes,none,validation,42,Q2,0.783333,0.686131,0.731518,137
+Gaussian Naive Bayes,none,validation,42,Q3,0.436782,0.308943,0.361905,123
+Gaussian Naive Bayes,none,validation,42,Q4,0.574324,0.611511,0.592334,139
+Gaussian Naive Bayes,low_variance,validation,42,Q1,0.458564,0.62406,0.528662,133
+Gaussian Naive Bayes,low_variance,validation,42,Q2,0.786325,0.671533,0.724409,137
+Gaussian Naive Bayes,low_variance,validation,42,Q3,0.4,0.292683,0.338028,123
+Gaussian Naive Bayes,low_variance,validation,42,Q4,0.555556,0.57554,0.565371,139
+Gaussian Naive Bayes,mutual_information,validation,42,Q1,0.469613,0.639098,0.541401,133
+Gaussian Naive Bayes,mutual_information,validation,42,Q2,0.784,0.715328,0.748092,137
+Gaussian Naive Bayes,mutual_information,validation,42,Q3,0.436782,0.308943,0.361905,123
+Gaussian Naive Bayes,mutual_information,validation,42,Q4,0.589928,0.589928,0.589928,139

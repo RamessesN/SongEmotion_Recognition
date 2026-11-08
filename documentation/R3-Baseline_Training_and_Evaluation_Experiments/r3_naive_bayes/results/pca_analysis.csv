@@ -1,0 +1,2 @@
+var_smoothing,prior,n_components,cumulative_explained_variance,val_macro_f1,val_macro_f1_none_unprojected
+0.001,uniform,41,0.950865,0.570393,0.553386

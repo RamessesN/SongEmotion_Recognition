@@ -1,0 +1,689 @@
+feature_set,label,group,feature,skewness
+none,Q1,MFCC,mfcc01_mean,-0.619471
+none,Q1,MFCC,mfcc01_std,0.638427
+none,Q1,MFCC,mfcc02_mean,1.409983
+none,Q1,MFCC,mfcc02_std,1.114238
+none,Q1,MFCC,mfcc03_mean,-0.867036
+none,Q1,MFCC,mfcc03_std,0.810206
+none,Q1,MFCC,mfcc04_mean,0.676862
+none,Q1,MFCC,mfcc04_std,0.69654
+none,Q1,MFCC,mfcc05_mean,-1.051827
+none,Q1,MFCC,mfcc05_std,0.815238
+none,Q1,MFCC,mfcc06_mean,-0.402794
+none,Q1,MFCC,mfcc06_std,0.698567
+none,Q1,MFCC,mfcc07_mean,-0.581826
+none,Q1,MFCC,mfcc07_std,0.755685
+none,Q1,MFCC,mfcc08_mean,-0.787383
+none,Q1,MFCC,mfcc08_std,0.98986
+none,Q1,MFCC,mfcc09_mean,-0.479775
+none,Q1,MFCC,mfcc09_std,0.725737
+none,Q1,MFCC,mfcc10_mean,-0.466543
+none,Q1,MFCC,mfcc10_std,0.989055
+none,Q1,MFCC,mfcc11_mean,-0.142553
+none,Q1,MFCC,mfcc11_std,0.984156
+none,Q1,MFCC,mfcc12_mean,-0.600425
+none,Q1,MFCC,mfcc12_std,1.31053
+none,Q1,MFCC,mfcc13_mean,0.031891
+none,Q1,MFCC,mfcc13_std,1.172685
+none,Q1,chroma,chroma01_mean,0.606677
+none,Q1,chroma,chroma01_std,-0.347912
+none,Q1,chroma,chroma02_mean,0.488004
+none,Q1,chroma,chroma02_std,-0.237242
+none,Q1,chroma,chroma03_mean,0.753626
+none,Q1,chroma,chroma03_std,-0.333921
+none,Q1,chroma,chroma04_mean,0.631304
+none,Q1,chroma,chroma04_std,-0.019216
+none,Q1,chroma,chroma05_mean,0.378546
+none,Q1,chroma,chroma05_std,-0.253521
+none,Q1,chroma,chroma06_mean,0.33376
+none,Q1,chroma,chroma06_std,-0.111288
+none,Q1,chroma,chroma07_mean,0.396716
+none,Q1,chroma,chroma07_std,-0.158764
+none,Q1,chroma,chroma08_mean,0.440015
+none,Q1,chroma,chroma08_std,-0.417432
+none,Q1,chroma,chroma09_mean,0.696158
+none,Q1,chroma,chroma09_std,0.048971
+none,Q1,chroma,chroma10_mean,0.515857
+none,Q1,chroma,chroma10_std,-0.40611
+none,Q1,chroma,chroma11_mean,0.613676
+none,Q1,chroma,chroma11_std,-0.011419
+none,Q1,chroma,chroma12_mean,0.535432
+none,Q1,chroma,chroma12_std,-0.238637
+none,Q1,RMS,rms_mean,0.582631
+none,Q1,RMS,rms_std,0.836573
+none,Q1,ZCR,zcr_mean,0.241167
+none,Q1,ZCR,zcr_std,0.970217
+none,Q1,spectral centroid,centroid_mean,-0.52889
+none,Q1,spectral centroid,centroid_std,0.908286
+none,Q1,bandwidth,bandwidth_mean,-1.438265
+none,Q1,bandwidth,bandwidth_std,1.238215
+none,Q1,rolloff,rolloff_mean,-0.817686
+none,Q1,rolloff,rolloff_std,0.89868
+none,Q1,spectral contrast,contrast1_mean,0.081608
+none,Q1,spectral contrast,contrast1_std,3.304846
+none,Q1,spectral contrast,contrast2_mean,0.137241
+none,Q1,spectral contrast,contrast2_std,1.108099
+none,Q1,spectral contrast,contrast3_mean,0.1291
+none,Q1,spectral contrast,contrast3_std,0.796715
+none,Q1,spectral contrast,contrast4_mean,0.422293
+none,Q1,spectral contrast,contrast4_std,0.64058
+none,Q1,spectral contrast,contrast5_mean,0.93201
+none,Q1,spectral contrast,contrast5_std,0.58835
+none,Q1,spectral contrast,contrast6_mean,3.775354
+none,Q1,spectral contrast,contrast6_std,1.0189
+none,Q1,spectral contrast,contrast7_mean,-5.780991
+none,Q1,spectral contrast,contrast7_std,3.988534
+none,Q1,tempo,tempo,0.483841
+none,Q2,MFCC,mfcc01_mean,-1.020782
+none,Q2,MFCC,mfcc01_std,0.54398
+none,Q2,MFCC,mfcc02_mean,0.552083
+none,Q2,MFCC,mfcc02_std,1.72444
+none,Q2,MFCC,mfcc03_mean,-0.114048
+none,Q2,MFCC,mfcc03_std,0.985263
+none,Q2,MFCC,mfcc04_mean,0.116128
+none,Q2,MFCC,mfcc04_std,0.749967
+none,Q2,MFCC,mfcc05_mean,-0.605829
+none,Q2,MFCC,mfcc05_std,1.080466
+none,Q2,MFCC,mfcc06_mean,0.147041
+none,Q2,MFCC,mfcc06_std,1.192476
+none,Q2,MFCC,mfcc07_mean,0.022824
+none,Q2,MFCC,mfcc07_std,1.331579
+none,Q2,MFCC,mfcc08_mean,-0.16809
+none,Q2,MFCC,mfcc08_std,1.071073
+none,Q2,MFCC,mfcc09_mean,-0.550277
+none,Q2,MFCC,mfcc09_std,1.302922
+none,Q2,MFCC,mfcc10_mean,-0.607342
+none,Q2,MFCC,mfcc10_std,1.615077
+none,Q2,MFCC,mfcc11_mean,-0.332186
+none,Q2,MFCC,mfcc11_std,1.440736
+none,Q2,MFCC,mfcc12_mean,0.007423
+none,Q2,MFCC,mfcc12_std,1.914561
+none,Q2,MFCC,mfcc13_mean,0.022824
+none,Q2,MFCC,mfcc13_std,1.523619
+none,Q2,chroma,chroma01_mean,0.237367
+none,Q2,chroma,chroma01_std,0.110844
+none,Q2,chroma,chroma02_mean,0.255349
+none,Q2,chroma,chroma02_std,0.247245
+none,Q2,chroma,chroma03_mean,0.08312
+none,Q2,chroma,chroma03_std,0.152302
+none,Q2,chroma,chroma04_mean,0.323094
+none,Q2,chroma,chroma04_std,0.266641
+none,Q2,chroma,chroma05_mean,0.088257
+none,Q2,chroma,chroma05_std,0.136464
+none,Q2,chroma,chroma06_mean,0.029583
+none,Q2,chroma,chroma06_std,0.2518
+none,Q2,chroma,chroma07_mean,0.025376
+none,Q2,chroma,chroma07_std,0.02542
+none,Q2,chroma,chroma08_mean,0.021127
+none,Q2,chroma,chroma08_std,0.032859
+none,Q2,chroma,chroma09_mean,-0.026489
+none,Q2,chroma,chroma09_std,0.220712
+none,Q2,chroma,chroma10_mean,-0.019113
+none,Q2,chroma,chroma10_std,-0.150799
+none,Q2,chroma,chroma11_mean,0.075331
+none,Q2,chroma,chroma11_std,0.059428
+none,Q2,chroma,chroma12_mean,0.000709
+none,Q2,chroma,chroma12_std,0.033125
+none,Q2,RMS,rms_mean,-0.091842
+none,Q2,RMS,rms_std,0.474436
+none,Q2,ZCR,zcr_mean,0.116104
+none,Q2,ZCR,zcr_std,1.311746
+none,Q2,spectral centroid,centroid_mean,-0.314353
+none,Q2,spectral centroid,centroid_std,1.132936
+none,Q2,bandwidth,bandwidth_mean,-0.70731
+none,Q2,bandwidth,bandwidth_std,1.52986
+none,Q2,rolloff,rolloff_mean,-0.631892
+none,Q2,rolloff,rolloff_std,1.127951
+none,Q2,spectral contrast,contrast1_mean,0.055032
+none,Q2,spectral contrast,contrast1_std,0.128099
+none,Q2,spectral contrast,contrast2_mean,1.332908
+none,Q2,spectral contrast,contrast2_std,1.156083
+none,Q2,spectral contrast,contrast3_mean,0.5651
+none,Q2,spectral contrast,contrast3_std,0.860393
+none,Q2,spectral contrast,contrast4_mean,1.098092
+none,Q2,spectral contrast,contrast4_std,0.818277
+none,Q2,spectral contrast,contrast5_mean,2.120668
+none,Q2,spectral contrast,contrast5_std,1.387466
+none,Q2,spectral contrast,contrast6_mean,2.10236
+none,Q2,spectral contrast,contrast6_std,1.573756
+none,Q2,spectral contrast,contrast7_mean,0.785843
+none,Q2,spectral contrast,contrast7_std,1.764515
+none,Q2,tempo,tempo,0.473964
+none,Q3,MFCC,mfcc01_mean,-0.383685
+none,Q3,MFCC,mfcc01_std,0.135715
+none,Q3,MFCC,mfcc02_mean,0.243256
+none,Q3,MFCC,mfcc02_std,0.415337
+none,Q3,MFCC,mfcc03_mean,-0.574374
+none,Q3,MFCC,mfcc03_std,0.685232
+none,Q3,MFCC,mfcc04_mean,0.000398
+none,Q3,MFCC,mfcc04_std,0.68421
+none,Q3,MFCC,mfcc05_mean,-0.779426
+none,Q3,MFCC,mfcc05_std,0.849371
+none,Q3,MFCC,mfcc06_mean,-0.60818
+none,Q3,MFCC,mfcc06_std,0.59449
+none,Q3,MFCC,mfcc07_mean,-0.828658
+none,Q3,MFCC,mfcc07_std,0.74046
+none,Q3,MFCC,mfcc08_mean,-0.532601
+none,Q3,MFCC,mfcc08_std,0.901566
+none,Q3,MFCC,mfcc09_mean,-0.154386
+none,Q3,MFCC,mfcc09_std,1.342579
+none,Q3,MFCC,mfcc10_mean,-0.671715
+none,Q3,MFCC,mfcc10_std,0.756472
+none,Q3,MFCC,mfcc11_mean,0.040503
+none,Q3,MFCC,mfcc11_std,1.087279
+none,Q3,MFCC,mfcc12_mean,-0.563054
+none,Q3,MFCC,mfcc12_std,2.26361
+none,Q3,MFCC,mfcc13_mean,-0.053916
+none,Q3,MFCC,mfcc13_std,1.493782
+none,Q3,chroma,chroma01_mean,0.606914
+none,Q3,chroma,chroma01_std,-0.313726
+none,Q3,chroma,chroma02_mean,0.753482
+none,Q3,chroma,chroma02_std,-0.120446
+none,Q3,chroma,chroma03_mean,0.634381
+none,Q3,chroma,chroma03_std,-0.465128
+none,Q3,chroma,chroma04_mean,0.878467
+none,Q3,chroma,chroma04_std,-0.103917
+none,Q3,chroma,chroma05_mean,0.933227
+none,Q3,chroma,chroma05_std,-0.319659
+none,Q3,chroma,chroma06_mean,0.761948
+none,Q3,chroma,chroma06_std,-0.124247
+none,Q3,chroma,chroma07_mean,0.906445
+none,Q3,chroma,chroma07_std,-0.004695
+none,Q3,chroma,chroma08_mean,0.566521
+none,Q3,chroma,chroma08_std,-0.414697
+none,Q3,chroma,chroma09_mean,0.82942
+none,Q3,chroma,chroma09_std,-0.000879
+none,Q3,chroma,chroma10_mean,0.727077
+none,Q3,chroma,chroma10_std,-0.455742
+none,Q3,chroma,chroma11_mean,0.783883
+none,Q3,chroma,chroma11_std,0.075555
+none,Q3,chroma,chroma12_mean,0.772966
+none,Q3,chroma,chroma12_std,-0.281554
+none,Q3,RMS,rms_mean,0.822072
+none,Q3,RMS,rms_std,0.894715
+none,Q3,ZCR,zcr_mean,0.850936
+none,Q3,ZCR,zcr_std,0.967163
+none,Q3,spectral centroid,centroid_mean,0.259271
+none,Q3,spectral centroid,centroid_std,0.318688
+none,Q3,bandwidth,bandwidth_mean,-0.3995
+none,Q3,bandwidth,bandwidth_std,0.316256
+none,Q3,rolloff,rolloff_mean,0.104829
+none,Q3,rolloff,rolloff_std,0.10793
+none,Q3,spectral contrast,contrast1_mean,0.321849
+none,Q3,spectral contrast,contrast1_std,0.171822
+none,Q3,spectral contrast,contrast2_mean,0.381443
+none,Q3,spectral contrast,contrast2_std,2.038874
+none,Q3,spectral contrast,contrast3_mean,0.217927
+none,Q3,spectral contrast,contrast3_std,0.61769
+none,Q3,spectral contrast,contrast4_mean,0.754243
+none,Q3,spectral contrast,contrast4_std,0.533106
+none,Q3,spectral contrast,contrast5_mean,1.109949
+none,Q3,spectral contrast,contrast5_std,0.618361
+none,Q3,spectral contrast,contrast6_mean,1.958956
+none,Q3,spectral contrast,contrast6_std,0.729272
+none,Q3,spectral contrast,contrast7_mean,-4.261342
+none,Q3,spectral contrast,contrast7_std,2.543316
+none,Q3,tempo,tempo,0.345256
+none,Q4,MFCC,mfcc01_mean,-0.589391
+none,Q4,MFCC,mfcc01_std,0.444094
+none,Q4,MFCC,mfcc02_mean,0.729592
+none,Q4,MFCC,mfcc02_std,0.515733
+none,Q4,MFCC,mfcc03_mean,-0.461599
+none,Q4,MFCC,mfcc03_std,0.892767
+none,Q4,MFCC,mfcc04_mean,0.035474
+none,Q4,MFCC,mfcc04_std,0.445667
+none,Q4,MFCC,mfcc05_mean,-0.337433
+none,Q4,MFCC,mfcc05_std,0.844446
+none,Q4,MFCC,mfcc06_mean,-0.496601
+none,Q4,MFCC,mfcc06_std,0.479936
+none,Q4,MFCC,mfcc07_mean,-0.230929
+none,Q4,MFCC,mfcc07_std,0.647925
+none,Q4,MFCC,mfcc08_mean,-0.596837
+none,Q4,MFCC,mfcc08_std,0.812255
+none,Q4,MFCC,mfcc09_mean,-0.178407
+none,Q4,MFCC,mfcc09_std,0.842254
+none,Q4,MFCC,mfcc10_mean,-0.434657
+none,Q4,MFCC,mfcc10_std,1.022518
+none,Q4,MFCC,mfcc11_mean,-0.16958
+none,Q4,MFCC,mfcc11_std,1.391269
+none,Q4,MFCC,mfcc12_mean,-0.618196
+none,Q4,MFCC,mfcc12_std,1.134732
+none,Q4,MFCC,mfcc13_mean,-0.112376
+none,Q4,MFCC,mfcc13_std,1.582271
+none,Q4,chroma,chroma01_mean,0.360861
+none,Q4,chroma,chroma01_std,-0.403475
+none,Q4,chroma,chroma02_mean,0.436969
+none,Q4,chroma,chroma02_std,-0.366317
+none,Q4,chroma,chroma03_mean,0.547827
+none,Q4,chroma,chroma03_std,-0.571011
+none,Q4,chroma,chroma04_mean,0.557626
+none,Q4,chroma,chroma04_std,-0.2738
+none,Q4,chroma,chroma05_mean,0.551572
+none,Q4,chroma,chroma05_std,-0.563452
+none,Q4,chroma,chroma06_mean,0.524834
+none,Q4,chroma,chroma06_std,-0.48263
+none,Q4,chroma,chroma07_mean,0.631475
+none,Q4,chroma,chroma07_std,-0.363861
+none,Q4,chroma,chroma08_mean,0.622418
+none,Q4,chroma,chroma08_std,-0.67048
+none,Q4,chroma,chroma09_mean,0.619923
+none,Q4,chroma,chroma09_std,-0.347568
+none,Q4,chroma,chroma10_mean,0.408857
+none,Q4,chroma,chroma10_std,-0.821984
+none,Q4,chroma,chroma11_mean,0.511846
+none,Q4,chroma,chroma11_std,-0.333823
+none,Q4,chroma,chroma12_mean,0.500249
+none,Q4,chroma,chroma12_std,-0.473332
+none,Q4,RMS,rms_mean,0.792606
+none,Q4,RMS,rms_std,0.963949
+none,Q4,ZCR,zcr_mean,0.852574
+none,Q4,ZCR,zcr_std,0.710191
+none,Q4,spectral centroid,centroid_mean,0.029067
+none,Q4,spectral centroid,centroid_std,0.159386
+none,Q4,bandwidth,bandwidth_mean,-0.764417
+none,Q4,bandwidth,bandwidth_std,0.344563
+none,Q4,rolloff,rolloff_mean,-0.18228
+none,Q4,rolloff,rolloff_std,-0.030397
+none,Q4,spectral contrast,contrast1_mean,0.047706
+none,Q4,spectral contrast,contrast1_std,-0.236975
+none,Q4,spectral contrast,contrast2_mean,0.522685
+none,Q4,spectral contrast,contrast2_std,1.468234
+none,Q4,spectral contrast,contrast3_mean,0.501379
+none,Q4,spectral contrast,contrast3_std,0.709329
+none,Q4,spectral contrast,contrast4_mean,0.807685
+none,Q4,spectral contrast,contrast4_std,1.310188
+none,Q4,spectral contrast,contrast5_mean,1.383328
+none,Q4,spectral contrast,contrast5_std,1.211442
+none,Q4,spectral contrast,contrast6_mean,1.626307
+none,Q4,spectral contrast,contrast6_std,0.794502
+none,Q4,spectral contrast,contrast7_mean,-4.788354
+none,Q4,spectral contrast,contrast7_std,3.588814
+none,Q4,tempo,tempo,0.30493
+low_variance,Q1,MFCC,mfcc01_mean,-0.619471
+low_variance,Q1,MFCC,mfcc01_std,0.638427
+low_variance,Q1,MFCC,mfcc02_mean,1.409983
+low_variance,Q1,MFCC,mfcc02_std,1.114238
+low_variance,Q1,MFCC,mfcc03_mean,-0.867036
+low_variance,Q1,MFCC,mfcc03_std,0.810206
+low_variance,Q1,MFCC,mfcc04_mean,0.676862
+low_variance,Q1,MFCC,mfcc04_std,0.69654
+low_variance,Q1,MFCC,mfcc05_mean,-1.051827
+low_variance,Q1,MFCC,mfcc05_std,0.815238
+low_variance,Q1,MFCC,mfcc06_mean,-0.402794
+low_variance,Q1,MFCC,mfcc06_std,0.698567
+low_variance,Q1,MFCC,mfcc07_std,0.755685
+low_variance,Q1,MFCC,mfcc08_mean,-0.787383
+low_variance,Q1,MFCC,mfcc08_std,0.98986
+low_variance,Q1,MFCC,mfcc09_mean,-0.479775
+low_variance,Q1,MFCC,mfcc09_std,0.725737
+low_variance,Q1,MFCC,mfcc10_mean,-0.466543
+low_variance,Q1,MFCC,mfcc10_std,0.989055
+low_variance,Q1,MFCC,mfcc11_mean,-0.142553
+low_variance,Q1,MFCC,mfcc11_std,0.984156
+low_variance,Q1,MFCC,mfcc12_mean,-0.600425
+low_variance,Q1,MFCC,mfcc13_mean,0.031891
+low_variance,Q1,chroma,chroma01_mean,0.606677
+low_variance,Q1,chroma,chroma01_std,-0.347912
+low_variance,Q1,chroma,chroma02_mean,0.488004
+low_variance,Q1,chroma,chroma02_std,-0.237242
+low_variance,Q1,chroma,chroma03_mean,0.753626
+low_variance,Q1,chroma,chroma03_std,-0.333921
+low_variance,Q1,chroma,chroma04_mean,0.631304
+low_variance,Q1,chroma,chroma04_std,-0.019216
+low_variance,Q1,chroma,chroma05_mean,0.378546
+low_variance,Q1,chroma,chroma05_std,-0.253521
+low_variance,Q1,chroma,chroma06_mean,0.33376
+low_variance,Q1,chroma,chroma06_std,-0.111288
+low_variance,Q1,chroma,chroma07_mean,0.396716
+low_variance,Q1,chroma,chroma07_std,-0.158764
+low_variance,Q1,chroma,chroma08_mean,0.440015
+low_variance,Q1,chroma,chroma08_std,-0.417432
+low_variance,Q1,chroma,chroma09_mean,0.696158
+low_variance,Q1,chroma,chroma09_std,0.048971
+low_variance,Q1,chroma,chroma10_mean,0.515857
+low_variance,Q1,chroma,chroma10_std,-0.40611
+low_variance,Q1,chroma,chroma11_mean,0.613676
+low_variance,Q1,chroma,chroma11_std,-0.011419
+low_variance,Q1,chroma,chroma12_mean,0.535432
+low_variance,Q1,chroma,chroma12_std,-0.238637
+low_variance,Q1,RMS,rms_mean,0.582631
+low_variance,Q1,RMS,rms_std,0.836573
+low_variance,Q1,ZCR,zcr_mean,0.241167
+low_variance,Q1,ZCR,zcr_std,0.970217
+low_variance,Q1,spectral centroid,centroid_mean,-0.52889
+low_variance,Q1,spectral centroid,centroid_std,0.908286
+low_variance,Q1,bandwidth,bandwidth_mean,-1.438265
+low_variance,Q1,bandwidth,bandwidth_std,1.238215
+low_variance,Q1,rolloff,rolloff_mean,-0.817686
+low_variance,Q1,rolloff,rolloff_std,0.89868
+low_variance,Q1,spectral contrast,contrast2_mean,0.137241
+low_variance,Q1,spectral contrast,contrast3_mean,0.1291
+low_variance,Q1,spectral contrast,contrast3_std,0.796715
+low_variance,Q1,spectral contrast,contrast4_mean,0.422293
+low_variance,Q1,spectral contrast,contrast4_std,0.64058
+low_variance,Q1,spectral contrast,contrast5_mean,0.93201
+low_variance,Q1,spectral contrast,contrast5_std,0.58835
+low_variance,Q1,spectral contrast,contrast6_mean,3.775354
+low_variance,Q1,spectral contrast,contrast6_std,1.0189
+low_variance,Q1,tempo,tempo,0.483841
+low_variance,Q2,MFCC,mfcc01_mean,-1.020782
+low_variance,Q2,MFCC,mfcc01_std,0.54398
+low_variance,Q2,MFCC,mfcc02_mean,0.552083
+low_variance,Q2,MFCC,mfcc02_std,1.72444
+low_variance,Q2,MFCC,mfcc03_mean,-0.114048
+low_variance,Q2,MFCC,mfcc03_std,0.985263
+low_variance,Q2,MFCC,mfcc04_mean,0.116128
+low_variance,Q2,MFCC,mfcc04_std,0.749967
+low_variance,Q2,MFCC,mfcc05_mean,-0.605829
+low_variance,Q2,MFCC,mfcc05_std,1.080466
+low_variance,Q2,MFCC,mfcc06_mean,0.147041
+low_variance,Q2,MFCC,mfcc06_std,1.192476
+low_variance,Q2,MFCC,mfcc07_std,1.331579
+low_variance,Q2,MFCC,mfcc08_mean,-0.16809
+low_variance,Q2,MFCC,mfcc08_std,1.071073
+low_variance,Q2,MFCC,mfcc09_mean,-0.550277
+low_variance,Q2,MFCC,mfcc09_std,1.302922
+low_variance,Q2,MFCC,mfcc10_mean,-0.607342
+low_variance,Q2,MFCC,mfcc10_std,1.615077
+low_variance,Q2,MFCC,mfcc11_mean,-0.332186
+low_variance,Q2,MFCC,mfcc11_std,1.440736
+low_variance,Q2,MFCC,mfcc12_mean,0.007423
+low_variance,Q2,MFCC,mfcc13_mean,0.022824
+low_variance,Q2,chroma,chroma01_mean,0.237367
+low_variance,Q2,chroma,chroma01_std,0.110844
+low_variance,Q2,chroma,chroma02_mean,0.255349
+low_variance,Q2,chroma,chroma02_std,0.247245
+low_variance,Q2,chroma,chroma03_mean,0.08312
+low_variance,Q2,chroma,chroma03_std,0.152302
+low_variance,Q2,chroma,chroma04_mean,0.323094
+low_variance,Q2,chroma,chroma04_std,0.266641
+low_variance,Q2,chroma,chroma05_mean,0.088257
+low_variance,Q2,chroma,chroma05_std,0.136464
+low_variance,Q2,chroma,chroma06_mean,0.029583
+low_variance,Q2,chroma,chroma06_std,0.2518
+low_variance,Q2,chroma,chroma07_mean,0.025376
+low_variance,Q2,chroma,chroma07_std,0.02542
+low_variance,Q2,chroma,chroma08_mean,0.021127
+low_variance,Q2,chroma,chroma08_std,0.032859
+low_variance,Q2,chroma,chroma09_mean,-0.026489
+low_variance,Q2,chroma,chroma09_std,0.220712
+low_variance,Q2,chroma,chroma10_mean,-0.019113
+low_variance,Q2,chroma,chroma10_std,-0.150799
+low_variance,Q2,chroma,chroma11_mean,0.075331
+low_variance,Q2,chroma,chroma11_std,0.059428
+low_variance,Q2,chroma,chroma12_mean,0.000709
+low_variance,Q2,chroma,chroma12_std,0.033125
+low_variance,Q2,RMS,rms_mean,-0.091842
+low_variance,Q2,RMS,rms_std,0.474436
+low_variance,Q2,ZCR,zcr_mean,0.116104
+low_variance,Q2,ZCR,zcr_std,1.311746
+low_variance,Q2,spectral centroid,centroid_mean,-0.314353
+low_variance,Q2,spectral centroid,centroid_std,1.132936
+low_variance,Q2,bandwidth,bandwidth_mean,-0.70731
+low_variance,Q2,bandwidth,bandwidth_std,1.52986
+low_variance,Q2,rolloff,rolloff_mean,-0.631892
+low_variance,Q2,rolloff,rolloff_std,1.127951
+low_variance,Q2,spectral contrast,contrast2_mean,1.332908
+low_variance,Q2,spectral contrast,contrast3_mean,0.5651
+low_variance,Q2,spectral contrast,contrast3_std,0.860393
+low_variance,Q2,spectral contrast,contrast4_mean,1.098092
+low_variance,Q2,spectral contrast,contrast4_std,0.818277
+low_variance,Q2,spectral contrast,contrast5_mean,2.120668
+low_variance,Q2,spectral contrast,contrast5_std,1.387466
+low_variance,Q2,spectral contrast,contrast6_mean,2.10236
+low_variance,Q2,spectral contrast,contrast6_std,1.573756
+low_variance,Q2,tempo,tempo,0.473964
+low_variance,Q3,MFCC,mfcc01_mean,-0.383685
+low_variance,Q3,MFCC,mfcc01_std,0.135715
+low_variance,Q3,MFCC,mfcc02_mean,0.243256
+low_variance,Q3,MFCC,mfcc02_std,0.415337
+low_variance,Q3,MFCC,mfcc03_mean,-0.574374
+low_variance,Q3,MFCC,mfcc03_std,0.685232
+low_variance,Q3,MFCC,mfcc04_mean,0.000398
+low_variance,Q3,MFCC,mfcc04_std,0.68421
+low_variance,Q3,MFCC,mfcc05_mean,-0.779426
+low_variance,Q3,MFCC,mfcc05_std,0.849371
+low_variance,Q3,MFCC,mfcc06_mean,-0.60818
+low_variance,Q3,MFCC,mfcc06_std,0.59449
+low_variance,Q3,MFCC,mfcc07_std,0.74046
+low_variance,Q3,MFCC,mfcc08_mean,-0.532601
+low_variance,Q3,MFCC,mfcc08_std,0.901566
+low_variance,Q3,MFCC,mfcc09_mean,-0.154386
+low_variance,Q3,MFCC,mfcc09_std,1.342579
+low_variance,Q3,MFCC,mfcc10_mean,-0.671715
+low_variance,Q3,MFCC,mfcc10_std,0.756472
+low_variance,Q3,MFCC,mfcc11_mean,0.040503
+low_variance,Q3,MFCC,mfcc11_std,1.087279
+low_variance,Q3,MFCC,mfcc12_mean,-0.563054
+low_variance,Q3,MFCC,mfcc13_mean,-0.053916
+low_variance,Q3,chroma,chroma01_mean,0.606914
+low_variance,Q3,chroma,chroma01_std,-0.313726
+low_variance,Q3,chroma,chroma02_mean,0.753482
+low_variance,Q3,chroma,chroma02_std,-0.120446
+low_variance,Q3,chroma,chroma03_mean,0.634381
+low_variance,Q3,chroma,chroma03_std,-0.465128
+low_variance,Q3,chroma,chroma04_mean,0.878467
+low_variance,Q3,chroma,chroma04_std,-0.103917
+low_variance,Q3,chroma,chroma05_mean,0.933227
+low_variance,Q3,chroma,chroma05_std,-0.319659
+low_variance,Q3,chroma,chroma06_mean,0.761948
+low_variance,Q3,chroma,chroma06_std,-0.124247
+low_variance,Q3,chroma,chroma07_mean,0.906445
+low_variance,Q3,chroma,chroma07_std,-0.004695
+low_variance,Q3,chroma,chroma08_mean,0.566521
+low_variance,Q3,chroma,chroma08_std,-0.414697
+low_variance,Q3,chroma,chroma09_mean,0.82942
+low_variance,Q3,chroma,chroma09_std,-0.000879
+low_variance,Q3,chroma,chroma10_mean,0.727077
+low_variance,Q3,chroma,chroma10_std,-0.455742
+low_variance,Q3,chroma,chroma11_mean,0.783883
+low_variance,Q3,chroma,chroma11_std,0.075555
+low_variance,Q3,chroma,chroma12_mean,0.772966
+low_variance,Q3,chroma,chroma12_std,-0.281554
+low_variance,Q3,RMS,rms_mean,0.822072
+low_variance,Q3,RMS,rms_std,0.894715
+low_variance,Q3,ZCR,zcr_mean,0.850936
+low_variance,Q3,ZCR,zcr_std,0.967163
+low_variance,Q3,spectral centroid,centroid_mean,0.259271
+low_variance,Q3,spectral centroid,centroid_std,0.318688
+low_variance,Q3,bandwidth,bandwidth_mean,-0.3995
+low_variance,Q3,bandwidth,bandwidth_std,0.316256
+low_variance,Q3,rolloff,rolloff_mean,0.104829
+low_variance,Q3,rolloff,rolloff_std,0.10793
+low_variance,Q3,spectral contrast,contrast2_mean,0.381443
+low_variance,Q3,spectral contrast,contrast3_mean,0.217927
+low_variance,Q3,spectral contrast,contrast3_std,0.61769
+low_variance,Q3,spectral contrast,contrast4_mean,0.754243
+low_variance,Q3,spectral contrast,contrast4_std,0.533106
+low_variance,Q3,spectral contrast,contrast5_mean,1.109949
+low_variance,Q3,spectral contrast,contrast5_std,0.618361
+low_variance,Q3,spectral contrast,contrast6_mean,1.958956
+low_variance,Q3,spectral contrast,contrast6_std,0.729272
+low_variance,Q3,tempo,tempo,0.345256
+low_variance,Q4,MFCC,mfcc01_mean,-0.589391
+low_variance,Q4,MFCC,mfcc01_std,0.444094
+low_variance,Q4,MFCC,mfcc02_mean,0.729592
+low_variance,Q4,MFCC,mfcc02_std,0.515733
+low_variance,Q4,MFCC,mfcc03_mean,-0.461599
+low_variance,Q4,MFCC,mfcc03_std,0.892767
+low_variance,Q4,MFCC,mfcc04_mean,0.035474
+low_variance,Q4,MFCC,mfcc04_std,0.445667
+low_variance,Q4,MFCC,mfcc05_mean,-0.337433
+low_variance,Q4,MFCC,mfcc05_std,0.844446
+low_variance,Q4,MFCC,mfcc06_mean,-0.496601
+low_variance,Q4,MFCC,mfcc06_std,0.479936
+low_variance,Q4,MFCC,mfcc07_std,0.647925
+low_variance,Q4,MFCC,mfcc08_mean,-0.596837
+low_variance,Q4,MFCC,mfcc08_std,0.812255
+low_variance,Q4,MFCC,mfcc09_mean,-0.178407
+low_variance,Q4,MFCC,mfcc09_std,0.842254
+low_variance,Q4,MFCC,mfcc10_mean,-0.434657
+low_variance,Q4,MFCC,mfcc10_std,1.022518
+low_variance,Q4,MFCC,mfcc11_mean,-0.16958
+low_variance,Q4,MFCC,mfcc11_std,1.391269
+low_variance,Q4,MFCC,mfcc12_mean,-0.618196
+low_variance,Q4,MFCC,mfcc13_mean,-0.112376
+low_variance,Q4,chroma,chroma01_mean,0.360861
+low_variance,Q4,chroma,chroma01_std,-0.403475
+low_variance,Q4,chroma,chroma02_mean,0.436969
+low_variance,Q4,chroma,chroma02_std,-0.366317
+low_variance,Q4,chroma,chroma03_mean,0.547827
+low_variance,Q4,chroma,chroma03_std,-0.571011
+low_variance,Q4,chroma,chroma04_mean,0.557626
+low_variance,Q4,chroma,chroma04_std,-0.2738
+low_variance,Q4,chroma,chroma05_mean,0.551572
+low_variance,Q4,chroma,chroma05_std,-0.563452
+low_variance,Q4,chroma,chroma06_mean,0.524834
+low_variance,Q4,chroma,chroma06_std,-0.48263
+low_variance,Q4,chroma,chroma07_mean,0.631475
+low_variance,Q4,chroma,chroma07_std,-0.363861
+low_variance,Q4,chroma,chroma08_mean,0.622418
+low_variance,Q4,chroma,chroma08_std,-0.67048
+low_variance,Q4,chroma,chroma09_mean,0.619923
+low_variance,Q4,chroma,chroma09_std,-0.347568
+low_variance,Q4,chroma,chroma10_mean,0.408857
+low_variance,Q4,chroma,chroma10_std,-0.821984
+low_variance,Q4,chroma,chroma11_mean,0.511846
+low_variance,Q4,chroma,chroma11_std,-0.333823
+low_variance,Q4,chroma,chroma12_mean,0.500249
+low_variance,Q4,chroma,chroma12_std,-0.473332
+low_variance,Q4,RMS,rms_mean,0.792606
+low_variance,Q4,RMS,rms_std,0.963949
+low_variance,Q4,ZCR,zcr_mean,0.852574
+low_variance,Q4,ZCR,zcr_std,0.710191
+low_variance,Q4,spectral centroid,centroid_mean,0.029067
+low_variance,Q4,spectral centroid,centroid_std,0.159386
+low_variance,Q4,bandwidth,bandwidth_mean,-0.764417
+low_variance,Q4,bandwidth,bandwidth_std,0.344563
+low_variance,Q4,rolloff,rolloff_mean,-0.18228
+low_variance,Q4,rolloff,rolloff_std,-0.030397
+low_variance,Q4,spectral contrast,contrast2_mean,0.522685
+low_variance,Q4,spectral contrast,contrast3_mean,0.501379
+low_variance,Q4,spectral contrast,contrast3_std,0.709329
+low_variance,Q4,spectral contrast,contrast4_mean,0.807685
+low_variance,Q4,spectral contrast,contrast4_std,1.310188
+low_variance,Q4,spectral contrast,contrast5_mean,1.383328
+low_variance,Q4,spectral contrast,contrast5_std,1.211442
+low_variance,Q4,spectral contrast,contrast6_mean,1.626307
+low_variance,Q4,spectral contrast,contrast6_std,0.794502
+low_variance,Q4,tempo,tempo,0.30493
+mutual_information,Q1,MFCC,mfcc01_mean,-0.619471
+mutual_information,Q1,MFCC,mfcc02_mean,1.409983
+mutual_information,Q1,MFCC,mfcc02_std,1.114238
+mutual_information,Q1,MFCC,mfcc08_mean,-0.787383
+mutual_information,Q1,MFCC,mfcc10_std,0.989055
+mutual_information,Q1,MFCC,mfcc12_std,1.31053
+mutual_information,Q1,MFCC,mfcc13_std,1.172685
+mutual_information,Q1,chroma,chroma01_mean,0.606677
+mutual_information,Q1,chroma,chroma02_mean,0.488004
+mutual_information,Q1,chroma,chroma03_mean,0.753626
+mutual_information,Q1,chroma,chroma04_mean,0.631304
+mutual_information,Q1,chroma,chroma05_mean,0.378546
+mutual_information,Q1,chroma,chroma06_mean,0.33376
+mutual_information,Q1,chroma,chroma07_mean,0.396716
+mutual_information,Q1,chroma,chroma09_mean,0.696158
+mutual_information,Q1,chroma,chroma10_mean,0.515857
+mutual_information,Q1,chroma,chroma11_mean,0.613676
+mutual_information,Q1,chroma,chroma12_mean,0.535432
+mutual_information,Q1,RMS,rms_mean,0.582631
+mutual_information,Q1,ZCR,zcr_mean,0.241167
+mutual_information,Q1,spectral centroid,centroid_mean,-0.52889
+mutual_information,Q1,bandwidth,bandwidth_mean,-1.438265
+mutual_information,Q1,rolloff,rolloff_mean,-0.817686
+mutual_information,Q1,spectral contrast,contrast2_mean,0.137241
+mutual_information,Q1,spectral contrast,contrast3_mean,0.1291
+mutual_information,Q1,spectral contrast,contrast4_mean,0.422293
+mutual_information,Q1,spectral contrast,contrast4_std,0.64058
+mutual_information,Q1,spectral contrast,contrast5_mean,0.93201
+mutual_information,Q1,spectral contrast,contrast5_std,0.58835
+mutual_information,Q1,spectral contrast,contrast6_mean,3.775354
+mutual_information,Q2,MFCC,mfcc01_mean,-1.020782
+mutual_information,Q2,MFCC,mfcc02_mean,0.552083
+mutual_information,Q2,MFCC,mfcc02_std,1.72444
+mutual_information,Q2,MFCC,mfcc08_mean,-0.16809
+mutual_information,Q2,MFCC,mfcc10_std,1.615077
+mutual_information,Q2,MFCC,mfcc12_std,1.914561
+mutual_information,Q2,MFCC,mfcc13_std,1.523619
+mutual_information,Q2,chroma,chroma01_mean,0.237367
+mutual_information,Q2,chroma,chroma02_mean,0.255349
+mutual_information,Q2,chroma,chroma03_mean,0.08312
+mutual_information,Q2,chroma,chroma04_mean,0.323094
+mutual_information,Q2,chroma,chroma05_mean,0.088257
+mutual_information,Q2,chroma,chroma06_mean,0.029583
+mutual_information,Q2,chroma,chroma07_mean,0.025376
+mutual_information,Q2,chroma,chroma09_mean,-0.026489
+mutual_information,Q2,chroma,chroma10_mean,-0.019113
+mutual_information,Q2,chroma,chroma11_mean,0.075331
+mutual_information,Q2,chroma,chroma12_mean,0.000709
+mutual_information,Q2,RMS,rms_mean,-0.091842
+mutual_information,Q2,ZCR,zcr_mean,0.116104
+mutual_information,Q2,spectral centroid,centroid_mean,-0.314353
+mutual_information,Q2,bandwidth,bandwidth_mean,-0.70731
+mutual_information,Q2,rolloff,rolloff_mean,-0.631892
+mutual_information,Q2,spectral contrast,contrast2_mean,1.332908
+mutual_information,Q2,spectral contrast,contrast3_mean,0.5651
+mutual_information,Q2,spectral contrast,contrast4_mean,1.098092
+mutual_information,Q2,spectral contrast,contrast4_std,0.818277
+mutual_information,Q2,spectral contrast,contrast5_mean,2.120668
+mutual_information,Q2,spectral contrast,contrast5_std,1.387466
+mutual_information,Q2,spectral contrast,contrast6_mean,2.10236
+mutual_information,Q3,MFCC,mfcc01_mean,-0.383685
+mutual_information,Q3,MFCC,mfcc02_mean,0.243256
+mutual_information,Q3,MFCC,mfcc02_std,0.415337
+mutual_information,Q3,MFCC,mfcc08_mean,-0.532601
+mutual_information,Q3,MFCC,mfcc10_std,0.756472
+mutual_information,Q3,MFCC,mfcc12_std,2.26361
+mutual_information,Q3,MFCC,mfcc13_std,1.493782
+mutual_information,Q3,chroma,chroma01_mean,0.606914
+mutual_information,Q3,chroma,chroma02_mean,0.753482
+mutual_information,Q3,chroma,chroma03_mean,0.634381
+mutual_information,Q3,chroma,chroma04_mean,0.878467
+mutual_information,Q3,chroma,chroma05_mean,0.933227
+mutual_information,Q3,chroma,chroma06_mean,0.761948
+mutual_information,Q3,chroma,chroma07_mean,0.906445
+mutual_information,Q3,chroma,chroma09_mean,0.82942
+mutual_information,Q3,chroma,chroma10_mean,0.727077
+mutual_information,Q3,chroma,chroma11_mean,0.783883
+mutual_information,Q3,chroma,chroma12_mean,0.772966
+mutual_information,Q3,RMS,rms_mean,0.822072
+mutual_information,Q3,ZCR,zcr_mean,0.850936
+mutual_information,Q3,spectral centroid,centroid_mean,0.259271
+mutual_information,Q3,bandwidth,bandwidth_mean,-0.3995
+mutual_information,Q3,rolloff,rolloff_mean,0.104829
+mutual_information,Q3,spectral contrast,contrast2_mean,0.381443
+mutual_information,Q3,spectral contrast,contrast3_mean,0.217927
+mutual_information,Q3,spectral contrast,contrast4_mean,0.754243
+mutual_information,Q3,spectral contrast,contrast4_std,0.533106
+mutual_information,Q3,spectral contrast,contrast5_mean,1.109949
+mutual_information,Q3,spectral contrast,contrast5_std,0.618361
+mutual_information,Q3,spectral contrast,contrast6_mean,1.958956
+mutual_information,Q4,MFCC,mfcc01_mean,-0.589391
+mutual_information,Q4,MFCC,mfcc02_mean,0.729592
+mutual_information,Q4,MFCC,mfcc02_std,0.515733
+mutual_information,Q4,MFCC,mfcc08_mean,-0.596837
+mutual_information,Q4,MFCC,mfcc10_std,1.022518
+mutual_information,Q4,MFCC,mfcc12_std,1.134732
+mutual_information,Q4,MFCC,mfcc13_std,1.582271
+mutual_information,Q4,chroma,chroma01_mean,0.360861
+mutual_information,Q4,chroma,chroma02_mean,0.436969
+mutual_information,Q4,chroma,chroma03_mean,0.547827
+mutual_information,Q4,chroma,chroma04_mean,0.557626
+mutual_information,Q4,chroma,chroma05_mean,0.551572
+mutual_information,Q4,chroma,chroma06_mean,0.524834
+mutual_information,Q4,chroma,chroma07_mean,0.631475
+mutual_information,Q4,chroma,chroma09_mean,0.619923
+mutual_information,Q4,chroma,chroma10_mean,0.408857
+mutual_information,Q4,chroma,chroma11_mean,0.511846
+mutual_information,Q4,chroma,chroma12_mean,0.500249
+mutual_information,Q4,RMS,rms_mean,0.792606
+mutual_information,Q4,ZCR,zcr_mean,0.852574
+mutual_information,Q4,spectral centroid,centroid_mean,0.029067
+mutual_information,Q4,bandwidth,bandwidth_mean,-0.764417
+mutual_information,Q4,rolloff,rolloff_mean,-0.18228
+mutual_information,Q4,spectral contrast,contrast2_mean,0.522685
+mutual_information,Q4,spectral contrast,contrast3_mean,0.501379
+mutual_information,Q4,spectral contrast,contrast4_mean,0.807685
+mutual_information,Q4,spectral contrast,contrast4_std,1.310188
+mutual_information,Q4,spectral contrast,contrast5_mean,1.383328
+mutual_information,Q4,spectral contrast,contrast5_std,1.211442
+mutual_information,Q4,spectral contrast,contrast6_mean,1.626307

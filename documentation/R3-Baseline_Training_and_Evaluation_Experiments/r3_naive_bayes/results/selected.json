@@ -1,0 +1,48 @@
+{
+  "per_feature_set": {
+    "none": {
+      "feature_set": "none",
+      "prior": "empirical",
+      "n_features": 75,
+      "train_macro_f1": 0.602804,
+      "val_macro_f1": 0.556923,
+      "val_accuracy": 0.565789,
+      "fit_seconds": 0.000711,
+      "predict_seconds": 0.000213,
+      "var_smoothing": 0.01
+    },
+    "low_variance": {
+      "feature_set": "low_variance",
+      "prior": "empirical",
+      "n_features": 67,
+      "train_macro_f1": 0.606248,
+      "val_macro_f1": 0.539118,
+      "val_accuracy": 0.546992,
+      "fit_seconds": 0.000824,
+      "predict_seconds": 0.000215,
+      "var_smoothing": 1e-09
+    },
+    "mutual_information": {
+      "feature_set": "mutual_information",
+      "prior": "uniform",
+      "n_features": 30,
+      "train_macro_f1": 0.579873,
+      "val_macro_f1": 0.560331,
+      "val_accuracy": 0.569549,
+      "fit_seconds": 0.000666,
+      "predict_seconds": 0.000151,
+      "var_smoothing": 0.001
+    }
+  },
+  "overall": {
+    "feature_set": "mutual_information",
+    "prior": "uniform",
+    "n_features": 30,
+    "train_macro_f1": 0.579873,
+    "val_macro_f1": 0.560331,
+    "val_accuracy": 0.569549,
+    "fit_seconds": 0.000666,
+    "predict_seconds": 0.000151,
+    "var_smoothing": 0.001
+  }
+}

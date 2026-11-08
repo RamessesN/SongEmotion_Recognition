@@ -1,0 +1,5 @@
+feature_set,group,n_columns,max_abs_r,mean_abs_r,share_above_0_8
+none,MFCC,26,0.837868,0.298201,0.009231
+none,chroma,24,0.671459,0.271681,0.0
+none,spectral shape,6,0.970159,0.472256,0.333333
+none,spectral contrast,14,0.902786,0.390182,0.054945
