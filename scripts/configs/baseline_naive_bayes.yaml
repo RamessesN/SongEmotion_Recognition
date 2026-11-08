@@ -1,0 +1,36 @@
+# R3: Gaussian Naive Bayes baseline configuration
+# Author: Liangkun CHEN
+#
+# Parameters for scripts/baseline_naive_bayes.py. The grid below is declared before the
+# first run (see documentation/R3-Baseline_Training_and_Evaluation_Experiments/
+# r3_naive_bayes/design.md) and must not be changed after the results have been seen.
+# Settings are chosen on the validation split only; the test split is evaluated once by
+# Yuwei on the frozen configuration.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Model.
+model: Gaussian Naive Bayes    ##< name used in the result files
+input_type: acoustic_features  ##< input type column of the result files
+seed: 42                       ##< recorded in the results; GaussianNB is deterministic
+
+## @brief Feature sets (train-fitted arrays prepared in R2).
+feature_sets: [none, low_variance, mutual_information]
+
+## @brief Declared grid: 3 feature sets x 9 values x 2 priors = 54 fits.
+##        The smoothing values carry a decimal point so that YAML reads them as floats.
+grid:
+  var_smoothing: [1.0e-9, 1.0e-8, 1.0e-7, 1.0e-6, 1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+  priors: [empirical, uniform]
+
+## @brief Selection rule: highest validation Macro-F1 (rounded to 6 decimals);
+##        ties go to the declared grid order (feature set, then var_smoothing, then prior).
+selection: validation_macro_f1
+
+## @brief Freezing. Yuwei evaluates a frozen configuration on test exactly once.
+frozen: false                  ##< set to true when the results are delivered
+selected:                      ##< {feature_set, var_smoothing, prior} of the chosen configuration
+  feature_set: null
+  var_smoothing: null
+  prior: null
