@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "separate_full_grid_fits": 60,
+  "same_selected_model": true,
+  "predictions_and_parameters_exact": true,
+  "protocol_tables_exact_except_timing": true,
+  "script_sha256": "a3f8ebd4a2d864568bd978ce48860919e1415c7b913117ba55330a9dd8351643",
+  "files_checked": [
+    "model_results.csv",
+    "per_class.csv",
+    "confusion_matrix.csv",
+    "predictions.csv",
+    "coefficients.csv",
+    "top_coefficients.csv",
+    "model_parameters.json",
+    "grid_results.csv (excluding timing)",
+    "compute_cost.csv (excluding timing)"
+  ]
+}
