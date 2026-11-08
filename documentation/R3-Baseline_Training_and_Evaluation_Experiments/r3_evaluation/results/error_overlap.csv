@@ -1,0 +1,7 @@
+left_run,right_run,split,n_samples,left_errors,right_errors,common_errors,union_errors,jaccard,both_correct,prediction_disagreements
+Gaussian Naive Bayes|low_variance|validation|42,RBF SVM|low_variance|validation|42,validation,532,241,189,141,289,0.487889,243,183
+Gaussian Naive Bayes|low_variance|validation|42,RBF SVM|none|validation|42,validation,532,241,194,161,274,0.587591,258,146
+Gaussian Naive Bayes|mutual_information|validation|42,RBF SVM|low_variance|validation|42,validation,532,229,189,124,294,0.421769,238,201
+Gaussian Naive Bayes|mutual_information|validation|42,RBF SVM|none|validation|42,validation,532,229,194,137,286,0.479021,246,177
+Gaussian Naive Bayes|none|validation|42,RBF SVM|low_variance|validation|42,validation,532,231,189,134,286,0.468531,246,185
+Gaussian Naive Bayes|none|validation|42,RBF SVM|none|validation|42,validation,532,231,194,151,274,0.551095,258,155

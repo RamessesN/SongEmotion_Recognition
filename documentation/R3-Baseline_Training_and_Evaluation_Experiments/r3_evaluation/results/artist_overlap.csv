@@ -1,0 +1,16 @@
+model,feature_set,split,seed,cohort,n_samples,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Gaussian Naive Bayes,low_variance,validation,42,seen_in_train,321,0.580364,0.591900,0.584462,0.581061,0.584462
+Gaussian Naive Bayes,low_variance,validation,42,unseen_in_train,209,0.481419,0.483254,0.488230,0.510268,0.488230
+Gaussian Naive Bayes,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Gaussian Naive Bayes,mutual_information,validation,42,seen_in_train,321,0.591476,0.604361,0.597954,0.590607,0.597954
+Gaussian Naive Bayes,mutual_information,validation,42,unseen_in_train,209,0.519019,0.521531,0.526405,0.550796,0.526405
+Gaussian Naive Bayes,mutual_information,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Gaussian Naive Bayes,none,validation,42,seen_in_train,321,0.602430,0.613707,0.606669,0.602995,0.606669
+Gaussian Naive Bayes,none,validation,42,unseen_in_train,209,0.493103,0.497608,0.503462,0.522762,0.503462
+Gaussian Naive Bayes,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+RBF SVM,low_variance,validation,42,seen_in_train,321,0.689906,0.691589,0.689930,0.690457,0.689930
+RBF SVM,low_variance,validation,42,unseen_in_train,209,0.576960,0.578947,0.580969,0.590616,0.580969
+RBF SVM,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+RBF SVM,none,validation,42,seen_in_train,321,0.682482,0.688474,0.684470,0.681597,0.684470
+RBF SVM,none,validation,42,unseen_in_train,209,0.551910,0.559809,0.562637,0.565239,0.562637
+RBF SVM,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000

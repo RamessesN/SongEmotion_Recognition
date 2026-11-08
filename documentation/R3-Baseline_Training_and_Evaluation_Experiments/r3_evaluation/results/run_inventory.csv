@@ -1,0 +1,6 @@
+model,feature_set,split,seed,config_id,source_stage,n_samples,run_id
+Gaussian Naive Bayes,low_variance,validation,42,var_smoothing=1e-9;prior=empirical,r3_naive_bayes,532,Gaussian Naive Bayes|low_variance|validation|42
+Gaussian Naive Bayes,mutual_information,validation,42,var_smoothing=1e-3;prior=uniform,r3_naive_bayes,532,Gaussian Naive Bayes|mutual_information|validation|42
+Gaussian Naive Bayes,none,validation,42,var_smoothing=1e-2;prior=empirical,r3_naive_bayes,532,Gaussian Naive Bayes|none|validation|42
+RBF SVM,low_variance,validation,42,C=10.0;gamma=0.01,r3_svm,532,RBF SVM|low_variance|validation|42
+RBF SVM,none,validation,42,C=1.0;gamma=scale,r3_svm,532,RBF SVM|none|validation|42
