@@ -42,7 +42,7 @@ import scipy
 import soxr
 import yaml
 
-# Resolve C's module locally even when another installed package uses "scripts".
+# Resolve the audio_loader module locally even when another installed package uses "scripts".
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audio_loader as al
 
@@ -67,7 +67,7 @@ def load_settings(config_path: Path = CONFIG, audio_config_path: Path = al.DEFAU
         if isinstance(config[key], bool) or not isinstance(config[key], int) or config[key] <= 0:
             raise ValueError(f"{key} must be a positive integer.")
     if audio["normalize"] != "none" or not audio["mono"]:
-        raise ValueError("The baseline requires C's mono loader with normalize=none.")
+        raise ValueError("The baseline requires the mono loader of audio_loader.py with normalize=none.")
     if not config["center"] or config["win_length"] != config["n_fft"] or config["n_fft"] % 2:
         raise ValueError("This baseline uses center=True and an even n_fft equal to win_length.")
     if not 0 <= config["fmin"] < config["fmax"] <= audio["sample_rate"] / 2:

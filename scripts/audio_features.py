@@ -107,7 +107,7 @@ DEFAULT_DIAG_OUT = Path("data/processed/acoustic_features/audio_features_diag.cs
 
 
 def _feature_names() -> list[str]:
-    """@brief Ordered list of feature column names (the whitelist handed to B and E).
+    """@brief Ordered list of feature column names (the whitelist handed to feature selection and PCA).
 
     @return List of 75 column names.
     """
@@ -344,10 +344,10 @@ def build_table(song_ids: list[str], manifest: str | Path | None = None,
 
 
 # --------------------------------------------------------------------------- #
-# public helpers for downstream consumers (B: selection, E: PCA)
+# public helpers for downstream consumers (selection, PCA)
 # --------------------------------------------------------------------------- #
 def load_feature_table(path: str | Path | None = None, aligned: bool = True):
-    """@brief Load the feature table for downstream use (B: selection, E: PCA).
+    """@brief Load the feature table for downstream use (selection, PCA).
 
     The table has song_id plus the whitelisted feature columns. With aligned=True
     the manifest columns (label, split) are joined for correspondence only; they

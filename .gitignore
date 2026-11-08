@@ -420,6 +420,6 @@ data/processed/index/metadata.csv
 *.flac
 doc/
 
-# B's bulk encoded arrays and local reproduction snapshots are regenerated locally.
+# The bulk encoded arrays and local reproduction snapshots are regenerated locally.
 data/processed/metadata_selection/
 review_evidence/

@@ -16,7 +16,7 @@ Author: Kaiyuan ZHANG
       committed (see .gitignore); --restore-cache rebuilds them and checks every
       array against the hashes in the committed run_record.json.
 @note Inputs default to this project. Use --output-root to write to a separate
-      directory; the run refuses existing B output directories so outputs of
+      directory; the run refuses existing output directories so outputs of
       different runs are never mixed.
 
 @par Outputs
@@ -111,7 +111,7 @@ def validate_inputs(args):
     meta = align(keyed(args.metadata, "Song"), m.index, "metadata")
     require("Quadrant" in meta and meta.Quadrant.str.strip().eq(m.label).all(), "Metadata labels differ")
     f = align(keyed(args.features, "song_id"), m.index, "features")
-    require(set(f.columns) == set(FEATURES), "Expected exactly D's 75 acoustic columns")
+    require(set(f.columns) == set(FEATURES), "Expected exactly the 75 acoustic columns of audio_features.py")
     f = f[FEATURES].apply(pd.to_numeric, errors="raise").astype(float)
     require(np.isfinite(f.to_numpy()).all(), "Non-finite acoustic values")
     d = read_csv(args.duplicates)

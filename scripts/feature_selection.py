@@ -2,7 +2,7 @@
 R2: Acoustic feature selection (train-only, grouped cross-validation)
 Author: Kaiyuan ZHANG
 
-@brief Compare three selection candidates on D's 75 acoustic features:
+@brief Compare three selection candidates on the 75 acoustic features of audio_features.py:
        "none", "low_variance" and "mutual_information". Each candidate is
        evaluated by a fixed small Logistic Regression (Macro-F1) in
        StratifiedGroupKFold cross-validation inside the official train split.

@@ -3,8 +3,8 @@
 R2: Train-only PCA exploration of the acoustic features
 Author: Yiheng WANG
 
-@brief Fit StandardScaler + 2-component PCA on the train split of D's 75
-       acoustic features, plot the 2-D projection and report explained
+@brief Fit StandardScaler + 2-component PCA on the train split of the 75
+       acoustic features of audio_features.py, plot the 2-D projection and report explained
        variance and class overlap. No raw audio is required.
 
 @par Rules
@@ -68,7 +68,7 @@ def load_inputs(features_path: Path, manifest_path: Path) -> pd.DataFrame:
     features = pd.read_csv(features_path, dtype={"song_id": str})
     manifest = pd.read_csv(manifest_path, dtype={"song_id": str})
     if list(features.columns) != ["song_id", *FEATURE_COLUMNS]:
-        raise ValueError("Feature schema must be song_id + D's ordered 75-feature whitelist.")
+        raise ValueError("Feature schema must be song_id + the ordered 75-feature whitelist of audio_features.py.")
     if not {"song_id", "label", "split"}.issubset(manifest.columns):
         raise ValueError("Manifest must include song_id, label and split.")
     for name, frame in (("features", features), ("manifest", manifest)):

@@ -75,7 +75,7 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 
 - [x] Compute the field types, missing rates and number of unique values in the metadata; check the unit and meaning of `Duration`, outliers in `ActualYear`, and the multi-label format of `Genres`.
 - [x] Build a field allowlist/denylist and complete numerical missing-value imputation, standardisation and genre multi-hot encoding. All imputation parameters, vocabularies and scaling parameters are fitted on train only.
-- [x] Receive D's acoustic feature table and compare "no filtering", "low-variance filtering" and "mutual information filtering".
+- [x] Receive Liangkun's acoustic feature table and compare "no filtering", "low-variance filtering" and "mutual information filtering".
 - [x] Use a fixed small Logistic Regression as an evaluation tool, compare Macro-F1, feature count and runtime via cross-validation within train, and state the rationale for the final choice.
 
 ### Deliverables
@@ -126,7 +126,7 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 
 - [x] Every song has a quality check record (3,554 rows, 0 decode failures).
 - [x] Anomaly handling is traceable; no songs are silently deleted and no labels are modified.
-- [x] D and E use the same set of base reading rules.
+- [x] Acoustic feature extraction and log-Mel generation use the same set of base reading rules.
 - [x] The RMS features used to analyse loudness are explicitly stated as to which normalisation they are extracted before (none: native level).
 
 ### Final state
@@ -144,7 +144,7 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 
 ### R2: Acoustic Feature Extraction and Analysis
 
-- [x] Using C's audio reading interface, extract MFCC, chroma, RMS, ZCR, centroid, bandwidth, contrast, rolloff and tempo.
+- [x] Using Yuwei's audio reading interface, extract MFCC, chroma, RMS, ZCR, centroid, bandwidth, contrast, rolloff and tempo.
 - [x] Compute mean/std for the time-series features to produce a fixed-length feature table with one row per song.
 - [x] Check NaN/Inf, outliers and constant columns, and record the definition, units and computation parameters of each field.
 - [x] Analyse the distributions of the main acoustic features per class in train, plot a correlation heatmap, and explain redundant features and inter-class overlap.
@@ -161,7 +161,7 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 - [x] Features are aligned with the manifest via Song ID.
 - [x] Model inputs contain no label-derived fields; labels, split and ID are used only for correspondence and management.
 - [x] The feature table can be regenerated from the audio and configuration.
-- [x] B and E directly reuse this feature table instead of re-implementing the extraction logic.
+- [x] Feature selection and PCA directly reuse this feature table instead of re-implementing the extraction logic.
 
 ### Final state
 
@@ -177,10 +177,10 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 
 ### R2: Log-Mel Generation and PCA Exploration
 
-- [x] Use C's loader to generate log-Mel, recording `n_fft, hop_length, n_mels`, the dB conversion and the output size.
+- [x] Use Yuwei's loader to generate log-Mel, recording `n_fft, hop_length, n_mels`, the dB conversion and the output size.
 - [x] Compute spectrogram standardisation statistics on train and reuse them for validation/test; implement a cache or on-demand generation interface.
 - [x] Plot representative spectrograms for Q1–Q4 with consistent axes and colour scale, and state which visual differences are only observations and cannot yet be treated as conclusions.
-- [x] Receive D's feature table, fit StandardScaler and PCA on train, plot the two-dimensional projection, report the explained variance and analyse inter-class overlap.
+- [x] Receive Liangkun's feature table, fit StandardScaler and PCA on train, plot the two-dimensional projection, report the explained variance and analyse inter-class overlap.
 
 ### Deliverables
 

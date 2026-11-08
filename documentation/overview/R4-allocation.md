@@ -48,7 +48,7 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 
 Yuwei's prerequisites (finished before the tasks start):
 
-- [ ] PyTorch pinned in `requirements.txt` (and installed in `.venv`), the B-stage hashes in `r2_metadata_selection/results/run_record.json` refreshed, and `python scripts/metadata_selection_verify.py` rerun.
+- [ ] PyTorch pinned in `requirements.txt` (and installed in `.venv`), the source hashes in `r2_metadata_selection/results/run_record.json` refreshed, and `python scripts/metadata_selection_verify.py` rerun.
 - [ ] `scripts/nn_common.py` and its tests (`scripts/tests/test_nn_common.py`): the shared interface of section 9.
 - [ ] The environment set up and checked on the Windows GPU machine (`torch.cuda.is_available()`, data restored), and a timing benchmark of the reference CNN there (seconds per epoch, input pipeline cost) written into `r4_cnn/design.md` (section 1.1).
 - [ ] `.gitignore` exceptions for the R4 result figures, and rules that keep checkpoints (`*.pt`, `*.pth`) out of git.
@@ -153,7 +153,7 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### R4: Shared module and reference settings (before kick-off)
 
-- [ ] Pin PyTorch for both platforms (Apple `mps`/`cpu` for development, `cuda` 12.8 or newer for the RTX 5070 Ti), add it to `requirements.txt`, refresh the B-stage hashes in `r2_metadata_selection/results/run_record.json` and rerun `scripts/metadata_selection_verify.py`.
+- [ ] Pin PyTorch for both platforms (Apple `mps`/`cpu` for development, `cuda` 12.8 or newer for the RTX 5070 Ti), add it to `requirements.txt`, refresh the source hashes in `r2_metadata_selection/results/run_record.json` and rerun `scripts/metadata_selection_verify.py`.
 - [ ] Implement `scripts/nn_common.py` (interface in section 9): train and validation datasets (the test split is refused), seeding and device selection, the training loop with early stopping and checkpointing on validation Macro-F1, the reference CNN and reference MLP builders, parameter counting, and result writing through `ResultWriter`.
 - [ ] Fix the reference settings in `scripts/configs/nn_common.yaml` (reference CNN, augmentation, class weights, patience, maximum epochs) from a short smoke run, so that Guandu's grid and Liangkun's ablation do not depend on each other.
 - [ ] Set up the Windows GPU machine, check that `torch.cuda.is_available()` is true and that the data is restored, and measure the seconds per epoch and the cost of the on-demand log-Mel pipeline there (section 1.1); write the result into `r4_cnn/design.md`.

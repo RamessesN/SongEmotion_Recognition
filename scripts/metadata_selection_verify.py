@@ -2,7 +2,7 @@
 R2: Acceptance check of the metadata / feature-selection outputs
 Author: Kaiyuan ZHANG
 
-@brief Independently re-verify B's persisted outputs: source and output hashes,
+@brief Independently re-verify the persisted outputs of metadata_selection.py: source and output hashes,
        train-only fitting of every encoder and selector, grouped CV folds,
        reproducibility of the CV scores from saved predictions, JSON round-trips
        and the unit tests. Optionally compare against a separate full rerun.
@@ -39,7 +39,7 @@ except ImportError:
 
 
 def verify(root, compare=None):
-    """@brief Run every acceptance check for one B output root.
+    """@brief Run every acceptance check for one output root.
 
     @param root     Output root containing documentation/results/ and data/processed/metadata_selection/.
     @param compare  Optional second output root from a separate full rerun; the
