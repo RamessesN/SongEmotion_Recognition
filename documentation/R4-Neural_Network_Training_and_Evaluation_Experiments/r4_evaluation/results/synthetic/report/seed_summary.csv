@@ -1,0 +1,9 @@
+model,feature_set,input_type,family,split,config_id,n_seeds,mean,sample_sd,seeds
+SYNTHETIC r3_decision_tree/Decision Tree,none,acoustic_features,R3,validation,synthetic_fixed,1,0.100000,,42
+SYNTHETIC r3_svm/RBF SVM,none,acoustic_features,R3,validation,synthetic_fixed,1,0.616667,,42
+SYNTHETIC r4_cnn/CNN,logmel,log_mel_spectrogram,R4,validation,synthetic_fixed,3,0.872222,0.125093,42;43;44
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,log_mel_spectrogram,R4,validation,synthetic_fixed,3,0.616667,0.000000,42;43;44
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,metadata,R4,validation,synthetic_fixed,1,0.616667,,42
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,metadata,R4,validation,synthetic_m0,3,0.616667,0.000000,42;43;44
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,metadata,R4,validation,synthetic_fixed,3,0.872222,0.125093,42;43;44
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,metadata,R4,validation,synthetic_fixed,1,0.100000,,42

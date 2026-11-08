@@ -1,0 +1,37 @@
+model,feature_set,split,seed,config_id,source_stage,epoch,train_loss,val_loss,val_macro_f1,seconds
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,synthetic_fixed,r4_cnn,1,1.000000,1.200000,0.333333,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,synthetic_fixed,r4_cnn,2,0.500000,0.600000,0.666667,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,synthetic_fixed,r4_cnn,3,0.333333,0.400000,1.000000,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,synthetic_fixed,r4_cnn,1,1.000000,1.200000,0.288889,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,synthetic_fixed,r4_cnn,2,0.500000,0.600000,0.577778,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,synthetic_fixed,r4_cnn,3,0.333333,0.400000,0.866667,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,synthetic_fixed,r4_cnn,1,1.000000,1.200000,0.250000,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,synthetic_fixed,r4_cnn,2,0.500000,0.600000,0.500000,0.333333
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,synthetic_fixed,r4_cnn,3,0.333333,0.400000,0.750000,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,synthetic_fixed,r4_cnn_ablation,1,1.000000,1.200000,0.205556,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,synthetic_fixed,r4_cnn_ablation,2,0.500000,0.600000,0.411111,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,synthetic_fixed,r4_cnn_ablation,3,0.333333,0.400000,0.616667,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,synthetic_fixed,r4_cnn_ablation,1,1.000000,1.200000,0.205556,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,synthetic_fixed,r4_cnn_ablation,2,0.500000,0.600000,0.411111,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,synthetic_fixed,r4_cnn_ablation,3,0.333333,0.400000,0.616667,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,synthetic_fixed,r4_cnn_ablation,1,1.000000,1.200000,0.205556,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,synthetic_fixed,r4_cnn_ablation,2,0.500000,0.600000,0.411111,0.333333
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,synthetic_fixed,r4_cnn_ablation,3,0.333333,0.400000,0.616667,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,synthetic_m0,r4_metadata_mlp,1,1.000000,1.200000,0.205556,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,synthetic_m0,r4_metadata_mlp,2,0.500000,0.600000,0.411111,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,synthetic_m0,r4_metadata_mlp,3,0.333333,0.400000,0.616667,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,synthetic_m0,r4_metadata_mlp,1,1.000000,1.200000,0.205556,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,synthetic_m0,r4_metadata_mlp,2,0.500000,0.600000,0.411111,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,synthetic_m0,r4_metadata_mlp,3,0.333333,0.400000,0.616667,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,synthetic_m0,r4_metadata_mlp,1,1.000000,1.200000,0.205556,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,synthetic_m0,r4_metadata_mlp,2,0.500000,0.600000,0.411111,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,synthetic_m0,r4_metadata_mlp,3,0.333333,0.400000,0.616667,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,synthetic_fixed,r4_metadata_mlp,1,1.000000,1.200000,0.250000,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,synthetic_fixed,r4_metadata_mlp,2,0.500000,0.600000,0.500000,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,synthetic_fixed,r4_metadata_mlp,3,0.333333,0.400000,0.750000,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,synthetic_fixed,r4_metadata_mlp,1,1.000000,1.200000,0.288889,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,synthetic_fixed,r4_metadata_mlp,2,0.500000,0.600000,0.577778,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,synthetic_fixed,r4_metadata_mlp,3,0.333333,0.400000,0.866667,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,synthetic_fixed,r4_metadata_mlp,1,1.000000,1.200000,0.333333,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,synthetic_fixed,r4_metadata_mlp,2,0.500000,0.600000,0.666667,0.333333
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,synthetic_fixed,r4_metadata_mlp,3,0.333333,0.400000,1.000000,0.333333

@@ -1,0 +1,15 @@
+model,feature_set,split,seed,reference_seed,difference,method
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,42,0.383333,fixed_single_seed_reference
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,42,0.250000,fixed_single_seed_reference
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,42,0.133333,fixed_single_seed_reference
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,42,0.000000,fixed_single_seed_reference
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,42,0.000000,fixed_single_seed_reference
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,42,0.000000,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,42,0.000000,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,42,0.000000,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,42,0.000000,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,42,0.000000,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,42,0.133333,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,42,0.250000,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,42,0.383333,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,42,-0.516667,fixed_single_seed_reference

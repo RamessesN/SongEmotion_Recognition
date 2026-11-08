@@ -1,0 +1,15 @@
+r4_run,r3_run,split,n_samples,r4_errors,r3_errors,common_errors,union_errors,jaccard,both_correct,prediction_disagreements
+"[""SYNTHETIC r4_cnn/CNN"",""logmel"",""validation"",42]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,0,3,0,3,0.000000,5,3
+"[""SYNTHETIC r4_cnn/CNN"",""logmel"",""validation"",43]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,1,3,0,4,0.000000,4,4
+"[""SYNTHETIC r4_cnn/CNN"",""logmel"",""validation"",44]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,2,3,2,3,0.666667,5,1
+"[""SYNTHETIC r4_cnn_ablation/CNN A1"",""logmel"",""validation"",42]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,3,3,3,3,1.000000,5,0
+"[""SYNTHETIC r4_cnn_ablation/CNN A1"",""logmel"",""validation"",43]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,3,3,3,3,1.000000,5,0
+"[""SYNTHETIC r4_cnn_ablation/CNN A1"",""logmel"",""validation"",44]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,3,3,3,3,1.000000,5,0
+"[""SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression"",""M1"",""validation"",42]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,3,3,3,3,1.000000,5,0
+"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",42]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,3,3,3,3,1.000000,5,0
+"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",43]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,3,3,3,3,1.000000,5,0
+"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",44]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,3,3,3,3,1.000000,5,0
+"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",42]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,2,3,2,3,0.666667,5,1
+"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",43]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,1,3,0,4,0.000000,4,4
+"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",44]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,0,3,0,3,0.000000,5,3
+"[""SYNTHETIC r4_metadata_mlp/ZeroR"",""M1"",""validation"",42]","[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",validation,8,6,3,2,7,0.285714,1,7

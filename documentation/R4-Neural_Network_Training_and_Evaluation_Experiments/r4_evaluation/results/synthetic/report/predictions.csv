@@ -1,0 +1,129 @@
+song_id,split,y_true,y_pred,model,seed,config_id
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v2,validation,Q2,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v3,validation,Q2,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v4,validation,Q3,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v5,validation,Q3,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v6,validation,Q4,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v7,validation,Q4,Q1,SYNTHETIC r3_decision_tree/Decision Tree,42,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r3_svm/RBF SVM,42,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v4,validation,Q3,Q3,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v6,validation,Q4,Q4,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_cnn/CNN,42,synthetic_fixed
+synthetic_v0,validation,Q1,Q2,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v4,validation,Q3,Q3,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v6,validation,Q4,Q4,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_cnn/CNN,43,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_cnn/CNN,44,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_cnn_ablation/CNN A1,42,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_cnn_ablation/CNN A1,43,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_cnn_ablation/CNN A1,44,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,42,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_m0
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_m0
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v1,validation,Q1,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_m0
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v4,validation,Q3,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v6,validation,Q4,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,42,synthetic_fixed
+synthetic_v0,validation,Q1,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v4,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v6,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,43,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v2,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v3,validation,Q2,Q2,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v4,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v5,validation,Q3,Q3,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v6,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v7,validation,Q4,Q4,SYNTHETIC r4_metadata_mlp/Metadata MLP,44,synthetic_fixed
+synthetic_v0,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed
+synthetic_v1,validation,Q1,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed
+synthetic_v2,validation,Q2,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed
+synthetic_v3,validation,Q2,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed
+synthetic_v4,validation,Q3,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed
+synthetic_v5,validation,Q3,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed
+synthetic_v6,validation,Q4,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed
+synthetic_v7,validation,Q4,Q1,SYNTHETIC r4_metadata_mlp/ZeroR,42,synthetic_fixed

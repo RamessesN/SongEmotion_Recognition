@@ -1,0 +1,33 @@
+model,feature_set,split,seed,direction,errors,support,proportion
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,Q3_to_Q4,0,2,0.000000
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,Q4_to_Q3,0,2,0.000000
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,Q3_to_Q4,0,2,0.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,Q4_to_Q3,0,2,0.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,Q3_to_Q4,0,2,0.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,Q4_to_Q3,0,2,0.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,Q3_to_Q4,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,Q4_to_Q3,1,2,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,Q3_to_Q4,0,2,0.000000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,Q4_to_Q3,0,2,0.000000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,Q3_to_Q4,0,2,0.000000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,Q4_to_Q3,0,2,0.000000
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,Q3_to_Q4,0,2,0.000000
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,Q4_to_Q3,0,2,0.000000
