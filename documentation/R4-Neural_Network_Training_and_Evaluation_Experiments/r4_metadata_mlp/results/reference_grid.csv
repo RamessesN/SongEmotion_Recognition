@@ -1,0 +1,7 @@
+variant,C,val_macro_f1,max_n_iter,converged
+M0,0.1,0.204514,13,True
+M0,1.0,0.208509,18,True
+M0,10.0,0.208528,19,True
+M1,0.1,0.531977,27,True
+M1,1.0,0.534872,51,True
+M1,10.0,0.530985,81,True
