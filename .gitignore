@@ -59,6 +59,8 @@
 !documentation/R2-Data_Analysis_and_Exploration/r2_*/results/*/*.png
 !documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_*/results/*.png
 !documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_*/results/*/*.png
+!documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_*/results/*.png
+!documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_*/results/*/*.png
 
 # Animated Portable Network Graphics
 *.apng
@@ -423,3 +425,9 @@ doc/
 # The bulk encoded arrays and local reproduction snapshots are regenerated locally.
 data/processed/metadata_selection/
 review_evidence/
+
+# R4: log-Mel cache and model checkpoints are regenerated locally, never committed.
+data/processed/logmel_cache/
+*.pt
+*.pth
+*.ckpt

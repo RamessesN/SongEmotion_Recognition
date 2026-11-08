@@ -1,0 +1,48 @@
+# R4: Shared settings of the neural network stages
+# Author: Yuwei ZHAO
+#
+# Parameters for scripts/nn_common.py and the reference models of R4. The reference settings below are
+# declared before any member starts (documentation/overview/R4-allocation.md, sections 7 and 9) and must not
+# be changed afterwards: the CNN grid, the CNN ablation and the metadata MLP all start from them.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Runtime.
+device: auto                   ##< auto = cuda, then mps, then cpu; or cuda / mps / cpu
+deterministic: true            ##< torch deterministic algorithms (warn only if an operation has none)
+num_workers: 0                 ##< DataLoader workers; the log-Mel cache makes 0 sufficient
+
+## @brief Log-Mel input (from scripts/logmel_spectrogram.py, shape 128 x 938).
+logmel:
+  cache_dir: data/processed/logmel_cache   ##< float16 copies of the standardised spectrograms, not committed
+  use_cache: true                          ##< false = generate every spectrogram on demand (slow)
+
+## @brief Reference CNN (master plan section 8.2). Guandu's grid contains these values.
+cnn:
+  blocks: 4                    ##< Conv2D + BatchNorm + ReLU + MaxPool blocks
+  base_channels: 32            ##< channels of the first block; doubled at every block
+  dropout: 0.3                 ##< before the final Dense(4)
+  lr: 0.001
+  weight_decay: 0.0001         ##< AdamW
+  batch_size: 32
+  max_epochs: 40               ##< provisional until the timing benchmark on the GPU machine
+  patience: 8                  ##< early stopping on validation Macro-F1
+  augmentation: none           ##< reference = no augmentation (variant A0 of the ablation)
+  class_weights: none          ##< reference = unweighted cross-entropy
+
+## @brief Reference metadata MLP (master plan section 9.4).
+mlp:
+  hidden: 64
+  dropout: 0.3
+  norm: batch                  ##< batch or layer
+  lr: 0.001
+  weight_decay: 0.0001
+  batch_size: 64
+  max_epochs: 200
+  patience: 20
+
+## @brief Metadata input variants (columns of data/processed/metadata_selection/metadata_*.npz).
+metadata_variants:
+  M0: [Duration_z, ActualYear_z, Duration_missing, ActualYear_missing]
+  M1: all                      ##< all 29 columns (adds the genre flags)
