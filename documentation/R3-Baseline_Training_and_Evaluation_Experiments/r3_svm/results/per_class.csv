@@ -1,0 +1,9 @@
+model,feature_set,split,seed,label,precision,recall,f1,support
+RBF SVM,none,validation,42,Q1,0.6125,0.736842,0.668942,133
+RBF SVM,none,validation,42,Q2,0.870968,0.788321,0.827586,137
+RBF SVM,none,validation,42,Q3,0.475248,0.390244,0.428571,123
+RBF SVM,none,validation,42,Q4,0.571429,0.604317,0.587413,139
+RBF SVM,low_variance,validation,42,Q1,0.608974,0.714286,0.657439,133
+RBF SVM,low_variance,validation,42,Q2,0.875,0.766423,0.817121,137
+RBF SVM,low_variance,validation,42,Q3,0.522124,0.479675,0.5,123
+RBF SVM,low_variance,validation,42,Q4,0.587413,0.604317,0.595745,139
