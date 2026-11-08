@@ -1,0 +1,7 @@
+model,feature_set,mean,std,count
+Metadata MLP,M0,0.341851,0.008841,3
+Metadata LR,M0,0.208528,0.0,3
+ZeroR,M0,0.103577,0.0,3
+Metadata MLP,M1,0.575763,0.009504,3
+Metadata LR,M1,0.534872,0.0,3
+ZeroR,M1,0.103577,0.0,3
