@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "protected_original_files": 179,
+  "original_files_changed": [],
+  "new_public_files": 65,
+  "all_new_paths_within_own_scope": true,
+  "all_new_files_below_one_MB": true,
+  "all_document_links_resolve": true
+}
