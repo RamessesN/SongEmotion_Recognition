@@ -1,0 +1,51 @@
+# R3: Decision Tree baseline configuration
+# Author: Guandu ZHAO
+#
+# Parameters for scripts/baseline_decision_tree.py. The grid below is declared before the
+# first run (see documentation/R3-Baseline_Training_and_Evaluation_Experiments/
+# r3_decision_tree/design.md) and must not be changed after the results have been seen.
+# Settings are chosen on the validation split only; the test split is evaluated once by
+# Yuwei on the frozen configuration.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Model.
+model: Decision Tree           ##< name used in the result files
+input_type: acoustic_features  ##< input type column of the result files
+
+## @brief Feature sets (train-fitted arrays prepared in R2).
+feature_sets: [none, low_variance]
+
+## @brief Seeds declared in advance. The tree is deterministic for a fixed seed, but the
+##        seed changes the tie-breaking permutation, so all three are run.
+seeds: [42, 43, 44]
+
+## @brief Declared grid: 2 sets x 2 criteria x 5 depths x 3 leaf sizes x 4 pruning values
+##        x 3 seeds = 720 fits.
+grid:
+  criterion: [gini, entropy]
+  max_depth: [3, 5, 8, 12, null]
+  min_samples_leaf: [1, 5, 20]
+  ccp_alpha: [0.0, 0.001, 0.005, 0.01]
+
+## @brief Selection rule: highest mean validation Macro-F1 over the seeds (rounded to
+##        6 decimals); ties go to lower standard deviation, fewer features, shallower
+##        tree, then the declared grid order.
+selection: validation_macro_f1
+
+## @brief Overfitting analysis declared before the first run.
+overfitting:
+  max_depth: [1, 2, 3, 5, 8, 12, null]
+  train_fractions: [0.3, 0.6, 1.0]
+  importance_top_n: 15
+  tree_plot_depth: 4
+
+## @brief Freezing. Yuwei evaluates a frozen configuration on test exactly once.
+frozen: true                   ##< selected on validation Macro-F1 (09/11/2026); do not change after the test evaluation
+selected:                      ##< overall grid winner
+  feature_set: low_variance
+  criterion: gini
+  max_depth: 5
+  min_samples_leaf: 20
+  ccp_alpha: 0.0
