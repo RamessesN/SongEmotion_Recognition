@@ -1,0 +1,63 @@
+{
+  "per_feature_set": {
+    "none": {
+      "feature_set": "none",
+      "criterion": "gini",
+      "max_depth": 5,
+      "min_samples_leaf": 20,
+      "ccp_alpha": 0.0,
+      "mean_val_macro_f1": 0.591608,
+      "sd_val_macro_f1": 0.0,
+      "mean_train_macro_f1": 0.648804,
+      "mean_val_accuracy": 0.599624,
+      "mean_fit_seconds": 0.221638,
+      "n_features": 75,
+      "n_seeds": 3,
+      "mean_nodes": 51.0,
+      "mean_leaves": 26.0,
+      "mean_depth": 5.0
+    },
+    "low_variance": {
+      "feature_set": "low_variance",
+      "criterion": "gini",
+      "max_depth": 5,
+      "min_samples_leaf": 20,
+      "ccp_alpha": 0.0,
+      "mean_val_macro_f1": 0.591608,
+      "sd_val_macro_f1": 0.0,
+      "mean_train_macro_f1": 0.648804,
+      "mean_val_accuracy": 0.599624,
+      "mean_fit_seconds": 0.062675,
+      "n_features": 67,
+      "n_seeds": 3,
+      "mean_nodes": 51.0,
+      "mean_leaves": 26.0,
+      "mean_depth": 5.0
+    }
+  },
+  "overall": {
+    "feature_set": "low_variance",
+    "criterion": "gini",
+    "max_depth": 5,
+    "min_samples_leaf": 20,
+    "ccp_alpha": 0.0,
+    "mean_val_macro_f1": 0.591608,
+    "sd_val_macro_f1": 0.0,
+    "mean_train_macro_f1": 0.648804,
+    "mean_val_accuracy": 0.599624,
+    "mean_fit_seconds": 0.062675,
+    "n_features": 67,
+    "n_seeds": 3,
+    "mean_nodes": 51.0,
+    "mean_leaves": 26.0,
+    "mean_depth": 5.0
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "n_configurations": 240,
+  "n_fits": 720,
+  "selection_rule": "mean validation Macro-F1; ties: lower SD, fewer features, shallower tree, declared grid order"
+}

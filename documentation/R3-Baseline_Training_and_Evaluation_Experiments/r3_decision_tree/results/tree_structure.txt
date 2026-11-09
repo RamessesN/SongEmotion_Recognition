@@ -1,0 +1,80 @@
+Selected configuration: criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0
+Full tree: depth=5, nodes=51, leaves=26
+The export below is truncated to 10 levels.
+
+|--- contrast3_mean <= -0.670
+|   |--- contrast5_std <= -0.926
+|   |   |--- mfcc04_mean <= -0.505
+|   |   |   |--- class: 1
+|   |   |--- mfcc04_mean >  -0.505
+|   |   |   |--- rms_mean <= -0.495
+|   |   |   |   |--- class: 1
+|   |   |   |--- rms_mean >  -0.495
+|   |   |   |   |--- chroma06_mean <= 0.117
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- chroma06_mean >  0.117
+|   |   |   |   |   |--- class: 1
+|   |--- contrast5_std >  -0.926
+|   |   |--- mfcc10_mean <= 0.797
+|   |   |   |--- mfcc01_mean <= 0.334
+|   |   |   |   |--- mfcc04_std <= 0.377
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- mfcc04_std >  0.377
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- mfcc01_mean >  0.334
+|   |   |   |   |--- mfcc05_mean <= 0.567
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- mfcc05_mean >  0.567
+|   |   |   |   |   |--- class: 0
+|   |   |--- mfcc10_mean >  0.797
+|   |   |   |--- contrast5_mean <= -0.707
+|   |   |   |   |--- chroma01_std <= 0.084
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- chroma01_std >  0.084
+|   |   |   |   |   |--- class: 1
+|   |   |   |--- contrast5_mean >  -0.707
+|   |   |   |   |--- bandwidth_std <= 0.123
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- bandwidth_std >  0.123
+|   |   |   |   |   |--- class: 0
+|--- contrast3_mean >  -0.670
+|   |--- contrast2_mean <= 0.082
+|   |   |--- rolloff_std <= 0.534
+|   |   |   |--- contrast2_mean <= -0.281
+|   |   |   |   |--- contrast5_mean <= -0.687
+|   |   |   |   |   |--- class: 1
+|   |   |   |   |--- contrast5_mean >  -0.687
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- contrast2_mean >  -0.281
+|   |   |   |   |--- mfcc01_mean <= 0.227
+|   |   |   |   |   |--- class: 0
+|   |   |   |   |--- mfcc01_mean >  0.227
+|   |   |   |   |   |--- class: 0
+|   |   |--- rolloff_std >  0.534
+|   |   |   |--- mfcc12_mean <= 1.529
+|   |   |   |   |--- mfcc01_mean <= -0.014
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- mfcc01_mean >  -0.014
+|   |   |   |   |   |--- class: 0
+|   |   |   |--- mfcc12_mean >  1.529
+|   |   |   |   |--- class: 1
+|   |--- contrast2_mean >  0.082
+|   |   |--- contrast3_mean <= 0.221
+|   |   |   |--- mfcc01_mean <= 0.334
+|   |   |   |   |--- contrast3_std <= 0.735
+|   |   |   |   |   |--- class: 2
+|   |   |   |   |--- contrast3_std >  0.735
+|   |   |   |   |   |--- class: 3
+|   |   |   |--- mfcc01_mean >  0.334
+|   |   |   |   |--- class: 0
+|   |   |--- contrast3_mean >  0.221
+|   |   |   |--- mfcc03_mean <= 0.308
+|   |   |   |   |--- mfcc03_std <= 0.018
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- mfcc03_std >  0.018
+|   |   |   |   |   |--- class: 2
+|   |   |   |--- mfcc03_mean >  0.308
+|   |   |   |   |--- contrast6_std <= 0.109
+|   |   |   |   |   |--- class: 3
+|   |   |   |   |--- contrast6_std >  0.109
+|   |   |   |   |   |--- class: 3
