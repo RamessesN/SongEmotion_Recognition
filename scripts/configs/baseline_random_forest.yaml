@@ -1,0 +1,49 @@
+# R3: Random Forest baseline configuration
+# Author: Guandu ZHAO
+#
+# Parameters for scripts/baseline_random_forest.py. The grid is declared before the first
+# run (see documentation/R3-Baseline_Training_and_Evaluation_Experiments/
+# r3_random_forest/design.md) and must not be changed after the results are seen.
+# Settings are chosen on the validation split only; the test split is evaluated once by
+# Yuwei on the frozen configuration.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Model.
+model: Random Forest           ##< name used in the result files
+input_type: acoustic_features  ##< input type column of the result files
+
+## @brief Fixed model settings (not part of the grid).
+forest:
+  max_depth: null              ##< grow the trees fully; the leaf size and the ensemble control variance
+  bootstrap: true
+  class_weight: null
+  n_jobs: 1                    ##< one process: reproducible and safe on restricted machines
+
+## @brief Feature sets and seeds.
+feature_sets: [none, low_variance]
+seeds: [42, 43, 44]
+
+## @brief Declared grid: 2 sets x 2 tree counts x 2 max_features x 2 leaf sizes x 3 seeds = 48 fits.
+grid:
+  n_estimators: [200, 500]
+  max_features: [sqrt, 0.3]
+  min_samples_leaf: [1, 3]
+
+## @brief Selection rule: highest mean validation Macro-F1 over seeds (rounded to 6 decimals);
+##        ties by lower SD, fewer features, fewer trees, then the declared grid order.
+selection: validation_macro_f1
+
+## @brief Variable importance: impurity and validation permutation importance.
+importance:
+  top_n: 20
+  n_repeats: 5
+
+## @brief Freezing. Yuwei evaluates a frozen configuration on test exactly once.
+frozen: true                   ##< selected on validation Macro-F1 (09/11/2026); do not change after the test evaluation
+selected:                      ##< overall grid winner
+  feature_set: low_variance
+  n_estimators: 500
+  max_features: 0.3
+  min_samples_leaf: 1
