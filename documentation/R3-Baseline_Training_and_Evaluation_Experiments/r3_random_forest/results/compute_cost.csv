@@ -1,0 +1,7 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+Random Forest,none,validation,42,1,cpu,,15.985225,0.034437,532,,
+Random Forest,none,validation,43,1,cpu,,16.056306,0.034416,532,,
+Random Forest,none,validation,44,1,cpu,,16.029109,0.036285,532,,
+Random Forest,low_variance,validation,42,1,cpu,,14.629256,0.034276,532,,
+Random Forest,low_variance,validation,43,1,cpu,,14.495152,0.034771,532,,
+Random Forest,low_variance,validation,44,1,cpu,,14.520228,0.033448,532,,

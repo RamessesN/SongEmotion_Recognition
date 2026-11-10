@@ -1,0 +1,25 @@
+model,feature_set,split,seed,label,precision,recall,f1,support
+Decision Tree,none,validation,42,Q1,0.517647,0.661654,0.580858,133
+Decision Tree,none,validation,42,Q2,0.803279,0.715328,0.756757,137
+Decision Tree,none,validation,42,Q3,0.55,0.357724,0.433498,123
+Decision Tree,none,validation,42,Q4,0.55625,0.640288,0.595318,139
+Decision Tree,none,validation,43,Q1,0.517647,0.661654,0.580858,133
+Decision Tree,none,validation,43,Q2,0.803279,0.715328,0.756757,137
+Decision Tree,none,validation,43,Q3,0.55,0.357724,0.433498,123
+Decision Tree,none,validation,43,Q4,0.55625,0.640288,0.595318,139
+Decision Tree,none,validation,44,Q1,0.517647,0.661654,0.580858,133
+Decision Tree,none,validation,44,Q2,0.803279,0.715328,0.756757,137
+Decision Tree,none,validation,44,Q3,0.55,0.357724,0.433498,123
+Decision Tree,none,validation,44,Q4,0.55625,0.640288,0.595318,139
+Decision Tree,low_variance,validation,42,Q1,0.517647,0.661654,0.580858,133
+Decision Tree,low_variance,validation,42,Q2,0.803279,0.715328,0.756757,137
+Decision Tree,low_variance,validation,42,Q3,0.55,0.357724,0.433498,123
+Decision Tree,low_variance,validation,42,Q4,0.55625,0.640288,0.595318,139
+Decision Tree,low_variance,validation,43,Q1,0.517647,0.661654,0.580858,133
+Decision Tree,low_variance,validation,43,Q2,0.803279,0.715328,0.756757,137
+Decision Tree,low_variance,validation,43,Q3,0.55,0.357724,0.433498,123
+Decision Tree,low_variance,validation,43,Q4,0.55625,0.640288,0.595318,139
+Decision Tree,low_variance,validation,44,Q1,0.517647,0.661654,0.580858,133
+Decision Tree,low_variance,validation,44,Q2,0.803279,0.715328,0.756757,137
+Decision Tree,low_variance,validation,44,Q3,0.55,0.357724,0.433498,123
+Decision Tree,low_variance,validation,44,Q4,0.55625,0.640288,0.595318,139

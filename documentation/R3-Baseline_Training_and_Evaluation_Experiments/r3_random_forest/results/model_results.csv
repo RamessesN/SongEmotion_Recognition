@@ -1,0 +1,7 @@
+model,input_type,feature_set,split,seed,run_count,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Random Forest,acoustic_features,none,validation,42,1,0.633685,0.642857,0.636442,0.648055,0.636442
+Random Forest,acoustic_features,none,validation,43,1,0.639935,0.646617,0.641057,0.652014,0.641057
+Random Forest,acoustic_features,none,validation,44,1,0.645679,0.652256,0.646524,0.65877,0.646524
+Random Forest,acoustic_features,low_variance,validation,42,1,0.64696,0.654135,0.648485,0.660183,0.648485
+Random Forest,acoustic_features,low_variance,validation,43,1,0.643879,0.652256,0.646326,0.656276,0.646326
+Random Forest,acoustic_features,low_variance,validation,44,1,0.636466,0.644737,0.638871,0.650683,0.638871
