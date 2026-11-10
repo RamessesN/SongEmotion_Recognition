@@ -1,0 +1,6 @@
+model,input_type,feature_set,split,seed,run_count,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Gaussian Naive Bayes,acoustic_features,low_variance,validation,42,1,0.539118,0.546992,0.540954,0.550111,0.540954
+Gaussian Naive Bayes,acoustic_features,mutual_information,validation,42,1,0.560331,0.569549,0.563324,0.570081,0.563324
+Gaussian Naive Bayes,acoustic_features,none,validation,42,1,0.556923,0.565789,0.559541,0.567254,0.559541
+RBF SVM,acoustic_features,low_variance,validation,42,1,0.642576,0.644737,0.641175,0.648378,0.641175
+RBF SVM,acoustic_features,none,validation,42,1,0.628128,0.635338,0.629931,0.632536,0.629931

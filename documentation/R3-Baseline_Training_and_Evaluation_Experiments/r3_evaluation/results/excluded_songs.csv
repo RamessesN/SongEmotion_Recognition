@@ -1,0 +1,21 @@
+model,feature_set,split,seed,song_id,reason
+Gaussian Naive Bayes,low_variance,validation,42,MT0000110175,confirmed_cross_split_recording
+Gaussian Naive Bayes,low_variance,validation,42,MT0009795009,confirmed_cross_split_recording
+Gaussian Naive Bayes,low_variance,validation,42,MT0010670378,confirmed_cross_split_recording
+Gaussian Naive Bayes,low_variance,validation,42,MT0011933875,confirmed_cross_split_recording
+Gaussian Naive Bayes,mutual_information,validation,42,MT0000110175,confirmed_cross_split_recording
+Gaussian Naive Bayes,mutual_information,validation,42,MT0009795009,confirmed_cross_split_recording
+Gaussian Naive Bayes,mutual_information,validation,42,MT0010670378,confirmed_cross_split_recording
+Gaussian Naive Bayes,mutual_information,validation,42,MT0011933875,confirmed_cross_split_recording
+Gaussian Naive Bayes,none,validation,42,MT0000110175,confirmed_cross_split_recording
+Gaussian Naive Bayes,none,validation,42,MT0009795009,confirmed_cross_split_recording
+Gaussian Naive Bayes,none,validation,42,MT0010670378,confirmed_cross_split_recording
+Gaussian Naive Bayes,none,validation,42,MT0011933875,confirmed_cross_split_recording
+RBF SVM,low_variance,validation,42,MT0000110175,confirmed_cross_split_recording
+RBF SVM,low_variance,validation,42,MT0009795009,confirmed_cross_split_recording
+RBF SVM,low_variance,validation,42,MT0010670378,confirmed_cross_split_recording
+RBF SVM,low_variance,validation,42,MT0011933875,confirmed_cross_split_recording
+RBF SVM,none,validation,42,MT0000110175,confirmed_cross_split_recording
+RBF SVM,none,validation,42,MT0009795009,confirmed_cross_split_recording
+RBF SVM,none,validation,42,MT0010670378,confirmed_cross_split_recording
+RBF SVM,none,validation,42,MT0011933875,confirmed_cross_split_recording

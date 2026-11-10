@@ -1,0 +1,21 @@
+# Author: Yiheng WANG
+version: 1
+frozen: true  # Evaluation contract only; no classifier is selected here.
+stage: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation
+output: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/results
+integration_output: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/results/integration
+predictions_glob: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_*/results/predictions.csv
+manifest: data/processed/index/manifest.csv
+metadata: data/processed/index/metadata.csv
+duplicate_review: documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv
+expected_models: [Decision Tree, Gaussian Naive Bayes, Logistic Regression, RBF SVM]
+missing_artist_values: ['', 'nan', 'none', 'null', 'n/a', 'na', 'unknown', 'not_found']
+figures:
+  dpi: 130
+  font_size: 9
+  comparison_width: 9
+  comparison_min_height: 3
+  row_height: 0.5
+  point_color: "#0072B2"
+  confusion_size: [8, 3.7]
+  confusion_cmap: cividis

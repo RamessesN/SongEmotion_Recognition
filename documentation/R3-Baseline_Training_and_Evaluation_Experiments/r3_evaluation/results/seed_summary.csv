@@ -1,0 +1,6 @@
+model,feature_set,split,n_seeds,mean,sample_sd,minimum,maximum
+Gaussian Naive Bayes,low_variance,validation,1,0.539118,,0.539118,0.539118
+Gaussian Naive Bayes,mutual_information,validation,1,0.560331,,0.560331,0.560331
+Gaussian Naive Bayes,none,validation,1,0.556923,,0.556923,0.556923
+RBF SVM,low_variance,validation,1,0.642576,,0.642576,0.642576
+RBF SVM,none,validation,1,0.628128,,0.628128,0.628128
