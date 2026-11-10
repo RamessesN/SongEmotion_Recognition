@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "grid_fits": 60,
+  "all_converged": true,
+  "selected_runs_checked": 6,
+  "json_predictions_match": true,
+  "test_predictions_present": false,
+  "protected_original_files_checked": 179,
+  "unchanged_original_files": true,
+  "scope_enforced": true,
+  "original_files_changed_since_delivery_baseline": [],
+  "frozen": true
+}

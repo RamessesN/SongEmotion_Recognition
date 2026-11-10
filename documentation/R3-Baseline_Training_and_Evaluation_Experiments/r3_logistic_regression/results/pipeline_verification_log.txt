@@ -1,0 +1,24 @@
+
+=== checksum verification (data/checksums.md5)
+  OK       data/processed/index/labels.csv
+  OK       data/processed/index/splits.csv
+  OK       data/processed/index/manifest.csv
+  OK       data/processed/index/audio_listing.txt
+  OK       data/processed/audio_quality/audio_quality.csv
+  OK       data/processed/acoustic_features/audio_features.csv
+  OK       data/processed/acoustic_features/audio_features_diag.csv
+  OK       data/processed/logmel/logmel_train_statistics.json
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/anomalies.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/exact_duplicates.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/near_duplicate_candidates.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/pca/train_projection.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/pca/explained_variance.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/pca/component_weights.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/pca/scaler_statistics.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_clustering/results/k_selection.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_clustering/results/cluster_quadrant_table.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_clustering/results/cluster_profiles.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_clustering/results/stability.csv
+  OK       documentation/R2-Data_Analysis_and_Exploration/r2_clustering/results/cluster_summary.json
+
+all checksums match

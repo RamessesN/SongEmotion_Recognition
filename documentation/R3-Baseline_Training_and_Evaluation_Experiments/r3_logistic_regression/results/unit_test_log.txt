@@ -1,0 +1,25 @@
+Training spectrograms: 1/1
+Training spectrograms: 1/1
+...........................................F...........................................
+======================================================================
+FAIL: test_cache_hashes_match_the_recorded_scheme (test_metadata_selection.BPipelineTests.test_cache_hashes_match_the_recorded_scheme)
+@brief NPZ files are hashed per array and other files by bytes, with root-relative keys.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\zky\DL\f-21-dl-2026-27-ug-group-13-main\scripts\tests\test_metadata_selection.py", line 112, in test_cache_hashes_match_the_recorded_scheme
+    self.assertEqual(set(hashes), {"data/processed/metadata_selection/x.npz", "data/processed/metadata_selection/state.json"})
+AssertionError: Items in the first set but not the second:
+'data\\processed\\metadata_selection\\x.npz'
+'data\\processed\\metadata_selection\\state.json'
+Items in the second set but not the first:
+'data/processed/metadata_selection/state.json'
+'data/processed/metadata_selection/x.npz'
+
+----------------------------------------------------------------------
+Ran 87 tests in 11.995s
+
+FAILED (failures=1)
+  MISMATCH a.txt
+  MISSING  b.txt
+  OK       a.txt
+  OK       b.txt
