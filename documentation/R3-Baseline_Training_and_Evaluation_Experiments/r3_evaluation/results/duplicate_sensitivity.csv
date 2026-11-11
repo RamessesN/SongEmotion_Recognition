@@ -1,6 +1,24 @@
 model,feature_set,split,seed,n_before,n_excluded,n_after,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Decision Tree,low_variance,validation,42,532,4,528,0.590523,0.598485,0.593053,0.605553,0.593053
+Decision Tree,low_variance,validation,43,532,4,528,0.590523,0.598485,0.593053,0.605553,0.593053
+Decision Tree,low_variance,validation,44,532,4,528,0.590523,0.598485,0.593053,0.605553,0.593053
+Decision Tree,none,validation,42,532,4,528,0.590523,0.598485,0.593053,0.605553,0.593053
+Decision Tree,none,validation,43,532,4,528,0.590523,0.598485,0.593053,0.605553,0.593053
+Decision Tree,none,validation,44,532,4,528,0.590523,0.598485,0.593053,0.605553,0.593053
 Gaussian Naive Bayes,low_variance,validation,42,532,4,528,0.537725,0.545455,0.539795,0.548945,0.539795
 Gaussian Naive Bayes,mutual_information,validation,42,532,4,528,0.559076,0.568182,0.562275,0.569126,0.562275
 Gaussian Naive Bayes,none,validation,42,532,4,528,0.553986,0.562500,0.556717,0.564295,0.556717
+Logistic Regression (ovr),low_variance,validation,42,532,4,528,0.611306,0.615530,0.612176,0.612379,0.612176
+Logistic Regression (ovr),mutual_information,validation,42,532,4,528,0.580091,0.587121,0.582595,0.580542,0.582595
+Logistic Regression (ovr),none,validation,42,532,4,528,0.601546,0.611742,0.605864,0.602912,0.605864
+Logistic Regression (softmax),low_variance,validation,42,532,4,528,0.619683,0.621212,0.619148,0.622757,0.619148
+Logistic Regression (softmax),mutual_information,validation,42,532,4,528,0.586623,0.589015,0.586044,0.589809,0.586044
+Logistic Regression (softmax),none,validation,42,532,4,528,0.619837,0.621212,0.618233,0.622977,0.618233
 RBF SVM,low_variance,validation,42,532,4,528,0.639920,0.642045,0.638640,0.645645,0.638640
 RBF SVM,none,validation,42,532,4,528,0.625519,0.632576,0.627482,0.629832,0.627482
+Random Forest,low_variance,validation,42,532,4,528,0.644519,0.651515,0.646270,0.657617,0.646270
+Random Forest,low_variance,validation,43,532,4,528,0.641438,0.649621,0.644113,0.653709,0.644113
+Random Forest,low_variance,validation,44,532,4,528,0.633969,0.642045,0.636606,0.648067,0.636606
+Random Forest,none,validation,42,532,4,528,0.631208,0.640152,0.634199,0.645457,0.634199
+Random Forest,none,validation,43,532,4,528,0.637428,0.643939,0.638763,0.649392,0.638763
+Random Forest,none,validation,44,532,4,528,0.643214,0.649621,0.644278,0.656185,0.644278
