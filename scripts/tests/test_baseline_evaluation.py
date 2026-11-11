@@ -304,6 +304,57 @@ class EvaluationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "own stage"):
             self.execute()
 
+    def test_batch_macro_f1_matches_the_protocol_metric(self):
+        """The vectorised bootstrap metric equals the shared evaluate() on random predictions."""
+        rng = np.random.default_rng(1)
+        truth = rng.integers(0, 4, 60)
+        pred = np.where(rng.random(60) < .6, truth, rng.integers(0, 4, 60))
+        indices = np.stack([np.arange(60), rng.integers(0, 60, 60)])
+        value = be.macro_f1_batch(be.confusion_batch(truth, pred, indices))
+        for row, index in enumerate(indices):
+            expected = evaluate(np.array(be.CLASSES)[truth[index]], np.array(be.CLASSES)[pred[index]])["overall"]["macro_f1"]
+            self.assertAlmostEqual(value[row], expected, places=10)
+        empty = np.zeros((1, 4, 4), dtype=int)
+        self.assertEqual(be.macro_f1_batch(empty)[0], 0.0)
+
+    def test_holm_adjustment_is_monotone_and_capped(self):
+        """Holm multiplies sorted p-values by the remaining test count and never exceeds one."""
+        adjusted = be.holm([0.01, 0.04, 0.03])
+        np.testing.assert_allclose(adjusted, [0.03, 0.06, 0.06])
+        self.assertEqual(be.holm([0.6, 0.9]).max(), 1.0)
+
+    def test_bootstrap_intervals_and_paired_tests(self):
+        """Intervals contain the point estimate, are reproducible, and paired differences are antisymmetric."""
+        self.config["reference_runs"] = [dict(model="RBF SVM", feature_set="none", seed=42),
+                                         dict(model="Gaussian Naive Bayes", feature_set="mutual_information", seed=42)]
+        self.config["bootstrap"] = dict(n_resamples=300, seed=7, confidence=.9)
+        out = self.execute()
+        ci = pd.read_csv(out / "bootstrap_ci.csv")
+        self.assertEqual(len(ci), 2)
+        self.assertTrue(((ci.ci_low <= ci.macro_f1) & (ci.macro_f1 <= ci.ci_high)).all())
+        perfect = ci[ci.model.eq("Gaussian Naive Bayes")].iloc[0]
+        self.assertEqual((perfect.macro_f1, perfect.ci_high), (1.0, 1.0))
+        paired = pd.read_csv(out / "paired_tests.csv")
+        self.assertEqual(len(paired), 1)
+        row = paired.iloc[0]
+        score = dict(zip(ci.model, ci.macro_f1))
+        expected = score[row.left_run.split("|")[0]] - score[row.right_run.split("|")[0]]
+        self.assertAlmostEqual(row.macro_f1_difference, expected, places=6)
+        self.assertEqual(row.left_only_correct + row.right_only_correct, 3)
+        self.assertGreaterEqual(row.mcnemar_p, 0.0)
+        before = {p.name: p.read_bytes() for p in out.iterdir() if p.name in ("bootstrap_ci.csv", "paired_tests.csv")}
+        self.execute()
+        self.assertEqual(before, {p.name: p.read_bytes() for p in out.iterdir() if p.name in before})
+
+    def test_predictions_are_stored_compressed(self):
+        """The combined predictions are a deterministic gzip file holding the seven protocol columns."""
+        self.config["compress_predictions"] = True
+        out = self.execute()
+        self.assertFalse((out / "predictions.csv").exists())
+        frame = pd.read_csv(out / "predictions.csv.gz")
+        self.assertEqual(list(frame.columns), ["song_id", "split", "y_true", "y_pred", "model", "seed", "config_id"])
+        self.assertEqual(len(frame), 16)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import itertools
 from pathlib import Path
 
@@ -21,6 +22,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import yaml
+from scipy.stats import binomtest
 
 from baseline_common import (CLASSES, FEATURE_SETS, PREDICTION_COLUMNS, COST_COLUMNS,
                              ROOT, ResultWriter, evaluate)
@@ -172,6 +174,114 @@ def figures(out, overall, confusion, config):
             plt.close(fig)
 
 
+def macro_f1_batch(confusion):
+    """Macro-F1 of a stack of 4 x 4 confusion matrices (rows true, columns predicted).
+
+    Uses the protocol convention: a class with no true and no predicted song scores 0.
+    """
+    tp = np.einsum("bii->bi", confusion).astype(float)
+    denominator = confusion.sum(axis=2) + confusion.sum(axis=1)
+    return np.where(denominator > 0, 2 * tp / np.maximum(denominator, 1), 0.0).mean(axis=1)
+
+
+def confusion_batch(truth, pred, indices):
+    """Confusion matrices of every bootstrap resample; indices has shape (resamples, songs)."""
+    cells = truth[indices] * 4 + pred[indices] + np.arange(len(indices))[:, None] * 16
+    return np.bincount(cells.ravel(), minlength=len(indices) * 16).reshape(len(indices), 4, 4)
+
+
+def holm(p_values):
+    """Holm step-down adjustment of a list of p-values."""
+    order = np.argsort(p_values)
+    adjusted = np.empty(len(p_values))
+    running = 0.0
+    for rank, index in enumerate(order):
+        running = max(running, (len(p_values) - rank) * p_values[index])
+        adjusted[index] = min(1.0, running)
+    return adjusted
+
+
+def uncertainty(run_list, config):
+    """Bootstrap intervals of Macro-F1, paired bootstrap differences and McNemar tests.
+
+    Songs are resampled with replacement (same resample for every run of a split, so runs
+    are compared on the same songs). The intervals describe the sampling uncertainty of one
+    validation or test sample; they do not include the uncertainty of the model selection.
+    @return (interval rows, paired rows).
+    """
+    settings = config["bootstrap"]
+    level = settings["confidence"]
+    low_q, high_q = (1 - level) / 2 * 100, (1 + level) / 2 * 100
+    references = {(r["model"], r["feature_set"], int(r["seed"])) for r in config.get("reference_runs", [])}
+    intervals, paired = [], []
+    for split in sorted({entry[1] for entry in run_list}):
+        runs = [(run_id, frame) for run_id, run_split, frame in run_list if run_split == split]
+        n = len(runs[0][1])
+        rng = np.random.default_rng(settings["seed"])
+        indices = rng.integers(0, n, size=(settings["n_resamples"], n))
+        stats = {}
+        for run_id, frame in runs:
+            truth = frame.y_true.map({c: i for i, c in enumerate(CLASSES)}).to_numpy()
+            pred = frame.y_pred.map({c: i for i, c in enumerate(CLASSES)}).to_numpy()
+            boot = macro_f1_batch(confusion_batch(truth, pred, indices))
+            point = evaluate(frame.y_true, frame.y_pred)["overall"]["macro_f1"]
+            is_ref = (frame.model.iloc[0], frame.feature_set.iloc[0], int(frame.seed.iloc[0])) in references
+            intervals.append(dict(run_id=run_id, model=frame.model.iloc[0], feature_set=frame.feature_set.iloc[0],
+                                  split=split, seed=int(frame.seed.iloc[0]), n_samples=n, macro_f1=point,
+                                  ci_low=np.percentile(boot, low_q), ci_high=np.percentile(boot, high_q),
+                                  n_resamples=settings["n_resamples"], reference=is_ref))
+            if is_ref:
+                stats[run_id] = (boot, truth == pred, point)
+        rows = []
+        for (left_id, left), (right_id, right) in itertools.combinations(stats.items(), 2):
+            diff = left[0] - right[0]
+            only_left, only_right = int((left[1] & ~right[1]).sum()), int((~left[1] & right[1]).sum())
+            discordant = only_left + only_right
+            p_value = binomtest(min(only_left, only_right), discordant, 0.5).pvalue if discordant else 1.0
+            rows.append(dict(left_run=left_id, right_run=right_id, split=split, n_samples=n,
+                             macro_f1_difference=left[2] - right[2],
+                             ci_low=np.percentile(diff, low_q), ci_high=np.percentile(diff, high_q),
+                             left_only_correct=only_left, right_only_correct=only_right, mcnemar_p=p_value))
+        if rows:
+            for row, adjusted in zip(rows, holm([row["mcnemar_p"] for row in rows])):
+                row["mcnemar_p_holm"] = adjusted
+        paired.extend(rows)
+    return intervals, paired
+
+
+def interval_figure(out, intervals, config):
+    """Forest plot of the reference runs with their bootstrap intervals, one panel per split."""
+    frame = pd.DataFrame(intervals)
+    frame = frame[frame.reference]
+    splits = sorted(frame.split.unique())
+    if frame.empty:
+        return
+    with plt.rc_context({"font.size": config["font_size"], "figure.dpi": config["dpi"]}):
+        fig, axes = plt.subplots(1, len(splits), figsize=(5.2 * len(splits), 3.6), sharey=True, squeeze=False, layout="constrained")
+        order = frame[frame.split.eq(splits[0])].sort_values("macro_f1").run_id.tolist() or frame.run_id.unique().tolist()
+        labels = [r.split("|")[0] + " / " + r.split("|")[1] for r in order]
+        for ax, split in zip(axes[0], splits):
+            part = frame[frame.split.eq(split)].set_index(frame[frame.split.eq(split)].run_id.str.rsplit("|", n=2).str[0] + "|" + split)
+            for index, run_id in enumerate(order):
+                key = run_id.rsplit("|", 2)[0] + "|" + split
+                if key in part.index:
+                    row = part.loc[key]
+                    ax.errorbar(row.macro_f1, index, xerr=[[row.macro_f1 - row.ci_low], [row.ci_high - row.macro_f1]], fmt="o", color=config["point_color"], capsize=3)
+            ax.set(yticks=range(len(order)), yticklabels=labels, xlabel=f"Macro-F1 with 95% bootstrap interval ({split})", xlim=(0.35, 0.8))
+            ax.grid(axis="x", alpha=.2)
+        fig.savefig(out / "macro_f1_intervals.png", dpi=config["dpi"], facecolor="white")
+        plt.close(fig)
+
+
+def write_gzip(path):
+    """Replace a CSV by a deterministic gzip file (fixed header time) to keep the repository small."""
+    path = Path(path)
+    target = path.with_name(path.name + ".gz")
+    with open(path, "rb") as source, open(target, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as handle:
+        handle.write(source.read())
+    path.unlink()
+
+
 def run(config, root=ROOT, metadata_path=None, integration=False, test_predictions=None, diagnostics=None):
     """Validate all inputs, then write only this stage's configured results."""
     root = Path(root)
@@ -295,17 +405,23 @@ def run(config, root=ROOT, metadata_path=None, integration=False, test_predictio
     # All data contracts have passed. Mutate only the owned output directory now.
     out.mkdir(parents=True, exist_ok=True)
     writer.save()
+    if config.get("compress_predictions", False):
+        write_gzip(out / "predictions.csv")
     overall = pd.read_csv(out / "model_results.csv")
     summary = overall.groupby(["model", "feature_set", "split"], sort=True).macro_f1.agg(
         n_seeds="count", mean="mean", sample_sd="std", minimum="min", maximum="max").reset_index()
     summary.to_csv(out / "seed_summary.csv", index=False, float_format="%.6f", lineterminator="\n")
     tables = {"run_inventory.csv": (inventory, None), "q3_q4_errors.csv": (q34, None), "duplicate_sensitivity.csv": (sensitivity, None), "excluded_songs.csv": (excluded, KEY + ["song_id", "reason"]), "artist_overlap.csv": (artists, KEY + ["cohort", "n_samples", "macro_f1", "accuracy", "balanced_accuracy", "macro_precision", "macro_recall"]), "error_overlap.csv": (overlaps, ["left_run", "right_run", "split", "n_samples", "left_errors", "right_errors", "common_errors", "union_errors", "jaccard", "both_correct", "prediction_disagreements"]), "common_error_songs.csv": (common_ids, ["left_run", "right_run", "split", "song_id"])}
+    intervals, paired = uncertainty(run_list, config)
+    tables["bootstrap_ci.csv"] = (intervals, ["run_id", "model", "feature_set", "split", "seed", "n_samples", "macro_f1", "ci_low", "ci_high", "n_resamples", "reference"])
+    tables["paired_tests.csv"] = (paired, ["left_run", "right_run", "split", "n_samples", "macro_f1_difference", "ci_low", "ci_high", "left_only_correct", "right_only_correct", "mcnemar_p", "mcnemar_p_holm"])
     for name, (rows, columns) in tables.items():
         save_csv(rows, out / name, columns)
     # Remove only stale figures produced by this script, never producer outputs.
     for path in out.glob("confusion_[0-9][0-9][0-9].png"):
         path.unlink()
     figures(out, pd.read_csv(out / "model_results.csv"), pd.read_csv(out / "confusion_matrix.csv"), config["figures"])
+    interval_figure(out, intervals, config["figures"])
     if diagnostics is not None:
         diagnostics.update(mode="integration" if integration else "validation", notices=sorted(set(notices)))
     return out

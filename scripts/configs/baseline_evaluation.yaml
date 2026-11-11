@@ -8,7 +8,7 @@ predictions_glob: documentation/R3-Baseline_Training_and_Evaluation_Experiments/
 manifest: data/processed/index/manifest.csv
 metadata: data/processed/index/metadata.csv
 duplicate_review: documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv
-expected_models: [Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM]
+expected_models: [Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM, kNN]
 missing_artist_values: ['', 'nan', 'none', 'null', 'n/a', 'na', 'unknown', 'not_found']
 figures:
   dpi: 130
@@ -19,3 +19,16 @@ figures:
   point_color: "#0072B2"
   confusion_size: [8, 3.7]
   confusion_cmap: cividis
+compress_predictions: true  # the combined predictions are copies of the producers' files; stored as predictions.csv.gz to stay below 1 MB
+bootstrap:
+  n_resamples: 2000
+  seed: 20261111
+  confidence: 0.95
+# Producer-frozen configurations compared with paired tests (seed 42 for the multi-seed producers).
+reference_runs:
+  - {model: Decision Tree, feature_set: low_variance, seed: 42}
+  - {model: Random Forest, feature_set: low_variance, seed: 42}
+  - {model: Gaussian Naive Bayes, feature_set: mutual_information, seed: 42}
+  - {model: Logistic Regression (softmax), feature_set: none, seed: 42}
+  - {model: RBF SVM, feature_set: low_variance, seed: 42}
+  - {model: kNN, feature_set: mutual_information, seed: 42}
