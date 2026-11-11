@@ -260,6 +260,21 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(len(pd.read_csv(out / "model_results.csv")), 3)
         self.assertTrue(pd.read_csv(out / "seed_summary.csv").sample_sd.isna().all())
 
+    def test_stacked_feature_sets_under_one_config_id(self):
+        """Runs of two feature sets stacked under one config_id are split by file order."""
+        path = self.stage_path("r3_svm") / "predictions.csv"
+        frame = pd.read_csv(path)
+        pd.concat([frame, frame]).to_csv(path, index=False)
+        for name in ("model_results.csv", "compute_cost.csv"):
+            target = path.parent / name
+            a = pd.read_csv(target)
+            b = a.copy()
+            b["feature_set"] = "low_variance"
+            pd.concat([a, b]).to_csv(target, index=False)
+        out = self.execute()
+        inventory = pd.read_csv(out / "run_inventory.csv")
+        self.assertEqual(sorted(inventory[inventory.model == "RBF SVM"].feature_set), ["low_variance", "none"])
+
     def test_duplicate_metadata_and_cost_count_refused(self):
         """Do not silently multiply joins or accept unrelated timing records."""
         path = self.root / self.config["metadata"]

@@ -68,31 +68,44 @@ def ingest(path, manifest, allowed, source):
     metrics_path = path.parent / "model_results.csv"
     results = read_table(metrics_path) if metrics_path.exists() else None
     runs = []
+    claimed = set()
     grouping = ["model", "split", "seed", "config_id"]
     if "feature_set" in frame:
         grouping.append("feature_set")
-    for _, run in frame.groupby(grouping, sort=True):
-        run = run.sort_values("song_id").copy()
-        require(not run.song_id.duplicated().any(), "Duplicate song_id in a run; supply explicit feature_set for colliding config_id values")
-        expected = manifest[manifest.split.eq(run.split.iloc[0])]
-        require(set(run.song_id) == set(expected.index), "Incomplete or foreign Song-ID coverage")
-        require(run.y_true.tolist() == expected.loc[run.song_id, "label"].tolist(), "Prediction truth differs from manifest")
-        score = evaluate(run.y_true, run.y_pred)["overall"]
-        candidates = None
-        if results is not None:
-            candidates = results[(results.model == run.model.iloc[0]) &
-                                 (results.split == run.split.iloc[0]) &
-                                 (results.seed.astype(int) == run.seed.iloc[0])].copy()
-            if "feature_set" in run:
-                candidates = candidates[candidates.feature_set == run.feature_set.iloc[0]]
-            for name, value in score.items():
-                candidates = candidates[np.isclose(pd.to_numeric(candidates[name]), round(value, 6), atol=0.000001, rtol=0)]
-            require(len(candidates) == 1, "Ambiguous or inconsistent model_results match; deliver explicit feature_set")
-        if "feature_set" not in run:
-            require(candidates is not None, "feature_set needs model_results.csv or an explicit prediction column")
-            run["feature_set"] = candidates.feature_set.iloc[0]
-        require(run.feature_set.isin(FEATURE_SETS).all(), "Unknown feature_set")
-        runs.append(run)
+    for _, group in frame.groupby(grouping, sort=True):
+        # A producer may store the runs of several feature sets under one config_id (for
+        # example when the same settings win on every feature set). The rows of each run
+        # are consecutive and repeat the Song IDs, so the repeats are split into blocks in
+        # file order and each block is matched to its feature set through model_results.csv.
+        blocks = group.groupby(group.groupby("song_id", sort=False).cumcount(), sort=True)
+        for _, run in blocks:
+            run = run.sort_values("song_id", kind="stable").copy()
+            expected = manifest[manifest.split.eq(run.split.iloc[0])]
+            require(not run.song_id.duplicated().any(), "Duplicate song_id in a run")
+            require(set(run.song_id) == set(expected.index), "Incomplete or foreign Song-ID coverage")
+            require(run.y_true.tolist() == expected.loc[run.song_id, "label"].tolist(), "Prediction truth differs from manifest")
+            score = evaluate(run.y_true, run.y_pred)["overall"]
+            candidates = None
+            if results is not None:
+                candidates = results[(results.model == run.model.iloc[0]) &
+                                     (results.split == run.split.iloc[0]) &
+                                     (results.seed.astype(int) == run.seed.iloc[0])].copy()
+                if "feature_set" in run:
+                    candidates = candidates[candidates.feature_set == run.feature_set.iloc[0]]
+                for name, value in score.items():
+                    candidates = candidates[np.isclose(pd.to_numeric(candidates[name]), round(value, 6), atol=0.000001, rtol=0)]
+                if len(candidates) > 1 and "feature_set" not in run and blocks.ngroups > 1:
+                    # Identical scores on several feature sets in one stacked delivery: file order.
+                    free = candidates[[(run.model.iloc[0], run.split.iloc[0], run.seed.iloc[0], fs) not in claimed
+                                       for fs in candidates.feature_set]]
+                    candidates = free.iloc[:1] if len(free) else candidates
+                require(len(candidates) == 1, "Ambiguous or inconsistent model_results match; deliver explicit feature_set")
+            if "feature_set" not in run:
+                require(candidates is not None, "feature_set needs model_results.csv or an explicit prediction column")
+                run["feature_set"] = candidates.feature_set.iloc[0]
+            require(run.feature_set.isin(FEATURE_SETS).all(), "Unknown feature_set")
+            claimed.add((run.model.iloc[0], run.split.iloc[0], run.seed.iloc[0], run.feature_set.iloc[0]))
+            runs.append(run)
     combined = pd.concat(runs, ignore_index=True)
     require(not combined.duplicated(KEY + ["song_id"]).any(), "Multiple configs share one protocol run key")
     return combined
@@ -215,7 +228,7 @@ def run(config, root=ROOT, metadata_path=None, integration=False, test_predictio
         notices.append("Artist analysis unavailable: metadata missing; rerun with --metadata")
     observed = set(predictions.model)
     for name in config["expected_models"]:
-        if name not in observed:
+        if not any(model == name or model.startswith(name + " (") for model in observed):
             notices.append(f"Pending model: {name}")
     writer = ResultWriter(out, allow_test=integration)
     q34, sensitivity, excluded, artists, inventory, run_list = [], [], [], [], [], []
@@ -260,6 +273,14 @@ def run(config, root=ROOT, metadata_path=None, integration=False, test_predictio
                 metrics = evaluate(subset.y_true, subset.y_pred)["overall"] if len(subset) else {name: None for name in score}
                 artists.append({**base, "cohort": cohort, "n_samples": len(subset), **metrics})
     overlaps, common_ids = [], []
+    # Song IDs of shared errors are listed for the first seed of every model and feature set
+    # and for pairs on the same feature set only; the counts of all pairs and seeds stay in
+    # error_overlap.csv, which keeps the ID file small.
+    first_seed = {}
+    for _, split, frame_ in run_list:
+        key = (frame_.model.iloc[0], frame_.feature_set.iloc[0], split)
+        first_seed[key] = min(first_seed.get(key, frame_.seed.iloc[0]), frame_.seed.iloc[0])
+    is_first = lambda frame_, split: frame_.seed.iloc[0] == first_seed[(frame_.model.iloc[0], frame_.feature_set.iloc[0], split)]
     for (left_id, left_split, left), (right_id, right_split, right) in itertools.combinations(run_list, 2):
         if left_split != right_split or left.model.iloc[0] == right.model.iloc[0]:
             continue
@@ -269,7 +290,8 @@ def run(config, root=ROOT, metadata_path=None, integration=False, test_predictio
         a, b = left.y_true.ne(left.y_pred), right.y_true.ne(right.y_pred)
         both, union = int((a & b).sum()), int((a | b).sum())
         overlaps.append(dict(left_run=left_id, right_run=right_id, split=left_split, n_samples=len(left), left_errors=int(a.sum()), right_errors=int(b.sum()), common_errors=both, union_errors=union, jaccard=both / union if union else None, both_correct=int((~a & ~b).sum()), prediction_disagreements=int(left.y_pred.ne(right.y_pred).sum())))
-        common_ids.extend(dict(left_run=left_id, right_run=right_id, split=left_split, song_id=sid) for sid in left.index[a & b])
+        if is_first(left, left_split) and is_first(right, right_split) and left.feature_set.iloc[0] == right.feature_set.iloc[0]:
+            common_ids.extend(dict(left_run=left_id, right_run=right_id, split=left_split, song_id=sid) for sid in left.index[a & b])
     # All data contracts have passed. Mutate only the owned output directory now.
     out.mkdir(parents=True, exist_ok=True)
     writer.save()
