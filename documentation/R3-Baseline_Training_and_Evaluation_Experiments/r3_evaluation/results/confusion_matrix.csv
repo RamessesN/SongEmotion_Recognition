@@ -183,3 +183,27 @@ Random Forest,none,validation,44,row_normalised,Q1,0.714286,0.090226,0.075188,0.
 Random Forest,none,validation,44,row_normalised,Q2,0.167883,0.773723,0.029197,0.029197
 Random Forest,none,validation,44,row_normalised,Q3,0.178862,0.02439,0.414634,0.382114
 Random Forest,none,validation,44,row_normalised,Q4,0.158273,0.0,0.158273,0.683453
+kNN,low_variance,validation,42,count,Q1,94.0,14.0,10.0,15.0
+kNN,low_variance,validation,42,count,Q2,27.0,107.0,1.0,2.0
+kNN,low_variance,validation,42,count,Q3,25.0,6.0,36.0,56.0
+kNN,low_variance,validation,42,count,Q4,28.0,1.0,32.0,78.0
+kNN,low_variance,validation,42,row_normalised,Q1,0.706767,0.105263,0.075188,0.112782
+kNN,low_variance,validation,42,row_normalised,Q2,0.19708,0.781022,0.007299,0.014599
+kNN,low_variance,validation,42,row_normalised,Q3,0.203252,0.04878,0.292683,0.455285
+kNN,low_variance,validation,42,row_normalised,Q4,0.201439,0.007194,0.230216,0.561151
+kNN,mutual_information,validation,42,count,Q1,95.0,12.0,7.0,19.0
+kNN,mutual_information,validation,42,count,Q2,31.0,101.0,3.0,2.0
+kNN,mutual_information,validation,42,count,Q3,21.0,5.0,39.0,58.0
+kNN,mutual_information,validation,42,count,Q4,18.0,2.0,34.0,85.0
+kNN,mutual_information,validation,42,row_normalised,Q1,0.714286,0.090226,0.052632,0.142857
+kNN,mutual_information,validation,42,row_normalised,Q2,0.226277,0.737226,0.021898,0.014599
+kNN,mutual_information,validation,42,row_normalised,Q3,0.170732,0.04065,0.317073,0.471545
+kNN,mutual_information,validation,42,row_normalised,Q4,0.129496,0.014388,0.244604,0.611511
+kNN,none,validation,42,count,Q1,94.0,15.0,7.0,17.0
+kNN,none,validation,42,count,Q2,29.0,105.0,2.0,1.0
+kNN,none,validation,42,count,Q3,29.0,6.0,28.0,60.0
+kNN,none,validation,42,count,Q4,25.0,1.0,24.0,89.0
+kNN,none,validation,42,row_normalised,Q1,0.706767,0.112782,0.052632,0.12782
+kNN,none,validation,42,row_normalised,Q2,0.211679,0.766423,0.014599,0.007299
+kNN,none,validation,42,row_normalised,Q3,0.235772,0.04878,0.227642,0.487805
+kNN,none,validation,42,row_normalised,Q4,0.179856,0.007194,0.172662,0.640288

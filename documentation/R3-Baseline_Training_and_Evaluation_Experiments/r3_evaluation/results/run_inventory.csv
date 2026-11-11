@@ -22,3 +22,6 @@ Random Forest,low_variance,validation,44,trees=500;max_features=0.3;min_samples_
 Random Forest,none,validation,42,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|none|validation|42
 Random Forest,none,validation,43,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|none|validation|43
 Random Forest,none,validation,44,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|none|validation|44
+kNN,low_variance,validation,42,k=21;weights=distance,r3_knn,532,kNN|low_variance|validation|42
+kNN,mutual_information,validation,42,k=41;weights=uniform,r3_knn,532,kNN|mutual_information|validation|42
+kNN,none,validation,42,k=41;weights=distance,r3_knn,532,kNN|none|validation|42
