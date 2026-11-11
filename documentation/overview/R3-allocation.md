@@ -21,34 +21,34 @@ The five tasks are independent and run **in parallel**; nobody needs another mem
 
 | Member | R3 task | Models | Stage folder | Status |
 |---|---|---|---|---|
-| Guandu | Tree-based models | Decision Tree (required); Random Forest (optional) | `r3_decision_tree/`, `r3_random_forest/` | Not started |
-| Kaiyuan | Linear model | Logistic Regression, with the feature-selection variants | `r3_logistic_regression/` | Not started |
-| Liangkun | Probabilistic and instance-based models | Gaussian Naive Bayes (required); kNN (optional) | `r3_naive_bayes/`, `r3_knn/` | Not started |
-| Yuwei | Kernel model; prerequisites before kick-off; integration after all tasks | RBF SVM, and the comparison with the MERGE paper | `r3_svm/`, `r3_*/`, README, plan | Not started |
-| Yiheng | Evaluation and cross-model analysis tooling | none (consumes the others' predictions) | `r3_evaluation/` | Not started |
+| Guandu | Tree-based models | Decision Tree (required); Random Forest (optional) | `r3_decision_tree/`, `r3_random_forest/` | Done, merged |
+| Kaiyuan | Linear model | Logistic Regression, with the feature-selection variants | `r3_logistic_regression/` | Done, merged |
+| Liangkun | Probabilistic and instance-based models | Gaussian Naive Bayes (required); kNN (optional) | `r3_naive_bayes/`, `r3_knn/` | GNB done, merged; kNN completed by Yuwei at integration |
+| Yuwei | Kernel model; prerequisites before kick-off; integration after all tasks | RBF SVM, and the comparison with the MERGE paper | `r3_svm/`, `r3_*/`, README, plan | Done (11/11/2026) |
+| Yiheng | Evaluation and cross-model analysis tooling | none (consumes the others' predictions) | `r3_evaluation/` | Done, merged; bootstrap intervals, paired tests and the test interface added at integration |
 
 Paths below are relative to `documentation/` unless they start with `scripts/`, `notebooks/` or `data/`. R3 documents and results are in `R3-Baseline_Training_and_Evaluation_Experiments/`; every stage keeps hand-written `design.md` / `summary.md` documents next to a generated `results/` folder, as in R2.
 
 Yuwei's prerequisites (finished before the five tasks start):
 
 - [x] `scripts/baseline_common.py` and its tests (`scripts/tests/test_baseline_common.py`): the shared interface of section 8.
-- [ ] `.gitignore` exceptions for the R3 result figures (the current rule only lets R2 figures through).
-- [ ] The empty stage folders and `notebooks/R3/`, so that nobody creates folders by hand.
+- [x] `.gitignore` exceptions for the R3 result figures (the current rule only lets R2 figures through).
+- [x] The empty stage folders and `notebooks/R3/`, so that nobody creates folders by hand.
 - [x] The result templates in `r1_evaluation/templates/` updated to the final R3 model list and to the identifying columns `model, feature_set, split, seed`.
 
 ## 3. Guandu: Tree-Based Models
 
 ### R3: Decision Tree
 
-- [ ] Train a Decision Tree on the `none` and `low_variance` feature sets and select the settings by validation Macro-F1 from this grid: `criterion` ∈ {gini, entropy}; `max_depth` ∈ {3, 5, 8, 12, None}; `min_samples_leaf` ∈ {1, 5, 20}; `ccp_alpha` ∈ {0, 0.001, 0.005, 0.01}. Seeds 42, 43, 44 (tie-breaking in splits).
-- [ ] Study overfitting as in the lectures: train and validation Macro-F1 against `max_depth`, and against the share of the training set used (30%, 60%, 100%), always scored on validation.
-- [ ] Interpret the tree: plot a shallow tree (depth at most 4), list the most used features, and describe how Q3 and Q4 are separated.
-- [ ] Write the practical applications of decision trees for song emotion recognition (the Coursework requires this discussion), including their limits (instability, high variance).
+- [x] Train a Decision Tree on the `none` and `low_variance` feature sets and select the settings by validation Macro-F1 from this grid: `criterion` ∈ {gini, entropy}; `max_depth` ∈ {3, 5, 8, 12, None}; `min_samples_leaf` ∈ {1, 5, 20}; `ccp_alpha` ∈ {0, 0.001, 0.005, 0.01}. Seeds 42, 43, 44 (tie-breaking in splits).
+- [x] Study overfitting as in the lectures: train and validation Macro-F1 against `max_depth`, and against the share of the training set used (30%, 60%, 100%), always scored on validation.
+- [x] Interpret the tree: plot a shallow tree (depth at most 4), list the most used features, and describe how Q3 and Q4 are separated.
+- [x] Write the practical applications of decision trees for song emotion recognition (the Coursework requires this discussion), including their limits (instability, high variance).
 
 ### R3: Random Forest (optional)
 
-- [ ] Train a Random Forest with `n_estimators` ∈ {200, 500}, `max_features` ∈ {sqrt, 0.3}, `min_samples_leaf` ∈ {1, 3}, `max_depth` = None; seeds 42, 43, 44.
-- [ ] Report the variable importance (impurity and permutation importance scored on validation) and compare the forest with the single tree (variance reduction by bagging).
+- [x] Train a Random Forest with `n_estimators` ∈ {200, 500}, `max_features` ∈ {sqrt, 0.3}, `min_samples_leaf` ∈ {1, 3}, `max_depth` = None; seeds 42, 43, 44.
+- [x] Report the variable importance (impurity and permutation importance scored on validation) and compare the forest with the single tree (variance reduction by bagging).
 
 ### Deliverables
 
@@ -58,19 +58,19 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Acceptance Criteria
 
-- [ ] The grid and the feature sets are written in `design.md` before the first run and are not changed afterwards.
-- [ ] Only train and validation data are read; the frozen configuration is delivered.
-- [ ] Results are written by the shared `ResultWriter` in the template format.
-- [ ] The overfitting analysis and the practical-applications discussion are in `summary.md`.
+- [x] The grid and the feature sets are written in `design.md` before the first run and are not changed afterwards.
+- [x] Only train and validation data are read; the frozen configuration is delivered.
+- [x] Results are written by the shared `ResultWriter` in the template format.
+- [x] The overfitting analysis and the practical-applications discussion are in `summary.md`.
 
 ## 4. Kaiyuan: Linear Model
 
 ### R3: Logistic Regression
 
-- [ ] Train a Logistic Regression on the three feature sets `none`, `low_variance` and `mutual_information` (this settles the open question of R2 whether filtering helps a classifier) with `C` ∈ {0.01, 0.1, 1, 10, 100}, L2 penalty, `lbfgs` solver, `max_iter` = 10000, `class_weight` ∈ {None, balanced}; every fit must converge.
-- [ ] Compare the multinomial (softmax) model with one-vs-rest, as taught in the multi-class lecture.
-- [ ] Interpret the coefficients per quadrant: the ten features with the largest absolute weight for each class, and what they say about arousal against valence.
-- [ ] Compare the validation Macro-F1 with the fixed Logistic Regression of R2 (0.627 in train cross-validation) and explain the differences in setup.
+- [x] Train a Logistic Regression on the three feature sets `none`, `low_variance` and `mutual_information` (this settles the open question of R2 whether filtering helps a classifier) with `C` ∈ {0.01, 0.1, 1, 10, 100}, L2 penalty, `lbfgs` solver, `max_iter` = 10000, `class_weight` ∈ {None, balanced}; every fit must converge.
+- [x] Compare the multinomial (softmax) model with one-vs-rest, as taught in the multi-class lecture.
+- [x] Interpret the coefficients per quadrant: the ten features with the largest absolute weight for each class, and what they say about arousal against valence.
+- [x] Compare the validation Macro-F1 with the fixed Logistic Regression of R2 (0.627 in train cross-validation) and explain the differences in setup.
 
 ### Deliverables
 
@@ -80,23 +80,25 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Acceptance Criteria
 
-- [ ] Grid and feature sets are declared before the first run.
-- [ ] Convergence of every fit is reported; the selected setting and its validation scores are in the frozen configuration.
-- [ ] The comparison of the three feature sets and of softmax against one-vs-rest is in `summary.md`.
-- [ ] Only train and validation data are read.
+- [x] Grid and feature sets are declared before the first run.
+- [x] Convergence of every fit is reported; the selected setting and its validation scores are in the frozen configuration.
+- [x] The comparison of the three feature sets and of softmax against one-vs-rest is in `summary.md`.
+- [x] Only train and validation data are read.
 
 ## 5. Liangkun: Probabilistic and Instance-Based Models
 
 ### R3: Gaussian Naive Bayes
 
-- [ ] Train a Gaussian Naive Bayes on the `none`, `low_variance` and `mutual_information` feature sets with `var_smoothing` ∈ {1e-9, 1e-8, …, 1e-1} (nine values) and priors ∈ {empirical, uniform}.
-- [ ] Check the assumptions with the R2 analysis: per-class skewness of the features and the correlation structure (spectral shape and MFCC redundancy), and explain how they affect a model that assumes independent Gaussian features.
-- [ ] Optional: run it on the R2 PCA components fitted on train, to show the effect of decorrelation.
+- [x] Train a Gaussian Naive Bayes on the `none`, `low_variance` and `mutual_information` feature sets with `var_smoothing` ∈ {1e-9, 1e-8, …, 1e-1} (nine values) and priors ∈ {empirical, uniform}.
+- [x] Check the assumptions with the R2 analysis: per-class skewness of the features and the correlation structure (spectral shape and MFCC redundancy), and explain how they affect a model that assumes independent Gaussian features.
+- [x] Optional: run it on the R2 PCA components fitted on train, to show the effect of decorrelation.
 
 ### R3: kNN (optional)
 
-- [ ] Train kNN with `k` ∈ {3, 5, 11, 21, 41}, `weights` ∈ {uniform, distance}, Euclidean distance, on the three feature sets (the arrays are standardised, which kNN needs).
-- [ ] Discuss distance behaviour in 75 dimensions and compare 75, 67 and 30 features.
+> Completed by Yuwei at integration (11/11/2026), because the kNN stage was not delivered: `scripts/baseline_knn.py`, `r3_knn/` and `notebooks/R3/R3_knn.ipynb` follow the grid below.
+
+- [x] Train kNN with `k` ∈ {3, 5, 11, 21, 41}, `weights` ∈ {uniform, distance}, Euclidean distance, on the three feature sets (the arrays are standardised, which kNN needs).
+- [x] Discuss distance behaviour in 75 dimensions and compare 75, 67 and 30 features.
 
 ### Deliverables
 
@@ -106,19 +108,19 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Acceptance Criteria
 
-- [ ] Grids and feature sets are declared before the first run.
-- [ ] The assumption check is quantitative (numbers or figures), not only a statement.
-- [ ] Results are written by the shared `ResultWriter`; frozen configurations are delivered.
-- [ ] Only train and validation data are read.
+- [x] Grids and feature sets are declared before the first run.
+- [x] The assumption check is quantitative (numbers or figures), not only a statement.
+- [x] Results are written by the shared `ResultWriter`; frozen configurations are delivered.
+- [x] Only train and validation data are read.
 
 ## 6. Yuwei: Kernel Model
 
 ### R3: RBF SVM
 
-- [ ] Train an RBF SVM (`SVC`) on the `none` and `low_variance` feature sets with `C` ∈ {0.1, 1, 10, 100} and `gamma` ∈ {scale, 0.001, 0.01, 0.1}.
-- [ ] Report the number of support vectors, and the training and prediction time (the SVM is the most expensive R3 model).
-- [ ] Compare with the original paper (handcrafted features with an RBF SVM, F1 70.12% on MERGE Audio Complete) as context only; state the differences (about 1,700 specialised features and ReliefF in the paper, 75 features here) and do not claim a reproduction.
-- [ ] State clearly that the RBF SVM is an extra reference outside the teacher's list.
+- [x] Train an RBF SVM (`SVC`) on the `none` and `low_variance` feature sets with `C` ∈ {0.1, 1, 10, 100} and `gamma` ∈ {scale, 0.001, 0.01, 0.1}.
+- [x] Report the number of support vectors, and the training and prediction time (the SVM is the most expensive R3 model).
+- [x] Compare with the original paper (handcrafted features with an RBF SVM, F1 70.12% on MERGE Audio Complete) as context only; state the differences (about 1,700 specialised features and ReliefF in the paper, 75 features here) and do not claim a reproduction.
+- [x] State clearly that the RBF SVM is an extra reference outside the teacher's list.
 
 ### Deliverables
 
@@ -128,22 +130,22 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Acceptance Criteria
 
-- [ ] Grid and feature sets are declared before the first run.
-- [ ] Compute cost is recorded in the template format.
-- [ ] The paper comparison lists the differences in setup.
-- [ ] Only train and validation data are read; the frozen configuration is delivered.
+- [x] Grid and feature sets are declared before the first run.
+- [x] Compute cost is recorded in the template format.
+- [x] The paper comparison lists the differences in setup.
+- [x] Only train and validation data are read; the frozen configuration is delivered.
 
 ## 7. Yiheng: Evaluation and Cross-Model Analysis Tooling
 
 ### R3: Evaluation Tooling
 
-- [ ] Implement `scripts/baseline_evaluation.py`, which reads the `results/predictions.csv` files of all `r3_*` stages and writes the combined tables of the evaluation protocol: overall metrics, per-class metrics, confusion matrices (raw and row-normalised), and the compute-cost table.
-- [ ] Q3 and Q4 analysis: counts and proportions of the Q3-to-Q4 and Q4-to-Q3 errors for every model.
-- [ ] Error overlap: using Song-ID aligned predictions, show whether different models fail on the same songs.
-- [ ] The two duplicate sensitivity checks: validation metrics without the 4 validation songs that have a copy in another split, and (at integration) test metrics without the 2 test songs whose copy is in validation; the Song IDs come from `duplicate_review.csv` (`cross_split = True`).
-- [ ] Artist-overlap check: metrics for songs whose artist also appears in train against the others (Artist is used for analysis only, never as a model input).
-- [ ] Figures: the validation Macro-F1 of all models with the spread over seeds, and the confusion-matrix heatmaps.
-- [ ] Develop and test everything on synthetic predictions that follow `predictions_template.csv`; the real predictions arrive when the other members merge.
+- [x] Implement `scripts/baseline_evaluation.py`, which reads the `results/predictions.csv` files of all `r3_*` stages and writes the combined tables of the evaluation protocol: overall metrics, per-class metrics, confusion matrices (raw and row-normalised), and the compute-cost table.
+- [x] Q3 and Q4 analysis: counts and proportions of the Q3-to-Q4 and Q4-to-Q3 errors for every model.
+- [x] Error overlap: using Song-ID aligned predictions, show whether different models fail on the same songs.
+- [x] The two duplicate sensitivity checks: validation metrics without the 4 validation songs that have a copy in another split, and (at integration) test metrics without the 2 test songs whose copy is in validation; the Song IDs come from `duplicate_review.csv` (`cross_split = True`).
+- [x] Artist-overlap check: metrics for songs whose artist also appears in train against the others (Artist is used for analysis only, never as a model input).
+- [x] Figures: the validation Macro-F1 of all models with the spread over seeds, and the confusion-matrix heatmaps.
+- [x] Develop and test everything on synthetic predictions that follow `predictions_template.csv`; the real predictions arrive when the other members merge.
 
 ### Deliverables
 
@@ -153,10 +155,10 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Acceptance Criteria
 
-- [ ] The metrics follow `evaluation_protocol.md` exactly (class order Q1–Q4, `zero_division=0`, Macro-F1 primary, Balanced Accuracy as the mean of class recalls).
-- [ ] A test with hand-computed values checks every metric.
-- [ ] The script runs without the test split and takes test predictions only when Yuwei passes them at integration.
-- [ ] The sensitivity checks record the excluded Song IDs and the revised sample counts.
+- [x] The metrics follow `evaluation_protocol.md` exactly (class order Q1–Q4, `zero_division=0`, Macro-F1 primary, Balanced Accuracy as the mean of class recalls).
+- [x] A test with hand-computed values checks every metric.
+- [x] The script runs without the test split and takes test predictions only when Yuwei passes them at integration.
+- [x] The sensitivity checks record the excluded Song IDs and the revised sample counts.
 
 ## 8. Shared Interfaces and Dependencies
 
@@ -256,23 +258,23 @@ Each member should clearly document the inputs, outputs, parameters, how to run 
 
 After all five merge requests are ready, Yuwei:
 
-- [ ] Reviews and merges the merge requests one by one (stages first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
-- [ ] Verifies the frozen configurations, runs the test evaluation **once** for all of them, and adds the test predictions to the evaluation tooling.
-- [ ] Produces the combined tables, confusion matrices and the two sensitivity checks in `r3_evaluation/`, and writes the cross-model summary.
-- [ ] Adds the pipeline diagram to the R3 notebooks, runs them in a kernel and checks the outputs.
-- [ ] Updates `README.md` (R3 section, milestones, pipeline table if a step was added), `Master_Plan-v1.2.md` and this document with the final state of each task.
-- [ ] Runs the unit tests and `python scripts/run_pipeline.py --verify`, refreshes `data/checksums.md5` only if a pipeline output changed on purpose, and pushes.
+- [x] Reviews and merges the merge requests one by one (stages first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
+- [x] Verifies the frozen configurations, runs the test evaluation **once** for all of them, and adds the test predictions to the evaluation tooling.
+- [x] Produces the combined tables, confusion matrices and the two sensitivity checks in `r3_evaluation/`, and writes the cross-model summary.
+- [x] Adds the pipeline diagram to the R3 notebooks, runs them in a kernel and checks the outputs.
+- [x] Updates `README.md` (R3 section, milestones, pipeline table if a step was added), `Master_Plan-v1.2.md` and this document with the final state of each task.
+- [x] Runs the unit tests and `python scripts/run_pipeline.py --verify`, refreshes `data/checksums.md5` only if a pipeline output changed on purpose, and pushes. (Done locally on 11/11/2026; the checksums needed no refresh; the push to the remote is pending.)
 
 ## 12. R3 Completion Checklist
 
-- [ ] At least three models from the teacher's list are trained and evaluated (Decision Tree, Gaussian Naive Bayes, Logistic Regression; plus RBF SVM, and kNN and Random Forest if done).
-- [ ] Every model has a declared grid, a frozen configuration and validation results in the template format.
-- [ ] The test split was evaluated once, by Yuwei, after freezing.
-- [ ] Overall and per-class metrics, confusion matrices and compute cost are reported for all models.
-- [ ] Q3/Q4 confusion, error overlap between models, artist overlap and the two duplicate sensitivity checks are analysed.
-- [ ] The practical applications of decision trees are discussed.
-- [ ] The results are compared with the MERGE paper reference, with the differences in setup stated.
-- [ ] All code is tested and reproducible, and the documents and notebooks follow the repository format.
+- [x] At least three models from the teacher's list are trained and evaluated (Decision Tree, Gaussian Naive Bayes, Logistic Regression; plus RBF SVM, and kNN and Random Forest if done).
+- [x] Every model has a declared grid, a frozen configuration and validation results in the template format.
+- [x] The test split was evaluated once, by Yuwei, after freezing.
+- [x] Overall and per-class metrics, confusion matrices and compute cost are reported for all models.
+- [x] Q3/Q4 confusion, error overlap between models, artist overlap and the two duplicate sensitivity checks are analysed.
+- [x] The practical applications of decision trees are discussed.
+- [x] The results are compared with the MERGE paper reference, with the differences in setup stated.
+- [x] All code is tested and reproducible, and the documents and notebooks follow the repository format.
 
 ## 13. Reference Documents
 

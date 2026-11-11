@@ -47,7 +47,7 @@ Weeks follow the coursework calendar (Week 1 starts on 14/09/2026; report deadli
 - [x] **Week 4 (w/c 05/10/2026) — M0: project pitch.** Scope (four-quadrant classification on MERGE Audio Complete), three independent model routes, evaluation plan ([`week4-Presentation.md`](documentation/meetings/week4-Presentation.md)).
 - [x] **M1 — Reproducible installation and data validation.** Pinned dependencies, archive checksum, audio and metadata checks, official split, licence file.
 - [x] **Week 8 (w/c 02/11/2026) — M2: data preparation and exploration (R2).** Quality audit, standardisation, 75 acoustic features, log-Mel statistics, metadata encoding, EDA, PCA, clustering and train-only feature selection; one-command pipeline with MD5 verification.
-- [ ] **Week 9 (w/c 09/11/2026) — M3: traditional baselines (R3).** Decision Tree, Gaussian Naive Bayes, Logistic Regression and RBF SVM on the acoustic features; tuning on validation or grouped cross-validation.
+- [x] **Week 9 (w/c 09/11/2026) — M3: traditional baselines (R3).** Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM and kNN on the acoustic features; settings chosen on validation from grids declared in advance, the frozen configurations evaluated once on test, with bootstrap intervals, paired tests and the hypothesis check.
 - [ ] **Week 10 (w/c 16/11/2026) — M4: neural networks (R4).** Log-Mel CNN and an independent metadata MLP (with and without Genres); three fixed seeds where resources permit.
 - [ ] **Week 11 (w/c 23/11/2026) — M5: final evaluation and report.** Freeze configurations, evaluate the test split once, add the two duplicate sensitivity checks, finish the 6-page report; the repository is final on 27/11/2026.
 - [ ] **Week 12 (w/c 30/11/2026) — presentation and peer assessment.**
@@ -56,7 +56,7 @@ The weeks for M3 to M5 are our plan and will be updated as the project progresse
 
 ## Project status
 
-R1 (topic and direction) and R2 (data analysis and exploration) are done; R3 (baselines) and R4 (neural networks) are not started. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocation and what each task delivered is [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md).
+R1 (topic and direction), R2 (data analysis and exploration) and R3 (baselines) are done; R4 (neural networks) is in progress. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocation and what each task delivered is [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md).
 
 ## Repository layout
 
@@ -164,11 +164,18 @@ Other notes:
 
 ### R3. Baseline Training and Evaluation Experiments
 
-**What is predicted:** the quadrant Q1–Q4. **Predicting from:** the 75 handcrafted acoustic features, optionally filtered. **Plan:** Decision Tree, Gaussian Naive Bayes, Logistic Regression and RBF SVM (optional kNN and Random Forest), tuned on validation or grouped cross-validation, with the test split evaluated once. **Status:** not started (Week 9). **Location:** `notebooks/R3/`; protocol and result templates in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** the 75 handcrafted acoustic features, optionally filtered (`none` 75, `low_variance` 67, `mutual_information` 30 features). **Method:** six models (Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM and kNN); every grid and selection rule was declared in advance in [`R3-allocation.md`](documentation/overview/R3-allocation.md) and each stage's `design.md`, settings were chosen on the validation split only, and the frozen configurations were evaluated on the test split once ([`baseline_test_evaluation.py`](scripts/baseline_test_evaluation.py)). **Status:** done (Week 9). **Location:** `notebooks/R3/`, `documentation/R3-Baseline_Training_and_Evaluation_Experiments/`; protocol and result templates in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
 
-| Model | Validation Macro-F1 | Test Macro-F1 |
-|---|---|---|
-| Decision Tree, Gaussian Naive Bayes, Logistic Regression, RBF SVM | Pending | Pending |
+| Model (frozen configuration) | Validation Macro-F1 | Test Macro-F1 | 95% interval (test) |
+|---|---:|---:|---|
+| Logistic Regression (softmax), all 75 features | 0.6191 | **0.6291** | 0.589 to 0.668 |
+| RBF SVM, `low_variance` | 0.6426 | 0.6055 | 0.565 to 0.644 |
+| Random Forest, `low_variance` (mean of 3 seeds) | 0.6424 | 0.6044 | 0.567 to 0.651 (seed 42) |
+| Decision Tree, `low_variance` | 0.5916 | 0.5812 | 0.539 to 0.623 |
+| kNN, `mutual_information` | 0.5908 | 0.5757 | 0.534 to 0.614 |
+| Gaussian Naive Bayes, `mutual_information` | 0.5603 | 0.5541 | 0.514 to 0.594 |
+
+The intervals (bootstrap over songs) are about 0.08 wide, so neighbouring models cannot be ranked; only Logistic Regression against Gaussian Naive Bayes is significant on test after the Holm correction. Q3 and Q4 are confused most for every model, and arousal is predicted far better than valence. The cross-model analysis, the duplicate-recording and artist sensitivity checks and the mapping of the hypotheses H1 to H6 are in [`r3_evaluation/summary.md`](documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/summary.md).
 
 ### R4. Neural Networks
 

@@ -4,7 +4,7 @@
 |---|---|
 | Version | v1.2 |
 | Date | 23/09/2026 |
-| Status | R1 and R2 implemented; R3 and R4 pending. |
+| Status | R1, R2 and R3 implemented; R4 pending. |
 | Topic | Coursework Topic 5 — Predict the emotion of a song from audio features and metadata |
 
 ---
@@ -44,9 +44,10 @@ flowchart TD
     classDef todo fill:#e5e7eb,stroke:#6b7280,color:#000;
     class DS,SPLIT,AUD,META,WAV,HF,LM,FS,CLU,ALLOW done;
     class ML,CNN,MLP,OUT,EVAL todo;
+    class ML done;
 ```
 
-Yellow: implemented in R1/R2. Grey: R3/R4, not started.
+Yellow: implemented in R1/R2/R3. Grey: R4 and the final cross-model evaluation, not started.
 
 ---
 
@@ -318,6 +319,21 @@ HF + RBF SVM: 70.12% F1
 ```
 
 This is only a reference anchor and full reproduction is not required, because the paper used about 1,700 more complete specialised acoustic features plus ReliefF, whereas our coursework version may use a more compact librosa feature set.
+
+### 7.5 R3 Result (11/11/2026)
+
+All six models (the four required ones, kNN and Random Forest) were implemented, tuned on validation from grids declared in advance and evaluated once on the test split in their frozen configuration:
+
+| Model | Validation Macro-F1 | Test Macro-F1 |
+|---|---:|---:|
+| Logistic Regression (softmax, `none`) | 0.6191 | 0.6291 |
+| RBF SVM (`low_variance`) | 0.6426 | 0.6055 |
+| Random Forest (`low_variance`, 3 seeds) | 0.6424 | 0.6044 |
+| Decision Tree (`low_variance`) | 0.5916 | 0.5812 |
+| kNN (`mutual_information`) | 0.5908 | 0.5757 |
+| Gaussian Naive Bayes (`mutual_information`) | 0.5603 | 0.5541 |
+
+Bootstrap intervals are about 0.08 wide, so close models cannot be ranked. H1, H2 and H4 are supported, H6 mostly, H3 partly and H5 awaits R4; the evidence is in [`r3_evaluation/summary.md`](../R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/summary.md) section 8. The best test Macro-F1 (0.629) is below the paper's 70.12% F1 anchor, which uses about 1,700 features and a different protocol.
 
 ---
 
