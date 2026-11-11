@@ -1,0 +1,81 @@
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+Decision Tree,low_variance,test,42,count,Q1,88.0,20.0,7.0,18.0
+Decision Tree,low_variance,test,42,count,Q2,36.0,96.0,4.0,1.0
+Decision Tree,low_variance,test,42,count,Q3,18.0,5.0,40.0,60.0
+Decision Tree,low_variance,test,42,count,Q4,20.0,1.0,27.0,91.0
+Decision Tree,low_variance,test,42,row_normalised,Q1,0.661654,0.150376,0.052632,0.135338
+Decision Tree,low_variance,test,42,row_normalised,Q2,0.262774,0.70073,0.029197,0.007299
+Decision Tree,low_variance,test,42,row_normalised,Q3,0.146341,0.04065,0.325203,0.487805
+Decision Tree,low_variance,test,42,row_normalised,Q4,0.143885,0.007194,0.194245,0.654676
+Decision Tree,low_variance,test,43,count,Q1,88.0,20.0,7.0,18.0
+Decision Tree,low_variance,test,43,count,Q2,36.0,96.0,4.0,1.0
+Decision Tree,low_variance,test,43,count,Q3,18.0,5.0,40.0,60.0
+Decision Tree,low_variance,test,43,count,Q4,20.0,1.0,27.0,91.0
+Decision Tree,low_variance,test,43,row_normalised,Q1,0.661654,0.150376,0.052632,0.135338
+Decision Tree,low_variance,test,43,row_normalised,Q2,0.262774,0.70073,0.029197,0.007299
+Decision Tree,low_variance,test,43,row_normalised,Q3,0.146341,0.04065,0.325203,0.487805
+Decision Tree,low_variance,test,43,row_normalised,Q4,0.143885,0.007194,0.194245,0.654676
+Decision Tree,low_variance,test,44,count,Q1,88.0,20.0,7.0,18.0
+Decision Tree,low_variance,test,44,count,Q2,36.0,96.0,4.0,1.0
+Decision Tree,low_variance,test,44,count,Q3,18.0,5.0,40.0,60.0
+Decision Tree,low_variance,test,44,count,Q4,20.0,1.0,27.0,91.0
+Decision Tree,low_variance,test,44,row_normalised,Q1,0.661654,0.150376,0.052632,0.135338
+Decision Tree,low_variance,test,44,row_normalised,Q2,0.262774,0.70073,0.029197,0.007299
+Decision Tree,low_variance,test,44,row_normalised,Q3,0.146341,0.04065,0.325203,0.487805
+Decision Tree,low_variance,test,44,row_normalised,Q4,0.143885,0.007194,0.194245,0.654676
+Random Forest,low_variance,test,42,count,Q1,89.0,13.0,9.0,22.0
+Random Forest,low_variance,test,42,count,Q2,32.0,102.0,2.0,1.0
+Random Forest,low_variance,test,42,count,Q3,15.0,4.0,42.0,62.0
+Random Forest,low_variance,test,42,count,Q4,21.0,0.0,22.0,96.0
+Random Forest,low_variance,test,42,row_normalised,Q1,0.669173,0.097744,0.067669,0.165414
+Random Forest,low_variance,test,42,row_normalised,Q2,0.233577,0.744526,0.014599,0.007299
+Random Forest,low_variance,test,42,row_normalised,Q3,0.121951,0.03252,0.341463,0.504065
+Random Forest,low_variance,test,42,row_normalised,Q4,0.151079,0.0,0.158273,0.690647
+Random Forest,low_variance,test,43,count,Q1,91.0,14.0,9.0,19.0
+Random Forest,low_variance,test,43,count,Q2,29.0,104.0,1.0,3.0
+Random Forest,low_variance,test,43,count,Q3,15.0,3.0,41.0,64.0
+Random Forest,low_variance,test,43,count,Q4,17.0,1.0,25.0,96.0
+Random Forest,low_variance,test,43,row_normalised,Q1,0.684211,0.105263,0.067669,0.142857
+Random Forest,low_variance,test,43,row_normalised,Q2,0.211679,0.759124,0.007299,0.021898
+Random Forest,low_variance,test,43,row_normalised,Q3,0.121951,0.02439,0.333333,0.520325
+Random Forest,low_variance,test,43,row_normalised,Q4,0.122302,0.007194,0.179856,0.690647
+Random Forest,low_variance,test,44,count,Q1,87.0,14.0,10.0,22.0
+Random Forest,low_variance,test,44,count,Q2,29.0,104.0,1.0,3.0
+Random Forest,low_variance,test,44,count,Q3,15.0,4.0,39.0,65.0
+Random Forest,low_variance,test,44,count,Q4,19.0,0.0,30.0,90.0
+Random Forest,low_variance,test,44,row_normalised,Q1,0.654135,0.105263,0.075188,0.165414
+Random Forest,low_variance,test,44,row_normalised,Q2,0.211679,0.759124,0.007299,0.021898
+Random Forest,low_variance,test,44,row_normalised,Q3,0.121951,0.03252,0.317073,0.528455
+Random Forest,low_variance,test,44,row_normalised,Q4,0.136691,0.0,0.215827,0.647482
+Gaussian Naive Bayes,mutual_information,test,42,count,Q1,87.0,23.0,10.0,13.0
+Gaussian Naive Bayes,mutual_information,test,42,count,Q2,32.0,103.0,1.0,1.0
+Gaussian Naive Bayes,mutual_information,test,42,count,Q3,27.0,2.0,38.0,56.0
+Gaussian Naive Bayes,mutual_information,test,42,count,Q4,31.0,0.0,36.0,72.0
+Gaussian Naive Bayes,mutual_information,test,42,row_normalised,Q1,0.654135,0.172932,0.075188,0.097744
+Gaussian Naive Bayes,mutual_information,test,42,row_normalised,Q2,0.233577,0.751825,0.007299,0.007299
+Gaussian Naive Bayes,mutual_information,test,42,row_normalised,Q3,0.219512,0.01626,0.308943,0.455285
+Gaussian Naive Bayes,mutual_information,test,42,row_normalised,Q4,0.223022,0.0,0.258993,0.517986
+Logistic Regression (softmax),none,test,42,count,Q1,98.0,10.0,9.0,16.0
+Logistic Regression (softmax),none,test,42,count,Q2,29.0,102.0,5.0,1.0
+Logistic Regression (softmax),none,test,42,count,Q3,10.0,3.0,52.0,58.0
+Logistic Regression (softmax),none,test,42,count,Q4,12.0,0.0,43.0,84.0
+Logistic Regression (softmax),none,test,42,row_normalised,Q1,0.736842,0.075188,0.067669,0.120301
+Logistic Regression (softmax),none,test,42,row_normalised,Q2,0.211679,0.744526,0.036496,0.007299
+Logistic Regression (softmax),none,test,42,row_normalised,Q3,0.081301,0.02439,0.422764,0.471545
+Logistic Regression (softmax),none,test,42,row_normalised,Q4,0.086331,0.0,0.309353,0.604317
+RBF SVM,low_variance,test,42,count,Q1,91.0,12.0,13.0,17.0
+RBF SVM,low_variance,test,42,count,Q2,31.0,98.0,4.0,4.0
+RBF SVM,low_variance,test,42,count,Q3,20.0,3.0,58.0,42.0
+RBF SVM,low_variance,test,42,count,Q4,20.0,0.0,44.0,75.0
+RBF SVM,low_variance,test,42,row_normalised,Q1,0.684211,0.090226,0.097744,0.12782
+RBF SVM,low_variance,test,42,row_normalised,Q2,0.226277,0.715328,0.029197,0.029197
+RBF SVM,low_variance,test,42,row_normalised,Q3,0.162602,0.02439,0.471545,0.341463
+RBF SVM,low_variance,test,42,row_normalised,Q4,0.143885,0.0,0.316547,0.539568
+kNN,mutual_information,test,42,count,Q1,91.0,13.0,8.0,21.0
+kNN,mutual_information,test,42,count,Q2,37.0,97.0,0.0,3.0
+kNN,mutual_information,test,42,count,Q3,22.0,2.0,38.0,61.0
+kNN,mutual_information,test,42,count,Q4,23.0,1.0,30.0,85.0
+kNN,mutual_information,test,42,row_normalised,Q1,0.684211,0.097744,0.06015,0.157895
+kNN,mutual_information,test,42,row_normalised,Q2,0.270073,0.708029,0.0,0.021898
+kNN,mutual_information,test,42,row_normalised,Q3,0.178862,0.01626,0.308943,0.495935
+kNN,mutual_information,test,42,row_normalised,Q4,0.165468,0.007194,0.215827,0.611511

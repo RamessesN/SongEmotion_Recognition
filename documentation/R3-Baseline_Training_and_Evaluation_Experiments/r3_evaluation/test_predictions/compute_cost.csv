@@ -1,0 +1,11 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+Decision Tree,low_variance,test,42,1,cpu,,0.051518,0.000138,532,,
+Decision Tree,low_variance,test,43,1,cpu,,0.051214,0.000123,532,,
+Decision Tree,low_variance,test,44,1,cpu,,0.05113,0.000111,532,,
+Random Forest,low_variance,test,42,1,cpu,,9.869864,0.025611,532,,
+Random Forest,low_variance,test,43,1,cpu,,9.905631,0.02257,532,,
+Random Forest,low_variance,test,44,1,cpu,,9.833024,0.026597,532,,
+Gaussian Naive Bayes,mutual_information,test,42,1,cpu,,0.000819,0.000187,532,,
+Logistic Regression (softmax),none,test,42,1,cpu,,0.04548,0.000148,532,,
+RBF SVM,low_variance,test,42,1,cpu,,0.114903,0.036151,532,,
+kNN,mutual_information,test,42,1,cpu,,0.000351,0.02497,532,,

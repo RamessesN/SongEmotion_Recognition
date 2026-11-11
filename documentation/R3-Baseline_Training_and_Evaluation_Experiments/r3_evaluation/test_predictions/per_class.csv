@@ -1,0 +1,41 @@
+model,feature_set,split,seed,label,precision,recall,f1,support
+Decision Tree,low_variance,test,42,Q1,0.54321,0.661654,0.59661,133
+Decision Tree,low_variance,test,42,Q2,0.786885,0.70073,0.741313,137
+Decision Tree,low_variance,test,42,Q3,0.512821,0.325203,0.39801,123
+Decision Tree,low_variance,test,42,Q4,0.535294,0.654676,0.588997,139
+Decision Tree,low_variance,test,43,Q1,0.54321,0.661654,0.59661,133
+Decision Tree,low_variance,test,43,Q2,0.786885,0.70073,0.741313,137
+Decision Tree,low_variance,test,43,Q3,0.512821,0.325203,0.39801,123
+Decision Tree,low_variance,test,43,Q4,0.535294,0.654676,0.588997,139
+Decision Tree,low_variance,test,44,Q1,0.54321,0.661654,0.59661,133
+Decision Tree,low_variance,test,44,Q2,0.786885,0.70073,0.741313,137
+Decision Tree,low_variance,test,44,Q3,0.512821,0.325203,0.39801,123
+Decision Tree,low_variance,test,44,Q4,0.535294,0.654676,0.588997,139
+Random Forest,low_variance,test,42,Q1,0.566879,0.669173,0.613793,133
+Random Forest,low_variance,test,42,Q2,0.857143,0.744526,0.796875,137
+Random Forest,low_variance,test,42,Q3,0.56,0.341463,0.424242,123
+Random Forest,low_variance,test,42,Q4,0.530387,0.690647,0.6,139
+Random Forest,low_variance,test,43,Q1,0.598684,0.684211,0.638596,133
+Random Forest,low_variance,test,43,Q2,0.852459,0.759124,0.803089,137
+Random Forest,low_variance,test,43,Q3,0.539474,0.333333,0.41206,123
+Random Forest,low_variance,test,43,Q4,0.527473,0.690647,0.598131,139
+Random Forest,low_variance,test,44,Q1,0.58,0.654135,0.614841,133
+Random Forest,low_variance,test,44,Q2,0.852459,0.759124,0.803089,137
+Random Forest,low_variance,test,44,Q3,0.4875,0.317073,0.384236,123
+Random Forest,low_variance,test,44,Q4,0.5,0.647482,0.564263,139
+Gaussian Naive Bayes,mutual_information,test,42,Q1,0.491525,0.654135,0.56129,133
+Gaussian Naive Bayes,mutual_information,test,42,Q2,0.804688,0.751825,0.777358,137
+Gaussian Naive Bayes,mutual_information,test,42,Q3,0.447059,0.308943,0.365385,123
+Gaussian Naive Bayes,mutual_information,test,42,Q4,0.507042,0.517986,0.512456,139
+Logistic Regression (softmax),none,test,42,Q1,0.657718,0.736842,0.695035,133
+Logistic Regression (softmax),none,test,42,Q2,0.886957,0.744526,0.809524,137
+Logistic Regression (softmax),none,test,42,Q3,0.477064,0.422764,0.448276,123
+Logistic Regression (softmax),none,test,42,Q4,0.528302,0.604317,0.563758,139
+RBF SVM,low_variance,test,42,Q1,0.561728,0.684211,0.616949,133
+RBF SVM,low_variance,test,42,Q2,0.867257,0.715328,0.784,137
+RBF SVM,low_variance,test,42,Q3,0.487395,0.471545,0.479339,123
+RBF SVM,low_variance,test,42,Q4,0.543478,0.539568,0.541516,139
+kNN,mutual_information,test,42,Q1,0.526012,0.684211,0.594771,133
+kNN,mutual_information,test,42,Q2,0.858407,0.708029,0.776,137
+kNN,mutual_information,test,42,Q3,0.5,0.308943,0.38191,123
+kNN,mutual_information,test,42,Q4,0.5,0.611511,0.550162,139

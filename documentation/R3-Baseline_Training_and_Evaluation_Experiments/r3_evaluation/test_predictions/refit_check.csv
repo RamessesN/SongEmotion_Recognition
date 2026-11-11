@@ -1,0 +1,11 @@
+model,feature_set,seed,config_id,committed_val_macro_f1,refit_val_macro_f1,difference,val_prediction_agreement,test_macro_f1
+Decision Tree,low_variance,42,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,0.591608,0.591608,-0.0,1.0,0.581232
+Decision Tree,low_variance,43,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,0.591608,0.591608,-0.0,1.0,0.581232
+Decision Tree,low_variance,44,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,0.591608,0.591608,-0.0,1.0,0.581232
+Random Forest,low_variance,42,trees=500;max_features=0.3;min_samples_leaf=1,0.64696,0.649867,0.002907,0.983083,0.608728
+Random Forest,low_variance,43,trees=500;max_features=0.3;min_samples_leaf=1,0.643879,0.650487,0.006608,0.992481,0.612969
+Random Forest,low_variance,44,trees=500;max_features=0.3;min_samples_leaf=1,0.636466,0.634719,-0.001747,0.996241,0.591607
+Gaussian Naive Bayes,mutual_information,42,var_smoothing=1e-3;prior=uniform,0.560331,0.560331,0.0,1.0,0.554122
+Logistic Regression (softmax),none,42,lr08,0.619136,0.619136,-0.0,1.0,0.629148
+RBF SVM,low_variance,42,C=10.0;gamma=0.01,0.642576,0.642576,0.0,1.0,0.605451
+kNN,mutual_information,42,k=41;weights=uniform,0.590818,0.590818,0.0,1.0,0.575711

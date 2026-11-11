@@ -1,0 +1,109 @@
+model,feature_set,split,seed,cohort,n_samples,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Decision Tree,low_variance,test,42,seen_in_train,322,0.601513,0.608696,0.603512,0.612687,0.603512
+Decision Tree,low_variance,test,42,unseen_in_train,210,0.548404,0.566667,0.557591,0.566869,0.557591
+Decision Tree,low_variance,test,42,unknown,0,,,,,
+Decision Tree,low_variance,test,43,seen_in_train,322,0.601513,0.608696,0.603512,0.612687,0.603512
+Decision Tree,low_variance,test,43,unseen_in_train,210,0.548404,0.566667,0.557591,0.566869,0.557591
+Decision Tree,low_variance,test,43,unknown,0,,,,,
+Decision Tree,low_variance,test,44,seen_in_train,322,0.601513,0.608696,0.603512,0.612687,0.603512
+Decision Tree,low_variance,test,44,unseen_in_train,210,0.548404,0.566667,0.557591,0.566869,0.557591
+Decision Tree,low_variance,test,44,unknown,0,,,,,
+Decision Tree,low_variance,validation,42,seen_in_train,321,0.629510,0.638629,0.631315,0.635182,0.631315
+Decision Tree,low_variance,validation,42,unseen_in_train,209,0.539863,0.545455,0.548954,0.571215,0.548954
+Decision Tree,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Decision Tree,low_variance,validation,43,seen_in_train,321,0.629510,0.638629,0.631315,0.635182,0.631315
+Decision Tree,low_variance,validation,43,unseen_in_train,209,0.539863,0.545455,0.548954,0.571215,0.548954
+Decision Tree,low_variance,validation,43,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Decision Tree,low_variance,validation,44,seen_in_train,321,0.629510,0.638629,0.631315,0.635182,0.631315
+Decision Tree,low_variance,validation,44,unseen_in_train,209,0.539863,0.545455,0.548954,0.571215,0.548954
+Decision Tree,low_variance,validation,44,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Decision Tree,none,validation,42,seen_in_train,321,0.629510,0.638629,0.631315,0.635182,0.631315
+Decision Tree,none,validation,42,unseen_in_train,209,0.539863,0.545455,0.548954,0.571215,0.548954
+Decision Tree,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Decision Tree,none,validation,43,seen_in_train,321,0.629510,0.638629,0.631315,0.635182,0.631315
+Decision Tree,none,validation,43,unseen_in_train,209,0.539863,0.545455,0.548954,0.571215,0.548954
+Decision Tree,none,validation,43,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Decision Tree,none,validation,44,seen_in_train,321,0.629510,0.638629,0.631315,0.635182,0.631315
+Decision Tree,none,validation,44,unseen_in_train,209,0.539863,0.545455,0.548954,0.571215,0.548954
+Decision Tree,none,validation,44,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Gaussian Naive Bayes,low_variance,validation,42,seen_in_train,321,0.580364,0.591900,0.584462,0.581061,0.584462
+Gaussian Naive Bayes,low_variance,validation,42,unseen_in_train,209,0.481419,0.483254,0.488230,0.510268,0.488230
+Gaussian Naive Bayes,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Gaussian Naive Bayes,mutual_information,test,42,seen_in_train,322,0.535805,0.555901,0.548020,0.538664,0.548020
+Gaussian Naive Bayes,mutual_information,test,42,unseen_in_train,210,0.572883,0.576190,0.570334,0.584623,0.570334
+Gaussian Naive Bayes,mutual_information,test,42,unknown,0,,,,,
+Gaussian Naive Bayes,mutual_information,validation,42,seen_in_train,321,0.591476,0.604361,0.597954,0.590607,0.597954
+Gaussian Naive Bayes,mutual_information,validation,42,unseen_in_train,209,0.519019,0.521531,0.526405,0.550796,0.526405
+Gaussian Naive Bayes,mutual_information,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Gaussian Naive Bayes,none,validation,42,seen_in_train,321,0.602430,0.613707,0.606669,0.602995,0.606669
+Gaussian Naive Bayes,none,validation,42,unseen_in_train,209,0.493103,0.497608,0.503462,0.522762,0.503462
+Gaussian Naive Bayes,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Logistic Regression (ovr),low_variance,validation,42,seen_in_train,321,0.638978,0.644860,0.644148,0.636560,0.644148
+Logistic Regression (ovr),low_variance,validation,42,unseen_in_train,209,0.571748,0.574163,0.573054,0.575912,0.573054
+Logistic Regression (ovr),low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Logistic Regression (ovr),mutual_information,validation,42,seen_in_train,321,0.609366,0.616822,0.616413,0.606793,0.616413
+Logistic Regression (ovr),mutual_information,validation,42,unseen_in_train,209,0.545066,0.550239,0.548356,0.549633,0.548356
+Logistic Regression (ovr),mutual_information,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Logistic Regression (ovr),none,validation,42,seen_in_train,321,0.628435,0.638629,0.635210,0.625377,0.635210
+Logistic Regression (ovr),none,validation,42,unseen_in_train,209,0.569953,0.578947,0.579400,0.581570,0.579400
+Logistic Regression (ovr),none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Logistic Regression (softmax),low_variance,validation,42,seen_in_train,321,0.638982,0.641745,0.644222,0.638611,0.644222
+Logistic Regression (softmax),low_variance,validation,42,unseen_in_train,209,0.592814,0.593301,0.593122,0.600836,0.593122
+Logistic Regression (softmax),low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Logistic Regression (softmax),mutual_information,validation,42,seen_in_train,321,0.606722,0.610592,0.610402,0.604581,0.610402
+Logistic Regression (softmax),mutual_information,validation,42,unseen_in_train,209,0.563868,0.564593,0.564579,0.576318,0.564579
+Logistic Regression (softmax),mutual_information,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Logistic Regression (softmax),none,test,42,seen_in_train,322,0.630798,0.633540,0.627804,0.639429,0.627804
+Logistic Regression (softmax),none,test,42,unseen_in_train,210,0.624817,0.628571,0.624961,0.632715,0.624961
+Logistic Regression (softmax),none,test,42,unknown,0,,,,,
+Logistic Regression (softmax),none,validation,42,seen_in_train,321,0.656147,0.657321,0.659710,0.654759,0.659710
+Logistic Regression (softmax),none,validation,42,unseen_in_train,209,0.568817,0.569378,0.571524,0.579139,0.571524
+Logistic Regression (softmax),none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+RBF SVM,low_variance,test,42,seen_in_train,322,0.622527,0.621118,0.618747,0.630486,0.618747
+RBF SVM,low_variance,test,42,unseen_in_train,210,0.574581,0.580952,0.576097,0.587286,0.576097
+RBF SVM,low_variance,test,42,unknown,0,,,,,
+RBF SVM,low_variance,validation,42,seen_in_train,321,0.689906,0.691589,0.689930,0.690457,0.689930
+RBF SVM,low_variance,validation,42,unseen_in_train,209,0.576960,0.578947,0.580969,0.590616,0.580969
+RBF SVM,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+RBF SVM,none,validation,42,seen_in_train,321,0.682482,0.688474,0.684470,0.681597,0.684470
+RBF SVM,none,validation,42,unseen_in_train,209,0.551910,0.559809,0.562637,0.565239,0.562637
+RBF SVM,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Random Forest,low_variance,test,42,seen_in_train,322,0.634256,0.642857,0.636976,0.651116,0.636976
+Random Forest,low_variance,test,42,unseen_in_train,210,0.564744,0.580952,0.569292,0.589288,0.569292
+Random Forest,low_variance,test,42,unknown,0,,,,,
+Random Forest,low_variance,test,43,seen_in_train,322,0.633404,0.642857,0.636768,0.646288,0.636768
+Random Forest,low_variance,test,43,unseen_in_train,210,0.578051,0.595238,0.584316,0.600754,0.584316
+Random Forest,low_variance,test,43,unknown,0,,,,,
+Random Forest,low_variance,test,44,seen_in_train,322,0.616602,0.624224,0.618352,0.627670,0.618352
+Random Forest,low_variance,test,44,unseen_in_train,210,0.548316,0.566667,0.553783,0.564786,0.553783
+Random Forest,low_variance,test,44,unknown,0,,,,,
+Random Forest,low_variance,validation,42,seen_in_train,321,0.684862,0.691589,0.687705,0.685188,0.687705
+Random Forest,low_variance,validation,42,unseen_in_train,209,0.596054,0.602871,0.610297,0.645567,0.610297
+Random Forest,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Random Forest,low_variance,validation,43,seen_in_train,321,0.672111,0.679128,0.675298,0.671600,0.675298
+Random Forest,low_variance,validation,43,unseen_in_train,209,0.607855,0.617225,0.624559,0.662262,0.624559
+Random Forest,low_variance,validation,43,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Random Forest,low_variance,validation,44,seen_in_train,321,0.673823,0.682243,0.677711,0.674088,0.677711
+Random Forest,low_variance,validation,44,unseen_in_train,209,0.585835,0.593301,0.600459,0.635497,0.600459
+Random Forest,low_variance,validation,44,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Random Forest,none,validation,42,seen_in_train,321,0.671637,0.679128,0.674228,0.672381,0.674228
+Random Forest,none,validation,42,unseen_in_train,209,0.582362,0.593301,0.600645,0.637318,0.600645
+Random Forest,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Random Forest,none,validation,43,seen_in_train,321,0.674779,0.682243,0.677711,0.674773,0.677711
+Random Forest,none,validation,43,unseen_in_train,209,0.593439,0.598086,0.604510,0.636594,0.604510
+Random Forest,none,validation,43,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+Random Forest,none,validation,44,seen_in_train,321,0.674697,0.682243,0.678005,0.673468,0.678005
+Random Forest,none,validation,44,unseen_in_train,209,0.608030,0.612440,0.620135,0.669119,0.620135
+Random Forest,none,validation,44,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+kNN,low_variance,validation,42,seen_in_train,321,0.622801,0.635514,0.627326,0.626464,0.627326
+kNN,low_variance,validation,42,unseen_in_train,209,0.516482,0.531100,0.530210,0.533581,0.530210
+kNN,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+kNN,mutual_information,test,42,seen_in_train,322,0.612421,0.618012,0.612272,0.635277,0.612272
+kNN,mutual_information,test,42,unseen_in_train,210,0.518193,0.533333,0.525623,0.534848,0.525623
+kNN,mutual_information,test,42,unknown,0,,,,,
+kNN,mutual_information,validation,42,seen_in_train,321,0.628084,0.638629,0.631491,0.629665,0.631491
+kNN,mutual_information,validation,42,unseen_in_train,209,0.541181,0.550239,0.556684,0.567492,0.556684
+kNN,mutual_information,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
+kNN,none,validation,42,seen_in_train,321,0.611920,0.632399,0.620145,0.623563,0.620145
+kNN,none,validation,42,unseen_in_train,209,0.517876,0.540670,0.543913,0.539277,0.543913
+kNN,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
