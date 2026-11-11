@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-R1/R2: Build the pipeline diagram shown in every notebook
+R1/R2/R3: Build the pipeline diagram shown in every notebook
 
 @brief Render the one shared pipeline diagram as SVG (Graphviz `dot`), once per
        notebook, with only that notebook's own node(s) highlighted in yellow.
@@ -36,6 +36,12 @@ HIGHLIGHT = {
     "R2/R2_logmel_pca.ipynb": ["MEL", "PCA"],
     "R2/R2_metadata_feature_selection.ipynb": ["SEL"],
     "R2/R2_clustering.ipynb": ["CLU"],
+    "R3/R3_decision_tree.ipynb": ["DT"],
+    "R3/R3_random_forest.ipynb": ["RF"],
+    "R3/R3_logistic_regression.ipynb": ["LR"],
+    "R3/R3_naive_bayes.ipynb": ["NB"],
+    "R3/R3_svm.ipynb": ["SVM"],
+    "R3/R3_evaluation.ipynb": ["EVAL"],
 }
 
 ## @brief Node id -> (title, detail lines, shape).
@@ -50,11 +56,20 @@ NODES = {
     "PCA": ("PCA exploration", ["pca_analysis.py"], "box"),
     "CLU": ("Clustering", ["clustering_analysis.py"], "box"),
     "SEL": ("Metadata encoding and feature selection", ["metadata_selection.py"], "box"),
-    "R34": ("R3 / R4 models", [], "box"),
+    "DT": ("Decision Tree", ["baseline_decision_tree.py"], "box"),
+    "RF": ("Random Forest", ["baseline_random_forest.py"], "box"),
+    "LR": ("Logistic Regression", ["baseline_logistic_regression.py"], "box"),
+    "NB": ("Gaussian Naive Bayes (+ kNN)", ["baseline_naive_bayes.py"], "box"),
+    "SVM": ("RBF SVM", ["baseline_svm.py"], "box"),
+    "EVAL": ("Unified baseline evaluation", ["baseline_evaluation.py", "val metrics · confusion · common errors"], "box"),
+    "R4": ("R4 neural models", [], "box"),
 }
+INSIDE_R3 = ["DT", "RF", "LR", "NB", "SVM", "EVAL"]
+R3_MODELS = ["DT", "RF", "LR", "NB", "SVM"]
 INSIDE_R2 = ["IDX", "MAN", "QA", "FEAT", "MEL", "PCA", "CLU", "SEL"]
 EDGES = [("RAW", "IDX"), ("IDX", "MAN"), ("MAN", "QA"), ("QA", "FEAT"), ("QA", "MEL"), ("MAN", "SEL"),
-         ("FEAT", "SEL"), ("FEAT", "PCA"), ("FEAT", "CLU"), ("FEAT", "R34"), ("MEL", "R34"), ("SEL", "R34")]
+         ("FEAT", "SEL"), ("FEAT", "PCA"), ("FEAT", "CLU"), ("MEL", "R4"), ("SEL", "R4"), ("FEAT", "R4")]
+EDGES += [("SEL", m) for m in R3_MODELS] + [(m, "EVAL") for m in R3_MODELS]
 
 
 def esc(text: str) -> str:
@@ -85,7 +100,11 @@ def to_dot(highlight: list[str]) -> str:
                'style="rounded,filled"; fillcolor="#ffffff"; color="#cbd5e1";')
     out += ["    " + node(n) for n in INSIDE_R2]
     out.append("  }")
-    out.append(node("R34"))
+    out.append('  subgraph cluster_r3 { label=<<B>R3 baselines (75 acoustic features + selected metadata)</B>>; labeljust=l; fontname="Helvetica"; fontsize=12; '
+               'style="rounded,filled"; fillcolor="#ffffff"; color="#cbd5e1";')
+    out += ["    " + node(n) for n in INSIDE_R3]
+    out.append("  }")
+    out.append(node("R4"))
     out += [f"  {a} -> {b};" for a, b in EDGES]
     out.append('  R1D -> IDX [style=dashed, lhead=cluster_r2, label=<<I>design basis</I>>, fontname="Helvetica", fontsize=10, fontcolor="#475569"];')
     out.append("}")
@@ -116,7 +135,7 @@ def embed(notebook: Path, svg: Path) -> None:
     nb = json.loads(notebook.read_text(encoding="utf-8"))
     payload = base64.b64encode(svg.read_bytes()).decode("ascii")
     image = f"![Pipeline diagram: this notebook's part is highlighted in yellow](attachment:{svg.name})"
-    pattern = re.compile(r"```mermaid\n.*?```|!\[Pipeline diagram[^\n]*\]\(attachment:[^)]*\)", re.S)
+    pattern = re.compile(r"```mermaid\n.*?```|!\[Pipeline diagram[^\n]*\]\(attachment:[^)]*\)|<!-- pipeline diagram:[^>]*-->", re.S)
     for cell in nb["cells"]:
         if cell["cell_type"] != "markdown":
             continue
@@ -126,7 +145,16 @@ def embed(notebook: Path, svg: Path) -> None:
             cell["attachments"] = {svg.name: {"image/svg+xml": payload}}
             break
     else:
-        raise SystemExit(f"no diagram cell found in {notebook}")
+        # No placeholder yet: append the diagram to the cell holding section 1 (else the title cell).
+        md = [c for c in nb["cells"] if c["cell_type"] == "markdown"]
+        for cell in [c for c in md if "## 1." in "".join(c["source"])] + md[:1]:
+            text = "".join(cell["source"])
+            if True:
+                cell["source"] = (text.rstrip("\n") + "\n\n" + image).splitlines(keepends=True)
+                cell["attachments"] = {svg.name: {"image/svg+xml": payload}}
+                break
+        else:
+            raise SystemExit(f"no diagram cell found in {notebook}")
     notebook.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
