@@ -152,6 +152,8 @@ The limits are equally important: a single tree is unstable, has high variance, 
 - **Distribution shift.** The validation split has a different genre distribution from train and artist overlap exists; the validation score is not a clean estimate of generalisation to new artists.
 - **No test result in this stage.** Yuwei evaluates the frozen configuration on test once; this summary must not be read as a test score.
 
+The committed numbers come from the author's machine. A rerun with the same pinned versions on another machine (macOS, 10/11/2026) selected the same configuration with the same validation Macro-F1 (0.5916), but 45 of the 720 grid scores differed by up to 0.015, so individual grid cells depend on the platform. The frozen configuration is unaffected.
+
 ## 9. Reproduction
 
 From the repository root, with the pinned environment:

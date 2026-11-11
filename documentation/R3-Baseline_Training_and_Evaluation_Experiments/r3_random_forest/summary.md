@@ -136,6 +136,8 @@ It is less useful when a human must read the exact decision path; for that, the 
 - **Q3/Q4 remains unresolved.** The forest improves F1 but still sends 38.2% of Q3 songs to Q4.
 - **No test result here.** Yuwei evaluates the frozen configuration on test once.
 
+The committed numbers come from the author's machine. A rerun with the same pinned versions on another machine (macOS, 10/11/2026) selected the same configuration but gave a mean validation Macro-F1 of 0.6450 for it (seeds 42, 43, 44: 0.6499, 0.6505, 0.6347) instead of 0.6424, so the third decimal depends on the platform. The frozen configuration is unaffected; final numbers come from the integration run.
+
 ## 8. Reproduction
 
 From the repository root, with the pinned environment:
