@@ -1,0 +1,4 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+kNN,none,validation,42,1,cpu,,0.000248,0.006106,532,,
+kNN,low_variance,validation,42,1,cpu,,0.000431,0.004295,532,,
+kNN,mutual_information,validation,42,1,cpu,,0.000198,0.00394,532,,

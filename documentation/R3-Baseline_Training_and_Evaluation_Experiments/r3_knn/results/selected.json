@@ -1,0 +1,44 @@
+{
+  "per_feature_set": {
+    "none": {
+      "feature_set": "none",
+      "k": 41,
+      "weights": "distance",
+      "n_features": 75,
+      "val_macro_f1": 0.5719883327124891,
+      "val_accuracy": 0.5939849624060151,
+      "fit_seconds": 0.00024775000929366797,
+      "predict_seconds": 0.006105999986175448
+    },
+    "low_variance": {
+      "feature_set": "low_variance",
+      "k": 21,
+      "weights": "distance",
+      "n_features": 67,
+      "val_macro_f1": 0.5785729245053255,
+      "val_accuracy": 0.5921052631578947,
+      "fit_seconds": 0.00043112499406561255,
+      "predict_seconds": 0.004295375008950941
+    },
+    "mutual_information": {
+      "feature_set": "mutual_information",
+      "k": 41,
+      "weights": "uniform",
+      "n_features": 30,
+      "val_macro_f1": 0.5908182482064682,
+      "val_accuracy": 0.6015037593984962,
+      "fit_seconds": 0.0001977079955395311,
+      "predict_seconds": 0.003939999995054677
+    }
+  },
+  "overall": {
+    "feature_set": "mutual_information",
+    "k": 41,
+    "weights": "uniform",
+    "n_features": 30,
+    "val_macro_f1": 0.5908182482064682,
+    "val_accuracy": 0.6015037593984962,
+    "fit_seconds": 0.0001977079955395311,
+    "predict_seconds": 0.003939999995054677
+  }
+}
