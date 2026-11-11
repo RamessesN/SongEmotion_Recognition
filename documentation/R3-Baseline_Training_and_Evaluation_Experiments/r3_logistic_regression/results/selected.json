@@ -7,14 +7,14 @@
     "class_weight": "none",
     "order": 8,
     "n_features": 75,
-    "train_macro_f1": 0.68814,
+    "train_macro_f1": 0.688594,
     "val_macro_f1": 0.619136,
     "val_accuracy": 0.620301,
-    "max_n_iter": 242,
-    "n_iter": "[242]",
+    "max_n_iter": 246,
+    "n_iter": "[246]",
     "converged": true,
-    "fit_seconds": 0.153085,
-    "prediction_seconds": 0.000281
+    "fit_seconds": 0.042533,
+    "prediction_seconds": 6.7e-05
   },
   "per_feature_strategy": [
     {
@@ -25,31 +25,31 @@
       "class_weight": "none",
       "order": 8,
       "n_features": 75,
-      "train_macro_f1": 0.68814,
+      "train_macro_f1": 0.688594,
       "val_macro_f1": 0.619136,
       "val_accuracy": 0.620301,
-      "max_n_iter": 242,
-      "n_iter": "[242]",
+      "max_n_iter": 246,
+      "n_iter": "[246]",
       "converged": true,
-      "fit_seconds": 0.153085,
-      "prediction_seconds": 0.000281
+      "fit_seconds": 0.042533,
+      "prediction_seconds": 6.7e-05
     },
     {
-      "config_id": "lr29",
+      "config_id": "lr27",
       "feature_set": "low_variance",
       "strategy": "softmax",
-      "C": 100.0,
+      "C": 10.0,
       "class_weight": "balanced",
-      "order": 29,
+      "order": 27,
       "n_features": 67,
-      "train_macro_f1": 0.680835,
-      "val_macro_f1": 0.617384,
-      "val_accuracy": 0.618421,
-      "max_n_iter": 210,
-      "n_iter": "[210]",
+      "train_macro_f1": 0.682412,
+      "val_macro_f1": 0.618948,
+      "val_accuracy": 0.620301,
+      "max_n_iter": 193,
+      "n_iter": "[193]",
       "converged": true,
-      "fit_seconds": 0.141499,
-      "prediction_seconds": 0.000282
+      "fit_seconds": 0.033434,
+      "prediction_seconds": 7e-05
     },
     {
       "config_id": "lr37",
@@ -65,8 +65,8 @@
       "max_n_iter": 96,
       "n_iter": "[86, 86, 96, 71]",
       "converged": true,
-      "fit_seconds": 0.130664,
-      "prediction_seconds": 0.000639
+      "fit_seconds": 0.026494,
+      "prediction_seconds": 0.000183
     },
     {
       "config_id": "lr10",
@@ -82,8 +82,8 @@
       "max_n_iter": 21,
       "n_iter": "[19, 17, 21, 20]",
       "converged": true,
-      "fit_seconds": 0.040461,
-      "prediction_seconds": 0.000702
+      "fit_seconds": 0.008402,
+      "prediction_seconds": 0.000185
     },
     {
       "config_id": "lr43",
@@ -99,8 +99,8 @@
       "max_n_iter": 45,
       "n_iter": "[45]",
       "converged": true,
-      "fit_seconds": 0.024868,
-      "prediction_seconds": 0.000234
+      "fit_seconds": 0.007894,
+      "prediction_seconds": 5.3e-05
     },
     {
       "config_id": "lr59",
@@ -116,8 +116,8 @@
       "max_n_iter": 69,
       "n_iter": "[69, 35, 63, 57]",
       "converged": true,
-      "fit_seconds": 0.097292,
-      "prediction_seconds": 0.000663
+      "fit_seconds": 0.017141,
+      "prediction_seconds": 0.000153
     }
   ]
 }

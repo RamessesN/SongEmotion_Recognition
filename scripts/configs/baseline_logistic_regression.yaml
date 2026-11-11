@@ -1,3 +1,5 @@
+# R3: Logistic Regression baseline configuration
+# Author: Kaiyuan ZHANG
 version: 2
 model: Logistic Regression
 input_type: acoustic_features

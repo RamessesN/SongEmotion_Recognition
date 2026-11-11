@@ -3,8 +3,8 @@ Logistic Regression (softmax),none,validation,42,Q1,0.631944,0.684211,0.65704,13
 Logistic Regression (softmax),none,validation,42,Q2,0.83871,0.759124,0.796935,137
 Logistic Regression (softmax),none,validation,42,Q3,0.472,0.479675,0.475806,123
 Logistic Regression (softmax),none,validation,42,Q4,0.546763,0.546763,0.546763,139
-Logistic Regression (softmax),low_variance,validation,42,Q1,0.621622,0.691729,0.654804,133
-Logistic Regression (softmax),low_variance,validation,42,Q2,0.832,0.759124,0.793893,137
+Logistic Regression (softmax),low_variance,validation,42,Q1,0.630137,0.691729,0.659498,133
+Logistic Regression (softmax),low_variance,validation,42,Q2,0.826772,0.766423,0.795455,137
 Logistic Regression (softmax),low_variance,validation,42,Q3,0.463235,0.512195,0.486486,123
 Logistic Regression (softmax),low_variance,validation,42,Q4,0.569106,0.503597,0.534351,139
 Logistic Regression (ovr),low_variance,validation,42,Q1,0.589404,0.669173,0.626761,133

@@ -6,8 +6,11 @@
   "json_predictions_match": true,
   "test_predictions_present": false,
   "protected_original_files_checked": 179,
-  "unchanged_original_files": true,
-  "scope_enforced": true,
-  "original_files_changed_since_delivery_baseline": [],
+  "unchanged_original_files": false,
+  "scope_enforced": false,
+  "original_files_changed_since_delivery_baseline": [
+    "scripts/metadata_selection.py",
+    "documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/run_record.json"
+  ],
   "frozen": true
 }

@@ -8,12 +8,12 @@ Logistic Regression (softmax),none,validation,42,row_normalised,Q2,0.160584,0.75
 Logistic Regression (softmax),none,validation,42,row_normalised,Q3,0.105691,0.04878,0.479675,0.365854
 Logistic Regression (softmax),none,validation,42,row_normalised,Q4,0.129496,0.007194,0.316547,0.546763
 Logistic Regression (softmax),low_variance,validation,42,count,Q1,92.0,16.0,14.0,11.0
-Logistic Regression (softmax),low_variance,validation,42,count,Q2,21.0,104.0,10.0,2.0
-Logistic Regression (softmax),low_variance,validation,42,count,Q3,16.0,4.0,63.0,40.0
+Logistic Regression (softmax),low_variance,validation,42,count,Q2,20.0,105.0,10.0,2.0
+Logistic Regression (softmax),low_variance,validation,42,count,Q3,15.0,5.0,63.0,40.0
 Logistic Regression (softmax),low_variance,validation,42,count,Q4,19.0,1.0,49.0,70.0
 Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q1,0.691729,0.120301,0.105263,0.082707
-Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q2,0.153285,0.759124,0.072993,0.014599
-Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q3,0.130081,0.03252,0.512195,0.325203
+Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q2,0.145985,0.766423,0.072993,0.014599
+Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q3,0.121951,0.04065,0.512195,0.325203
 Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q4,0.136691,0.007194,0.352518,0.503597
 Logistic Regression (ovr),low_variance,validation,42,count,Q1,89.0,19.0,15.0,10.0
 Logistic Regression (ovr),low_variance,validation,42,count,Q2,23.0,106.0,7.0,1.0

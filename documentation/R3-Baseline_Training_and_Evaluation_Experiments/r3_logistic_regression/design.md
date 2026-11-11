@@ -37,17 +37,15 @@ best candidate within each (feature set, strategy), and the overall winner. Ever
 fit must converge without warnings; do not increase the iteration cap after seeing
 results. Timing includes only the stated operations and is machine-dependent.
 
-## 3. Input restoration without changing shared files
+## 3. Inputs
 
-This ZIP checkout lacks ignored R2 arrays. A stage-local, ignored cache is built
-with the existing R2 preprocessing functions, fitted on train only. It holds only
-train/validation arrays and a filtered manifest, never a test NPZ. The shared
-`baseline_common.load_split(..., root=cache_root)` validates these arrays normally.
-The metadata source is read with only Song, Duration, ActualYear and Genres.
-Feature/metadata sources are checked against the committed R2 hashes, and each
-reconstructed train/validation array is checked against its committed R2 content
-hash. A mismatch fails preparation; shared data, configs and reports are not edited.
-The same cache supplies the metadata MLP stage through its shared loader.
+The script reads the standard train/validation arrays through
+`baseline_common.load_split` (restored by `python scripts/run_pipeline.py`, step
+`metadata_cache`). On a checkout without these ignored arrays, `--prepare-inputs`
+builds a stage-local, ignored cache with the existing R2 preprocessing functions,
+fitted on train only; it holds only train/validation arrays and a filtered manifest,
+never a test NPZ, and every rebuilt array is checked against the committed R2 content
+hash. Shared data, configs and reports are never edited.
 
 ## 4. Interpretation and evidence
 
@@ -70,15 +68,11 @@ score is optimistically selected, not an unbiased final estimate.
 From the project root, after installing the existing pinned requirements:
 
 ```text
-.venv/Scripts/python.exe scripts/baseline_logistic_regression.py --prepare-inputs
-.venv/Scripts/python.exe scripts/baseline_logistic_regression.py --freeze
-.venv/Scripts/python.exe -m unittest discover -s scripts/tests -p "test_*.py"
-.venv/Scripts/python.exe scripts/run_pipeline.py --verify
+.venv/bin/python scripts/baseline_logistic_regression.py --freeze
+.venv/bin/python -m unittest discover -s scripts/tests -p "test_*.py"
+.venv/bin/python scripts/run_pipeline.py --verify
 ```
 
-Use `.venv/bin/python` on macOS/Linux. The cache is ignored and must not be uploaded.
+Use `.venv/Scripts/python.exe` on Windows. A stage-local cache, if built, is ignored and must not be uploaded.
 The declared R3 wall-time budget is 10 minutes, excluding environment installation.
-The SHA256 of this design and the grid definition are recorded before training.
-This is an extracted ZIP without Git history; the pre-run snapshot is local evidence,
-not a claim that a design commit was made. Submit on `feat/r3-logistic-regression`
-with Yuwei as reviewer; do not merge directly into main.
+The SHA256 of this design is recorded in `run_record.json`. Submit on `feat/r3-logistic-regression` with Yuwei as reviewer; do not merge directly into main.

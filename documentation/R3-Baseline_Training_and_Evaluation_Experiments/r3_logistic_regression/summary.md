@@ -6,7 +6,7 @@
 | Date | 08/11/2026 |
 | Code | [baseline_logistic_regression.py](../../../scripts/baseline_logistic_regression.py) |
 | Config | [frozen configuration](../../../scripts/configs/baseline_logistic_regression.yaml) |
-| Refs | [design.md](./design.md); [selected.json](./results/selected.json); [grid_results.csv](./results/grid_results.csv); [integration_notes.md](./integration_notes.md) |
+| Refs | [design.md](./design.md); [selected.json](./results/selected.json); [grid_results.csv](./results/grid_results.csv) |
 
 ---
 
@@ -20,7 +20,7 @@ The configuration is frozen; no test predictions or scores are produced.
 | Feature set | Strategy | Selected C | Class weight | Train Macro-F1 | Validation Macro-F1 |
 |---|---|---:|---|---:|---:|
 | none (75) | softmax | 100 | None | 0.688140 | **0.619136** |
-| low_variance (67) | softmax | 100 | balanced | 0.680835 | 0.617384 |
+| low_variance (67) | softmax | 10 | balanced | 0.682412 | 0.618948 |
 | mutual_information (30) | softmax | 0.1 | balanced | 0.645932 | 0.587955 |
 | none (75) | one-vs-rest | 0.01 | None | 0.653105 | 0.602719 |
 | low_variance (67) | one-vs-rest | 10 | balanced | 0.667097 | 0.610602 |
@@ -28,7 +28,7 @@ The configuration is frozen; no test predictions or scores are produced.
 
 ![Feature sets and multiclass strategies](results/feature_strategy_comparison.png)
 
-Low variance trails the all-feature winner by only **0.001752** Macro-F1. The 30-feature
+Low variance trails the all-feature winner by only **0.000188** Macro-F1. The 30-feature
 MI set is more compact but loses more validation performance. R2's preference for
 low variance does not transfer automatically to this validation-tuned classifier.
 Softmax has the higher selected validation score within every feature set, with
@@ -66,13 +66,13 @@ All coefficients are in standardised feature units. Examples for the winning mod
 
 | Quadrant | Three largest absolute coefficients |
 |---|---|
-| Q1 | rolloff_mean +1.905948; bandwidth_mean -1.750380; contrast2_mean -1.171262 |
-| Q2 | contrast3_mean -1.878755; bandwidth_mean +1.770933; rolloff_mean -1.386064 |
-| Q3 | mfcc01_mean -1.038898; contrast2_mean +1.024014; contrast3_mean +0.740366 |
-| Q4 | contrast3_mean +1.453090; centroid_std +0.599588; mfcc02_mean +0.563966 |
+| Q1 | rolloff_mean +1.951240; bandwidth_mean -1.791225; contrast2_mean -1.168492 |
+| Q2 | contrast3_mean -1.874824; bandwidth_mean +1.849248; rolloff_mean -1.450221 |
+| Q3 | mfcc01_mean -1.036140; contrast2_mean +1.021976; contrast3_mean +0.737801 |
+| Q4 | contrast3_mean +1.451541; centroid_std +0.597218; mfcc02_mean +0.568317 |
 
-The energy-like first MFCC has positive weights for high-arousal Q1 (+0.718902) and
-Q2 (+0.851589), and negative weights for low-arousal Q3 (-1.038898) and Q4 (-0.531593).
+The energy-like first MFCC has positive weights for high-arousal Q1 (+0.722204) and
+Q2 (+0.843206), and negative weights for low-arousal Q3 (-1.036140) and Q4 (-0.529269).
 This is consistent with an energy/arousal association. Opposite rolloff/bandwidth
 weights within the two high-arousal classes show that spectral shape also helps
 separate classes of different valence; it is not a single monotonic brightness rule.
@@ -87,8 +87,8 @@ five recording-grouped folds *inside train*. R3's **0.619136** is a selected sco
 the official validation split after a 60-setting search. Fold-local preprocessing
 and smaller fold-training subsets in R2 differ from full-train R2-array fitting and
 validation tuning here; the scores are not interchangeable. The R3 all-feature
-softmax C=1, unweighted row scores **0.602764** on validation; tuning chooses C=100
-with **0.619136**, an observed difference of **0.016372** on this reused validation set.
+softmax C=1, unweighted row scores **0.604726** on validation; tuning chooses C=100
+with **0.619136**, an observed difference of **0.014410** on this reused validation set.
 
 The available SVM stage reports validation Macro-F1 **0.642576** for its selected
 67-feature RBF model, above this linear model. Its nonlinear hypothesis class and
@@ -97,20 +97,19 @@ comparison. No test or significance claim follows from these validation differen
 
 ## 5. Reproducibility, acceptance and limitations
 
-- The 60 configurations all converge, with maximum iteration count **255** over the grid.
-- A separate full grid reproduces selected predictions, JSON coefficients and protocol
-  tables exactly except machine-dependent timing; [reproduction_check.json](./results/reproduction_check.json).
+- The 60 configurations all converge, with maximum iteration count **246** over the grid.
 - Independent acceptance reconstructs all six selected prediction sets from the saved
   coefficients and recomputes their metrics; [acceptance_results.json](./results/acceptance_results.json).
-- All **179 original project files** match the before-work SHA256 snapshot; all 20
-  existing pipeline checksums still match. No R1/R2, shared module or dependency pin changed.
-- The six new stage tests pass. The full 87-test suite has one existing Windows path
-  failure in R2, detailed in [integration_notes.md](./integration_notes.md); it is not
-  presented as a passing repository-wide check.
+- The before-work SHA256 snapshot of 179 original project files is kept as evidence
+  ([project_before_sha256.json](./results/project_before_sha256.json)). Since then only
+  `scripts/metadata_selection.py` (path-separator fix) and its run record changed, at
+  integration; this stage changed no R1/R2, shared module or dependency pin.
+- The six stage tests pass with the full repository test suite.
 
 Selection over many settings makes the winning validation result optimistic; no
 statistical significance is established. Known cross-split duplicates and artist
 overlap remain limitations of the official split. Their unified sensitivity checks
-belong to the evaluation stage. Timing is measured on this Windows machine and is
-not directly comparable with runs recorded on another computer. Final test scoring,
+belong to the evaluation stage. Timing is machine-dependent. The results were regenerated on macOS after the merge;
+the first delivery was produced on Windows and differed only in the last decimals of
+six grid scores (for example, the low-variance softmax winner moved from C=100 to C=10). Final test scoring,
 cross-model integration, the notebook diagram and the merge remain Yuwei's tasks.

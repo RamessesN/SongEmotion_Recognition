@@ -1,7 +1,7 @@
 model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
-Logistic Regression (softmax),none,validation,42,1,cpu,,0.153085,0.000281,532,,
-Logistic Regression (softmax),low_variance,validation,42,1,cpu,,0.141499,0.000282,532,,
-Logistic Regression (ovr),low_variance,validation,42,1,cpu,,0.130664,0.000639,532,,
-Logistic Regression (ovr),none,validation,42,1,cpu,,0.040461,0.000702,532,,
-Logistic Regression (softmax),mutual_information,validation,42,1,cpu,,0.024868,0.000234,532,,
-Logistic Regression (ovr),mutual_information,validation,42,1,cpu,,0.097292,0.000663,532,,
+Logistic Regression (softmax),none,validation,42,1,cpu,,0.042533,6.7e-05,532,,
+Logistic Regression (softmax),low_variance,validation,42,1,cpu,,0.033434,7e-05,532,,
+Logistic Regression (ovr),low_variance,validation,42,1,cpu,,0.026494,0.000183,532,,
+Logistic Regression (ovr),none,validation,42,1,cpu,,0.008402,0.000185,532,,
+Logistic Regression (softmax),mutual_information,validation,42,1,cpu,,0.007894,5.3e-05,532,,
+Logistic Regression (ovr),mutual_information,validation,42,1,cpu,,0.017141,0.000153,532,,

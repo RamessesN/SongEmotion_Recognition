@@ -3,8 +3,9 @@ Author: Kaiyuan ZHANG
 
 @brief Compare the declared feature sets, regularisation and multiclass strategies.
 @par Usage
-    python scripts/baseline_logistic_regression.py --prepare-inputs
     python scripts/baseline_logistic_regression.py --freeze
+    The standard train/validation arrays of the pipeline are used when they exist;
+    --prepare-inputs is only needed on a checkout without them.
 @par Outputs
     The stage's results directory: grid, five protocol tables, coefficients,
     figures, JSON parameters, selected configuration and provenance.
@@ -148,6 +149,18 @@ def prepare_inputs(cfg, root=ROOT):
     return cache_root
 
 
+def input_root(cfg):
+    """Return the root that holds the train/validation arrays.
+
+    The standard arrays of the pipeline (`python scripts/run_pipeline.py`, step
+    metadata_cache) are used when they exist; otherwise the stage-local cache of
+    `--prepare-inputs` (inputs.root in the YAML) is used.
+    """
+    if (ROOT / bc.ARRAY_DIR / "acoustic_none_train.npz").is_file():
+        return ROOT
+    return ROOT / cfg["inputs"]["root"]
+
+
 def make_model(strategy, C, class_weight, cfg):
     """Build softmax or four binary lbfgs estimators without deprecated arguments."""
     if strategy not in {"softmax", "ovr"}:
@@ -244,15 +257,15 @@ def run(config_path=CONFIG, output=None, freeze=False):
     if not out.is_relative_to((ROOT / cfg["output"]).resolve()):
         raise ValueError("Generated outputs must stay inside this stage's results directory")
     out.mkdir(parents=True, exist_ok=True)
-    input_root = ROOT / cfg["inputs"]["root"]
-    if not (input_root / "receipt.json").exists():
-        raise FileNotFoundError("Prepare train/validation inputs first with --prepare-inputs")
+    root_dir = input_root(cfg)
+    if root_dir != ROOT and not (root_dir / "receipt.json").exists():
+        raise FileNotFoundError("Run `python scripts/run_pipeline.py` (step metadata_cache) or --prepare-inputs first")
     design = (ROOT / cfg["output"]).parent / "design.md"
     provenance = {"status": "running", "definition_sha256": definition_hash(cfg), "design_sha256": digest(design),
                   "python": platform.python_version(), "sklearn": sklearn.__version__, "splits": list(bc.SPLITS),
                   "script_sha256": digest(__file__), "shared_sha256": digest(ROOT / "scripts/baseline_common.py")}
     write_json(out / "run_record.json", provenance)
-    grid, fitted, splits = run_grid(cfg, input_root)
+    grid, fitted, splits = run_grid(cfg, root_dir)
     ranked = rank_grid(grid)
     best_rows = ranked.drop_duplicates(["feature_set", "strategy"])
     overall = clean_row(ranked.iloc[0].to_dict())
@@ -316,11 +329,11 @@ def verify_outputs(config_path=CONFIG, check_scope=False):
         cid = sub.config_id.unique()
         # Feature set is not a column of the shared predictions template; identify it by config_id.
         cid = [c for c in cid if params[c]["feature_names"] == bc.load_split(
-            row["feature_set"], "validation", root=ROOT / cfg["inputs"]["root"]).feature_names]
+            row["feature_set"], "validation", root=input_root(cfg)).feature_names]
         if len(cid) != 1:
             raise ValueError("Selected predictions are ambiguous")
         sub = sub[sub.config_id.eq(cid[0])]
-        val = bc.load_split(row["feature_set"], "validation", root=ROOT / cfg["inputs"]["root"])
+        val = bc.load_split(row["feature_set"], "validation", root=input_root(cfg))
         if set(sub.song_id) != set(val.song_id) or len(sub) != len(val.y):
             raise ValueError("Validation predictions have wrong membership")
         lookup = pd.Series(np.arange(len(val.song_id)), index=val.song_id)
