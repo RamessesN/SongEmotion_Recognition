@@ -19,6 +19,9 @@ for Yuwei after freezing. No train-plus-validation refit is performed.
 
 ## 2. Grid declared before the first run
 
+The grid is the one of [R3 allocation](../../overview/R3-allocation.md) section 4, committed on 07/11/2026, before any R3 stage result existed.
+
+
 | Parameter | Values |
 |---|---|
 | Feature set | none (75), low_variance (67), mutual_information (30) |

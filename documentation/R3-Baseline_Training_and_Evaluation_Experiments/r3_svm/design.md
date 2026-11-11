@@ -23,7 +23,7 @@ This stage trains an RBF-kernel Support Vector Machine on the handcrafted acoust
 
 ## 3. Declared grid and selection rule
 
-The grid below is fixed before the first run.
+The grid below is fixed before the first run: it is the grid of [R3-allocation.md](../../overview/R3-allocation.md) section 6, committed on 07/11/2026, before any R3 stage result existed.
 
 | Setting | Values |
 |---|---|

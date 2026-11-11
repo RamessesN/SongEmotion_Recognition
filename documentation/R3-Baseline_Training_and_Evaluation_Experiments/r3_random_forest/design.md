@@ -28,6 +28,8 @@ The forest is compared with the single Decision Tree (validation Macro-F1 0.5916
 - **Model:** `sklearn.ensemble.RandomForestClassifier`.
 - **Fixed settings:** `max_depth=None`, `bootstrap=True`, `class_weight=None`, `random_state=seed`, and the configured `n_jobs` (parallelism only; it does not change the fitted forest for a fixed seed).
 - **Grid:** `n_estimators` in {200, 500}; `max_features` in {`sqrt`, 0.3}; `min_samples_leaf` in {1, 3}; both feature sets; seeds 42, 43, 44. This is 2 x 2 x 2 x 2 x 3 = **48 fits**.
+**Declaration evidence.** This grid is the one of [R3-allocation.md](../../overview/R3-allocation.md) section 3, committed on 07/11/2026 before any R3 stage result existed (the first stage results are dated 08/11/2026); the stage commits that hold `design.md` and the results can be later than the declaration.
+
 - **Selection:** mean validation Macro-F1 over the three seeds, rounded to 6 decimals. Ties are broken by lower standard deviation, fewer features, fewer trees (cheaper), then the declared grid order.
 - **No preprocessing inside this stage:** the arrays already arrive selected and standardised from R2.
 

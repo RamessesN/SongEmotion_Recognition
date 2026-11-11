@@ -38,6 +38,8 @@ The stage reads the train-fitted feature arrays prepared in R2 through `baseline
 ## 4. Declared grid and selection rule
 
 The grid is declared before the first run. It follows [R3-allocation.md](../../overview/R3-allocation.md) §3 exactly.
+**Declaration evidence.** This grid is the one of [R3-allocation.md](../../overview/R3-allocation.md) section 3, committed on 07/11/2026 before any R3 stage result existed (the first stage results are dated 08/11/2026); the stage commits that hold `design.md` and the results can be later than the declaration.
+
 
 | Setting | Values |
 |---|---|
