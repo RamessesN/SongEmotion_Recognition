@@ -1,0 +1,42 @@
+# R4: CNN augmentation and class-weight ablation
+# Author: Liangkun CHEN
+#
+# Declares the variants A0-A4 and the class-weight comparison of
+# documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/design.md
+# (sections 3 and 5). The reference architecture and the training settings are those of
+# scripts/configs/nn_common.yaml and are not repeated here.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Stage identity written to the result files.
+model: CNN
+input_type: log_mel_spectrogram
+input: logmel                  ##< value of the feature_set column
+
+## @brief Seeds of the protocol; every variant is run with each of them.
+seeds: [42, 43, 44]            ##< SEEDS of scripts/baseline_common.py
+
+## @brief Declared augmentation variants (design.md section 3).
+##        Widths are in frames (of 938) and bins (of 128); 0 disables the operation.
+##        time_shift is a half-range: the shift is drawn uniformly from [-value, +value].
+##        The order inside a variant is time mask, frequency mask, then time shift.
+variants:
+  A0: {time_mask: 0,  freq_mask: 0,  time_shift: 0}
+  A1: {time_mask: 94, freq_mask: 0,  time_shift: 0}
+  A2: {time_mask: 0,  freq_mask: 13, time_shift: 0}
+  A3: {time_mask: 94, freq_mask: 13, time_shift: 0}
+  A4: {time_mask: 94, freq_mask: 13, time_shift: 47}
+
+## @brief Masks and shifts fill with this value: the train mean of the standardised input.
+fill: 0.0
+
+## @brief Loss weighting of the comparison on the selected variant (design.md section 5).
+class_weights:
+  unweighted: none             ##< reference cross-entropy
+  weighted: inverse_frequency  ##< N / (4 * n_c), from the train labels only
+
+## @brief Declared selection rule and freeze state.
+selection: validation_macro_f1 ##< highest mean validation Macro-F1 over the seeds
+frozen: false                  ##< true once the stage is delivered and parsed by Yuwei
+selected: null                 ##< {"variant": "A4", "class_weights": "weighted"}
