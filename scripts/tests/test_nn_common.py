@@ -223,6 +223,52 @@ class TestTraining(unittest.TestCase):
             self.assertTrue(path.is_file())
 
 
+class TestOwnerAccess(unittest.TestCase):
+    def test_test_split_needs_the_explicit_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            names = make_metadata_repo(root)
+            base = root / nc.METADATA_DIR
+            np.savez(base / "metadata_test.npz", X=np.zeros((5, 7), dtype=np.float32), y=np.arange(5) % 4,
+                     song_id=np.array([f"t{i}" for i in range(5)]))
+            with self.assertRaisesRegex(ValueError, "Yuwei"):
+                nc.load_metadata("test", "M1", root=root)
+            X, y, ids, columns = nc.load_metadata("test", "M0", root=root, allow_test=True)
+            self.assertEqual((X.shape, columns), ((5, 4), names[:4]))
+            manifest = root / "data/processed/index"
+            manifest.mkdir(parents=True)
+            pd.DataFrame({"song_id": ["a", "b", "c"], "audio_path": ["x", "y", "z"], "label": ["Q1", "Q2", "Q3"],
+                          "split": ["train", "test", "test"]}).to_csv(manifest / "manifest.csv", index=False)
+            with self.assertRaisesRegex(ValueError, "Yuwei"):
+                nc.load_song_table("test", root)
+            table = nc.load_song_table("test", root, allow_test=True)
+            self.assertEqual(list(table.song_id), ["b", "c"])
+            self.assertEqual(list(table.y), [1, 2])
+
+    def test_freeze_config_edits_only_the_flag_and_the_selection(self):
+        text = ("# header comment\nversion: 1\nseed: 42                  ##< note\n"
+                "frozen: false                  ##< set when delivered\nselected: null                 ##< {a}\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "stage.yaml"
+            path.write_text(text, encoding="utf-8")
+            nc.freeze_config(path, {"blocks": 4, "dropout": 0.3, "variant": "A3"})
+            frozen = path.read_text(encoding="utf-8")
+            self.assertTrue(frozen.startswith("# header comment\nversion: 1\nseed: 42"))
+            loaded = nc.yaml.safe_load(frozen)
+            self.assertIs(loaded["frozen"], True)
+            self.assertEqual(loaded["selected"], {"blocks": 4, "dropout": 0.3, "variant": "A3"})
+            path.write_text("selected: null\nfrozen: false\nafter: 1\n", encoding="utf-8")   # selected is not last
+            nc.freeze_config(path, {"x": 1})
+            self.assertEqual(nc.yaml.safe_load(path.read_text()), {"selected": {"x": 1}, "frozen": True, "after": 1})
+            path.write_text(text, encoding="utf-8")
+            nc.freeze_config(path, {"blocks": 4, "dropout": 0.3, "variant": "A3"})
+            with self.assertRaisesRegex(ValueError, "already frozen"):
+                nc.freeze_config(path, {"blocks": 3})
+            path.write_text("version: 1\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                nc.freeze_config(path, {})
+
+
 class TestResults(unittest.TestCase):
     def test_result_files_and_training_tables(self):
         model, val, result = TestTraining().run_fit(max_epochs=4)

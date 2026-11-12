@@ -153,6 +153,21 @@ class NnCnnTests(unittest.TestCase):
             self.assertEqual(summary["n_grid_runs"], 1)
             self.assertEqual(summary["n_final_runs"], 2)
 
+    def test_freeze_writes_the_winner_into_the_config(self):
+        """@brief --freeze edits the config text once after a complete run."""
+        with temp_dir() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            make_repo(root)
+            config_path = Path(tmp) / "c.yaml"
+            config_path.write_text(yaml.safe_dump(small_config()))
+            nn_cnn.run(config_path, Path(tmp) / "out", root=root, loader=fake_loader, device_name="cpu", freeze=True)
+            frozen = nn_cnn.load_config(config_path)
+            self.assertTrue(frozen["frozen"])
+            self.assertEqual(frozen["selected"], {"blocks": 1, "base_channels": 4, "dropout": 0.1, "lr": 0.001})
+            self.assertEqual(frozen["training"]["max_epochs"], 1)     # the rest of the file is untouched
+            nn_cnn.run(config_path, Path(tmp) / "out2", root=root, loader=fake_loader, device_name="cpu", freeze=True)
+
     def test_the_stage_never_asks_for_the_test_split(self):
         """@brief Every load_song_table call names train or validation."""
         source = (HERE.parent / "nn_cnn.py").read_text()

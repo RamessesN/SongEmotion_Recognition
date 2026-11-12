@@ -17,6 +17,7 @@ Author: Yuwei ZHAO
     make_loader(), class_weights()   data loaders and train-only class weights
     fit(), predict()                 training loop with early stopping and checkpoint on validation Macro-F1
     add_neural_run(), write_training_tables()      result files of the protocol plus training curves
+    freeze_config()                  freeze a stage configuration after its complete run
 
 @par Rules enforced here
     - The test split is never returned and never cached; the metrics, the result files and the
@@ -122,16 +123,17 @@ def select_device(name: str = "auto") -> torch.device:
 # ----------------------------------------------------------------------------------------------
 # Data
 # ----------------------------------------------------------------------------------------------
-def load_song_table(split: str, root: Path = ROOT) -> pd.DataFrame:
+def load_song_table(split: str, root: Path = ROOT, allow_test: bool = False) -> pd.DataFrame:
     """@brief Song IDs, audio paths and class codes of the train or validation split.
 
-    @param split  "train" or "validation"; "test" is refused.
-    @param root   Repository root (changed only in tests).
+    @param split       "train" or "validation"; "test" is refused unless allow_test is True.
+    @param root        Repository root (changed only in tests).
+    @param allow_test  Only Yuwei's one-time test evaluation (scripts/nn_test_evaluation.py) passes True.
     @return DataFrame with columns song_id, audio_path, label (Q1..Q4) and y (0..3), in manifest order.
     """
-    if split == "test":
+    if split == "test" and not allow_test:
         raise ValueError("the test split is not available to members; only Yuwei evaluates it, once, on frozen configurations")
-    if split not in SPLITS:
+    if split not in SPLITS + ("test",):
         raise ValueError(f"split must be one of {SPLITS}")
     manifest = pd.read_csv(Path(root) / MANIFEST, dtype=str)
     table = manifest[manifest["split"] == split].reset_index(drop=True)
@@ -265,18 +267,20 @@ class LogMelDataset(Dataset):
         return x, int(self.labels[index])
 
 
-def load_metadata(split: str, variant: str = "M1", root: Path = ROOT, config: Optional[dict] = None):
+def load_metadata(split: str, variant: str = "M1", root: Path = ROOT, config: Optional[dict] = None,
+                  allow_test: bool = False):
     """@brief Load the encoded metadata arrays (train-fitted in R2) of the train or validation split.
 
-    @param split    "train" or "validation"; "test" is refused.
-    @param variant  "M1" (all 29 columns) or "M0" (Duration and ActualYear columns only).
-    @param root     Repository root (changed only in tests).
-    @param config   Shared settings (read from the YAML file when None).
+    @param split       "train" or "validation"; "test" is refused unless allow_test is True.
+    @param variant     "M1" (all 29 columns) or "M0" (Duration and ActualYear columns only).
+    @param root        Repository root (changed only in tests).
+    @param config      Shared settings (read from the YAML file when None).
+    @param allow_test  Only Yuwei's one-time test evaluation passes True.
     @return Tuple (X float32, y int64, song_id, column names).
     """
-    if split == "test":
+    if split == "test" and not allow_test:
         raise ValueError("the test split is not available to members; only Yuwei evaluates it, once, on frozen configurations")
-    if split not in SPLITS:
+    if split not in SPLITS + ("test",):
         raise ValueError(f"split must be one of {SPLITS}")
     variants = (config or load_config())["metadata_variants"]
     if variant not in variants:
@@ -494,6 +498,32 @@ def fit(model: nn.Module, train_loader: DataLoader, val_loader: DataLoader, devi
     if best_state is not None:
         model.load_state_dict(best_state)
     return result
+
+
+def freeze_config(path: Path, selected: dict) -> None:
+    """@brief Freeze a stage configuration: set `frozen: true` and write the `selected:` block.
+
+    The stage YAML files declare a top-level `frozen:` and `selected:` key, so the file is edited as
+    text: only those two entries change and every comment is kept. A configuration that is already frozen is refused.
+
+    @param path      Stage configuration file.
+    @param selected  Selected settings (a flat or nested dictionary of numbers, strings and lists).
+    """
+    path = Path(path)
+    lines = path.read_text(encoding="utf-8").splitlines()
+    start = next((i for i, line in enumerate(lines) if line.startswith("selected:")), None)
+    flag = next((i for i, line in enumerate(lines) if line.startswith("frozen:")), None)
+    if start is None or flag is None:
+        raise ValueError(f"{path} needs `frozen:` and `selected:` keys")
+    if lines[flag].split("#")[0].split(":")[1].strip().lower() == "true":
+        raise ValueError(f"{path} is already frozen; do not retune")
+    block = yaml.safe_dump({"selected": selected}, sort_keys=False, default_flow_style=False).rstrip("\n")
+    lines[flag] = "frozen: true                   ##< frozen by the stage script after a complete run; do not change"
+    end = start + 1
+    while end < len(lines) and (lines[end].startswith((" ", "\t")) or not lines[end].strip()):
+        end += 1
+    lines = lines[:start] + block.splitlines() + lines[end:]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 # ----------------------------------------------------------------------------------------------

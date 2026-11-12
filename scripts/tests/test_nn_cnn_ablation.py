@@ -284,6 +284,23 @@ class CnnAblationTests(unittest.TestCase):
             self.assertIn(result["selected"]["variant"], {"A0", "A2"})
             self.assertFalse((out / "ablation_summary.csv").read_text().strip().endswith("nan"))
 
+    def test_freeze_needs_a_complete_run(self):
+        """@brief --freeze writes the selection after a complete run and never after a smoke run."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            root.mkdir()
+            arrays = make_repo(root)
+            config_path = Path(tmp) / "c.yaml"
+            config_path.write_text(yaml.safe_dump(small_config()))
+            kwargs = dict(device_name="cpu", loader_fn=lambda sid: arrays[sid], model_factory=tiny_model)
+            abl.run(config_path, Path(tmp) / "smoke", root, max_epochs=1, freeze=True, **kwargs)
+            self.assertFalse(abl.load_config(config_path)["frozen"])
+            result = abl.run(config_path, Path(tmp) / "full", root, freeze=True, **kwargs)
+            frozen = abl.load_config(config_path)
+            self.assertTrue(frozen["frozen"])
+            self.assertEqual(frozen["selected"], {"variant": result["selected"]["variant"],
+                                                  "class_weights": result["recommended"]})
+
     def test_the_stage_never_asks_for_the_test_split(self):
         """@brief Every load_song_table call of the script names the train or the validation split."""
         source = (HERE.parent / "nn_cnn_ablation.py").read_text()

@@ -589,7 +589,8 @@ def plot_per_class_recall(runs: pd.DataFrame, config: dict, path: Path) -> None:
 # ----------------------------------------------------------------------------------------------
 def run(config_path: Path = CONFIG, out: Path = OUT, root: Path = ROOT, *, device_name: Optional[str] = None,
         max_epochs: Optional[int] = None, variants: Optional[list] = None, seeds: Optional[list] = None,
-        loader_fn: Optional[Callable] = None, model_factory: Optional[Callable] = None) -> dict:
+        loader_fn: Optional[Callable] = None, model_factory: Optional[Callable] = None,
+        freeze: bool = False) -> dict:
     """@brief Run the 15 variant runs, the 3 class-weight runs and write every output file.
 
     A partial run (variants, seeds or max_epochs given) is for smoke tests only: it skips the
@@ -604,6 +605,7 @@ def run(config_path: Path = CONFIG, out: Path = OUT, root: Path = ROOT, *, devic
     @param seeds          Subset of seeds (smoke runs only).
     @param loader_fn      Log-Mel loader (tests); the cached loader of nn_common when None.
     @param model_factory  Model builder (tests); the reference CNN when None.
+    @param freeze         After a complete run, write `frozen: true`, the variant and the weighting into the config.
     @return Summary, selected variant, comparison table and recommended weighting.
     """
     config = load_config(config_path)
@@ -659,6 +661,8 @@ def run(config_path: Path = CONFIG, out: Path = OUT, root: Path = ROOT, *, devic
     plot_variant_comparison(summary, frame, out / "variant_comparison.png")
     plot_training_curves(tables, config, out / "training_curves.png")
     plot_per_class_recall(frame, config, out / "per_class_recall.png")
+    if freeze and not partial and not config["frozen"]:
+        nc.freeze_config(config_path, {"variant": selected["variant"], "class_weights": recommended})
     return {"summary": summary, "selected": selected, "comparison": comparison, "recommended": recommended}
 
 
@@ -685,10 +689,13 @@ def main() -> None:
     parser.add_argument("--max-epochs", type=int, default=None, help="smoke runs only; not a result")
     parser.add_argument("--variants", default=None, help="comma-separated subset, smoke runs only")
     parser.add_argument("--seeds", default=None, help="comma-separated subset, smoke runs only")
+    parser.add_argument("--freeze", action="store_true",
+                        help="after the complete run, write frozen: true and the selection into the config")
     args = parser.parse_args()
     result = run(args.config, args.output, device_name=args.device, max_epochs=args.max_epochs,
                  variants=split_list(args.variants),
-                 seeds=[int(seed) for seed in split_list(args.seeds)] if args.seeds else None)
+                 seeds=[int(seed) for seed in split_list(args.seeds)] if args.seeds else None,
+                 freeze=args.freeze)
     for _, row in result["summary"].iterrows():
         print(f"{row['variant']:3s} val Macro-F1 {row['val_macro_f1_mean']:.4f} ± {row['val_macro_f1_std']:.4f} "
               f"(train {row['train_macro_f1_mean']:.4f}, gap {row['gap_mean']:.4f})")

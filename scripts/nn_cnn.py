@@ -18,6 +18,7 @@ Author: Guandu ZHAO
 @par Usage (from the repository root)
     python scripts/nn_common.py --build-cache --jobs 4      # once on the training machine
     python scripts/nn_cnn.py
+    python scripts/nn_cnn.py --device cuda --freeze      # freezes the winner in nn_cnn.yaml
     python scripts/nn_cnn.py --device cuda --output <folder>
 
 @par Outputs (documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/results/)
@@ -362,7 +363,7 @@ def plot_confusion(confusion: np.ndarray, title: str, path: Path) -> None:
 
 
 def run(config_path: Path = CONFIG, out: Path = OUT, root: Path = ROOT, loader=None,
-        device_name: str = "auto") -> dict:
+        device_name: str = "auto", freeze: bool = False) -> dict:
     """@brief Run the grid, select, retrain the final seeds and write every output file.
 
     @param config_path  Configuration file.
@@ -370,6 +371,7 @@ def run(config_path: Path = CONFIG, out: Path = OUT, root: Path = ROOT, loader=N
     @param root         Repository root (changed only in tests).
     @param loader       Optional log-Mel loader (tests); None uses the shared cached loader.
     @param device_name  Device name.
+    @param freeze       After a complete run, write `frozen: true` and the winner into the configuration file.
     @return Summary written to selected.json.
     """
     config = load_config(config_path)
@@ -383,6 +385,8 @@ def run(config_path: Path = CONFIG, out: Path = OUT, root: Path = ROOT, loader=N
     check_frozen(config, best)
     final_runs = run_final(config, best, loader, root=root, device_name=device_name, checkpoint_dir=checkpoint_dir)
     summary = write_results(config, out, grid_runs, final_runs)
+    if freeze and not config["frozen"]:
+        nc.freeze_config(config_path, best["params"])
     return summary
 
 
@@ -392,8 +396,10 @@ def main() -> None:
     parser.add_argument("--config", type=Path, default=CONFIG)
     parser.add_argument("--output", type=Path, default=OUT)
     parser.add_argument("--device", default="auto", choices=("auto", "cuda", "mps", "cpu"))
+    parser.add_argument("--freeze", action="store_true",
+                        help="after the complete run, write frozen: true and the grid winner into the config")
     args = parser.parse_args()
-    summary = run(args.config, args.output, device_name=args.device)
+    summary = run(args.config, args.output, device_name=args.device, freeze=args.freeze)
     print(f"grid winner: {config_id(summary['grid_winner'])}, validation Macro-F1="
           f"{summary['grid_winner']['val_macro_f1']:.4f}")
     for run_row in summary["final_runs"]:
