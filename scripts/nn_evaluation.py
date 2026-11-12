@@ -70,6 +70,24 @@ def numeric(value, name, integer=False):
     return int(result) if integer else result
 
 
+def tie_break_feature_set(matches, config_id, claimed, key, stacked):
+    """Choose among model_results rows that score identically, using only delivered information.
+
+    A row is preferred when the run's config_id starts with its feature_set (for example
+    "M0-majority" for feature_set M0). Otherwise, in a stacked delivery, the first feature set that
+    no earlier block of the same model, split and seed has claimed is used (file order). A tie that
+    neither rule resolves stays ambiguous and the caller refuses it.
+    """
+    named = matches[[config_id == fs or config_id.startswith(f"{fs}-") for fs in matches.feature_set]]
+    if len(named) == 1:
+        return named
+    if stacked:
+        free = matches[[key + (fs,) not in claimed for fs in matches.feature_set]]
+        if len(free):
+            return free.iloc[:1]
+    return matches
+
+
 def read_delivery(path, stage, family, manifest, allowed, config, notices, frame=None):
     """Resolve input identity and validate predictions/costs for one producer."""
     path = Path(path)
@@ -88,9 +106,16 @@ def read_delivery(path, stage, family, manifest, allowed, config, notices, frame
     if costs is not None:
         baseline.require(set(COST_COLUMNS) <= set(costs), "Incomplete compute_cost table")
     grouping = ["model", "split", "seed", "config_id"] + (["feature_set"] if "feature_set" in frame else [])
-    runs = []
-    for _, group in frame.groupby(grouping, sort=True):
-        group = group.sort_values("song_id").copy()
+    runs, claimed = [], set()
+    pieces = []
+    for _, whole in frame.groupby(grouping, sort=True):
+        # A producer may store the runs of several feature sets under one config_id (stacked
+        # delivery, as in the R3 tree models). The rows of each run are consecutive and repeat the
+        # Song IDs, so the repeats are split into blocks in file order, as in baseline_evaluation.
+        blocks = whole.groupby(whole.groupby("song_id", sort=False).cumcount(), sort=True)
+        pieces.extend((group, blocks.ngroups) for _, group in blocks)
+    for group, n_blocks in pieces:
+        group = group.sort_values("song_id", kind="stable").copy()
         baseline.require(not group.song_id.duplicated().any(), "Duplicate Song ID; colliding feature variants require explicit feature_set")
         model, split, seed, config_id = (group[c].iloc[0] for c in ("model", "split", "seed", "config_id"))
         expected = manifest[manifest.split.eq(split)]
@@ -106,11 +131,14 @@ def read_delivery(path, stage, family, manifest, allowed, config, notices, frame
                 matches = matches[matches.feature_set.eq(group.feature_set.iloc[0])]
             for name, value in scores.items():
                 matches = matches[np.isclose(pd.to_numeric(matches[name]), value, atol=config["metric_tolerance"], rtol=0)]
+            if len(matches) > 1 and "feature_set" not in group:
+                matches = tie_break_feature_set(matches, config_id, claimed, (model, split, seed), n_blocks > 1)
             baseline.require(len(matches) == 1, "Ambiguous/inconsistent model_results; supply explicit feature_set")
         if "feature_set" not in group:
             baseline.require(matches is not None, "feature_set needs explicit column or model_results")
             group["feature_set"] = matches.feature_set.iloc[0]
         feature = group.feature_set.iloc[0]
+        claimed.add((model, split, seed, feature))
         baseline.require(bool(feature.strip()), "Empty feature_set")
         if family == "R3":
             baseline.require(feature in baseline.FEATURE_SETS, "Unknown R3 feature_set")

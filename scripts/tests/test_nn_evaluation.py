@@ -331,6 +331,31 @@ class NeuralEvaluationTests(unittest.TestCase):
         prediction.to_csv(path, index=False)
         self.execute()
 
+    def test_stacked_feature_sets_under_one_config_id_are_split(self):
+        """Two feature sets delivered under one config_id (as the R3 tree models do) stay two runs."""
+        writer = ResultWriter(self.path("r3_svm").parent)
+        truth = self.config["demo"]["truth"]
+        ids = [f"synthetic_v{i}" for i in range(8)]
+        for feature, predicted in (("none", self.config["demo"]["baseline"]), ("low_variance", truth)):
+            writer.add_run("RBF SVM", feature, "validation", 42, truth, predicted, ids, config_id="synthetic_fixed",
+                           training_seconds=1, prediction_seconds=.1)
+        writer.save()
+        out = self.execute()
+        inventory = self.table(out, "run_inventory")
+        svm = inventory[inventory.source_model.eq("RBF SVM") & inventory.model.str.contains("r3_svm")]
+        self.assertEqual(set(svm.feature_set), {"none", "low_variance"})
+
+    def test_identical_scores_are_resolved_by_the_config_id_name(self):
+        """ZeroR-like runs with equal scores on M0 and M1 are told apart by their config_id prefix."""
+        matches = pd.DataFrame({"feature_set": ["M0", "M1"]})
+        chosen = ne.tie_break_feature_set(matches, "M1-majority", set(), ("ZeroR", "validation", 42), False)
+        self.assertEqual(list(chosen.feature_set), ["M1"])
+        unresolved = ne.tie_break_feature_set(matches, "majority", set(), ("ZeroR", "validation", 42), False)
+        self.assertEqual(len(unresolved), 2)
+        stacked = ne.tie_break_feature_set(matches, "same", {("ZeroR", "validation", 42, "M0")},
+                                           ("ZeroR", "validation", 42), True)
+        self.assertEqual(list(stacked.feature_set), ["M1"])
+
     def test_bad_costs_and_orphan_curves_refused(self):
         """Bad timing joins and unclaimed training rows are delivery errors."""
         path = self.path("r4_cnn", "compute_cost.csv")
