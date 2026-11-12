@@ -40,7 +40,7 @@ Final training runs on a **Windows machine with an NVIDIA RTX 5070 Ti GPU** (PyT
 | Liangkun | CNN ablations | The reference CNN with augmentation and class-weight variants | `r4_cnn_ablation/` | Design, code and tests merged; the 18 runs, summary and notebook are pending |
 | Kaiyuan | Metadata network | Metadata MLP (M0 and M1 inputs) and its Logistic Regression reference | `r4_metadata_mlp/` | Done, merged (frozen, validation only) |
 | Yiheng | Evaluation and comparison tooling | none (consumes the others' predictions and the R3 results) | `r4_evaluation/` | Done, merged; works on the real R3 and MLP predictions after a fix at integration, CNN predictions pending |
-| Yuwei | Prerequisites before kick-off (shared module, reference settings, PyTorch environment); integration after all tasks | — | `nn_common.py`, `r4_*/`, README, plan | Prerequisites done (12/11/2026); GPU runs and the test evaluation pending |
+| Yuwei | Prerequisites before kick-off (shared module, reference settings, PyTorch environment); integration after all tasks | — | `nn_common.py`, `r4_*/`, README, plan | Prerequisites, test evaluation, summary generator, notebooks and one-command runner done (12/11/2026); only the GPU runs are pending |
 
 The mapping of members to tasks is a proposal until the team confirms it.
 
@@ -158,13 +158,22 @@ Yuwei's prerequisites (finished before the tasks start):
 - [ ] Set up the Windows GPU machine, check that `torch.cuda.is_available()` is true and that the data is restored, and measure the seconds per epoch and the cost of the on-demand log-Mel pipeline there (section 1.1); write the result into `r4_cnn/design.md`.
 - [x] Prepare `.gitignore` rules (R4 result figures in, checkpoints out), and the empty stage folders and `notebooks/R4/`.
 
+### R4: Tooling that finishes the stages (after the member tasks)
+
+- [x] `scripts/nn_test_evaluation.py`: refits every frozen configuration (the CNN grid winner, the ablation's selected variant and weighting on the reference CNN, and the metadata MLP with its references), predicts the test split **once**, compares every refit with the committed validation score (`refit_check.csv`) and writes the protocol files with a `source_stage` column. `--eval-split validation` is a dry run that never reads the test split; the script refuses to run twice. Only this script passes `allow_test=True` to `nn_common`.
+- [x] `--freeze` in `nn_cnn.py` and `nn_cnn_ablation.py`: after a complete run the stage writes `frozen: true` and its selection into its config.
+- [x] `scripts/nn_report.py`: writes the `summary.md` of the CNN, the ablation and the evaluation from the saved results (numbers from files, no unsupported judgement); `notebooks/R4/R4_cnn.ipynb`, `R4_cnn_ablation.ipynb` and a real-results `R4_evaluation.ipynb` display the saved results (the synthetic notebook of the tool is kept as `R4_evaluation_synthetic.ipynb`).
+- [x] The unified evaluation reads the real R3 and metadata-MLP deliveries (stacked feature sets, tied scores) and the ablation stage (several configurations of one model on one input and seed, told apart by the config_id in the label).
+- [x] `scripts/nn_run_all.py` and the [run book](../R4-Neural_Network_Training_and_Evaluation_Experiments/README.md): one command runs the cache, the benchmark, the CNN grid, the ablation, the test evaluation, the unified evaluation, the summaries, the notebooks and the checks on the GPU machine.
+
 ### R4: Integration (after all tasks)
 
-Done as described in section 13: merge requests, test evaluation once, combined tables, diagrams, README and plan updates.
+Done as described in section 13: the runner performs the test evaluation once, the combined tables, the summaries and the executed notebooks; Yuwei reviews the generated text and commits.
 
 ### Deliverables
 
 - `scripts/nn_common.py`; `scripts/configs/nn_common.yaml`; `scripts/tests/test_nn_common.py`
+- `scripts/nn_test_evaluation.py`, `scripts/nn_report.py`, `scripts/nn_run_all.py` and their tests; the run book `R4-.../README.md`
 - Updated `requirements.txt`, `.gitignore` and `run_record.json` hashes; `scripts/nn_benchmark.py`; the stage folders and `notebooks/R4/`
 - The timing benchmark in `r4_cnn/design.md`; the combined R3 and R4 results and the cross-model summary at integration
 
@@ -238,10 +247,10 @@ R4 adds two stages to the master-plan pipeline after the R2 outputs: log-Mel spe
 After all merge requests are ready, Yuwei:
 
 - [x] Reviews and merges the merge requests one by one (CNN, ablation and MLP first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
-- [ ] Decides whether the ablation result changes the CNN's frozen configuration. If it does, the CNN is rerun once with the new setting under Yuwei's note; the grid is not searched again.
-- [ ] Verifies the frozen configurations, runs the test evaluation **once** for the R3 and R4 models, and adds the test predictions to the evaluation tooling.
-- [ ] Produces the combined tables, confusion matrices, Q3/Q4 analysis and the two sensitivity checks, and writes the cross-model summary (R3 against R4).
-- [x] Adds the pipeline diagram to the R4 notebooks, runs them in a kernel and checks the outputs.
+- [x] Decides how the ablation result enters the final comparison: the ablation's selected variant and weighting on the reference CNN is a second frozen CNN configuration, evaluated on test next to the grid winner; neither is retrained with the other's settings and the grid is not searched again.
+- [ ] (GPU machine, `nn_run_all.py`) Freezes both CNN stages, runs `nn_test_evaluation.py` **once**, and adds the test predictions to the evaluation tooling (`nn_evaluation.py --integration-test`).
+- [ ] (GPU machine, `nn_run_all.py`) Produces the combined tables, confusion matrices, Q3/Q4 analysis and the two sensitivity checks, and writes the cross-model summary (R3 against R4) with `nn_report.py`; Yuwei reviews the generated text.
+- [x] Adds the pipeline diagram to the R4 notebooks; the runner executes them in a kernel after the results exist (CNN, ablation and evaluation notebooks are executed on the GPU machine).
 - [x] Updates `README.md` (R4 section, milestones, pipeline table if a step was added), `Master_Plan-v1.2.md` and this document with the final state of each task.
 - [ ] Runs the unit tests and `python scripts/run_pipeline.py --verify`, refreshes `data/checksums.md5` only if a pipeline output changed on purpose, and pushes.
 

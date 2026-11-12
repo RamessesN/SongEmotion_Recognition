@@ -381,7 +381,7 @@ The loss uses cross-entropy; if class weights are used, they must be compared wi
 
 ### 8.5 Status (12/11/2026)
 
-The network, the 16-run grid, the three-seed final runs, the augmentation ablation (A0 to A4 and class weights) and the evaluation tool are implemented and tested ([`r4_cnn/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/design.md), [`r4_cnn_ablation/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/design.md)). The official runs need the GPU machine and have not been done, so no CNN result exists yet.
+The network, the 16-run grid, the three-seed final runs, the augmentation ablation (A0 to A4 and class weights) and the evaluation tool are implemented and tested ([`r4_cnn/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/design.md), [`r4_cnn_ablation/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/design.md)). The official runs need the GPU machine and have not been done, so no CNN result exists yet; `scripts/nn_run_all.py` runs them, the one-time test evaluation, the unified evaluation and the summaries in one go.
 
 ---
 

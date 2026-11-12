@@ -108,7 +108,7 @@ Training is expected on the Windows NVIDIA RTX 5070 Ti with a CUDA 12.8+ PyTorch
 
 ## 9. Status and limitations
 
-- **Status:** design and code are prepared; the official grid and final runs are **pending** the R4 prerequisites (Yuwei's reference settings/timing benchmark and the Windows GPU environment) and the local log-Mel cache. No validation result is claimed in this document.
+- **Status:** design, code and tests are ready. The official grid and the final runs are produced on the Windows GPU machine by `python scripts/nn_run_all.py --device cuda` (see the [run book](../README.md)), which also writes the timing benchmark (`results/benchmark_cuda.json`), freezes the winner in `nn_cnn.yaml` and generates `summary.md`. No validation result is claimed in this document.
 - **Single validation split.** Selection on one 532-song split is optimistic; no outer cross-validation or confidence interval is reported.
 - **Grid scope.** The 16-run grid is deliberately small; it is not a full architecture search.
 - **Modality comparison.** The CNN uses log-Mel and the R3 models use handcrafted features, so a difference cannot be attributed to the model family alone.
