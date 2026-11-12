@@ -1,0 +1,105 @@
+version: 2
+model: Metadata MLP
+input_type: metadata
+variants:
+- M0
+- M1
+seeds:
+- 42
+- 43
+- 44
+device: cuda
+deterministic: true
+threads: 1
+input_root: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_logistic_regression/results/.local_inputs
+shared_config: scripts/configs/nn_common.yaml
+output: documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/results
+grid:
+  hidden:
+  - 32
+  - 64
+  - 128
+  dropout:
+  - 0.1
+  - 0.3
+  - 0.5
+  norm:
+  - batch
+  - layer
+  lr:
+  - 0.001
+  - 0.003
+training:
+  weight_decay: 0.0001
+  batch_size: 64
+  max_epochs: 200
+  patience: 20
+  class_weights: none
+  max_wall_seconds: 7200
+references:
+  lr_C:
+  - 0.1
+  - 1
+  - 10
+  lr_settings:
+    penalty: l2
+    solver: lbfgs
+    max_iter: 10000
+    tol: 0.0001
+    class_weight: null
+  majority_strategy: most_frequent
+selection:
+  metric: mean_validation_macro_f1_over_all_seeds
+  decimals: 6
+  ties:
+  - fewer_parameters
+  - lower_seed_sd
+  - declared_order
+frozen: true
+selected:
+  M1:
+    variant: M1
+    config_id: M1-g31
+    order: 31
+    hidden: 128
+    dropout: 0.3
+    norm: layer
+    lr: 0.003
+    trainable_parameters: 21124
+    val_macro_f1_mean: 0.575763
+    val_macro_f1_sd: 0.009503
+    train_macro_f1_mean: 0.681051
+    best_epoch_mean: 12.666667
+    training_seconds_total: 19.328422
+    reference_lr_C: 1
+    seeds:
+    - 42
+    - 43
+    - 44
+    best_epochs:
+      '42': 18
+      '43': 7
+      '44': 13
+  M0:
+    variant: M0
+    config_id: M0-g03
+    order: 3
+    hidden: 32
+    dropout: 0.1
+    norm: layer
+    lr: 0.003
+    trainable_parameters: 1412
+    val_macro_f1_mean: 0.341851
+    val_macro_f1_sd: 0.008841
+    train_macro_f1_mean: 0.343763
+    best_epoch_mean: 22.666667
+    training_seconds_total: 25.784243
+    reference_lr_C: 10
+    seeds:
+    - 42
+    - 43
+    - 44
+    best_epochs:
+      '42': 9
+      '43': 43
+      '44': 16

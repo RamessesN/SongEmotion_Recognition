@@ -1,0 +1,7 @@
+model,input,seed,config_id,epochs_run,best_epoch,best_val_macro_f1,stopped_early,device,trainable_parameters,training_seconds
+Metadata MLP,M0,42,M0-g03,29,9,0.336502,True,cuda,1412,6.165535
+Metadata MLP,M0,43,M0-g03,63,43,0.352056,True,cuda,1412,12.808057
+Metadata MLP,M0,44,M0-g03,36,16,0.336995,True,cuda,1412,6.810652
+Metadata MLP,M1,42,M1-g31,38,18,0.583736,True,cuda,21124,7.525008
+Metadata MLP,M1,43,M1-g31,27,7,0.578306,True,cuda,21124,5.468218
+Metadata MLP,M1,44,M1-g31,33,13,0.565246,True,cuda,21124,6.335197

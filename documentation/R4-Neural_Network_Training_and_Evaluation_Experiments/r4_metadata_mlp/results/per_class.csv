@@ -1,0 +1,73 @@
+model,feature_set,split,seed,label,precision,recall,f1,support
+Metadata MLP,M0,validation,42,Q1,0.350877,0.451128,0.394737,133
+Metadata MLP,M0,validation,42,Q2,0.365979,0.518248,0.429003,137
+Metadata MLP,M0,validation,42,Q3,0.355932,0.170732,0.230769,123
+Metadata MLP,M0,validation,42,Q4,0.333333,0.258993,0.291498,139
+Metadata MLP,M0,validation,43,Q1,0.386792,0.308271,0.343096,133
+Metadata MLP,M0,validation,43,Q2,0.371681,0.613139,0.46281,137
+Metadata MLP,M0,validation,43,Q3,0.3625,0.235772,0.285714,123
+Metadata MLP,M0,validation,43,Q4,0.341667,0.294964,0.316602,139
+Metadata MLP,M0,validation,44,Q1,0.385246,0.353383,0.368627,133
+Metadata MLP,M0,validation,44,Q2,0.368664,0.583942,0.451977,137
+Metadata MLP,M0,validation,44,Q3,0.268908,0.260163,0.264463,123
+Metadata MLP,M0,validation,44,Q4,0.378378,0.201439,0.262911,139
+Metadata LR,M0,validation,42,Q1,0.0,0.0,0.0,133
+Metadata LR,M0,validation,42,Q2,0.316364,0.635036,0.42233,137
+Metadata LR,M0,validation,42,Q3,0.375,0.02439,0.045802,123
+Metadata LR,M0,validation,42,Q4,0.285141,0.510791,0.365979,139
+ZeroR,M0,validation,42,Q1,0.0,0.0,0.0,133
+ZeroR,M0,validation,42,Q2,0.0,0.0,0.0,137
+ZeroR,M0,validation,42,Q3,0.0,0.0,0.0,123
+ZeroR,M0,validation,42,Q4,0.261278,1.0,0.414307,139
+Metadata LR,M0,validation,43,Q1,0.0,0.0,0.0,133
+Metadata LR,M0,validation,43,Q2,0.316364,0.635036,0.42233,137
+Metadata LR,M0,validation,43,Q3,0.375,0.02439,0.045802,123
+Metadata LR,M0,validation,43,Q4,0.285141,0.510791,0.365979,139
+ZeroR,M0,validation,43,Q1,0.0,0.0,0.0,133
+ZeroR,M0,validation,43,Q2,0.0,0.0,0.0,137
+ZeroR,M0,validation,43,Q3,0.0,0.0,0.0,123
+ZeroR,M0,validation,43,Q4,0.261278,1.0,0.414307,139
+Metadata LR,M0,validation,44,Q1,0.0,0.0,0.0,133
+Metadata LR,M0,validation,44,Q2,0.316364,0.635036,0.42233,137
+Metadata LR,M0,validation,44,Q3,0.375,0.02439,0.045802,123
+Metadata LR,M0,validation,44,Q4,0.285141,0.510791,0.365979,139
+ZeroR,M0,validation,44,Q1,0.0,0.0,0.0,133
+ZeroR,M0,validation,44,Q2,0.0,0.0,0.0,137
+ZeroR,M0,validation,44,Q3,0.0,0.0,0.0,123
+ZeroR,M0,validation,44,Q4,0.261278,1.0,0.414307,139
+Metadata MLP,M1,validation,42,Q1,0.581818,0.481203,0.526749,133
+Metadata MLP,M1,validation,42,Q2,0.587571,0.759124,0.66242,137
+Metadata MLP,M1,validation,42,Q3,0.6,0.463415,0.522936,123
+Metadata MLP,M1,validation,42,Q4,0.6,0.647482,0.622837,139
+Metadata MLP,M1,validation,43,Q1,0.597826,0.413534,0.488889,133
+Metadata MLP,M1,validation,43,Q2,0.625,0.729927,0.673401,137
+Metadata MLP,M1,validation,43,Q3,0.539823,0.495935,0.516949,123
+Metadata MLP,M1,validation,43,Q4,0.580838,0.697842,0.633987,139
+Metadata MLP,M1,validation,44,Q1,0.559633,0.458647,0.504132,133
+Metadata MLP,M1,validation,44,Q2,0.61236,0.79562,0.692063,137
+Metadata MLP,M1,validation,44,Q3,0.606061,0.325203,0.42328,123
+Metadata MLP,M1,validation,44,Q4,0.569832,0.733813,0.641509,139
+Metadata LR,M1,validation,42,Q1,0.554348,0.383459,0.453333,133
+Metadata LR,M1,validation,42,Q2,0.55102,0.788321,0.648649,137
+Metadata LR,M1,validation,42,Q3,0.5375,0.349593,0.423645,123
+Metadata LR,M1,validation,42,Q4,0.567073,0.669065,0.613861,139
+ZeroR,M1,validation,42,Q1,0.0,0.0,0.0,133
+ZeroR,M1,validation,42,Q2,0.0,0.0,0.0,137
+ZeroR,M1,validation,42,Q3,0.0,0.0,0.0,123
+ZeroR,M1,validation,42,Q4,0.261278,1.0,0.414307,139
+Metadata LR,M1,validation,43,Q1,0.554348,0.383459,0.453333,133
+Metadata LR,M1,validation,43,Q2,0.55102,0.788321,0.648649,137
+Metadata LR,M1,validation,43,Q3,0.5375,0.349593,0.423645,123
+Metadata LR,M1,validation,43,Q4,0.567073,0.669065,0.613861,139
+ZeroR,M1,validation,43,Q1,0.0,0.0,0.0,133
+ZeroR,M1,validation,43,Q2,0.0,0.0,0.0,137
+ZeroR,M1,validation,43,Q3,0.0,0.0,0.0,123
+ZeroR,M1,validation,43,Q4,0.261278,1.0,0.414307,139
+Metadata LR,M1,validation,44,Q1,0.554348,0.383459,0.453333,133
+Metadata LR,M1,validation,44,Q2,0.55102,0.788321,0.648649,137
+Metadata LR,M1,validation,44,Q3,0.5375,0.349593,0.423645,123
+Metadata LR,M1,validation,44,Q4,0.567073,0.669065,0.613861,139
+ZeroR,M1,validation,44,Q1,0.0,0.0,0.0,133
+ZeroR,M1,validation,44,Q2,0.0,0.0,0.0,137
+ZeroR,M1,validation,44,Q3,0.0,0.0,0.0,123
+ZeroR,M1,validation,44,Q4,0.261278,1.0,0.414307,139

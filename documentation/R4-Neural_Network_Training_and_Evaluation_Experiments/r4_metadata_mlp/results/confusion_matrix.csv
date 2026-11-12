@@ -1,0 +1,145 @@
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+Metadata MLP,M0,validation,42,count,Q1,60.0,44.0,9.0,20.0
+Metadata MLP,M0,validation,42,count,Q2,31.0,71.0,9.0,26.0
+Metadata MLP,M0,validation,42,count,Q3,35.0,41.0,21.0,26.0
+Metadata MLP,M0,validation,42,count,Q4,45.0,38.0,20.0,36.0
+Metadata MLP,M0,validation,42,row_normalised,Q1,0.451128,0.330827,0.067669,0.150376
+Metadata MLP,M0,validation,42,row_normalised,Q2,0.226277,0.518248,0.065693,0.189781
+Metadata MLP,M0,validation,42,row_normalised,Q3,0.284553,0.333333,0.170732,0.211382
+Metadata MLP,M0,validation,42,row_normalised,Q4,0.323741,0.273381,0.143885,0.258993
+Metadata MLP,M0,validation,43,count,Q1,41.0,51.0,14.0,27.0
+Metadata MLP,M0,validation,43,count,Q2,13.0,84.0,11.0,29.0
+Metadata MLP,M0,validation,43,count,Q3,25.0,46.0,29.0,23.0
+Metadata MLP,M0,validation,43,count,Q4,27.0,45.0,26.0,41.0
+Metadata MLP,M0,validation,43,row_normalised,Q1,0.308271,0.383459,0.105263,0.203008
+Metadata MLP,M0,validation,43,row_normalised,Q2,0.094891,0.613139,0.080292,0.211679
+Metadata MLP,M0,validation,43,row_normalised,Q3,0.203252,0.373984,0.235772,0.186992
+Metadata MLP,M0,validation,43,row_normalised,Q4,0.194245,0.323741,0.18705,0.294964
+Metadata MLP,M0,validation,44,count,Q1,47.0,43.0,27.0,16.0
+Metadata MLP,M0,validation,44,count,Q2,21.0,80.0,21.0,15.0
+Metadata MLP,M0,validation,44,count,Q3,24.0,52.0,32.0,15.0
+Metadata MLP,M0,validation,44,count,Q4,30.0,42.0,39.0,28.0
+Metadata MLP,M0,validation,44,row_normalised,Q1,0.353383,0.323308,0.203008,0.120301
+Metadata MLP,M0,validation,44,row_normalised,Q2,0.153285,0.583942,0.153285,0.109489
+Metadata MLP,M0,validation,44,row_normalised,Q3,0.195122,0.422764,0.260163,0.121951
+Metadata MLP,M0,validation,44,row_normalised,Q4,0.215827,0.302158,0.280576,0.201439
+Metadata LR,M0,validation,42,count,Q1,0.0,62.0,0.0,71.0
+Metadata LR,M0,validation,42,count,Q2,0.0,87.0,2.0,48.0
+Metadata LR,M0,validation,42,count,Q3,0.0,61.0,3.0,59.0
+Metadata LR,M0,validation,42,count,Q4,0.0,65.0,3.0,71.0
+Metadata LR,M0,validation,42,row_normalised,Q1,0.0,0.466165,0.0,0.533835
+Metadata LR,M0,validation,42,row_normalised,Q2,0.0,0.635036,0.014599,0.350365
+Metadata LR,M0,validation,42,row_normalised,Q3,0.0,0.495935,0.02439,0.479675
+Metadata LR,M0,validation,42,row_normalised,Q4,0.0,0.467626,0.021583,0.510791
+ZeroR,M0,validation,42,count,Q1,0.0,0.0,0.0,133.0
+ZeroR,M0,validation,42,count,Q2,0.0,0.0,0.0,137.0
+ZeroR,M0,validation,42,count,Q3,0.0,0.0,0.0,123.0
+ZeroR,M0,validation,42,count,Q4,0.0,0.0,0.0,139.0
+ZeroR,M0,validation,42,row_normalised,Q1,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,42,row_normalised,Q2,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,42,row_normalised,Q3,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,42,row_normalised,Q4,0.0,0.0,0.0,1.0
+Metadata LR,M0,validation,43,count,Q1,0.0,62.0,0.0,71.0
+Metadata LR,M0,validation,43,count,Q2,0.0,87.0,2.0,48.0
+Metadata LR,M0,validation,43,count,Q3,0.0,61.0,3.0,59.0
+Metadata LR,M0,validation,43,count,Q4,0.0,65.0,3.0,71.0
+Metadata LR,M0,validation,43,row_normalised,Q1,0.0,0.466165,0.0,0.533835
+Metadata LR,M0,validation,43,row_normalised,Q2,0.0,0.635036,0.014599,0.350365
+Metadata LR,M0,validation,43,row_normalised,Q3,0.0,0.495935,0.02439,0.479675
+Metadata LR,M0,validation,43,row_normalised,Q4,0.0,0.467626,0.021583,0.510791
+ZeroR,M0,validation,43,count,Q1,0.0,0.0,0.0,133.0
+ZeroR,M0,validation,43,count,Q2,0.0,0.0,0.0,137.0
+ZeroR,M0,validation,43,count,Q3,0.0,0.0,0.0,123.0
+ZeroR,M0,validation,43,count,Q4,0.0,0.0,0.0,139.0
+ZeroR,M0,validation,43,row_normalised,Q1,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,43,row_normalised,Q2,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,43,row_normalised,Q3,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,43,row_normalised,Q4,0.0,0.0,0.0,1.0
+Metadata LR,M0,validation,44,count,Q1,0.0,62.0,0.0,71.0
+Metadata LR,M0,validation,44,count,Q2,0.0,87.0,2.0,48.0
+Metadata LR,M0,validation,44,count,Q3,0.0,61.0,3.0,59.0
+Metadata LR,M0,validation,44,count,Q4,0.0,65.0,3.0,71.0
+Metadata LR,M0,validation,44,row_normalised,Q1,0.0,0.466165,0.0,0.533835
+Metadata LR,M0,validation,44,row_normalised,Q2,0.0,0.635036,0.014599,0.350365
+Metadata LR,M0,validation,44,row_normalised,Q3,0.0,0.495935,0.02439,0.479675
+Metadata LR,M0,validation,44,row_normalised,Q4,0.0,0.467626,0.021583,0.510791
+ZeroR,M0,validation,44,count,Q1,0.0,0.0,0.0,133.0
+ZeroR,M0,validation,44,count,Q2,0.0,0.0,0.0,137.0
+ZeroR,M0,validation,44,count,Q3,0.0,0.0,0.0,123.0
+ZeroR,M0,validation,44,count,Q4,0.0,0.0,0.0,139.0
+ZeroR,M0,validation,44,row_normalised,Q1,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,44,row_normalised,Q2,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,44,row_normalised,Q3,0.0,0.0,0.0,1.0
+ZeroR,M0,validation,44,row_normalised,Q4,0.0,0.0,0.0,1.0
+Metadata MLP,M1,validation,42,count,Q1,64.0,28.0,15.0,26.0
+Metadata MLP,M1,validation,42,count,Q2,14.0,104.0,6.0,13.0
+Metadata MLP,M1,validation,42,count,Q3,11.0,34.0,57.0,21.0
+Metadata MLP,M1,validation,42,count,Q4,21.0,11.0,17.0,90.0
+Metadata MLP,M1,validation,42,row_normalised,Q1,0.481203,0.210526,0.112782,0.195489
+Metadata MLP,M1,validation,42,row_normalised,Q2,0.10219,0.759124,0.043796,0.094891
+Metadata MLP,M1,validation,42,row_normalised,Q3,0.089431,0.276423,0.463415,0.170732
+Metadata MLP,M1,validation,42,row_normalised,Q4,0.151079,0.079137,0.122302,0.647482
+Metadata MLP,M1,validation,43,count,Q1,55.0,24.0,23.0,31.0
+Metadata MLP,M1,validation,43,count,Q2,12.0,100.0,13.0,12.0
+Metadata MLP,M1,validation,43,count,Q3,10.0,25.0,61.0,27.0
+Metadata MLP,M1,validation,43,count,Q4,15.0,11.0,16.0,97.0
+Metadata MLP,M1,validation,43,row_normalised,Q1,0.413534,0.180451,0.172932,0.233083
+Metadata MLP,M1,validation,43,row_normalised,Q2,0.087591,0.729927,0.094891,0.087591
+Metadata MLP,M1,validation,43,row_normalised,Q3,0.081301,0.203252,0.495935,0.219512
+Metadata MLP,M1,validation,43,row_normalised,Q4,0.107914,0.079137,0.115108,0.697842
+Metadata MLP,M1,validation,44,count,Q1,61.0,26.0,13.0,33.0
+Metadata MLP,M1,validation,44,count,Q2,13.0,109.0,3.0,12.0
+Metadata MLP,M1,validation,44,count,Q3,18.0,33.0,40.0,32.0
+Metadata MLP,M1,validation,44,count,Q4,17.0,10.0,10.0,102.0
+Metadata MLP,M1,validation,44,row_normalised,Q1,0.458647,0.195489,0.097744,0.24812
+Metadata MLP,M1,validation,44,row_normalised,Q2,0.094891,0.79562,0.021898,0.087591
+Metadata MLP,M1,validation,44,row_normalised,Q3,0.146341,0.268293,0.325203,0.260163
+Metadata MLP,M1,validation,44,row_normalised,Q4,0.122302,0.071942,0.071942,0.733813
+Metadata LR,M1,validation,42,count,Q1,51.0,36.0,18.0,28.0
+Metadata LR,M1,validation,42,count,Q2,10.0,108.0,7.0,12.0
+Metadata LR,M1,validation,42,count,Q3,11.0,38.0,43.0,31.0
+Metadata LR,M1,validation,42,count,Q4,20.0,14.0,12.0,93.0
+Metadata LR,M1,validation,42,row_normalised,Q1,0.383459,0.270677,0.135338,0.210526
+Metadata LR,M1,validation,42,row_normalised,Q2,0.072993,0.788321,0.051095,0.087591
+Metadata LR,M1,validation,42,row_normalised,Q3,0.089431,0.308943,0.349593,0.252033
+Metadata LR,M1,validation,42,row_normalised,Q4,0.143885,0.100719,0.086331,0.669065
+ZeroR,M1,validation,42,count,Q1,0.0,0.0,0.0,133.0
+ZeroR,M1,validation,42,count,Q2,0.0,0.0,0.0,137.0
+ZeroR,M1,validation,42,count,Q3,0.0,0.0,0.0,123.0
+ZeroR,M1,validation,42,count,Q4,0.0,0.0,0.0,139.0
+ZeroR,M1,validation,42,row_normalised,Q1,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,42,row_normalised,Q2,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,42,row_normalised,Q3,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,42,row_normalised,Q4,0.0,0.0,0.0,1.0
+Metadata LR,M1,validation,43,count,Q1,51.0,36.0,18.0,28.0
+Metadata LR,M1,validation,43,count,Q2,10.0,108.0,7.0,12.0
+Metadata LR,M1,validation,43,count,Q3,11.0,38.0,43.0,31.0
+Metadata LR,M1,validation,43,count,Q4,20.0,14.0,12.0,93.0
+Metadata LR,M1,validation,43,row_normalised,Q1,0.383459,0.270677,0.135338,0.210526
+Metadata LR,M1,validation,43,row_normalised,Q2,0.072993,0.788321,0.051095,0.087591
+Metadata LR,M1,validation,43,row_normalised,Q3,0.089431,0.308943,0.349593,0.252033
+Metadata LR,M1,validation,43,row_normalised,Q4,0.143885,0.100719,0.086331,0.669065
+ZeroR,M1,validation,43,count,Q1,0.0,0.0,0.0,133.0
+ZeroR,M1,validation,43,count,Q2,0.0,0.0,0.0,137.0
+ZeroR,M1,validation,43,count,Q3,0.0,0.0,0.0,123.0
+ZeroR,M1,validation,43,count,Q4,0.0,0.0,0.0,139.0
+ZeroR,M1,validation,43,row_normalised,Q1,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,43,row_normalised,Q2,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,43,row_normalised,Q3,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,43,row_normalised,Q4,0.0,0.0,0.0,1.0
+Metadata LR,M1,validation,44,count,Q1,51.0,36.0,18.0,28.0
+Metadata LR,M1,validation,44,count,Q2,10.0,108.0,7.0,12.0
+Metadata LR,M1,validation,44,count,Q3,11.0,38.0,43.0,31.0
+Metadata LR,M1,validation,44,count,Q4,20.0,14.0,12.0,93.0
+Metadata LR,M1,validation,44,row_normalised,Q1,0.383459,0.270677,0.135338,0.210526
+Metadata LR,M1,validation,44,row_normalised,Q2,0.072993,0.788321,0.051095,0.087591
+Metadata LR,M1,validation,44,row_normalised,Q3,0.089431,0.308943,0.349593,0.252033
+Metadata LR,M1,validation,44,row_normalised,Q4,0.143885,0.100719,0.086331,0.669065
+ZeroR,M1,validation,44,count,Q1,0.0,0.0,0.0,133.0
+ZeroR,M1,validation,44,count,Q2,0.0,0.0,0.0,137.0
+ZeroR,M1,validation,44,count,Q3,0.0,0.0,0.0,123.0
+ZeroR,M1,validation,44,count,Q4,0.0,0.0,0.0,139.0
+ZeroR,M1,validation,44,row_normalised,Q1,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,44,row_normalised,Q2,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,44,row_normalised,Q3,0.0,0.0,0.0,1.0
+ZeroR,M1,validation,44,row_normalised,Q4,0.0,0.0,0.0,1.0

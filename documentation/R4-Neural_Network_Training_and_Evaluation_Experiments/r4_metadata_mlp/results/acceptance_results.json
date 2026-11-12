@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "neural_grid_fits": 216,
+  "seeds_per_setting": 3,
+  "protocol_runs_checked": 18,
+  "checkpoint_predictions_checked": 6,
+  "validation_samples_per_run": 532,
+  "test_predictions_present": false,
+  "same_input_references": true,
+  "frozen": true,
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

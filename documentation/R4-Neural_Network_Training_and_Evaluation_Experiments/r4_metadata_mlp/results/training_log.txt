@@ -1,0 +1,270 @@
+1/216 M0-g00 seed=42 F1=0.322038 epochs=96
+2/216 M0-g00 seed=43 F1=0.347306 epochs=66
+3/216 M0-g00 seed=44 F1=0.337639 epochs=52
+4/216 M0-g01 seed=42 F1=0.342891 epochs=42
+5/216 M0-g01 seed=43 F1=0.346288 epochs=36
+6/216 M0-g01 seed=44 F1=0.331813 epochs=35
+7/216 M0-g02 seed=42 F1=0.325427 epochs=43
+8/216 M0-g02 seed=43 F1=0.326622 epochs=37
+9/216 M0-g02 seed=44 F1=0.326449 epochs=35
+10/216 M0-g03 seed=42 F1=0.336502 epochs=29
+11/216 M0-g03 seed=43 F1=0.352056 epochs=63
+12/216 M0-g03 seed=44 F1=0.336995 epochs=36
+13/216 M0-g04 seed=42 F1=0.298726 epochs=46
+14/216 M0-g04 seed=43 F1=0.342879 epochs=67
+15/216 M0-g04 seed=44 F1=0.319349 epochs=52
+16/216 M0-g05 seed=42 F1=0.338831 epochs=77
+17/216 M0-g05 seed=43 F1=0.346224 epochs=37
+18/216 M0-g05 seed=44 F1=0.331240 epochs=26
+19/216 M0-g06 seed=42 F1=0.343263 epochs=40
+20/216 M0-g06 seed=43 F1=0.336749 epochs=39
+21/216 M0-g06 seed=44 F1=0.337292 epochs=48
+22/216 M0-g07 seed=42 F1=0.342016 epochs=44
+23/216 M0-g07 seed=43 F1=0.344111 epochs=32
+24/216 M0-g07 seed=44 F1=0.329760 epochs=26
+25/216 M0-g08 seed=42 F1=0.283973 epochs=40
+26/216 M0-g08 seed=43 F1=0.327617 epochs=66
+27/216 M0-g08 seed=44 F1=0.264562 epochs=22
+28/216 M0-g09 seed=42 F1=0.335908 epochs=41
+29/216 M0-g09 seed=43 F1=0.330073 epochs=46
+30/216 M0-g09 seed=44 F1=0.312372 epochs=26
+31/216 M0-g10 seed=42 F1=0.326396 epochs=40
+32/216 M0-g10 seed=43 F1=0.333625 epochs=45
+33/216 M0-g10 seed=44 F1=0.330211 epochs=48
+34/216 M0-g11 seed=42 F1=0.340357 epochs=44
+35/216 M0-g11 seed=43 F1=0.333348 epochs=50
+36/216 M0-g11 seed=44 F1=0.332504 epochs=56
+37/216 M0-g12 seed=42 F1=0.336401 epochs=37
+38/216 M0-g12 seed=43 F1=0.336581 epochs=45
+39/216 M0-g12 seed=44 F1=0.342118 epochs=75
+40/216 M0-g13 seed=42 F1=0.337240 epochs=39
+41/216 M0-g13 seed=43 F1=0.348627 epochs=53
+42/216 M0-g13 seed=44 F1=0.328631 epochs=27
+43/216 M0-g14 seed=42 F1=0.347928 epochs=44
+44/216 M0-g14 seed=43 F1=0.329077 epochs=30
+45/216 M0-g14 seed=44 F1=0.330583 epochs=36
+46/216 M0-g15 seed=42 F1=0.343577 epochs=39
+47/216 M0-g15 seed=43 F1=0.335792 epochs=47
+48/216 M0-g15 seed=44 F1=0.339534 epochs=36
+49/216 M0-g16 seed=42 F1=0.333998 epochs=34
+50/216 M0-g16 seed=43 F1=0.330955 epochs=44
+51/216 M0-g16 seed=44 F1=0.338200 epochs=36
+52/216 M0-g17 seed=42 F1=0.340065 epochs=27
+53/216 M0-g17 seed=43 F1=0.344692 epochs=46
+54/216 M0-g17 seed=44 F1=0.336317 epochs=33
+55/216 M0-g18 seed=42 F1=0.339891 epochs=44
+56/216 M0-g18 seed=43 F1=0.329337 epochs=30
+57/216 M0-g18 seed=44 F1=0.318769 epochs=36
+58/216 M0-g19 seed=42 F1=0.339924 epochs=26
+59/216 M0-g19 seed=43 F1=0.342517 epochs=47
+60/216 M0-g19 seed=44 F1=0.327380 epochs=32
+61/216 M0-g20 seed=42 F1=0.335832 epochs=37
+62/216 M0-g20 seed=43 F1=0.329404 epochs=45
+63/216 M0-g20 seed=44 F1=0.325373 epochs=58
+64/216 M0-g21 seed=42 F1=0.338065 epochs=34
+65/216 M0-g21 seed=43 F1=0.346940 epochs=44
+66/216 M0-g21 seed=44 F1=0.321550 epochs=36
+67/216 M0-g22 seed=42 F1=0.328272 epochs=34
+68/216 M0-g22 seed=43 F1=0.318812 epochs=34
+69/216 M0-g22 seed=44 F1=0.314807 epochs=36
+70/216 M0-g23 seed=42 F1=0.336795 epochs=31
+71/216 M0-g23 seed=43 F1=0.344212 epochs=78
+72/216 M0-g23 seed=44 F1=0.335197 epochs=40
+73/216 M0-g24 seed=42 F1=0.335770 epochs=29
+74/216 M0-g24 seed=43 F1=0.326061 epochs=32
+75/216 M0-g24 seed=44 F1=0.344197 epochs=64
+76/216 M0-g25 seed=42 F1=0.344914 epochs=39
+77/216 M0-g25 seed=43 F1=0.337576 epochs=44
+78/216 M0-g25 seed=44 F1=0.341223 epochs=58
+79/216 M0-g26 seed=42 F1=0.341067 epochs=44
+80/216 M0-g26 seed=43 F1=0.333616 epochs=46
+81/216 M0-g26 seed=44 F1=0.336187 epochs=63
+82/216 M0-g27 seed=42 F1=0.337583 epochs=44
+83/216 M0-g27 seed=43 F1=0.334950 epochs=30
+84/216 M0-g27 seed=44 F1=0.341518 epochs=24
+85/216 M0-g28 seed=42 F1=0.344363 epochs=34
+86/216 M0-g28 seed=43 F1=0.330609 epochs=45
+87/216 M0-g28 seed=44 F1=0.344160 epochs=58
+88/216 M0-g29 seed=42 F1=0.341625 epochs=41
+89/216 M0-g29 seed=43 F1=0.336038 epochs=47
+90/216 M0-g29 seed=44 F1=0.324625 epochs=24
+91/216 M0-g30 seed=42 F1=0.348526 epochs=44
+92/216 M0-g30 seed=43 F1=0.327991 epochs=30
+93/216 M0-g30 seed=44 F1=0.334083 epochs=63
+94/216 M0-g31 seed=42 F1=0.344994 epochs=34
+95/216 M0-g31 seed=43 F1=0.341595 epochs=46
+96/216 M0-g31 seed=44 F1=0.323433 epochs=32
+97/216 M0-g32 seed=42 F1=0.336950 epochs=39
+98/216 M0-g32 seed=43 F1=0.326976 epochs=31
+99/216 M0-g32 seed=44 F1=0.327110 epochs=25
+100/216 M0-g33 seed=42 F1=0.331426 epochs=41
+101/216 M0-g33 seed=43 F1=0.322686 epochs=46
+102/216 M0-g33 seed=44 F1=0.346308 epochs=58
+103/216 M0-g34 seed=42 F1=0.335125 epochs=46
+104/216 M0-g34 seed=43 F1=0.330384 epochs=78
+105/216 M0-g34 seed=44 F1=0.311153 epochs=28
+106/216 M0-g35 seed=42 F1=0.350955 epochs=44
+107/216 M0-g35 seed=43 F1=0.339774 epochs=46
+108/216 M0-g35 seed=44 F1=0.329262 epochs=36
+109/216 M1-g00 seed=42 F1=0.567964 epochs=49
+110/216 M1-g00 seed=43 F1=0.564745 epochs=53
+111/216 M1-g00 seed=44 F1=0.550620 epochs=49
+112/216 M1-g01 seed=42 F1=0.562266 epochs=27
+113/216 M1-g01 seed=43 F1=0.567059 epochs=34
+114/216 M1-g01 seed=44 F1=0.562780 epochs=67
+115/216 M1-g02 seed=42 F1=0.554322 epochs=44
+116/216 M1-g02 seed=43 F1=0.562501 epochs=66
+117/216 M1-g02 seed=44 F1=0.556310 epochs=49
+118/216 M1-g03 seed=42 F1=0.563470 epochs=36
+119/216 M1-g03 seed=43 F1=0.557043 epochs=27
+120/216 M1-g03 seed=44 F1=0.547657 epochs=45
+121/216 M1-g04 seed=42 F1=0.559796 epochs=66
+122/216 M1-g04 seed=43 F1=0.559054 epochs=40
+123/216 M1-g04 seed=44 F1=0.565261 epochs=57
+124/216 M1-g05 seed=42 F1=0.565789 epochs=66
+125/216 M1-g05 seed=43 F1=0.561444 epochs=38
+126/216 M1-g05 seed=44 F1=0.563718 epochs=33
+127/216 M1-g06 seed=42 F1=0.554024 epochs=41
+128/216 M1-g06 seed=43 F1=0.550567 epochs=41
+129/216 M1-g06 seed=44 F1=0.544513 epochs=28
+130/216 M1-g07 seed=42 F1=0.564206 epochs=47
+131/216 M1-g07 seed=43 F1=0.561495 epochs=59
+132/216 M1-g07 seed=44 F1=0.551575 epochs=30
+133/216 M1-g08 seed=42 F1=0.559948 epochs=48
+134/216 M1-g08 seed=43 F1=0.558713 epochs=38
+135/216 M1-g08 seed=44 F1=0.566251 epochs=63
+136/216 M1-g09 seed=42 F1=0.568502 epochs=39
+137/216 M1-g09 seed=43 F1=0.564693 epochs=38
+138/216 M1-g09 seed=44 F1=0.578385 epochs=143
+139/216 M1-g10 seed=42 F1=0.557273 epochs=65
+140/216 M1-g10 seed=43 F1=0.552849 epochs=38
+141/216 M1-g10 seed=44 F1=0.544527 epochs=33
+142/216 M1-g11 seed=42 F1=0.561365 epochs=60
+143/216 M1-g11 seed=43 F1=0.566556 epochs=70
+144/216 M1-g11 seed=44 F1=0.553784 epochs=56
+145/216 M1-g12 seed=42 F1=0.549425 epochs=39
+146/216 M1-g12 seed=43 F1=0.554782 epochs=87
+147/216 M1-g12 seed=44 F1=0.566863 epochs=45
+148/216 M1-g13 seed=42 F1=0.556423 epochs=41
+149/216 M1-g13 seed=43 F1=0.562030 epochs=45
+150/216 M1-g13 seed=44 F1=0.560267 epochs=26
+151/216 M1-g14 seed=42 F1=0.554923 epochs=94
+152/216 M1-g14 seed=43 F1=0.550413 epochs=22
+153/216 M1-g14 seed=44 F1=0.560109 epochs=36
+154/216 M1-g15 seed=42 F1=0.554595 epochs=22
+155/216 M1-g15 seed=43 F1=0.564613 epochs=31
+156/216 M1-g15 seed=44 F1=0.559678 epochs=33
+157/216 M1-g16 seed=42 F1=0.554218 epochs=51
+158/216 M1-g16 seed=43 F1=0.554948 epochs=43
+159/216 M1-g16 seed=44 F1=0.567380 epochs=30
+160/216 M1-g17 seed=42 F1=0.559081 epochs=31
+161/216 M1-g17 seed=43 F1=0.559115 epochs=43
+162/216 M1-g17 seed=44 F1=0.554003 epochs=39
+163/216 M1-g18 seed=42 F1=0.565059 epochs=43
+164/216 M1-g18 seed=43 F1=0.550222 epochs=60
+165/216 M1-g18 seed=44 F1=0.553654 epochs=48
+166/216 M1-g19 seed=42 F1=0.563182 epochs=40
+167/216 M1-g19 seed=43 F1=0.568961 epochs=52
+168/216 M1-g19 seed=44 F1=0.562063 epochs=33
+169/216 M1-g20 seed=42 F1=0.562025 epochs=54
+170/216 M1-g20 seed=43 F1=0.565598 epochs=64
+171/216 M1-g20 seed=44 F1=0.564016 epochs=48
+172/216 M1-g21 seed=42 F1=0.562129 epochs=62
+173/216 M1-g21 seed=43 F1=0.565886 epochs=38
+174/216 M1-g21 seed=44 F1=0.562147 epochs=26
+175/216 M1-g22 seed=42 F1=0.566810 epochs=50
+176/216 M1-g22 seed=43 F1=0.558517 epochs=64
+177/216 M1-g22 seed=44 F1=0.562920 epochs=60
+178/216 M1-g23 seed=42 F1=0.576168 epochs=60
+179/216 M1-g23 seed=43 F1=0.554862 epochs=21
+180/216 M1-g23 seed=44 F1=0.554675 epochs=21
+181/216 M1-g24 seed=42 F1=0.558843 epochs=41
+182/216 M1-g24 seed=43 F1=0.549785 epochs=36
+183/216 M1-g24 seed=44 F1=0.556670 epochs=37
+184/216 M1-g25 seed=42 F1=0.572479 epochs=47
+185/216 M1-g25 seed=43 F1=0.570685 epochs=27
+186/216 M1-g25 seed=44 F1=0.560993 epochs=48
+187/216 M1-g26 seed=42 F1=0.562634 epochs=40
+188/216 M1-g26 seed=43 F1=0.554167 epochs=31
+189/216 M1-g26 seed=44 F1=0.572582 epochs=37
+190/216 M1-g27 seed=42 F1=0.566024 epochs=22
+191/216 M1-g27 seed=43 F1=0.566926 epochs=24
+192/216 M1-g27 seed=44 F1=0.572818 epochs=21
+193/216 M1-g28 seed=42 F1=0.559717 epochs=40
+194/216 M1-g28 seed=43 F1=0.563976 epochs=27
+195/216 M1-g28 seed=44 F1=0.562226 epochs=50
+196/216 M1-g29 seed=42 F1=0.571159 epochs=41
+197/216 M1-g29 seed=43 F1=0.573778 epochs=24
+198/216 M1-g29 seed=44 F1=0.568768 epochs=33
+199/216 M1-g30 seed=42 F1=0.560669 epochs=40
+200/216 M1-g30 seed=43 F1=0.554306 epochs=22
+201/216 M1-g30 seed=44 F1=0.567354 epochs=37
+202/216 M1-g31 seed=42 F1=0.583736 epochs=38
+203/216 M1-g31 seed=43 F1=0.578306 epochs=27
+204/216 M1-g31 seed=44 F1=0.565246 epochs=33
+205/216 M1-g32 seed=42 F1=0.564899 epochs=41
+206/216 M1-g32 seed=43 F1=0.561113 epochs=43
+207/216 M1-g32 seed=44 F1=0.560653 epochs=51
+208/216 M1-g33 seed=42 F1=0.569070 epochs=29
+209/216 M1-g33 seed=43 F1=0.571790 epochs=24
+210/216 M1-g33 seed=44 F1=0.571722 epochs=52
+211/216 M1-g34 seed=42 F1=0.560303 epochs=56
+212/216 M1-g34 seed=43 F1=0.554717 epochs=23
+213/216 M1-g34 seed=44 F1=0.555999 epochs=50
+214/216 M1-g35 seed=42 F1=0.566136 epochs=49
+215/216 M1-g35 seed=43 F1=0.569751 epochs=52
+216/216 M1-g35 seed=44 F1=0.577753 epochs=33
+{
+  "M1": {
+    "variant": "M1",
+    "config_id": "M1-g31",
+    "order": 31,
+    "hidden": 128,
+    "dropout": 0.3,
+    "norm": "layer",
+    "lr": 0.003,
+    "trainable_parameters": 21124,
+    "val_macro_f1_mean": 0.575763,
+    "val_macro_f1_sd": 0.009503,
+    "train_macro_f1_mean": 0.681051,
+    "best_epoch_mean": 12.666667,
+    "training_seconds_total": 19.328422,
+    "reference_lr_C": 1,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "best_epochs": {
+      "42": 18,
+      "43": 7,
+      "44": 13
+    }
+  },
+  "M0": {
+    "variant": "M0",
+    "config_id": "M0-g03",
+    "order": 3,
+    "hidden": 32,
+    "dropout": 0.1,
+    "norm": "layer",
+    "lr": 0.003,
+    "trainable_parameters": 1412,
+    "val_macro_f1_mean": 0.341851,
+    "val_macro_f1_sd": 0.008841,
+    "train_macro_f1_mean": 0.343763,
+    "best_epoch_mean": 22.666667,
+    "training_seconds_total": 25.784243,
+    "reference_lr_C": 10,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "best_epochs": {
+      "42": 9,
+      "43": 43,
+      "44": 16
+    }
+  }
+}
