@@ -1,0 +1,129 @@
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,count,Q1,2.0,0.0,0.0,0.0
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,count,Q2,2.0,0.0,0.0,0.0
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,count,Q3,2.0,0.0,0.0,0.0
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,count,Q4,2.0,0.0,0.0,0.0
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q1,1.0,0.0,0.0,0.0
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q2,1.0,0.0,0.0,0.0
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q3,1.0,0.0,0.0,0.0
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q4,1.0,0.0,0.0,0.0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,count,Q1,2.0,0.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,count,Q3,0.0,0.0,2.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,count,Q4,0.0,0.0,0.0,2.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,row_normalised,Q1,1.0,0.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,row_normalised,Q3,0.0,0.0,1.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,row_normalised,Q4,0.0,0.0,0.0,1.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,count,Q3,0.0,0.0,2.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,count,Q4,0.0,0.0,0.0,2.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,row_normalised,Q3,0.0,0.0,1.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,row_normalised,Q4,0.0,0.0,0.0,1.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,count,Q1,2.0,0.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,row_normalised,Q1,1.0,0.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q1,2.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q3,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q4,0.0,0.0,1.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q1,1.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q3,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q4,0.0,0.0,0.5,0.5
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q1,1.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q3,0.0,0.0,2.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q4,0.0,0.0,0.0,2.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q1,0.5,0.5,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q3,0.0,0.0,1.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q4,0.0,0.0,0.0,1.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q1,2.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q2,0.0,2.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q3,0.0,0.0,2.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q4,0.0,0.0,0.0,2.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q1,1.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q2,0.0,1.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q3,0.0,0.0,1.0,0.0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q4,0.0,0.0,0.0,1.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,count,Q1,2.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,count,Q2,2.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,count,Q3,2.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,count,Q4,2.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q1,1.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q2,1.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q3,1.0,0.0,0.0,0.0
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q4,1.0,0.0,0.0,0.0

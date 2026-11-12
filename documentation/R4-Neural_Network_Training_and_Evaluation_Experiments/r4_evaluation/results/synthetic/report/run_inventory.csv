@@ -1,0 +1,17 @@
+model,feature_set,split,seed,source_model,source_stage,family,input_type,config_id,run_id,n_samples,cost_reported
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,Decision Tree,r3_decision_tree,R3,acoustic_features,synthetic_fixed,"[""SYNTHETIC r3_decision_tree/Decision Tree"",""none"",""validation"",42]",8,True
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,RBF SVM,r3_svm,R3,acoustic_features,synthetic_fixed,"[""SYNTHETIC r3_svm/RBF SVM"",""none"",""validation"",42]",8,True
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,CNN,r4_cnn,R4,log_mel_spectrogram,synthetic_fixed,"[""SYNTHETIC r4_cnn/CNN"",""logmel"",""validation"",42]",8,True
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,CNN,r4_cnn,R4,log_mel_spectrogram,synthetic_fixed,"[""SYNTHETIC r4_cnn/CNN"",""logmel"",""validation"",43]",8,True
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,CNN,r4_cnn,R4,log_mel_spectrogram,synthetic_fixed,"[""SYNTHETIC r4_cnn/CNN"",""logmel"",""validation"",44]",8,True
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,CNN A1,r4_cnn_ablation,R4,log_mel_spectrogram,synthetic_fixed,"[""SYNTHETIC r4_cnn_ablation/CNN A1"",""logmel"",""validation"",42]",8,True
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,CNN A1,r4_cnn_ablation,R4,log_mel_spectrogram,synthetic_fixed,"[""SYNTHETIC r4_cnn_ablation/CNN A1"",""logmel"",""validation"",43]",8,True
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,CNN A1,r4_cnn_ablation,R4,log_mel_spectrogram,synthetic_fixed,"[""SYNTHETIC r4_cnn_ablation/CNN A1"",""logmel"",""validation"",44]",8,True
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,Metadata Logistic Regression,r4_metadata_mlp,R4,metadata,synthetic_fixed,"[""SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression"",""M1"",""validation"",42]",8,True
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,Metadata MLP,r4_metadata_mlp,R4,metadata,synthetic_m0,"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",42]",8,True
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,Metadata MLP,r4_metadata_mlp,R4,metadata,synthetic_m0,"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",43]",8,True
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,Metadata MLP,r4_metadata_mlp,R4,metadata,synthetic_m0,"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",44]",8,True
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,Metadata MLP,r4_metadata_mlp,R4,metadata,synthetic_fixed,"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",42]",8,True
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,Metadata MLP,r4_metadata_mlp,R4,metadata,synthetic_fixed,"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",43]",8,True
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,Metadata MLP,r4_metadata_mlp,R4,metadata,synthetic_fixed,"[""SYNTHETIC r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",44]",8,True
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,ZeroR,r4_metadata_mlp,R4,metadata,synthetic_fixed,"[""SYNTHETIC r4_metadata_mlp/ZeroR"",""M1"",""validation"",42]",8,True

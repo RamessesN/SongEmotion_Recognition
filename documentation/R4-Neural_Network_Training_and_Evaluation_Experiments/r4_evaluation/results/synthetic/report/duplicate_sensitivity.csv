@@ -1,0 +1,17 @@
+model,feature_set,split,seed,n_before,n_excluded,n_after,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,8,2,6,0.071429,0.166667,0.250000,0.041667,0.250000
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,8,2,6,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,8,2,6,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,8,2,6,0.833333,0.833333,0.875000,0.875000,0.875000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,8,2,6,0.533333,0.666667,0.625000,0.541667,0.625000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,8,2,6,0.833333,0.833333,0.875000,0.875000,0.875000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,8,2,6,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,8,2,6,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,8,2,6,0.071429,0.166667,0.250000,0.041667,0.250000

@@ -1,0 +1,49 @@
+model,feature_set,split,seed,cohort,n_samples,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,seen_in_train,2,0.166667,0.500000,0.250000,0.125000,0.250000
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,unseen_in_train,5,0.083333,0.200000,0.250000,0.050000,0.250000
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,unknown,1,0.000000,0.000000,0.000000,0.000000,0.000000
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,unseen_in_train,5,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,seen_in_train,2,0.250000,0.500000,0.250000,0.250000,0.250000
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,unseen_in_train,5,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,unseen_in_train,5,0.625000,0.600000,0.625000,0.625000,0.625000
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,unseen_in_train,5,0.291667,0.400000,0.375000,0.250000,0.375000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,unseen_in_train,5,0.625000,0.600000,0.625000,0.625000,0.625000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,seen_in_train,2,0.250000,0.500000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,unseen_in_train,5,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,seen_in_train,2,0.500000,1.000000,0.500000,0.500000,0.500000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,unseen_in_train,5,1.000000,1.000000,1.000000,1.000000,1.000000
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,unknown,1,0.250000,1.000000,0.250000,0.250000,0.250000
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,seen_in_train,2,0.166667,0.500000,0.250000,0.125000,0.250000
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,unseen_in_train,5,0.083333,0.200000,0.250000,0.050000,0.250000
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,unknown,1,0.000000,0.000000,0.000000,0.000000,0.000000

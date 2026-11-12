@@ -1,0 +1,7 @@
+model,feature_set,input_type,split,reference_model,reference_feature_set,r4_n_seeds,r3_n_seeds,r4_mean,r3_mean,mean_difference,r4_sample_sd,r3_sample_sd,difference_sample_sd,n_difference_runs,method
+SYNTHETIC r4_cnn/CNN,logmel,log_mel_spectrogram,validation,SYNTHETIC r3_svm/RBF SVM,none,3,1,0.872222,0.616667,0.255556,0.125093,,0.125093,3,fixed_single_seed_reference
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,log_mel_spectrogram,validation,SYNTHETIC r3_svm/RBF SVM,none,3,1,0.616667,0.616667,0.000000,0.000000,,0.000000,3,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,metadata,validation,SYNTHETIC r3_svm/RBF SVM,none,1,1,0.616667,0.616667,0.000000,,,,1,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,metadata,validation,SYNTHETIC r3_svm/RBF SVM,none,3,1,0.616667,0.616667,0.000000,0.000000,,0.000000,3,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,metadata,validation,SYNTHETIC r3_svm/RBF SVM,none,3,1,0.872222,0.616667,0.255556,0.125093,,0.125093,3,fixed_single_seed_reference
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,metadata,validation,SYNTHETIC r3_svm/RBF SVM,none,1,1,0.100000,0.616667,-0.516667,,,,1,fixed_single_seed_reference

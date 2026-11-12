@@ -1,0 +1,17 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+SYNTHETIC r3_decision_tree/Decision Tree,none,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,0
+SYNTHETIC r3_svm/RBF SVM,none,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,0
+SYNTHETIC r4_cnn/CNN,logmel,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_cnn/CNN,logmel,validation,43,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_cnn/CNN,logmel,validation,44,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,43,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_cnn_ablation/CNN A1,logmel,validation,44,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_metadata_mlp/Metadata Logistic Regression,M1,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,0
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,43,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M0,validation,44,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,43,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_metadata_mlp/Metadata MLP,M1,validation,44,1,synthetic_cpu,,1.0,0.1,8,4,100
+SYNTHETIC r4_metadata_mlp/ZeroR,M1,validation,42,1,synthetic_cpu,,1.0,0.1,8,4,0

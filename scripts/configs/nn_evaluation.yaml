@@ -1,0 +1,45 @@
+# Author: Yiheng WANG
+version: 1
+frozen: true
+dataset_kind: real
+stage: documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation
+output: documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/results/validation
+integration_output: documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/results/integration
+demo_directory: documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/results/synthetic
+sources:
+  - family: R3
+    pattern: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_*/results/predictions.csv
+  - family: R4
+    pattern: documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_*/results/predictions.csv
+exclude_stages: [r3_evaluation, r4_evaluation]
+manifest: data/processed/index/manifest.csv
+metadata: data/processed/index/metadata.csv
+duplicate_review: documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv
+expected_r4_stages: [r4_cnn, r4_cnn_ablation, r4_metadata_mlp]
+expected_seeds: [42, 43, 44]
+missing_artist_values: ['', nan, none, 'null', n/a, na, unknown, not_found]
+metric_tolerance: 0.000001
+allowed_input_types: [acoustic_features, log_mel_spectrogram, metadata]
+figures:
+  dpi: 130
+  font_size: 8
+  comparison_width: 13
+  comparison_min_height: 3.5
+  row_height: 0.5
+  point_color: '#0072B2'
+  confusion_size: [9, 4]
+  confusion_cmap: cividis
+  curve_size: [10, 3.8]
+  delta_size: [12, 4.5]
+demo:
+  seeds: [42, 43, 44]
+  truth: [Q1, Q1, Q2, Q2, Q3, Q3, Q4, Q4]
+  baseline: [Q1, Q2, Q2, Q2, Q4, Q3, Q3, Q4]
+  neural_predictions:
+    - [Q1, Q1, Q2, Q2, Q3, Q3, Q4, Q4]
+    - [Q2, Q1, Q2, Q2, Q3, Q3, Q4, Q4]
+    - [Q1, Q1, Q2, Q2, Q4, Q3, Q3, Q4]
+  epochs: 3
+  device: synthetic_cpu
+  trainable_parameters: 100
+  batch_size: 4
