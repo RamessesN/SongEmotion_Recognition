@@ -1,4 +1,0 @@
-feature_set,n_features,n_queries,mean_nearest,mean_distance,nearest_over_mean,relative_contrast
-none,75,532,5.947051,11.828375,0.500071,4.200358
-low_variance,67,532,5.471105,11.204097,0.485672,3.667317
-mutual_information,30,532,2.734863,7.222047,0.379688,7.100334

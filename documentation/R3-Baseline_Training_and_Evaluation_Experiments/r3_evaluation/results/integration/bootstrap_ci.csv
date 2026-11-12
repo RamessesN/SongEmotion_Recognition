@@ -8,7 +8,6 @@ RBF SVM|low_variance|test|42,RBF SVM,low_variance,test,42,532,0.605451,0.565001,
 Random Forest|low_variance|test|42,Random Forest,low_variance,test,42,532,0.608728,0.567071,0.651128,2000,True
 Random Forest|low_variance|test|43,Random Forest,low_variance,test,43,532,0.612969,0.570780,0.651885,2000,False
 Random Forest|low_variance|test|44,Random Forest,low_variance,test,44,532,0.591607,0.551335,0.632217,2000,False
-kNN|mutual_information|test|42,kNN,mutual_information,test,42,532,0.575711,0.533686,0.614163,2000,True
 Decision Tree|low_variance|validation|42,Decision Tree,low_variance,validation,42,532,0.591608,0.549523,0.629556,2000,True
 Decision Tree|low_variance|validation|43,Decision Tree,low_variance,validation,43,532,0.591608,0.549523,0.629556,2000,False
 Decision Tree|low_variance|validation|44,Decision Tree,low_variance,validation,44,532,0.591608,0.549523,0.629556,2000,False
@@ -32,6 +31,3 @@ Random Forest|low_variance|validation|44,Random Forest,low_variance,validation,4
 Random Forest|none|validation|42,Random Forest,none,validation,42,532,0.633685,0.594207,0.672188,2000,False
 Random Forest|none|validation|43,Random Forest,none,validation,43,532,0.639935,0.599875,0.677729,2000,False
 Random Forest|none|validation|44,Random Forest,none,validation,44,532,0.645679,0.606444,0.683918,2000,False
-kNN|low_variance|validation|42,kNN,low_variance,validation,42,532,0.578573,0.537750,0.617084,2000,False
-kNN|mutual_information|validation|42,kNN,mutual_information,validation,42,532,0.590818,0.551163,0.631210,2000,True
-kNN|none|validation|42,kNN,none,validation,42,532,0.571988,0.529862,0.610835,2000,False

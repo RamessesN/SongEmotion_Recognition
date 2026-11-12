@@ -52,14 +52,14 @@ class TestEvaluationTests(unittest.TestCase):
     """@brief Tests of the final evaluation script and of the test gate."""
 
     def test_shipped_configs_are_frozen_and_give_ten_runs(self):
-        """@brief Six frozen stage configs give 3 + 3 + 1 + 1 + 1 + 1 runs with the validation model names."""
+        """@brief Five frozen stage configs give 3 + 3 + 1 + 1 + 1 runs with the validation model names."""
         specs = te.build_specs()
-        self.assertEqual(len(specs), 10)
+        self.assertEqual(len(specs), 9)
         self.assertEqual([s.model for s in specs].count("Decision Tree"), 3)
         self.assertEqual([s.model for s in specs].count("Random Forest"), 3)
         self.assertEqual({s.model for s in specs}, {"Decision Tree", "Random Forest", "Gaussian Naive Bayes",
-                                                    "Logistic Regression (softmax)", "RBF SVM", "kNN"})
-        self.assertEqual(len({(s.model, s.seed) for s in specs}), 10)
+                                                    "Logistic Regression (softmax)", "RBF SVM"})
+        self.assertEqual(len({(s.model, s.seed) for s in specs}), 9)
 
     def test_unfrozen_config_is_refused(self):
         """@brief The test split is evaluated only on frozen configurations."""

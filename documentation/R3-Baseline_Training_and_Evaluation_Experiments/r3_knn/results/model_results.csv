@@ -1,4 +1,0 @@
-model,input_type,feature_set,split,seed,run_count,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
-kNN,acoustic_features,none,validation,42,1,0.571988,0.593985,0.58528,0.587449,0.58528
-kNN,acoustic_features,low_variance,validation,42,1,0.578573,0.592105,0.585406,0.587105,0.585406
-kNN,acoustic_features,mutual_information,validation,42,1,0.590818,0.601504,0.595024,0.601399,0.595024

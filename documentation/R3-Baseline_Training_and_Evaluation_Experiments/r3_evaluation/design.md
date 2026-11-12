@@ -40,9 +40,9 @@ Synthetic unittests check every metric against hand calculations, zero denominat
 
 ## 8. Additions at integration (11/11/2026)
 
-These parts were added by Yuwei after all six model stages were delivered; they change no model choice.
+These parts were added by Yuwei after all five model stages were delivered; they change no model choice.
 
 - **Sampling uncertainty.** For every run, 2,000 bootstrap resamples of the songs (fixed seed 20261111, the same resamples for every run of a split) give a 95% percentile interval of Macro-F1 (`bootstrap_ci.csv`). For the producer-frozen configurations listed in `reference_runs` of the config, `paired_tests.csv` holds the Macro-F1 difference with its bootstrap interval and an exact McNemar test on the songs one model classifies correctly and the other not, with a Holm correction within each split. The intervals describe the sampling error of one sample; they do not include the optimism of tuning.
 - **Test evaluation.** `scripts/baseline_test_evaluation.py` refits each frozen configuration on the train split exactly as its stage script does, predicts the test split once and writes the five protocol files with `allow_test=True`, plus `refit_check.csv` (the validation score of the same refit against the committed one) and `run_record.json` (hashes and library versions). It refuses an unfrozen config and an existing output. `baseline_evaluation.py --integration-test` then adds the test runs, the test duplicate exclusion and the test artist cohorts, and writes `results/integration/`.
-- **Size.** The combined `predictions.csv` is a copy of the producers' files and exceeded the 1 MB limit with six models, so it is stored as a deterministic `predictions.csv.gz` (`compress_predictions` in the config).
+- **Size.** The combined `predictions.csv` is a copy of the producers' files and exceeded the 1 MB limit with the model set at the time, so it is stored as a deterministic `predictions.csv.gz` (`compress_predictions` in the config).
 - **Hypothesis check.** `summary.md` section 8 maps H1 to H6 to the validation evidence; test results are confirmation only, as required by the hypothesis constraints.

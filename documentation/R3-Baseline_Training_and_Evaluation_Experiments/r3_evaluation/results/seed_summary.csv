@@ -14,6 +14,3 @@ RBF SVM,low_variance,validation,1,0.642576,,0.642576,0.642576
 RBF SVM,none,validation,1,0.628128,,0.628128,0.628128
 Random Forest,low_variance,validation,3,0.642435,0.005394,0.636466,0.646960
 Random Forest,none,validation,3,0.639766,0.005999,0.633685,0.645679
-kNN,low_variance,validation,1,0.578573,,0.578573,0.578573
-kNN,mutual_information,validation,1,0.590818,,0.590818,0.590818
-kNN,none,validation,1,0.571988,,0.571988,0.571988

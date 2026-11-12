@@ -13,7 +13,7 @@ R3 is the baseline training and evaluation requirement of the Coursework:
 
 - **R3:** Train at least three machine learning models from Decision Trees, Naive Bayes, Linear Models, Perceptron, k-Nearest Neighbours and ensemble combinations of these; evaluate and compare them with appropriate metrics and justify the choice; for Decision Trees, discuss their practical applications for the chosen topic.
 - **Inputs:** the 75 handcrafted acoustic features, a tabular dataset derived from the audio (classic models are not run on spectrograms). The teacher supports using one dataset with several modalities.
-- **Models (unchanged from the master plan):** Decision Tree, Gaussian Naive Bayes, Logistic Regression and RBF SVM are required; kNN and Random Forest are optional. Decision Tree, Naive Bayes and Logistic Regression are on the teacher's list, so the minimum of three is met; RBF SVM is an extra reference to the original MERGE paper.
+- **Models (unchanged from the master plan):** Decision Tree, Gaussian Naive Bayes, Logistic Regression and RBF SVM are required; Random Forest is optional; kNN was dropped on 11/11/2026 (not needed for the minimum of three). Decision Tree, Naive Bayes and Logistic Regression are on the teacher's list, so the minimum of three is met; RBF SVM is an extra reference to the original MERGE paper.
 
 The five tasks are independent and run **in parallel**; nobody needs another member's result to finish their own. Every member trains their model(s) on the train split, selects settings on the validation split from a grid that is declared in advance (this document), and hands over a frozen configuration and validation results. **After all five tasks are done, Yuwei integrates them**, runs the test evaluation once, and writes the combined results (section 11), in the same way as for R1 and R2.
 
@@ -23,7 +23,7 @@ The five tasks are independent and run **in parallel**; nobody needs another mem
 |---|---|---|---|---|
 | Guandu | Tree-based models | Decision Tree (required); Random Forest (optional) | `r3_decision_tree/`, `r3_random_forest/` | Done, merged |
 | Kaiyuan | Linear model | Logistic Regression, with the feature-selection variants | `r3_logistic_regression/` | Done, merged |
-| Liangkun | Probabilistic and instance-based models | Gaussian Naive Bayes (required); kNN (optional) | `r3_naive_bayes/`, `r3_knn/` | GNB done, merged; kNN completed by Yuwei at integration |
+| Liangkun | Probabilistic model | Gaussian Naive Bayes (required) | `r3_naive_bayes/` | GNB done, merged; kNN dropped |
 | Yuwei | Kernel model; prerequisites before kick-off; integration after all tasks | RBF SVM, and the comparison with the MERGE paper | `r3_svm/`, `r3_*/`, README, plan | Done (11/11/2026) |
 | Yiheng | Evaluation and cross-model analysis tooling | none (consumes the others' predictions) | `r3_evaluation/` | Done, merged; bootstrap intervals, paired tests and the test interface added at integration |
 
@@ -85,7 +85,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 - [x] The comparison of the three feature sets and of softmax against one-vs-rest is in `summary.md`.
 - [x] Only train and validation data are read.
 
-## 5. Liangkun: Probabilistic and Instance-Based Models
+## 5. Liangkun: Probabilistic Models
 
 ### R3: Gaussian Naive Bayes
 
@@ -93,18 +93,11 @@ Yuwei's prerequisites (finished before the five tasks start):
 - [x] Check the assumptions with the R2 analysis: per-class skewness of the features and the correlation structure (spectral shape and MFCC redundancy), and explain how they affect a model that assumes independent Gaussian features.
 - [x] Optional: run it on the R2 PCA components fitted on train, to show the effect of decorrelation.
 
-### R3: kNN (optional)
-
-> Completed by Yuwei at integration (11/11/2026), because the kNN stage was not delivered: `scripts/baseline_knn.py`, `r3_knn/` and `notebooks/R3/R3_knn.ipynb` follow the grid below.
-
-- [x] Train kNN with `k` ∈ {3, 5, 11, 21, 41}, `weights` ∈ {uniform, distance}, Euclidean distance, on the three feature sets (the arrays are standardised, which kNN needs).
-- [x] Discuss distance behaviour in 75 dimensions and compare 75, 67 and 30 features.
-
 ### Deliverables
 
-- `scripts/baseline_naive_bayes.py`, `scripts/baseline_knn.py`; `scripts/configs/baseline_naive_bayes.yaml`, `baseline_knn.yaml`; tests `scripts/tests/test_baseline_naive_bayes.py`, `test_baseline_knn.py`
-- `r3_naive_bayes/design.md`, `summary.md`, `results/`; `r3_knn/design.md`, `summary.md`, `results/`
-- `notebooks/R3/R3_naive_bayes.ipynb`, `R3_knn.ipynb`
+- `scripts/baseline_naive_bayes.py`; `scripts/configs/baseline_naive_bayes.yaml`; test `scripts/tests/test_baseline_naive_bayes.py`
+- `r3_naive_bayes/design.md`, `summary.md`, `results/`
+- `notebooks/R3/R3_naive_bayes.ipynb`
 
 ### Acceptance Criteria
 
@@ -267,7 +260,7 @@ After all five merge requests are ready, Yuwei:
 
 ## 12. R3 Completion Checklist
 
-- [x] At least three models from the teacher's list are trained and evaluated (Decision Tree, Gaussian Naive Bayes, Logistic Regression; plus RBF SVM, and kNN and Random Forest if done).
+- [x] At least three models from the teacher's list are trained and evaluated (Decision Tree, Gaussian Naive Bayes, Logistic Regression; plus RBF SVM and Random Forest).
 - [x] Every model has a declared grid, a frozen configuration and validation results in the template format.
 - [x] The test split was evaluated once, by Yuwei, after freezing.
 - [x] Overall and per-class metrics, confusion matrices and compute cost are reported for all models.

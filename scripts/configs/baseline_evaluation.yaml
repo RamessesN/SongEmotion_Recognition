@@ -8,7 +8,7 @@ predictions_glob: documentation/R3-Baseline_Training_and_Evaluation_Experiments/
 manifest: data/processed/index/manifest.csv
 metadata: data/processed/index/metadata.csv
 duplicate_review: documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv
-expected_models: [Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM, kNN]
+expected_models: [Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM]
 missing_artist_values: ['', 'nan', 'none', 'null', 'n/a', 'na', 'unknown', 'not_found']
 figures:
   dpi: 130
@@ -31,4 +31,3 @@ reference_runs:
   - {model: Gaussian Naive Bayes, feature_set: mutual_information, seed: 42}
   - {model: Logistic Regression (softmax), feature_set: none, seed: 42}
   - {model: RBF SVM, feature_set: low_variance, seed: 42}
-  - {model: kNN, feature_set: mutual_information, seed: 42}

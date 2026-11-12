@@ -109,17 +109,3 @@ Random Forest,none,validation,44,MT0000110175,confirmed_cross_split_recording
 Random Forest,none,validation,44,MT0009795009,confirmed_cross_split_recording
 Random Forest,none,validation,44,MT0010670378,confirmed_cross_split_recording
 Random Forest,none,validation,44,MT0011933875,confirmed_cross_split_recording
-kNN,low_variance,validation,42,MT0000110175,confirmed_cross_split_recording
-kNN,low_variance,validation,42,MT0009795009,confirmed_cross_split_recording
-kNN,low_variance,validation,42,MT0010670378,confirmed_cross_split_recording
-kNN,low_variance,validation,42,MT0011933875,confirmed_cross_split_recording
-kNN,mutual_information,test,42,A066-140,confirmed_cross_split_recording
-kNN,mutual_information,test,42,A114-120,confirmed_cross_split_recording
-kNN,mutual_information,validation,42,MT0000110175,confirmed_cross_split_recording
-kNN,mutual_information,validation,42,MT0009795009,confirmed_cross_split_recording
-kNN,mutual_information,validation,42,MT0010670378,confirmed_cross_split_recording
-kNN,mutual_information,validation,42,MT0011933875,confirmed_cross_split_recording
-kNN,none,validation,42,MT0000110175,confirmed_cross_split_recording
-kNN,none,validation,42,MT0009795009,confirmed_cross_split_recording
-kNN,none,validation,42,MT0010670378,confirmed_cross_split_recording
-kNN,none,validation,42,MT0011933875,confirmed_cross_split_recording

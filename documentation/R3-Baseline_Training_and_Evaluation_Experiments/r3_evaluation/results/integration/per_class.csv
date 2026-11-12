@@ -127,19 +127,3 @@ Random Forest,none,validation,44,Q1,0.58642,0.714286,0.644068,133
 Random Forest,none,validation,44,Q2,0.876033,0.773723,0.821705,137
 Random Forest,none,validation,44,Q3,0.586207,0.414634,0.485714,123
 Random Forest,none,validation,44,Q4,0.58642,0.683453,0.631229,139
-kNN,low_variance,validation,42,Q1,0.54023,0.706767,0.612378,133
-kNN,low_variance,validation,42,Q2,0.835938,0.781022,0.807547,137
-kNN,low_variance,validation,42,Q3,0.455696,0.292683,0.356436,123
-kNN,low_variance,validation,42,Q4,0.516556,0.561151,0.537931,139
-kNN,mutual_information,test,42,Q1,0.526012,0.684211,0.594771,133
-kNN,mutual_information,test,42,Q2,0.858407,0.708029,0.776,137
-kNN,mutual_information,test,42,Q3,0.5,0.308943,0.38191,123
-kNN,mutual_information,test,42,Q4,0.5,0.611511,0.550162,139
-kNN,mutual_information,validation,42,Q1,0.575758,0.714286,0.637584,133
-kNN,mutual_information,validation,42,Q2,0.841667,0.737226,0.785992,137
-kNN,mutual_information,validation,42,Q3,0.46988,0.317073,0.378641,123
-kNN,mutual_information,validation,42,Q4,0.518293,0.611511,0.561056,139
-kNN,none,validation,42,Q1,0.531073,0.706767,0.606452,133
-kNN,none,validation,42,Q2,0.826772,0.766423,0.795455,137
-kNN,none,validation,42,Q3,0.459016,0.227642,0.304348,123
-kNN,none,validation,42,Q4,0.532934,0.640288,0.581699,139

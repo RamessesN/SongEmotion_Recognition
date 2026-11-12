@@ -41,7 +41,6 @@ HIGHLIGHT = {
     "R3/R3_logistic_regression.ipynb": ["LR"],
     "R3/R3_naive_bayes.ipynb": ["NB"],
     "R3/R3_svm.ipynb": ["SVM"],
-    "R3/R3_knn.ipynb": ["KNN"],
     "R3/R3_evaluation.ipynb": ["EVAL"],
 }
 
@@ -60,14 +59,13 @@ NODES = {
     "DT": ("Decision Tree", ["baseline_decision_tree.py"], "box"),
     "RF": ("Random Forest", ["baseline_random_forest.py"], "box"),
     "LR": ("Logistic Regression", ["baseline_logistic_regression.py"], "box"),
-    "NB": ("Gaussian Naive Bayes (+ kNN)", ["baseline_naive_bayes.py"], "box"),
+    "NB": ("Gaussian Naive Bayes", ["baseline_naive_bayes.py"], "box"),
     "SVM": ("RBF SVM", ["baseline_svm.py"], "box"),
-    "KNN": ("kNN", ["baseline_knn.py"], "box"),
     "EVAL": ("Unified baseline evaluation", ["baseline_evaluation.py", "val metrics · confusion · common errors"], "box"),
     "R4": ("R4 neural models", [], "box"),
 }
-INSIDE_R3 = ["DT", "RF", "LR", "NB", "SVM", "KNN", "EVAL"]
-R3_MODELS = ["DT", "RF", "LR", "NB", "SVM", "KNN"]
+INSIDE_R3 = ["DT", "RF", "LR", "NB", "SVM", "EVAL"]
+R3_MODELS = ["DT", "RF", "LR", "NB", "SVM"]
 INSIDE_R2 = ["IDX", "MAN", "QA", "FEAT", "MEL", "PCA", "CLU", "SEL"]
 EDGES = [("RAW", "IDX"), ("IDX", "MAN"), ("MAN", "QA"), ("QA", "FEAT"), ("QA", "MEL"), ("MAN", "SEL"),
          ("FEAT", "SEL"), ("FEAT", "PCA"), ("FEAT", "CLU"), ("MEL", "R4"), ("SEL", "R4"), ("FEAT", "R4")]

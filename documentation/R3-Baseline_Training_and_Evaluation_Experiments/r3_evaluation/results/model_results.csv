@@ -22,6 +22,3 @@ Random Forest,acoustic_features,low_variance,validation,44,1,0.636466,0.644737,0
 Random Forest,acoustic_features,none,validation,42,1,0.633685,0.642857,0.636442,0.648055,0.636442
 Random Forest,acoustic_features,none,validation,43,1,0.639935,0.646617,0.641057,0.652014,0.641057
 Random Forest,acoustic_features,none,validation,44,1,0.645679,0.652256,0.646524,0.65877,0.646524
-kNN,acoustic_features,low_variance,validation,42,1,0.578573,0.592105,0.585406,0.587105,0.585406
-kNN,acoustic_features,mutual_information,validation,42,1,0.590818,0.601504,0.595024,0.601399,0.595024
-kNN,acoustic_features,none,validation,42,1,0.571988,0.593985,0.58528,0.587449,0.58528

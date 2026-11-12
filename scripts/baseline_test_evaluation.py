@@ -47,7 +47,6 @@ from sklearn.svm import SVC
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import baseline_common as bc
 import baseline_decision_tree as dt
-import baseline_knn as kn
 import baseline_logistic_regression as lr
 import baseline_naive_bayes as nb
 import baseline_random_forest as rf
@@ -127,10 +126,6 @@ def build_specs() -> list[Spec]:
                       lambda config=config, chosen=chosen: SVC(C=chosen["C"], gamma=chosen["gamma"], kernel=config["svc"]["kernel"],
                                                                class_weight=config["svc"]["class_weight"], cache_size=config["svc"]["cache_size"]),
                       "r3_svm"))
-    config = load_frozen("baseline_knn")
-    chosen = config["selected"]
-    specs.append(Spec(config["model"], chosen["feature_set"], config["seed"], kn.config_id(chosen["k"], chosen["weights"]), config["input_type"],
-                      lambda config=config, chosen=chosen: kn.make_model(config, chosen["k"], chosen["weights"]), "r3_knn"))
     return specs
 
 

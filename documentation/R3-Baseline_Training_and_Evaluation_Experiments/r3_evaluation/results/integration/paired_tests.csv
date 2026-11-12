@@ -1,31 +1,21 @@
 left_run,right_run,split,n_samples,macro_f1_difference,ci_low,ci_high,left_only_correct,right_only_correct,mcnemar_p,mcnemar_p_holm
 Decision Tree|low_variance|test|42,Gaussian Naive Bayes|mutual_information|test|42,test,532,0.027110,-0.020136,0.075619,85,70,0.260732,1.000000
-Decision Tree|low_variance|test|42,Logistic Regression (softmax)|none|test|42,test,532,-0.047916,-0.093294,-0.002206,66,87,0.105592,1.000000
+Decision Tree|low_variance|test|42,Logistic Regression (softmax)|none|test|42,test,532,-0.047916,-0.093294,-0.002206,66,87,0.105592,0.844735
 Decision Tree|low_variance|test|42,RBF SVM|low_variance|test|42,test,532,-0.024219,-0.068836,0.020079,72,79,0.625504,1.000000
 Decision Tree|low_variance|test|42,Random Forest|low_variance|test|42,test,532,-0.027495,-0.064815,0.012480,46,60,0.206498,1.000000
-Decision Tree|low_variance|test|42,kNN|mutual_information|test|42,test,532,0.005522,-0.042544,0.053793,81,77,0.811457,1.000000
-Gaussian Naive Bayes|mutual_information|test|42,Logistic Regression (softmax)|none|test|42,test,532,-0.075026,-0.117985,-0.032533,50,86,0.002559,0.038381
-Gaussian Naive Bayes|mutual_information|test|42,RBF SVM|low_variance|test|42,test,532,-0.051329,-0.099136,-0.001864,74,96,0.106987,1.000000
-Gaussian Naive Bayes|mutual_information|test|42,Random Forest|low_variance|test|42,test,532,-0.054605,-0.100821,-0.011099,54,83,0.016432,0.230052
-Gaussian Naive Bayes|mutual_information|test|42,kNN|mutual_information|test|42,test,532,-0.021588,-0.065951,0.022546,59,70,0.378688,1.000000
+Gaussian Naive Bayes|mutual_information|test|42,Logistic Regression (softmax)|none|test|42,test,532,-0.075026,-0.117985,-0.032533,50,86,0.002559,0.025587
+Gaussian Naive Bayes|mutual_information|test|42,RBF SVM|low_variance|test|42,test,532,-0.051329,-0.099136,-0.001864,74,96,0.106987,0.844735
+Gaussian Naive Bayes|mutual_information|test|42,Random Forest|low_variance|test|42,test,532,-0.054605,-0.100821,-0.011099,54,83,0.016432,0.147890
 Logistic Regression (softmax)|none|test|42,RBF SVM|low_variance|test|42,test,532,0.023697,-0.016971,0.066136,72,58,0.254125,1.000000
 Logistic Regression (softmax)|none|test|42,Random Forest|low_variance|test|42,test,532,0.020421,-0.018901,0.058586,59,52,0.569220,1.000000
-Logistic Regression (softmax)|none|test|42,kNN|mutual_information|test|42,test,532,0.053438,0.006982,0.098247,88,63,0.050448,0.655822
 RBF SVM|low_variance|test|42,Random Forest|low_variance|test|42,test,532,-0.003277,-0.044293,0.037688,57,64,0.585626,1.000000
-RBF SVM|low_variance|test|42,kNN|mutual_information|test|42,test,532,0.029740,-0.014328,0.074691,78,67,0.406368,1.000000
-Random Forest|low_variance|test|42,kNN|mutual_information|test|42,test,532,0.033017,-0.009044,0.073475,66,48,0.110939,1.000000
-Decision Tree|low_variance|validation|42,Gaussian Naive Bayes|mutual_information|validation|42,validation,532,0.031276,-0.016986,0.080295,90,74,0.241390,1.000000
-Decision Tree|low_variance|validation|42,Logistic Regression (softmax)|none|validation|42,validation,532,-0.027528,-0.072804,0.017524,66,77,0.403104,1.000000
-Decision Tree|low_variance|validation|42,RBF SVM|low_variance|validation|42,validation,532,-0.050969,-0.098942,-0.005729,62,86,0.058312,0.583119
-Decision Tree|low_variance|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.055353,-0.092755,-0.018603,33,62,0.003833,0.049827
-Decision Tree|low_variance|validation|42,kNN|mutual_information|validation|42,validation,532,0.000789,-0.045344,0.047832,75,76,1.000000,1.000000
-Gaussian Naive Bayes|mutual_information|validation|42,Logistic Regression (softmax)|none|validation|42,validation,532,-0.058804,-0.103434,-0.014339,64,91,0.036423,0.400650
-Gaussian Naive Bayes|mutual_information|validation|42,RBF SVM|low_variance|validation|42,validation,532,-0.082245,-0.129095,-0.035932,65,105,0.002673,0.037422
-Gaussian Naive Bayes|mutual_information|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.086629,-0.128334,-0.045040,43,88,0.000105,0.001570
-Gaussian Naive Bayes|mutual_information|validation|42,kNN|mutual_information|validation|42,validation,532,-0.030487,-0.078510,0.018342,63,80,0.180701,1.000000
-Logistic Regression (softmax)|none|validation|42,RBF SVM|low_variance|validation|42,validation,532,-0.023440,-0.060401,0.016327,44,57,0.232300,1.000000
-Logistic Regression (softmax)|none|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.027824,-0.065418,0.010410,45,63,0.101433,0.811462
-Logistic Regression (softmax)|none|validation|42,kNN|mutual_information|validation|42,validation,532,0.028318,-0.020327,0.074213,86,76,0.479615,1.000000
-RBF SVM|low_variance|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.004384,-0.039828,0.033750,47,52,0.687885,1.000000
-RBF SVM|low_variance|validation|42,kNN|mutual_information|validation|42,validation,532,0.051758,0.007332,0.096314,82,59,0.063537,0.583119
-Random Forest|low_variance|validation|42,kNN|mutual_information|validation|42,validation,532,0.056142,0.012499,0.099946,77,49,0.015818,0.189818
+Decision Tree|low_variance|validation|42,Gaussian Naive Bayes|mutual_information|validation|42,validation,532,0.031276,-0.016986,0.080295,90,74,0.241390,0.929202
+Decision Tree|low_variance|validation|42,Logistic Regression (softmax)|none|validation|42,validation,532,-0.027528,-0.072804,0.017524,66,77,0.403104,0.929202
+Decision Tree|low_variance|validation|42,RBF SVM|low_variance|validation|42,validation,532,-0.050969,-0.098942,-0.005729,62,86,0.058312,0.349872
+Decision Tree|low_variance|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.055353,-0.092755,-0.018603,33,62,0.003833,0.030663
+Gaussian Naive Bayes|mutual_information|validation|42,Logistic Regression (softmax)|none|validation|42,validation,532,-0.058804,-0.103434,-0.014339,64,91,0.036423,0.254959
+Gaussian Naive Bayes|mutual_information|validation|42,RBF SVM|low_variance|validation|42,validation,532,-0.082245,-0.129095,-0.035932,65,105,0.002673,0.024057
+Gaussian Naive Bayes|mutual_information|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.086629,-0.128334,-0.045040,43,88,0.000105,0.001047
+Logistic Regression (softmax)|none|validation|42,RBF SVM|low_variance|validation|42,validation,532,-0.023440,-0.060401,0.016327,44,57,0.232300,0.929202
+Logistic Regression (softmax)|none|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.027824,-0.065418,0.010410,45,63,0.101433,0.507164
+RBF SVM|low_variance|validation|42,Random Forest|low_variance|validation|42,validation,532,-0.004384,-0.039828,0.033750,47,52,0.687885,0.929202

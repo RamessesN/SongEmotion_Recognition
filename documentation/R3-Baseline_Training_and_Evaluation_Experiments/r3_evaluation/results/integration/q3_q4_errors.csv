@@ -63,11 +63,3 @@ Random Forest,none,validation,43,Q3_to_Q4,49,123,0.398374
 Random Forest,none,validation,43,Q4_to_Q3,26,139,0.187050
 Random Forest,none,validation,44,Q3_to_Q4,47,123,0.382114
 Random Forest,none,validation,44,Q4_to_Q3,22,139,0.158273
-kNN,low_variance,validation,42,Q3_to_Q4,56,123,0.455285
-kNN,low_variance,validation,42,Q4_to_Q3,32,139,0.230216
-kNN,mutual_information,test,42,Q3_to_Q4,61,123,0.495935
-kNN,mutual_information,test,42,Q4_to_Q3,30,139,0.215827
-kNN,mutual_information,validation,42,Q3_to_Q4,58,123,0.471545
-kNN,mutual_information,validation,42,Q4_to_Q3,34,139,0.244604
-kNN,none,validation,42,Q3_to_Q4,60,123,0.487805
-kNN,none,validation,42,Q4_to_Q3,24,139,0.172662

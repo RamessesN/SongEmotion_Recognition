@@ -95,15 +95,3 @@ Random Forest,none,validation,43,unknown,2,0.000000,0.000000,0.000000,0.000000,0
 Random Forest,none,validation,44,seen_in_train,321,0.674697,0.682243,0.678005,0.673468,0.678005
 Random Forest,none,validation,44,unseen_in_train,209,0.608030,0.612440,0.620135,0.669119,0.620135
 Random Forest,none,validation,44,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
-kNN,low_variance,validation,42,seen_in_train,321,0.622801,0.635514,0.627326,0.626464,0.627326
-kNN,low_variance,validation,42,unseen_in_train,209,0.516482,0.531100,0.530210,0.533581,0.530210
-kNN,low_variance,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
-kNN,mutual_information,test,42,seen_in_train,322,0.612421,0.618012,0.612272,0.635277,0.612272
-kNN,mutual_information,test,42,unseen_in_train,210,0.518193,0.533333,0.525623,0.534848,0.525623
-kNN,mutual_information,test,42,unknown,0,,,,,
-kNN,mutual_information,validation,42,seen_in_train,321,0.628084,0.638629,0.631491,0.629665,0.631491
-kNN,mutual_information,validation,42,unseen_in_train,209,0.541181,0.550239,0.556684,0.567492,0.556684
-kNN,mutual_information,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
-kNN,none,validation,42,seen_in_train,321,0.611920,0.632399,0.620145,0.623563,0.620145
-kNN,none,validation,42,unseen_in_train,209,0.517876,0.540670,0.543913,0.539277,0.543913
-kNN,none,validation,42,unknown,2,0.000000,0.000000,0.000000,0.000000,0.000000
