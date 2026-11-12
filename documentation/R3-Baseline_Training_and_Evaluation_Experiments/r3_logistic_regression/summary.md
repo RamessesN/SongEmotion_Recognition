@@ -111,5 +111,5 @@ statistical significance is established. Known cross-split duplicates and artist
 overlap remain limitations of the official split. Their unified sensitivity checks
 belong to the evaluation stage. Timing is machine-dependent. The results were regenerated on macOS after the merge;
 the first delivery was produced on Windows and differed only in the last decimals of
-six grid scores (for example, the low-variance softmax winner moved from C=100 to C=10). Final test scoring,
-cross-model integration, the notebook diagram and the merge remain Yuwei's tasks.
+six grid scores (for example, the low-variance softmax winner moved from C=100 to C=10). Final test scoring and the cross-model
+integration were done by Yuwei on 11/11/2026 (see `r3_evaluation/summary.md`).
