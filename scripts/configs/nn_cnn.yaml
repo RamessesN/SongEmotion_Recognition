@@ -1,0 +1,49 @@
+# R4: Log-Mel CNN configuration
+# Author: Guandu ZHAO
+#
+# Parameters for scripts/nn_cnn.py. The grid is declared before the first run (see
+# documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/design.md)
+# and must not be changed after the results are seen. Settings are chosen on the
+# validation split only; the test split is evaluated once by Yuwei on the frozen
+# configuration.
+
+## @brief Config identity.
+version: 1                     ##< bump on every change
+
+## @brief Model and input.
+model: Log-Mel CNN             ##< name used in the result files
+input_type: log_mel_spectrogram
+feature_set: logmel            ##< value of the feature_set column
+
+## @brief Declared grid: 2 x 2 x 2 x 2 = 16 runs at the grid seed.
+grid:
+  blocks: [3, 4]
+  base_channels: [16, 32]
+  dropout: [0.3, 0.5]
+  lr: [0.001, 0.0003]
+
+## @brief Fixed training settings (from R4 allocation; not part of the grid).
+fixed:
+  weight_decay: 0.0001
+  batch_size: 32
+
+## @brief Early stopping. Provisional until the Windows GPU timing benchmark is written
+##        into design.md; the grid may be reduced, never enlarged, with Yuwei's approval.
+training:
+  max_epochs: 40
+  patience: 8
+
+## @brief Seeds.
+seed_grid: 42                  ##< one seed for the 16-run grid
+seeds_final: [42, 43, 44]      ##< three seeds for the selected configuration
+
+## @brief Selection rule: highest validation Macro-F1 at the grid seed; ties by fewer
+##        trainable parameters, then the declared grid order.
+selection: validation_macro_f1
+
+## @brief Checkpoints stay outside Git; this folder is under the ignored log-Mel cache.
+checkpoint_dir: data/processed/logmel_cache/checkpoints
+
+## @brief Freezing. Yuwei evaluates the frozen configuration on test exactly once.
+frozen: false                  ##< set to true when the results are delivered
+selected: null                 ##< {blocks, base_channels, dropout, lr}
