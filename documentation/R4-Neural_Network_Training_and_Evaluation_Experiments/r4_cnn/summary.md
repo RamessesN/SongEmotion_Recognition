@@ -12,11 +12,11 @@
 
 ## Status: pending official training
 
-This file is a **placeholder**, not a results summary. The CNN code, the declared grid,
-the unit tests and the notebook skeleton are ready, but the official grid and the three
+This file is a **placeholder**, not a results summary. The CNN code, the declared grid
+and the unit tests are ready, but the official grid and the three
 final seeds have **not** been run: the current machine has no raw audio / log-Mel cache,
-no NVIDIA GPU, and the R4 prerequisites (Yuwei's reference settings and Windows GPU
-timing benchmark) are not complete.
+no NVIDIA GPU, and the Windows GPU timing benchmark of the R4 prerequisites is not yet
+written down. The notebook `notebooks/R4/R4_cnn.ipynb` is added when the results exist.
 
 **No validation or test number is claimed here.** The file must be completed only after
 `python scripts/nn_cnn.py --device cuda` has produced `results/selected.json`,

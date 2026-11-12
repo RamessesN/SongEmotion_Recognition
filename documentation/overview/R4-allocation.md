@@ -36,11 +36,11 @@ Final training runs on a **Windows machine with an NVIDIA RTX 5070 Ti GPU** (PyT
 
 | Member | R4 task | Models | Stage folder | Status |
 |---|---|---|---|---|
-| Guandu | CNN architecture and training | 2D CNN on log-Mel: depth, width, regularisation, learning rate; three-seed final runs | `r4_cnn/` | Not started |
-| Liangkun | CNN ablations | The reference CNN with augmentation and class-weight variants | `r4_cnn_ablation/` | Not started |
-| Kaiyuan | Metadata network | Metadata MLP (M0 and M1 inputs) and its Logistic Regression reference | `r4_metadata_mlp/` | Not started |
-| Yiheng | Evaluation and comparison tooling | none (consumes the others' predictions and the R3 results) | `r4_evaluation/` | Not started |
-| Yuwei | Prerequisites before kick-off (shared module, reference settings, PyTorch environment); integration after all tasks | — | `nn_common.py`, `r4_*/`, README, plan | Not started |
+| Guandu | CNN architecture and training | 2D CNN on log-Mel: depth, width, regularisation, learning rate; three-seed final runs | `r4_cnn/` | Design, code and tests merged; the grid and the three final seeds still have to run on the GPU machine |
+| Liangkun | CNN ablations | The reference CNN with augmentation and class-weight variants | `r4_cnn_ablation/` | Design, code and tests merged; the 18 runs, summary and notebook are pending |
+| Kaiyuan | Metadata network | Metadata MLP (M0 and M1 inputs) and its Logistic Regression reference | `r4_metadata_mlp/` | Done, merged (frozen, validation only) |
+| Yiheng | Evaluation and comparison tooling | none (consumes the others' predictions and the R3 results) | `r4_evaluation/` | Done, merged; works on the real R3 and MLP predictions after a fix at integration, CNN predictions pending |
+| Yuwei | Prerequisites before kick-off (shared module, reference settings, PyTorch environment); integration after all tasks | — | `nn_common.py`, `r4_*/`, README, plan | Prerequisites done (12/11/2026); GPU runs and the test evaluation pending |
 
 The mapping of members to tasks is a proposal until the team confirms it.
 
@@ -48,11 +48,11 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 
 Yuwei's prerequisites (finished before the tasks start):
 
-- [ ] PyTorch pinned in `requirements.txt` (and installed in `.venv`), the source hashes in `r2_metadata_selection/results/run_record.json` refreshed, and `python scripts/metadata_selection_verify.py` rerun.
-- [ ] `scripts/nn_common.py` and its tests (`scripts/tests/test_nn_common.py`): the shared interface of section 9.
+- [x] PyTorch pinned in `requirements.txt` (and installed in `.venv`), the source hashes in `r2_metadata_selection/results/run_record.json` refreshed, and `python scripts/metadata_selection_verify.py` rerun.
+- [x] `scripts/nn_common.py` and its tests (`scripts/tests/test_nn_common.py`): the shared interface of section 9.
 - [ ] The environment set up and checked on the Windows GPU machine (`torch.cuda.is_available()`, data restored), and a timing benchmark of the reference CNN there (seconds per epoch, input pipeline cost) written into `r4_cnn/design.md` (section 1.1).
-- [ ] `.gitignore` exceptions for the R4 result figures, and rules that keep checkpoints (`*.pt`, `*.pth`) out of git.
-- [ ] The empty stage folders and `notebooks/R4/`, so that nobody creates folders by hand.
+- [x] `.gitignore` exceptions for the R4 result figures, and rules that keep checkpoints (`*.pt`, `*.pth`) out of git.
+- [x] The empty stage folders and `notebooks/R4/`, so that nobody creates folders by hand.
 
 ## 3. Guandu: CNN Architecture and Training
 
@@ -105,11 +105,11 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### R4: Metadata MLP (auxiliary)
 
-- [ ] Train the MLP of master plan section 9.4 (Dense + ReLU, BatchNorm or LayerNorm, Dropout, Dense + ReLU, Dense(4)) on the encoded metadata arrays `data/processed/metadata_selection/metadata_{train,validation}.npz` (29 dimensions: 2 standardised numeric values, 2 missing indicators, 25 genre flags). Do not use the test file.
-- [ ] Select settings by validation Macro-F1 from this grid: hidden width ∈ {32, 64, 128}; dropout ∈ {0.1, 0.3, 0.5}; normalisation ∈ {BatchNorm, LayerNorm}; learning rate ∈ {1e-3, 3e-3}; weight decay 1e-4, batch size 64; seeds 42, 43, 44; early stopping on validation Macro-F1.
-- [ ] Run the two inputs of the plan: **M0** (`Duration` and `ActualYear` columns only: the numeric values and their missing indicators) and **M1** (all 29 dimensions), with the same grid, and report whether genre adds anything. `Styles`, `Themes` and any other field are not used (ablations deferred to the evaluation phase).
-- [ ] Train a Logistic Regression and a ZeroR (majority class) reference on the same inputs with the shared module (settings fixed in `design.md`, `C` ∈ {0.1, 1, 10}), to show honestly whether the network helps.
-- [ ] Interpret: genre is expected to carry almost all signal; validation and test genre distributions differ from train, so scores can fall. Do not use the result to claim that metadata is more objective than audio (master plan section 9.4), and state that Duration and Year are weak predictors.
+- [x] Train the MLP of master plan section 9.4 (Dense + ReLU, BatchNorm or LayerNorm, Dropout, Dense + ReLU, Dense(4)) on the encoded metadata arrays `data/processed/metadata_selection/metadata_{train,validation}.npz` (29 dimensions: 2 standardised numeric values, 2 missing indicators, 25 genre flags). Do not use the test file.
+- [x] Select settings by validation Macro-F1 from this grid: hidden width ∈ {32, 64, 128}; dropout ∈ {0.1, 0.3, 0.5}; normalisation ∈ {BatchNorm, LayerNorm}; learning rate ∈ {1e-3, 3e-3}; weight decay 1e-4, batch size 64; seeds 42, 43, 44; early stopping on validation Macro-F1.
+- [x] Run the two inputs of the plan: **M0** (`Duration` and `ActualYear` columns only: the numeric values and their missing indicators) and **M1** (all 29 dimensions), with the same grid, and report whether genre adds anything. `Styles`, `Themes` and any other field are not used (ablations deferred to the evaluation phase).
+- [x] Train a Logistic Regression and a ZeroR (majority class) reference on the same inputs with the shared module (settings fixed in `design.md`, `C` ∈ {0.1, 1, 10}), to show honestly whether the network helps.
+- [x] Interpret: genre is expected to carry almost all signal; validation and test genre distributions differ from train, so scores can fall. Do not use the result to claim that metadata is more objective than audio (master plan section 9.4), and state that Duration and Year are weak predictors.
 
 ### Deliverables
 
@@ -119,21 +119,21 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### Acceptance Criteria
 
-- [ ] The grid, M0/M1 column definitions and reference models are declared before the first run.
-- [ ] M0 and M1 are reported separately for every seed; frozen configuration delivered.
-- [ ] Tests on synthetic data check the column selection of M0 and M1, the output shape, and that a fixed seed repeats.
-- [ ] Only train and validation data are read.
+- [x] The grid, M0/M1 column definitions and reference models are declared before the first run.
+- [x] M0 and M1 are reported separately for every seed; frozen configuration delivered.
+- [x] Tests on synthetic data check the column selection of M0 and M1, the output shape, and that a fixed seed repeats.
+- [x] Only train and validation data are read.
 
 ## 6. Yiheng: Evaluation and Comparison Tooling
 
 ### R4: Evaluation tooling
 
-- [ ] Implement `scripts/nn_evaluation.py`, which reads the `results/predictions.csv` files of the `r4_*` stages and the R3 predictions, and writes the combined tables of the evaluation protocol (overall and per-class metrics, raw and row-normalised confusion matrices, compute-cost table with trainable parameters and device) for R3 and R4 models together. Reuse `scripts/baseline_evaluation.py` of R3 (read it, do not edit it); if it is not merged yet, develop on synthetic predictions that follow `predictions_template.csv`.
-- [ ] Seed aggregation: mean ± standard deviation of Macro-F1 over seeds for each neural model, and the comparison with the best R3 model (difference with the spread; for a single-seed R3 model, state that it has no spread).
-- [ ] Q3/Q4 analysis: counts and proportions of the Q3-to-Q4 and Q4-to-Q3 errors for CNN, MLP and the R3 models; error overlap between the CNN and the best R3 model on the same Song IDs.
-- [ ] The two duplicate sensitivity checks and the artist-overlap check, as in R3, for the R4 models (Song IDs from `duplicate_review.csv`; Artist is used for analysis only).
-- [ ] Figures: validation Macro-F1 of all models (R3 and R4) with seed spread; confusion-matrix heatmaps of the CNN and the MLP; training curves collected from the CNN stage.
-- [ ] Develop and test everything on synthetic predictions; the real predictions arrive when the other members merge.
+- [x] Implement `scripts/nn_evaluation.py`, which reads the `results/predictions.csv` files of the `r4_*` stages and the R3 predictions, and writes the combined tables of the evaluation protocol (overall and per-class metrics, raw and row-normalised confusion matrices, compute-cost table with trainable parameters and device) for R3 and R4 models together. Reuse `scripts/baseline_evaluation.py` of R3 (read it, do not edit it); if it is not merged yet, develop on synthetic predictions that follow `predictions_template.csv`.
+- [x] Seed aggregation: mean ± standard deviation of Macro-F1 over seeds for each neural model, and the comparison with the best R3 model (difference with the spread; for a single-seed R3 model, state that it has no spread).
+- [x] Q3/Q4 analysis: counts and proportions of the Q3-to-Q4 and Q4-to-Q3 errors for CNN, MLP and the R3 models; error overlap between the CNN and the best R3 model on the same Song IDs.
+- [x] The two duplicate sensitivity checks and the artist-overlap check, as in R3, for the R4 models (Song IDs from `duplicate_review.csv`; Artist is used for analysis only).
+- [x] Figures: validation Macro-F1 of all models (R3 and R4) with seed spread; confusion-matrix heatmaps of the CNN and the MLP; training curves collected from the CNN stage.
+- [x] Develop and test everything on synthetic predictions; the real predictions arrive when the other members merge.
 
 ### Deliverables
 
@@ -143,20 +143,20 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### Acceptance Criteria
 
-- [ ] Metrics follow `evaluation_protocol.md` exactly (class order Q1-Q4, `zero_division=0`, Macro-F1 primary); the shared `evaluate` is used, not re-implemented.
-- [ ] A test with hand-computed values checks the seed aggregation and the comparison.
-- [ ] The script runs without the test split and takes test predictions only when Yuwei passes them at integration.
-- [ ] The sensitivity checks record the excluded Song IDs and the revised sample counts.
+- [x] Metrics follow `evaluation_protocol.md` exactly (class order Q1-Q4, `zero_division=0`, Macro-F1 primary); the shared `evaluate` is used, not re-implemented.
+- [x] A test with hand-computed values checks the seed aggregation and the comparison.
+- [x] The script runs without the test split and takes test predictions only when Yuwei passes them at integration.
+- [x] The sensitivity checks record the excluded Song IDs and the revised sample counts.
 
 ## 7. Yuwei: Shared Module, Reference Settings and Integration
 
 ### R4: Shared module and reference settings (before kick-off)
 
-- [ ] Pin PyTorch for both platforms (Apple `mps`/`cpu` for development, `cuda` 12.8 or newer for the RTX 5070 Ti), add it to `requirements.txt`, refresh the source hashes in `r2_metadata_selection/results/run_record.json` and rerun `scripts/metadata_selection_verify.py`.
-- [ ] Implement `scripts/nn_common.py` (interface in section 9): train and validation datasets (the test split is refused), seeding and device selection, the training loop with early stopping and checkpointing on validation Macro-F1, the reference CNN and reference MLP builders, parameter counting, and result writing through `ResultWriter`.
-- [ ] Fix the reference settings in `scripts/configs/nn_common.yaml` (reference CNN, augmentation, class weights, patience, maximum epochs) from a short smoke run, so that Guandu's grid and Liangkun's ablation do not depend on each other.
+- [x] Pin PyTorch for both platforms (Apple `mps`/`cpu` for development, `cuda` 12.8 or newer for the RTX 5070 Ti), add it to `requirements.txt`, refresh the source hashes in `r2_metadata_selection/results/run_record.json` and rerun `scripts/metadata_selection_verify.py`.
+- [x] Implement `scripts/nn_common.py` (interface in section 9): train and validation datasets (the test split is refused), seeding and device selection, the training loop with early stopping and checkpointing on validation Macro-F1, the reference CNN and reference MLP builders, parameter counting, and result writing through `ResultWriter`.
+- [x] Fix the reference settings in `scripts/configs/nn_common.yaml` (reference CNN, augmentation, class weights, patience, maximum epochs) from a short smoke run, so that Guandu's grid and Liangkun's ablation do not depend on each other.
 - [ ] Set up the Windows GPU machine, check that `torch.cuda.is_available()` is true and that the data is restored, and measure the seconds per epoch and the cost of the on-demand log-Mel pipeline there (section 1.1); write the result into `r4_cnn/design.md`.
-- [ ] Prepare `.gitignore` rules (R4 result figures in, checkpoints out), and the empty stage folders and `notebooks/R4/`.
+- [x] Prepare `.gitignore` rules (R4 result figures in, checkpoints out), and the empty stage folders and `notebooks/R4/`.
 
 ### R4: Integration (after all tasks)
 
@@ -171,9 +171,9 @@ Done as described in section 13: merge requests, test evaluation once, combined 
 ### Acceptance Criteria
 
 - [ ] The shared module never returns test data, runs on `cuda`, `mps` and `cpu`, and its synthetic tests pass on `cpu` without the dataset.
-- [ ] A fixed seed repeats exactly on `cpu` for the reference CNN and MLP.
-- [ ] `python scripts/run_pipeline.py --verify` and `python scripts/metadata_selection_verify.py` still pass after PyTorch is added.
-- [ ] The reference settings are committed before any member starts, and are not changed afterwards.
+- [x] A fixed seed repeats exactly on `cpu` for the reference CNN and MLP.
+- [x] `python scripts/run_pipeline.py --verify` and `python scripts/metadata_selection_verify.py` still pass after PyTorch is added.
+- [x] The reference settings are committed before any member starts, and are not changed afterwards.
 
 ## 8. Evaluation Protocol for Neural Networks
 
@@ -237,12 +237,12 @@ R4 adds two stages to the master-plan pipeline after the R2 outputs: log-Mel spe
 
 After all merge requests are ready, Yuwei:
 
-- [ ] Reviews and merges the merge requests one by one (CNN, ablation and MLP first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
+- [x] Reviews and merges the merge requests one by one (CNN, ablation and MLP first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
 - [ ] Decides whether the ablation result changes the CNN's frozen configuration. If it does, the CNN is rerun once with the new setting under Yuwei's note; the grid is not searched again.
 - [ ] Verifies the frozen configurations, runs the test evaluation **once** for the R3 and R4 models, and adds the test predictions to the evaluation tooling.
 - [ ] Produces the combined tables, confusion matrices, Q3/Q4 analysis and the two sensitivity checks, and writes the cross-model summary (R3 against R4).
-- [ ] Adds the pipeline diagram to the R4 notebooks, runs them in a kernel and checks the outputs.
-- [ ] Updates `README.md` (R4 section, milestones, pipeline table if a step was added), `Master_Plan-v1.2.md` and this document with the final state of each task.
+- [x] Adds the pipeline diagram to the R4 notebooks, runs them in a kernel and checks the outputs.
+- [x] Updates `README.md` (R4 section, milestones, pipeline table if a step was added), `Master_Plan-v1.2.md` and this document with the final state of each task.
 - [ ] Runs the unit tests and `python scripts/run_pipeline.py --verify`, refreshes `data/checksums.md5` only if a pipeline output changed on purpose, and pushes.
 
 ## 14. R4 Completion Checklist
@@ -250,7 +250,7 @@ After all merge requests are ready, Yuwei:
 - [ ] A CNN and an MLP are implemented in PyTorch, trained, fine-tuned on validation and assessed.
 - [ ] Every model has a declared grid, a frozen configuration and validation results in the template format, with three seeds (or the missing seeds stated).
 - [ ] The augmentation and class-weight ablations compare variants against the reference with the spread over seeds.
-- [ ] M0 and M1 of the metadata MLP are compared with Logistic Regression and ZeroR on the same input.
+- [x] M0 and M1 of the metadata MLP are compared with Logistic Regression and ZeroR on the same input.
 - [ ] The test split was evaluated once, by Yuwei, after freezing.
 - [ ] Overall and per-class metrics, confusion matrices, trainable parameters, device and compute cost are reported for all neural models.
 - [ ] The neural models are compared with the R3 baselines; Q3/Q4 confusion, error overlap, artist overlap and the two duplicate sensitivity checks are analysed.

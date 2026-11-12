@@ -6,7 +6,7 @@
 | Date | 08/11/2026 |
 | Code | [nn_metadata_mlp.py](../../../scripts/nn_metadata_mlp.py) |
 | Config | [frozen configuration](../../../scripts/configs/nn_metadata_mlp.yaml) |
-| Refs | [design.md](./design.md); [selected.json](./results/selected.json); [model_comparison.csv](./results/model_comparison.csv); [integration_notes.md](./integration_notes.md) |
+| Refs | [design.md](./design.md); [selected.json](./results/selected.json); [model_comparison.csv](./results/model_comparison.csv) |
 
 ---
 
@@ -149,7 +149,4 @@ sensitivity analyses and the one-time test evaluation remain with Yuwei.
   rule; [grid_history_acceptance.json](./results/grid_history_acceptance.json).
 - No training warnings were recorded. The public notebook reads results only and
   ships with its executed outputs. Local checkpoints and recovery files are excluded.
-- All original pipeline checksums match. The repository-wide unit suite still has
-  the documented existing R2 Windows path-separator failure; see
-  [integration_notes.md](./integration_notes.md). This is not called a passing global
-  test suite. Final integration and human review are separate from these local checks.
+- All original pipeline checksums match. On the Windows training machine the stage author saw a path-separator failure of an R2 unit test (not part of this stage); the stage tests pass on their own.

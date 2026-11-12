@@ -64,7 +64,7 @@ R1 (topic and direction), R2 (data analysis and exploration) and R3 (baselines) 
 |---|---|
 | `documentation/` | `overview/` (plan, task allocation), `R1-Project_Topic_and_Direction/`, `R2-Data_Analysis_and_Exploration/` (one folder per stage with `design.md`, `summary.md` and a `results/` folder of generated files) and `meetings/` |
 | `scripts/` | Pipeline code (flat on purpose: modules import each other), `configs/*.yaml` (all parameters), `tests/` (unit tests) |
-| `notebooks/` | `R1/` and `R2/`: one notebook per stage; they display saved results and do not recompute them |
+| `notebooks/` | `R1/` to `R4/`: one notebook per stage; they display saved results and do not recompute them |
 | `data/` | `raw/` (downloaded dataset, never committed), `processed/` (manifest, features, statistics, arrays), `checksums.md5`, `DATA_LICENSE.md` |
 | `requirements.txt` | The single dependency file, with exact versions |
 
@@ -199,11 +199,35 @@ On the reference machines Naive Bayes, SVM and Decision Tree reproduce the commi
 
 ### R4. Neural Networks
 
-**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN, and 29 encoded safe metadata dimensions for the MLP. **Plan:** early stopping on validation Macro-F1, three fixed seeds where resources permit, and a metadata ablation with and without Genres. **Status:** not started (Week 10). **Location:** `notebooks/R4/`; protocol in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN, and 29 encoded safe metadata dimensions (M1) or their 4 numeric columns (M0) for the MLP. **Method:** PyTorch (`torch==2.11.0`); a shared module ([`nn_common.py`](scripts/nn_common.py)) with the reference networks and settings ([`nn_common.yaml`](scripts/configs/nn_common.yaml)); every grid, selection rule and early stopping on validation Macro-F1 is declared in advance in [`R4-allocation.md`](documentation/overview/R4-allocation.md) and each stage's `design.md`; three fixed seeds (42, 43, 44). **Status:** in progress. The metadata MLP is done and frozen; the CNN and its augmentation ablation are implemented and tested but not yet trained (they need the GPU machine); the unified R3/R4 evaluation tool is merged; nothing has been evaluated on the test split yet. **Location:** [`documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/), `notebooks/R4/`; protocol in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
 
-| Model | Validation Macro-F1 | Test Macro-F1 |
+| Model | Validation Macro-F1 (mean ± SD, seeds 42–44) | Test Macro-F1 |
 |---|---|---|
-| Log-Mel CNN, Metadata MLP | Pending | Pending |
+| Metadata MLP, M1 (29 columns) | 0.5758 ± 0.0095 | Pending |
+| Metadata MLP, M0 (4 numeric columns) | 0.3419 ± 0.0088 | Pending |
+| Metadata Logistic Regression, M1 / M0 (reference) | 0.5349 / 0.2085 | — |
+| ZeroR (reference) | 0.1036 | — |
+| Log-Mel CNN | Pending | Pending |
+
+The genre flags carry almost all the signal of the metadata: Duration and year alone reach 0.34, and the MLP gains about 0.04 over Logistic Regression on the same input. The best metadata model stays below the RBF SVM (0.6426) and above Gaussian Naive Bayes (0.5603) on validation. Details: [`r4_metadata_mlp/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md).
+
+<details>
+<summary>Reproduce R4 (not part of <code>run_pipeline.py</code>; run after the R2 pipeline, training on a GPU machine)</summary>
+
+On Windows with an NVIDIA GPU install the CUDA build of PyTorch first (see [Installing the project](#installing-the-project)). The log-Mel cache holds float16 copies of the train and validation spectrograms (about 0.7 GB, not committed).
+
+```bash
+.venv/bin/python scripts/nn_common.py --build-cache --jobs 4
+.venv/bin/python scripts/nn_benchmark.py --device cuda
+.venv/bin/python scripts/nn_cnn.py --device cuda
+.venv/bin/python scripts/nn_cnn_ablation.py --device cuda
+.venv/bin/python scripts/nn_metadata_mlp.py
+.venv/bin/python scripts/nn_evaluation.py
+```
+
+`nn_evaluation.py` compares the delivered R3 and R4 validation predictions and reports the R4 stages that are still pending. Checkpoints are written outside Git; results on `cuda`, `mps` and `cpu` differ slightly, so all reported runs of a stage use one device.
+
+</details>
 
 ## Documentation
 

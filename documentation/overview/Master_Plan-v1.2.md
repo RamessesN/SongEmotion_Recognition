@@ -4,7 +4,7 @@
 |---|---|
 | Version | v1.2 |
 | Date | 23/09/2026 |
-| Status | R1, R2 and R3 implemented; R4 pending. |
+| Status | R1, R2 and R3 implemented; R4 in progress (metadata MLP done; CNN, ablation and test evaluation pending). |
 | Topic | Coursework Topic 5 — Predict the emotion of a song from audio features and metadata |
 
 ---
@@ -47,7 +47,7 @@ flowchart TD
     class ML done;
 ```
 
-Yellow: implemented in R1/R2/R3. Grey: R4 and the final cross-model evaluation, not started.
+Yellow: implemented in R1/R2/R3 and the R4 metadata MLP. Grey: the R4 CNN and the final cross-model evaluation, in progress.
 
 ---
 
@@ -379,6 +379,10 @@ The loss uses cross-entropy; if class weights are used, they must be compared wi
 - the CNN of this project follows the same direction as the v1 method, but is implemented as an independent coursework experiment;
 - we do not claim to reproduce the DL results of the latest version of the paper.
 
+### 8.5 Status (12/11/2026)
+
+The network, the 16-run grid, the three-seed final runs, the augmentation ablation (A0 to A4 and class weights) and the evaluation tool are implemented and tested ([`r4_cnn/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/design.md), [`r4_cnn_ablation/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/design.md)). The official runs need the GPU machine and have not been done, so no CNN result exists yet.
+
 ---
 
 ## 9. R4 Auxiliary Model: Metadata MLP
@@ -432,6 +436,17 @@ flowchart LR
 ```
 
 The Metadata MLP is an auxiliary experiment and is not fused with the CNN. Its results are interpreted as "the predictive power of same-source non-emotion metadata" and are not used to prove that metadata is more objective than audio.
+
+### 9.5 Result on validation (12/11/2026)
+
+Both inputs were trained with seeds 42, 43 and 44 over a declared 36-setting grid (216 fits), chosen by the mean validation Macro-F1 over the seeds; the configurations are frozen and nothing has been evaluated on test ([`r4_metadata_mlp/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md)):
+
+| Input | Metadata MLP | Logistic Regression (same input) | ZeroR |
+|---|---:|---:|---:|
+| M1 (Duration, Year, Genres; 29 columns) | 0.5758 ± 0.0095 | 0.5349 | 0.1036 |
+| M0 (Duration and Year; 4 columns) | 0.3419 ± 0.0088 | 0.2085 | 0.1036 |
+
+Genre carries almost all the signal, and the network gains only about 0.04 over the linear model on M1. These are same-source metadata scores, not evidence that metadata is more objective than audio.
 
 ---
 
@@ -535,6 +550,8 @@ Also report:
 3. augmentation ablation;
 4. Metadata MLP M0/M1;
 5. Optional M2 Styles ablation.
+
+Status (12/11/2026): step 4 is done; steps 1 to 3 are implemented and tested and wait for the GPU machine; step 5 is deferred to the evaluation phase.
 
 ### Phase 5: Unified Evaluation
 
