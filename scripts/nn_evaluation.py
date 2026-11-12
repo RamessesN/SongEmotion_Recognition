@@ -78,6 +78,8 @@ def tie_break_feature_set(matches, config_id, claimed, key, stacked):
     no earlier block of the same model, split and seed has claimed is used (file order). A tie that
     neither rule resolves stays ambiguous and the caller refuses it.
     """
+    if matches.feature_set.nunique() == 1:        # indistinguishable rows of one input: the answer is the same
+        return matches.iloc[:1]
     named = matches[[config_id == fs or config_id.startswith(f"{fs}-") for fs in matches.feature_set]]
     if len(named) == 1:
         return named
@@ -106,6 +108,11 @@ def read_delivery(path, stage, family, manifest, allowed, config, notices, frame
     if costs is not None:
         baseline.require(set(COST_COLUMNS) <= set(costs), "Incomplete compute_cost table")
     grouping = ["model", "split", "seed", "config_id"] + (["feature_set"] if "feature_set" in frame else [])
+    # A stage that runs several configurations of one model on the same input and seed (the CNN ablation) is
+    # listed under config_in_label: its runs are told apart by the config_id in the label, and its cost rows,
+    # which carry no config_id, are matched by their position (the writer appends them in run order).
+    labelled = stage in config.get("config_in_label", [])
+    position = {key: list(dict.fromkeys(g.config_id)) for key, g in frame.groupby(["model", "split", "seed"], sort=False)}
     runs, claimed = [], set()
     pieces = []
     for _, whole in frame.groupby(grouping, sort=True):
@@ -156,6 +163,10 @@ def read_delivery(path, stage, family, manifest, allowed, config, notices, frame
             match = costs[(costs.model == model) & (costs.feature_set == feature) & (costs.split == split) & (costs.seed.astype(int) == seed)]
             if "source_stage" in match:
                 match = match[match.source_stage.eq(stage)]
+            if labelled and len(match) > 1:
+                at = position[(model, split, seed)].index(config_id)
+                baseline.require(at < len(match), "Fewer compute-cost rows than configurations")
+                match = match.iloc[at:at + 1]
             baseline.require(len(match) <= 1, "Duplicate compute-cost key")
             if len(match):
                 row = match.iloc[0]
@@ -168,7 +179,7 @@ def read_delivery(path, stage, family, manifest, allowed, config, notices, frame
                 reported = True
         if not reported:
             notices.add(f"Missing costs: {stage}/{model}/{feature}/{split}/{seed}")
-        label = f"{stage}/{model}"
+        label = f"{stage}/{model}" + (f" [{config_id}]" if labelled else "")
         if config["dataset_kind"] == "synthetic":
             label = "SYNTHETIC " + label
         runs.append(Run(stage, family, model, label, feature, input_type, int(seed), split, config_id,

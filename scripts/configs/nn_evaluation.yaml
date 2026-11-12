@@ -16,6 +16,7 @@ manifest: data/processed/index/manifest.csv
 metadata: data/processed/index/metadata.csv
 duplicate_review: documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/duplicate_review.csv
 expected_r4_stages: [r4_cnn, r4_cnn_ablation, r4_metadata_mlp]
+config_in_label: [r4_cnn_ablation]   # one model, input and seed, several configurations: the config_id joins the label
 expected_seeds: [42, 43, 44]
 missing_artist_values: ['', nan, none, 'null', n/a, na, unknown, not_found]
 metric_tolerance: 0.000001
