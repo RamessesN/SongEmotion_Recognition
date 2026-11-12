@@ -1,0 +1,25 @@
+model,feature_set,split,seed,label,precision,recall,f1,support
+Logistic Regression (softmax),none,validation,42,Q1,0.631944,0.684211,0.65704,133
+Logistic Regression (softmax),none,validation,42,Q2,0.83871,0.759124,0.796935,137
+Logistic Regression (softmax),none,validation,42,Q3,0.472,0.479675,0.475806,123
+Logistic Regression (softmax),none,validation,42,Q4,0.546763,0.546763,0.546763,139
+Logistic Regression (softmax),low_variance,validation,42,Q1,0.630137,0.691729,0.659498,133
+Logistic Regression (softmax),low_variance,validation,42,Q2,0.826772,0.766423,0.795455,137
+Logistic Regression (softmax),low_variance,validation,42,Q3,0.463235,0.512195,0.486486,123
+Logistic Regression (softmax),low_variance,validation,42,Q4,0.569106,0.503597,0.534351,139
+Logistic Regression (ovr),low_variance,validation,42,Q1,0.589404,0.669173,0.626761,133
+Logistic Regression (ovr),low_variance,validation,42,Q2,0.796992,0.773723,0.785185,137
+Logistic Regression (ovr),low_variance,validation,42,Q3,0.5,0.463415,0.481013,123
+Logistic Regression (ovr),low_variance,validation,42,Q4,0.559701,0.539568,0.549451,139
+Logistic Regression (ovr),none,validation,42,Q1,0.589928,0.616541,0.602941,133
+Logistic Regression (ovr),none,validation,42,Q2,0.763889,0.80292,0.782918,137
+Logistic Regression (ovr),none,validation,42,Q3,0.5,0.382114,0.43318,123
+Logistic Regression (ovr),none,validation,42,Q4,0.56129,0.625899,0.591837,139
+Logistic Regression (softmax),mutual_information,validation,42,Q1,0.529032,0.616541,0.569444,133
+Logistic Regression (softmax),mutual_information,validation,42,Q2,0.775194,0.729927,0.75188,137
+Logistic Regression (softmax),mutual_information,validation,42,Q3,0.504425,0.463415,0.483051,123
+Logistic Regression (softmax),mutual_information,validation,42,Q4,0.555556,0.539568,0.547445,139
+Logistic Regression (ovr),mutual_information,validation,42,Q1,0.535714,0.56391,0.549451,133
+Logistic Regression (ovr),mutual_information,validation,42,Q2,0.732877,0.781022,0.756184,137
+Logistic Regression (ovr),mutual_information,validation,42,Q3,0.509804,0.422764,0.462222,123
+Logistic Regression (ovr),mutual_information,validation,42,Q4,0.548611,0.568345,0.558304,139

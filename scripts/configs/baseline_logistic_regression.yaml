@@ -1,0 +1,67 @@
+# R3: Logistic Regression baseline configuration
+# Author: Kaiyuan ZHANG
+version: 2
+model: Logistic Regression
+input_type: acoustic_features
+seed: 42
+feature_sets:
+- none
+- low_variance
+- mutual_information
+strategies:
+- softmax
+- ovr
+grid:
+  C:
+  - 0.01
+  - 0.1
+  - 1
+  - 10
+  - 100
+  class_weight:
+  - null
+  - balanced
+estimator:
+  penalty: l2
+  solver: lbfgs
+  max_iter: 10000
+  tol: 0.0001
+  fit_intercept: true
+threads: 1
+top_coefficients: 10
+output: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_logistic_regression/results
+inputs:
+  root: documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_logistic_regression/results/.local_inputs
+  manifest: data/processed/index/manifest.csv
+  acoustic_features: data/processed/acoustic_features/audio_features.csv
+  r2_config: scripts/configs/metadata_selection.yaml
+  r2_record: documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/run_record.json
+  metadata_candidates:
+  - data/raw/MERGE_Audio_Complete/merge_audio_complete_metadata.csv
+  - ../MERGE_Audio_Complete/merge_audio_complete_metadata.csv
+selection:
+  metric: validation_macro_f1
+  decimals: 6
+  ties:
+  - fewer_features
+  - smaller_C
+  - unweighted
+  - softmax
+  - declared_order
+frozen: true
+selected:
+  config_id: lr08
+  feature_set: none
+  strategy: softmax
+  C: 100.0
+  class_weight: none
+  order: 8
+  n_features: 75
+  train_macro_f1: 0.68814
+  val_macro_f1: 0.619136
+  val_accuracy: 0.620301
+  max_n_iter: 242
+  n_iter: '[242]'
+  converged: true
+  fit_seconds: 0.183634
+  prediction_seconds: 0.000281

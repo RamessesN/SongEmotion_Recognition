@@ -4,7 +4,7 @@
 |---|---|
 | Version | v1.2 |
 | Date | 23/09/2026 |
-| Status | R1 and R2 implemented; R3 and R4 pending. |
+| Status | R1, R2 and R3 implemented; R4 pending. |
 | Topic | Coursework Topic 5 — Predict the emotion of a song from audio features and metadata |
 
 ---
@@ -31,7 +31,7 @@ flowchart TD
     WAV --> LM["log-Mel 128 × 938"]
     HF --> FS["Feature selection<br/>(low variance recommended)"]
     HF --> CLU["K-Means / EM clustering<br/>(exploration only)"]
-    FS --> ML["R3: DT / GNB / LR / RBF SVM<br/>optional kNN / RF"]
+    FS --> ML["R3: DT / GNB / LR / RBF SVM<br/>optional RF"]
     LM --> CNN["R4: 2D CNN"]
     META --> ALLOW["Safe allowlist, 29 dims<br/>Duration · ActualYear · Genres"]
     ALLOW --> MLP["R4: Metadata MLP"]
@@ -44,9 +44,10 @@ flowchart TD
     classDef todo fill:#e5e7eb,stroke:#6b7280,color:#000;
     class DS,SPLIT,AUD,META,WAV,HF,LM,FS,CLU,ALLOW done;
     class ML,CNN,MLP,OUT,EVAL todo;
+    class ML done;
 ```
 
-Yellow: implemented in R1/R2. Grey: R3/R4, not started.
+Yellow: implemented in R1/R2/R3. Grey: R4 and the final cross-model evaluation, not started.
 
 ---
 
@@ -292,8 +293,9 @@ Required:
 
 Optional:
 
-5. kNN;
-6. Random Forest.
+5. Random Forest.
+
+kNN was originally optional and was dropped on 11/11/2026 (not needed: the teacher's minimum of three methods is met).
 
 SVM is a newly added required baseline in v1.1, because the best classical audio baseline in the original MERGE paper is handcrafted features + RBF SVM. Decision Tree is kept to satisfy the Coursework's real-world application discussion; Gaussian NB provides a generative approach; Logistic Regression provides a linear discriminative approach.
 
@@ -304,7 +306,7 @@ flowchart LR
     A["Training data"] --> B["Imputation"] --> C["Scaling<br/>where needed"] --> D["Feature selection<br/>(R2 recommends low variance)"] --> E["Classifier"]
 ```
 
-- SVM, LR and kNN use StandardScaler;
+- SVM and LR use StandardScaler;
 - Tree does not require scaling;
 - Tune hyperparameters using only train/validation or CV inside train; for CV reuse the recording-grouped folds of R2 (`r2_metadata_selection/results/cv_folds.csv`, `recording_groups.csv`) so that duplicate recordings never straddle a fold;
 - Evaluate test only once after the design is frozen.
@@ -318,6 +320,20 @@ HF + RBF SVM: 70.12% F1
 ```
 
 This is only a reference anchor and full reproduction is not required, because the paper used about 1,700 more complete specialised acoustic features plus ReliefF, whereas our coursework version may use a more compact librosa feature set.
+
+### 7.5 R3 Result (11/11/2026)
+
+All five models (the four required ones and Random Forest) were implemented, tuned on validation from grids declared in advance and evaluated once on the test split in their frozen configuration:
+
+| Model | Validation Macro-F1 | Test Macro-F1 |
+|---|---:|---:|
+| Logistic Regression (softmax, `none`) | 0.6191 | 0.6291 |
+| RBF SVM (`low_variance`) | 0.6426 | 0.6055 |
+| Random Forest (`low_variance`, 3 seeds) | 0.6424 | 0.6044 |
+| Decision Tree (`low_variance`) | 0.5916 | 0.5812 |
+| Gaussian Naive Bayes (`mutual_information`) | 0.5603 | 0.5541 |
+
+Bootstrap intervals are about 0.08 wide, so close models cannot be ranked. H1, H2 and H4 are supported, H6 mostly, H3 partly and H5 awaits R4; the evidence is in [`r3_evaluation/summary.md`](../R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/summary.md) section 8. The best test Macro-F1 (0.629) is below the paper's 70.12% F1 anchor, which uses about 1,700 features and a different protocol.
 
 ---
 
@@ -448,7 +464,7 @@ Also report:
 | E5 | Log-Mel | 2D CNN | R4 | Required |
 | E6 | Duration + Year + Genres | MLP | R4 auxiliary | Recommended |
 | E7 | Metadata M0/M1/M2 | MLP ablation | leakage/proxy analysis | Optional |
-| E8 | Audio Complete | kNN / Random Forest | extra baseline | Optional |
+| E8 | Audio Complete | Random Forest | extra baseline | Optional |
 | E9 | Audio Balanced | best R3 + CNN | imbalance sensitivity | Optional |
 
 ### 10.3 Key Error Analysis

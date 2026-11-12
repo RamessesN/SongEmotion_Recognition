@@ -1,0 +1,17 @@
+{
+  "configs_sha256": {
+    "baseline_decision_tree.yaml": "cc3d86de4d4329d4431e23fdd7ee0122b8fa0ca892961cb952bdce3950f8312e",
+    "baseline_logistic_regression.yaml": "4fe4bda9aabbb1ebdd8305afc2f36cf5dba1fce90c9a977c4d0e87e1326e7aa6",
+    "baseline_naive_bayes.yaml": "caa266d8b6ef8d0b761ff640a8482f01009333627c3098175203fad56ac74e73",
+    "baseline_random_forest.yaml": "551f22aea99770edca9270a2927905b788591d3b395ad3c8cf02aad225b98cbc",
+    "baseline_svm.yaml": "93a880ee3919d9311f62e89b30e5d55ec7bba3939374fe9e6cafa25c42940ce0"
+  },
+  "note": "kNN rows were removed from these files on 2026-11-11 after the single test run (kNN stage dropped); no model was refitted or re-evaluated. script_sha256 is the hash of the script after the kNN removal.",
+  "numpy": "2.3.5",
+  "platform": "macOS-27.2.1",
+  "python": "3.13.16",
+  "runs": 9,
+  "script_sha256": "213589c0ff103051a2379c2cd0cd998674398f49a238083e2316eca67f48e20c",
+  "shared_sha256": "23d4c8db034588293ab0a29b0b5009358937adf3dfacfadf4861908bbc28cae6",
+  "sklearn": "1.7.2"
+}

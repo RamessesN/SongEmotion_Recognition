@@ -32,7 +32,7 @@ validation results in the protocol format for the evaluation tooling.
 - **Evaluation:** every configuration is trained on the train split and scored on the validation split with the shared `evaluate` (Macro-F1 first, then accuracy, balanced accuracy, macro precision and recall).
 
 ## 3. Declared grid and selection rule
-From [Allocation File](../../overview/R3-allocation.md).
+From [Allocation File](../../overview/R3-allocation.md) section 5, committed on 07/11/2026 before any R3 stage result existed (the first stage results are dated 08/11/2026).
 
 | Setting | Values |
 |---|---|
@@ -43,8 +43,7 @@ From [Allocation File](../../overview/R3-allocation.md).
 3 feature sets x 9 values x 2 priors = 54 fits.
 
 **Selection rule:** the configuration with the highest validation Macro-F1,
-rounded to 6 decimals. Ties are broken by _(rule to be agreed with the group
-before the first run; the script and its tests implement exactly this rule)_.
+rounded to 6 decimals. Ties are broken by the declared grid order: feature set (`none`, `low_variance`, `mutual_information`), then `var_smoothing` from small to large, then prior (`empirical` before `uniform`). The script and its tests implement exactly this rule.
 
 The best configuration of each feature set is written to the five protocol
 result files; the overall best one is frozen in the config (`frozen: true`),

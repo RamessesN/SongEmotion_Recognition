@@ -172,7 +172,7 @@ def cache_hashes(cache, root):
     """
     hashes = {}
     for path in sorted(Path(cache).iterdir()):
-        key = str(path.relative_to(root))
+        key = path.relative_to(root).as_posix()
         if path.suffix == ".npz":
             with np.load(path, allow_pickle=False) as data:
                 hashes[key] = {name: hashlib.sha256(data[name].tobytes()).hexdigest() for name in data.files}
@@ -294,10 +294,10 @@ def main(argv=None):
         for path in sorted(folder.iterdir()):
             if path.suffix == ".npz":
                 with np.load(path, allow_pickle=False) as data:
-                    outputs[str(path.relative_to(args.output_root.resolve()))] = {
+                    outputs[path.relative_to(args.output_root.resolve()).as_posix()] = {
                         key: hashlib.sha256(data[key].tobytes()).hexdigest() for key in data.files}
             elif path.name != "run_status.json":
-                outputs[str(path.relative_to(args.output_root.resolve()))] = sha256(path)
+                outputs[path.relative_to(args.output_root.resolve()).as_posix()] = sha256(path)
     write_json(reports/"run_record.json", dict(status="complete", dataset=config["dataset"], config=config,
         python=sys.version, platform=platform.platform(),
         versions={name:importlib.metadata.version(name) for name in ["numpy","pandas","scikit-learn","matplotlib","scipy","threadpoolctl"]},

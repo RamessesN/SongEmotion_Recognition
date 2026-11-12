@@ -1,0 +1,185 @@
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+Decision Tree,low_variance,validation,42,count,Q1,88.0,19.0,8.0,18.0
+Decision Tree,low_variance,validation,42,count,Q2,31.0,98.0,3.0,5.0
+Decision Tree,low_variance,validation,42,count,Q3,29.0,2.0,44.0,48.0
+Decision Tree,low_variance,validation,42,count,Q4,22.0,3.0,25.0,89.0
+Decision Tree,low_variance,validation,42,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+Decision Tree,low_variance,validation,42,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+Decision Tree,low_variance,validation,42,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+Decision Tree,low_variance,validation,42,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+Decision Tree,low_variance,validation,43,count,Q1,88.0,19.0,8.0,18.0
+Decision Tree,low_variance,validation,43,count,Q2,31.0,98.0,3.0,5.0
+Decision Tree,low_variance,validation,43,count,Q3,29.0,2.0,44.0,48.0
+Decision Tree,low_variance,validation,43,count,Q4,22.0,3.0,25.0,89.0
+Decision Tree,low_variance,validation,43,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+Decision Tree,low_variance,validation,43,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+Decision Tree,low_variance,validation,43,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+Decision Tree,low_variance,validation,43,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+Decision Tree,low_variance,validation,44,count,Q1,88.0,19.0,8.0,18.0
+Decision Tree,low_variance,validation,44,count,Q2,31.0,98.0,3.0,5.0
+Decision Tree,low_variance,validation,44,count,Q3,29.0,2.0,44.0,48.0
+Decision Tree,low_variance,validation,44,count,Q4,22.0,3.0,25.0,89.0
+Decision Tree,low_variance,validation,44,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+Decision Tree,low_variance,validation,44,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+Decision Tree,low_variance,validation,44,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+Decision Tree,low_variance,validation,44,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+Decision Tree,none,validation,42,count,Q1,88.0,19.0,8.0,18.0
+Decision Tree,none,validation,42,count,Q2,31.0,98.0,3.0,5.0
+Decision Tree,none,validation,42,count,Q3,29.0,2.0,44.0,48.0
+Decision Tree,none,validation,42,count,Q4,22.0,3.0,25.0,89.0
+Decision Tree,none,validation,42,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+Decision Tree,none,validation,42,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+Decision Tree,none,validation,42,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+Decision Tree,none,validation,42,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+Decision Tree,none,validation,43,count,Q1,88.0,19.0,8.0,18.0
+Decision Tree,none,validation,43,count,Q2,31.0,98.0,3.0,5.0
+Decision Tree,none,validation,43,count,Q3,29.0,2.0,44.0,48.0
+Decision Tree,none,validation,43,count,Q4,22.0,3.0,25.0,89.0
+Decision Tree,none,validation,43,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+Decision Tree,none,validation,43,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+Decision Tree,none,validation,43,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+Decision Tree,none,validation,43,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+Decision Tree,none,validation,44,count,Q1,88.0,19.0,8.0,18.0
+Decision Tree,none,validation,44,count,Q2,31.0,98.0,3.0,5.0
+Decision Tree,none,validation,44,count,Q3,29.0,2.0,44.0,48.0
+Decision Tree,none,validation,44,count,Q4,22.0,3.0,25.0,89.0
+Decision Tree,none,validation,44,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+Decision Tree,none,validation,44,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+Decision Tree,none,validation,44,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+Decision Tree,none,validation,44,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+Gaussian Naive Bayes,low_variance,validation,42,count,Q1,83.0,23.0,16.0,11.0
+Gaussian Naive Bayes,low_variance,validation,42,count,Q2,37.0,92.0,7.0,1.0
+Gaussian Naive Bayes,low_variance,validation,42,count,Q3,33.0,2.0,36.0,52.0
+Gaussian Naive Bayes,low_variance,validation,42,count,Q4,28.0,0.0,31.0,80.0
+Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q1,0.62406,0.172932,0.120301,0.082707
+Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q2,0.270073,0.671533,0.051095,0.007299
+Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q3,0.268293,0.01626,0.292683,0.422764
+Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q4,0.201439,0.0,0.223022,0.57554
+Gaussian Naive Bayes,mutual_information,validation,42,count,Q1,85.0,24.0,16.0,8.0
+Gaussian Naive Bayes,mutual_information,validation,42,count,Q2,33.0,98.0,6.0,0.0
+Gaussian Naive Bayes,mutual_information,validation,42,count,Q3,34.0,2.0,38.0,49.0
+Gaussian Naive Bayes,mutual_information,validation,42,count,Q4,29.0,1.0,27.0,82.0
+Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q1,0.639098,0.180451,0.120301,0.06015
+Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q2,0.240876,0.715328,0.043796,0.0
+Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q3,0.276423,0.01626,0.308943,0.398374
+Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q4,0.208633,0.007194,0.194245,0.589928
+Gaussian Naive Bayes,none,validation,42,count,Q1,84.0,24.0,15.0,10.0
+Gaussian Naive Bayes,none,validation,42,count,Q2,34.0,94.0,7.0,2.0
+Gaussian Naive Bayes,none,validation,42,count,Q3,32.0,2.0,38.0,51.0
+Gaussian Naive Bayes,none,validation,42,count,Q4,27.0,0.0,27.0,85.0
+Gaussian Naive Bayes,none,validation,42,row_normalised,Q1,0.631579,0.180451,0.112782,0.075188
+Gaussian Naive Bayes,none,validation,42,row_normalised,Q2,0.248175,0.686131,0.051095,0.014599
+Gaussian Naive Bayes,none,validation,42,row_normalised,Q3,0.260163,0.01626,0.308943,0.414634
+Gaussian Naive Bayes,none,validation,42,row_normalised,Q4,0.194245,0.0,0.194245,0.611511
+Logistic Regression (ovr),low_variance,validation,42,count,Q1,89.0,19.0,15.0,10.0
+Logistic Regression (ovr),low_variance,validation,42,count,Q2,23.0,106.0,7.0,1.0
+Logistic Regression (ovr),low_variance,validation,42,count,Q3,12.0,6.0,57.0,48.0
+Logistic Regression (ovr),low_variance,validation,42,count,Q4,27.0,2.0,35.0,75.0
+Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q1,0.669173,0.142857,0.112782,0.075188
+Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q2,0.167883,0.773723,0.051095,0.007299
+Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q3,0.097561,0.04878,0.463415,0.390244
+Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q4,0.194245,0.014388,0.251799,0.539568
+Logistic Regression (ovr),mutual_information,validation,42,count,Q1,75.0,31.0,13.0,14.0
+Logistic Regression (ovr),mutual_information,validation,42,count,Q2,22.0,107.0,6.0,2.0
+Logistic Regression (ovr),mutual_information,validation,42,count,Q3,15.0,7.0,52.0,49.0
+Logistic Regression (ovr),mutual_information,validation,42,count,Q4,28.0,1.0,31.0,79.0
+Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q1,0.56391,0.233083,0.097744,0.105263
+Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q2,0.160584,0.781022,0.043796,0.014599
+Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q3,0.121951,0.056911,0.422764,0.398374
+Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q4,0.201439,0.007194,0.223022,0.568345
+Logistic Regression (ovr),none,validation,42,count,Q1,82.0,27.0,15.0,9.0
+Logistic Regression (ovr),none,validation,42,count,Q2,23.0,110.0,3.0,1.0
+Logistic Regression (ovr),none,validation,42,count,Q3,12.0,6.0,47.0,58.0
+Logistic Regression (ovr),none,validation,42,count,Q4,22.0,1.0,29.0,87.0
+Logistic Regression (ovr),none,validation,42,row_normalised,Q1,0.616541,0.203008,0.112782,0.067669
+Logistic Regression (ovr),none,validation,42,row_normalised,Q2,0.167883,0.80292,0.021898,0.007299
+Logistic Regression (ovr),none,validation,42,row_normalised,Q3,0.097561,0.04878,0.382114,0.471545
+Logistic Regression (ovr),none,validation,42,row_normalised,Q4,0.158273,0.007194,0.208633,0.625899
+Logistic Regression (softmax),low_variance,validation,42,count,Q1,92.0,16.0,14.0,11.0
+Logistic Regression (softmax),low_variance,validation,42,count,Q2,20.0,105.0,10.0,2.0
+Logistic Regression (softmax),low_variance,validation,42,count,Q3,15.0,5.0,63.0,40.0
+Logistic Regression (softmax),low_variance,validation,42,count,Q4,19.0,1.0,49.0,70.0
+Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q1,0.691729,0.120301,0.105263,0.082707
+Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q2,0.145985,0.766423,0.072993,0.014599
+Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q3,0.121951,0.04065,0.512195,0.325203
+Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q4,0.136691,0.007194,0.352518,0.503597
+Logistic Regression (softmax),mutual_information,validation,42,count,Q1,82.0,26.0,12.0,13.0
+Logistic Regression (softmax),mutual_information,validation,42,count,Q2,30.0,100.0,5.0,2.0
+Logistic Regression (softmax),mutual_information,validation,42,count,Q3,18.0,3.0,57.0,45.0
+Logistic Regression (softmax),mutual_information,validation,42,count,Q4,25.0,0.0,39.0,75.0
+Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q1,0.616541,0.195489,0.090226,0.097744
+Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q2,0.218978,0.729927,0.036496,0.014599
+Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q3,0.146341,0.02439,0.463415,0.365854
+Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q4,0.179856,0.0,0.280576,0.539568
+Logistic Regression (softmax),none,validation,42,count,Q1,91.0,13.0,14.0,15.0
+Logistic Regression (softmax),none,validation,42,count,Q2,22.0,104.0,8.0,3.0
+Logistic Regression (softmax),none,validation,42,count,Q3,13.0,6.0,59.0,45.0
+Logistic Regression (softmax),none,validation,42,count,Q4,18.0,1.0,44.0,76.0
+Logistic Regression (softmax),none,validation,42,row_normalised,Q1,0.684211,0.097744,0.105263,0.112782
+Logistic Regression (softmax),none,validation,42,row_normalised,Q2,0.160584,0.759124,0.058394,0.021898
+Logistic Regression (softmax),none,validation,42,row_normalised,Q3,0.105691,0.04878,0.479675,0.365854
+Logistic Regression (softmax),none,validation,42,row_normalised,Q4,0.129496,0.007194,0.316547,0.546763
+RBF SVM,low_variance,validation,42,count,Q1,95.0,10.0,10.0,18.0
+RBF SVM,low_variance,validation,42,count,Q2,25.0,105.0,6.0,1.0
+RBF SVM,low_variance,validation,42,count,Q3,19.0,5.0,59.0,40.0
+RBF SVM,low_variance,validation,42,count,Q4,17.0,0.0,38.0,84.0
+RBF SVM,low_variance,validation,42,row_normalised,Q1,0.714286,0.075188,0.075188,0.135338
+RBF SVM,low_variance,validation,42,row_normalised,Q2,0.182482,0.766423,0.043796,0.007299
+RBF SVM,low_variance,validation,42,row_normalised,Q3,0.154472,0.04065,0.479675,0.325203
+RBF SVM,low_variance,validation,42,row_normalised,Q4,0.122302,0.0,0.273381,0.604317
+RBF SVM,none,validation,42,count,Q1,98.0,10.0,14.0,11.0
+RBF SVM,none,validation,42,count,Q2,22.0,108.0,6.0,1.0
+RBF SVM,none,validation,42,count,Q3,19.0,5.0,48.0,51.0
+RBF SVM,none,validation,42,count,Q4,21.0,1.0,33.0,84.0
+RBF SVM,none,validation,42,row_normalised,Q1,0.736842,0.075188,0.105263,0.082707
+RBF SVM,none,validation,42,row_normalised,Q2,0.160584,0.788321,0.043796,0.007299
+RBF SVM,none,validation,42,row_normalised,Q3,0.154472,0.04065,0.390244,0.414634
+RBF SVM,none,validation,42,row_normalised,Q4,0.151079,0.007194,0.23741,0.604317
+Random Forest,low_variance,validation,42,count,Q1,97.0,12.0,8.0,16.0
+Random Forest,low_variance,validation,42,count,Q2,24.0,106.0,3.0,4.0
+Random Forest,low_variance,validation,42,count,Q3,20.0,5.0,51.0,47.0
+Random Forest,low_variance,validation,42,count,Q4,22.0,0.0,23.0,94.0
+Random Forest,low_variance,validation,42,row_normalised,Q1,0.729323,0.090226,0.06015,0.120301
+Random Forest,low_variance,validation,42,row_normalised,Q2,0.175182,0.773723,0.021898,0.029197
+Random Forest,low_variance,validation,42,row_normalised,Q3,0.162602,0.04065,0.414634,0.382114
+Random Forest,low_variance,validation,42,row_normalised,Q4,0.158273,0.0,0.165468,0.676259
+Random Forest,low_variance,validation,43,count,Q1,98.0,12.0,8.0,15.0
+Random Forest,low_variance,validation,43,count,Q2,24.0,107.0,3.0,3.0
+Random Forest,low_variance,validation,43,count,Q3,19.0,5.0,49.0,50.0
+Random Forest,low_variance,validation,43,count,Q4,22.0,0.0,24.0,93.0
+Random Forest,low_variance,validation,43,row_normalised,Q1,0.736842,0.090226,0.06015,0.112782
+Random Forest,low_variance,validation,43,row_normalised,Q2,0.175182,0.781022,0.021898,0.021898
+Random Forest,low_variance,validation,43,row_normalised,Q3,0.154472,0.04065,0.398374,0.406504
+Random Forest,low_variance,validation,43,row_normalised,Q4,0.158273,0.0,0.172662,0.669065
+Random Forest,low_variance,validation,44,count,Q1,98.0,11.0,8.0,16.0
+Random Forest,low_variance,validation,44,count,Q2,25.0,106.0,2.0,4.0
+Random Forest,low_variance,validation,44,count,Q3,20.0,5.0,48.0,50.0
+Random Forest,low_variance,validation,44,count,Q4,23.0,1.0,24.0,91.0
+Random Forest,low_variance,validation,44,row_normalised,Q1,0.736842,0.082707,0.06015,0.120301
+Random Forest,low_variance,validation,44,row_normalised,Q2,0.182482,0.773723,0.014599,0.029197
+Random Forest,low_variance,validation,44,row_normalised,Q3,0.162602,0.04065,0.390244,0.406504
+Random Forest,low_variance,validation,44,row_normalised,Q4,0.165468,0.007194,0.172662,0.654676
+Random Forest,none,validation,42,count,Q1,96.0,12.0,8.0,17.0
+Random Forest,none,validation,42,count,Q2,24.0,106.0,3.0,4.0
+Random Forest,none,validation,42,count,Q3,22.0,3.0,46.0,52.0
+Random Forest,none,validation,42,count,Q4,20.0,1.0,24.0,94.0
+Random Forest,none,validation,42,row_normalised,Q1,0.721805,0.090226,0.06015,0.12782
+Random Forest,none,validation,42,row_normalised,Q2,0.175182,0.773723,0.021898,0.029197
+Random Forest,none,validation,42,row_normalised,Q3,0.178862,0.02439,0.373984,0.422764
+Random Forest,none,validation,42,row_normalised,Q4,0.143885,0.007194,0.172662,0.676259
+Random Forest,none,validation,43,count,Q1,97.0,11.0,9.0,16.0
+Random Forest,none,validation,43,count,Q2,24.0,106.0,3.0,4.0
+Random Forest,none,validation,43,count,Q3,20.0,4.0,50.0,49.0
+Random Forest,none,validation,43,count,Q4,22.0,0.0,26.0,91.0
+Random Forest,none,validation,43,row_normalised,Q1,0.729323,0.082707,0.067669,0.120301
+Random Forest,none,validation,43,row_normalised,Q2,0.175182,0.773723,0.021898,0.029197
+Random Forest,none,validation,43,row_normalised,Q3,0.162602,0.03252,0.406504,0.398374
+Random Forest,none,validation,43,row_normalised,Q4,0.158273,0.0,0.18705,0.654676
+Random Forest,none,validation,44,count,Q1,95.0,12.0,10.0,16.0
+Random Forest,none,validation,44,count,Q2,23.0,106.0,4.0,4.0
+Random Forest,none,validation,44,count,Q3,22.0,3.0,51.0,47.0
+Random Forest,none,validation,44,count,Q4,22.0,0.0,22.0,95.0
+Random Forest,none,validation,44,row_normalised,Q1,0.714286,0.090226,0.075188,0.120301
+Random Forest,none,validation,44,row_normalised,Q2,0.167883,0.773723,0.029197,0.029197
+Random Forest,none,validation,44,row_normalised,Q3,0.178862,0.02439,0.414634,0.382114
+Random Forest,none,validation,44,row_normalised,Q4,0.158273,0.0,0.158273,0.683453

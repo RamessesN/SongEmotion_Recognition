@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "definition_sha256": "d5baaa90bcfbf46f8e1274210991ebaeb0d8ef808aa108a205299e928d3a082b",
+  "design_sha256": "b62bbde18473782a6a8ed1bf4e7193871620006545a331abf6ca4b676bff5e14",
+  "python": "3.13.16",
+  "sklearn": "1.7.2",
+  "splits": [
+    "train",
+    "validation"
+  ],
+  "script_sha256": "8d54ab9ca731a310ee433a0eb4c693a2a0d4b2b67cf51afb8d08afd7a38882d3",
+  "shared_sha256": "23d4c8db034588293ab0a29b0b5009358937adf3dfacfadf4861908bbc28cae6",
+  "fits": 60,
+  "converged_fits": 60,
+  "validation_samples": 532,
+  "json_prediction_roundtrip": true,
+  "config_sha256": "4fe4bda9aabbb1ebdd8305afc2f36cf5dba1fce90c9a977c4d0e87e1326e7aa6",
+  "frozen": true
+}

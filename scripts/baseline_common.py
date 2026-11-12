@@ -14,8 +14,8 @@ Author: Yuwei ZHAO
     timer()                          wall-clock timing for the compute-cost table
 
 @par Rules enforced here
-    - The test split is never returned. Only Yuwei may pass
-      allow_test=True when writing the final evaluation.
+    - The test split is never returned by default. Only Yuwei passes allow_test=True
+      (load_split and ResultWriter), in scripts/baseline_test_evaluation.py.
     - Classes are Q1, Q2, Q3, Q4 = 0, 1, 2, 3 everywhere; zero_division = 0.
     - Arrays come from the train-fitted R2 variants (none, low_variance,
       mutual_information); nothing is fitted on validation or test data.
@@ -108,22 +108,23 @@ def to_codes(labels) -> np.ndarray:
     return codes
 
 
-def load_split(feature_set: str, split: str, scaled: bool = True, root: Path = ROOT) -> Split:
+def load_split(feature_set: str, split: str, scaled: bool = True, root: Path = ROOT, allow_test: bool = False) -> Split:
     """@brief Load the train or validation arrays of one feature set.
 
     The arrays were fitted on train only in R2. The function checks that the Song IDs
     and labels agree with the manifest, so a wrong or stale file cannot be used silently.
 
     @param feature_set  "none", "low_variance" or "mutual_information".
-    @param split        "train" or "validation"; "test" is refused.
+    @param split        "train" or "validation"; "test" is refused unless allow_test is True.
     @param scaled       True for the standardised arrays; False for the same columns in original units
                         (useful to read tree thresholds).
     @param root         Repository root (changed only in tests).
+    @param allow_test   Only Yuwei's one-time test evaluation (scripts/baseline_test_evaluation.py) passes True.
     @return Split object.
     """
-    if split == "test":
+    if split == "test" and not allow_test:
         raise ValueError("the test split is not available to members; only Yuwei evaluates it, once, on frozen configurations")
-    if split not in SPLITS:
+    if split not in SPLITS and not (allow_test and split == "test"):
         raise ValueError(f"split must be one of {SPLITS}")
     if feature_set not in FEATURE_SETS:
         raise ValueError(f"feature_set must be one of {FEATURE_SETS}")

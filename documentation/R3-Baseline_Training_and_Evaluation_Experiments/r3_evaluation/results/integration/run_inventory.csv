@@ -1,0 +1,33 @@
+model,feature_set,split,seed,config_id,source_stage,n_samples,run_id
+Decision Tree,low_variance,test,42,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,integration,532,Decision Tree|low_variance|test|42
+Decision Tree,low_variance,test,43,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,integration,532,Decision Tree|low_variance|test|43
+Decision Tree,low_variance,test,44,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,integration,532,Decision Tree|low_variance|test|44
+Decision Tree,low_variance,validation,42,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,r3_decision_tree,532,Decision Tree|low_variance|validation|42
+Decision Tree,low_variance,validation,43,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,r3_decision_tree,532,Decision Tree|low_variance|validation|43
+Decision Tree,low_variance,validation,44,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,r3_decision_tree,532,Decision Tree|low_variance|validation|44
+Decision Tree,none,validation,42,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,r3_decision_tree,532,Decision Tree|none|validation|42
+Decision Tree,none,validation,43,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,r3_decision_tree,532,Decision Tree|none|validation|43
+Decision Tree,none,validation,44,criterion=gini;max_depth=5;min_samples_leaf=20;ccp_alpha=0,r3_decision_tree,532,Decision Tree|none|validation|44
+Gaussian Naive Bayes,low_variance,validation,42,var_smoothing=1e-9;prior=empirical,r3_naive_bayes,532,Gaussian Naive Bayes|low_variance|validation|42
+Gaussian Naive Bayes,mutual_information,test,42,var_smoothing=1e-3;prior=uniform,integration,532,Gaussian Naive Bayes|mutual_information|test|42
+Gaussian Naive Bayes,mutual_information,validation,42,var_smoothing=1e-3;prior=uniform,r3_naive_bayes,532,Gaussian Naive Bayes|mutual_information|validation|42
+Gaussian Naive Bayes,none,validation,42,var_smoothing=1e-2;prior=empirical,r3_naive_bayes,532,Gaussian Naive Bayes|none|validation|42
+Logistic Regression (ovr),low_variance,validation,42,lr37,r3_logistic_regression,532,Logistic Regression (ovr)|low_variance|validation|42
+Logistic Regression (ovr),mutual_information,validation,42,lr59,r3_logistic_regression,532,Logistic Regression (ovr)|mutual_information|validation|42
+Logistic Regression (ovr),none,validation,42,lr10,r3_logistic_regression,532,Logistic Regression (ovr)|none|validation|42
+Logistic Regression (softmax),low_variance,validation,42,lr27,r3_logistic_regression,532,Logistic Regression (softmax)|low_variance|validation|42
+Logistic Regression (softmax),mutual_information,validation,42,lr43,r3_logistic_regression,532,Logistic Regression (softmax)|mutual_information|validation|42
+Logistic Regression (softmax),none,test,42,lr08,integration,532,Logistic Regression (softmax)|none|test|42
+Logistic Regression (softmax),none,validation,42,lr08,r3_logistic_regression,532,Logistic Regression (softmax)|none|validation|42
+RBF SVM,low_variance,test,42,C=10.0;gamma=0.01,integration,532,RBF SVM|low_variance|test|42
+RBF SVM,low_variance,validation,42,C=10.0;gamma=0.01,r3_svm,532,RBF SVM|low_variance|validation|42
+RBF SVM,none,validation,42,C=1.0;gamma=scale,r3_svm,532,RBF SVM|none|validation|42
+Random Forest,low_variance,test,42,trees=500;max_features=0.3;min_samples_leaf=1,integration,532,Random Forest|low_variance|test|42
+Random Forest,low_variance,test,43,trees=500;max_features=0.3;min_samples_leaf=1,integration,532,Random Forest|low_variance|test|43
+Random Forest,low_variance,test,44,trees=500;max_features=0.3;min_samples_leaf=1,integration,532,Random Forest|low_variance|test|44
+Random Forest,low_variance,validation,42,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|low_variance|validation|42
+Random Forest,low_variance,validation,43,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|low_variance|validation|43
+Random Forest,low_variance,validation,44,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|low_variance|validation|44
+Random Forest,none,validation,42,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|none|validation|42
+Random Forest,none,validation,43,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|none|validation|43
+Random Forest,none,validation,44,trees=500;max_features=0.3;min_samples_leaf=1,r3_random_forest,532,Random Forest|none|validation|44
