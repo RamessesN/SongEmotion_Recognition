@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-R1/R2/R3: Build the pipeline diagram shown in every notebook
+R1/R2/R3/R4: Build the pipeline diagram shown in every notebook
 
 @brief Render the one shared pipeline diagram as SVG (Graphviz `dot`), once per
        notebook, with only that notebook's own node(s) highlighted in yellow.
@@ -42,6 +42,10 @@ HIGHLIGHT = {
     "R3/R3_naive_bayes.ipynb": ["NB"],
     "R3/R3_svm.ipynb": ["SVM"],
     "R3/R3_evaluation.ipynb": ["EVAL"],
+    "R4/R4_cnn.ipynb": ["CNN"],
+    "R4/R4_cnn_ablation.ipynb": ["ABL"],
+    "R4/R4_metadata_mlp.ipynb": ["MLP"],
+    "R4/R4_evaluation.ipynb": ["NNEVAL"],
 }
 
 ## @brief Node id -> (title, detail lines, shape).
@@ -61,15 +65,21 @@ NODES = {
     "LR": ("Logistic Regression", ["baseline_logistic_regression.py"], "box"),
     "NB": ("Gaussian Naive Bayes", ["baseline_naive_bayes.py"], "box"),
     "SVM": ("RBF SVM", ["baseline_svm.py"], "box"),
-    "EVAL": ("Unified baseline evaluation", ["baseline_evaluation.py", "val metrics · confusion · common errors"], "box"),
-    "R4": ("R4 neural models", [], "box"),
+    "EVAL": ("Unified classical ML evaluation", ["baseline_evaluation.py", "val metrics · confusion · common errors"], "box"),
+    "CNN": ("Log-Mel 2D CNN", ["nn_cnn.py · nn_common.py"], "box"),
+    "ABL": ("CNN augmentation and class-weight ablation", ["nn_cnn_ablation.py"], "box"),
+    "MLP": ("Metadata MLP (M0 and M1)", ["nn_metadata_mlp.py"], "box"),
+    "NNEVAL": ("Unified neural network evaluation", ["nn_evaluation.py", "seeds · training curves · errors"], "box"),
+    "FINAL": ("Final cross-model evaluation", ["nn_evaluation.py --integration-test", "frozen configurations · one test run · R3 against R4"], "box"),
 }
 INSIDE_R3 = ["DT", "RF", "LR", "NB", "SVM", "EVAL"]
 R3_MODELS = ["DT", "RF", "LR", "NB", "SVM"]
+INSIDE_R4 = ["CNN", "ABL", "MLP", "NNEVAL"]
 INSIDE_R2 = ["IDX", "MAN", "QA", "FEAT", "MEL", "PCA", "CLU", "SEL"]
 EDGES = [("RAW", "IDX"), ("IDX", "MAN"), ("MAN", "QA"), ("QA", "FEAT"), ("QA", "MEL"), ("MAN", "SEL"),
-         ("FEAT", "SEL"), ("FEAT", "PCA"), ("FEAT", "CLU"), ("MEL", "R4"), ("SEL", "R4"), ("FEAT", "R4")]
+         ("FEAT", "SEL"), ("FEAT", "PCA"), ("FEAT", "CLU")]
 EDGES += [("SEL", m) for m in R3_MODELS] + [(m, "EVAL") for m in R3_MODELS]
+EDGES += [("MEL", "CNN"), ("MEL", "ABL"), ("SEL", "MLP"), ("CNN", "NNEVAL"), ("ABL", "NNEVAL"), ("MLP", "NNEVAL"), ("EVAL", "FINAL"), ("NNEVAL", "FINAL")]
 
 
 def esc(text: str) -> str:
@@ -104,7 +114,11 @@ def to_dot(highlight: list[str]) -> str:
                'style="rounded,filled"; fillcolor="#ffffff"; color="#cbd5e1";')
     out += ["    " + node(n) for n in INSIDE_R3]
     out.append("  }")
-    out.append(node("R4"))
+    out.append('  subgraph cluster_r4 { label=<<B>R4 neural networks (log-Mel spectrograms + metadata)</B>>; labeljust=l; fontname="Helvetica"; fontsize=12; '
+               'style="rounded,filled"; fillcolor="#ffffff"; color="#cbd5e1";')
+    out += ["    " + node(n) for n in INSIDE_R4]
+    out.append("  }")
+    out.append(node("FINAL"))
     out += [f"  {a} -> {b};" for a, b in EDGES]
     out.append('  R1D -> IDX [style=dashed, lhead=cluster_r2, label=<<I>design basis</I>>, fontname="Helvetica", fontsize=10, fontcolor="#475569"];')
     out.append("}")
@@ -164,6 +178,9 @@ def main() -> None:
     parser.add_argument("--embed", action="store_true", help="also refresh the diagram cell of every notebook")
     args = parser.parse_args()
     for rel, ids in HIGHLIGHT.items():
+        if not (NOTEBOOKS / rel).is_file():
+            print("skipped (notebook not delivered yet):", rel)
+            continue
         svg = build("pipeline_" + Path(rel).stem, ids)
         print("wrote", svg.relative_to(NOTEBOOKS))
         if args.embed:
