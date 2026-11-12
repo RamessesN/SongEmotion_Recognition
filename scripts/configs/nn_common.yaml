@@ -26,8 +26,8 @@ cnn:
   lr: 0.001
   weight_decay: 0.0001         ##< AdamW
   batch_size: 32
-  max_epochs: 40               ##< provisional until the timing benchmark on the GPU machine
-  patience: 8                  ##< early stopping on validation Macro-F1
+  max_epochs: 100              ##< upper limit only: early stopping decides the real length (set 12/11/2026, before any run)
+  patience: 10                 ##< early stopping on validation Macro-F1
   augmentation: none           ##< reference = no augmentation (variant A0 of the ablation)
   class_weights: none          ##< reference = unweighted cross-entropy
 

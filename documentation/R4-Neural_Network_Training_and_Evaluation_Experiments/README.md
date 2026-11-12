@@ -56,7 +56,7 @@ The RTX 5070 Ti needs the CUDA 12.8 build of PyTorch (the `cu128` index above). 
 | `notebooks` | Executes the four R4 notebooks in a kernel and saves them with outputs | `notebooks/R4/` |
 | `verify` | Unit tests and `run_pipeline.py --verify` | — |
 
-Compute: the CNN is trained 19 times in `cnn`, 18 times in `ablation` and 6 times in `test` (the refit), each for at most 40 epochs. `benchmark_cuda.json` gives the seconds per epoch on the machine; multiply by 43 runs and the epochs actually run (early stopping with patience 8 shortens most runs). The metadata MLP refit in `test` takes seconds.
+Compute: the CNN is trained 19 times in `cnn`, 18 times in `ablation` and 6 times in `test` (the refit), each for at most 100 epochs. `benchmark_cuda.json` gives the seconds per epoch on the machine; multiply by 43 runs and the epochs actually run (early stopping with patience 10 shortens most runs). The metadata MLP refit in `test` takes seconds.
 
 Logs of every step are in `data/processed/logmel_cache/logs/<step>.log`. A finished step is skipped when the runner is started again, so an interrupted run continues where it stopped (`--from cnn`, `--only ablation` and `--force <step>` are available). **Never force `test`**: its script refuses to run twice because the test split is evaluated once.
 

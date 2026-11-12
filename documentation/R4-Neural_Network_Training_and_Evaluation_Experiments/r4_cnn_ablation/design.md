@@ -18,7 +18,7 @@ The stage is an ablation: one factor is changed at a time against the reference 
 
 ## 2. Method
 
-- **Model:** the reference CNN of `nn_common.build_cnn` with the settings fixed in `scripts/configs/nn_common.yaml`: four Conv2D + BatchNorm + ReLU + MaxPool blocks, 32 channels in the first block doubling at every block, dropout 0.3 before the final Dense(4), AdamW with learning rate 1e-3 and weight decay 1e-4, batch size 32, at most 40 epochs and patience 8. This stage does not change these settings.
+- **Model:** the reference CNN of `nn_common.build_cnn` with the settings fixed in `scripts/configs/nn_common.yaml`: four Conv2D + BatchNorm + ReLU + MaxPool blocks, 32 channels in the first block doubling at every block, dropout 0.3 before the final Dense(4), AdamW with learning rate 1e-3 and weight decay 1e-4, batch size 32, at most 100 epochs and patience 10. This stage does not change these settings.
 - **Input:** the standardised 128 x 938 log-Mel matrix from `nn_common.make_logmel_loader`, with the train-only statistics of R2. The test split is never read.
 - **Augmentation:** functions of this stage in `scripts/nn_cnn_ablation.py`. Each receives a (1, 128, 938) tensor and a `torch.Generator` and returns a tensor of the same shape. Random augmentation is requested only by the training dataset (`LogMelDataset(train=True)`); the validation loader is built without an augmentation function.
 - **Masking:** a time mask sets a contiguous block of frames, for all 128 frequency bins, to 0; a frequency mask sets a contiguous block of bins, for all 938 frames, to 0; a time shift moves the matrix by some frames and fills the exposed edge with 0. The value 0 is the train mean after standardisation, so a mask removes the evidence of that region instead of adding an artificial level.
@@ -46,7 +46,7 @@ The table below is fixed before the first run and is not changed afterwards.
 
 - Every variant runs with seeds 42, 43 and 44 (`SEEDS` of the shared module): 15 runs for A0 to A4.
 - The class-weight comparison repeats the selected variant with inverse-frequency weights under the same three seeds: 3 additional runs, 18 in total.
-- Every run trains on the train split only. Early stopping and checkpoint selection use validation Macro-F1 (patience 8, at most 40 epochs), and the model of the best epoch produces the validation predictions.
+- Every run trains on the train split only. Early stopping and checkpoint selection use validation Macro-F1 (patience 10, at most 100 epochs), and the model of the best epoch produces the validation predictions.
 - `nn_common.set_seed` seeds `torch`, `numpy` and `random`, and the deterministic setting of the shared config is kept. Exact repeatability of a fixed seed on `cpu` is checked by the tests, not only asserted.
 
 ## 5. Evaluation and selection rule
@@ -77,7 +77,7 @@ All files are written by `scripts/nn_cnn_ablation.py` to `documentation/R4-Neura
 
 ## 7. Compute budget
 
-18 runs of at most 40 epochs each, with patience 8. The reference cost is the timing benchmark of the reference CNN that Yuwei measures on the Windows GPU machine (R4 allocation section 1.1); a first measurement on the laptop gives about 35 to 40 seconds per epoch on `mps`, which puts the worst case for all 18 runs at about nine hours there. The laptop is used for developing and smoke-testing only: the reported runs are queued on the Windows GPU and are not started in parallel. Logs and checkpoints stay outside the repository. The measured seconds per epoch are recorded in `training_curves.csv` and the training time of every run in `training_runs.csv`. A run that does not finish is reported as such and is not used as a final result.
+18 runs of at most 100 epochs each, with patience 10. The reference cost is the timing benchmark of the reference CNN that Yuwei measures on the Windows GPU machine (R4 allocation section 1.1); a first measurement on the laptop gave about 35 to 40 seconds per epoch on `mps`; early stopping ends most runs long before the limit, so the cost is the epochs actually run. The laptop is used for developing and smoke-testing only: the reported runs are queued on the Windows GPU and are not started in parallel. Logs and checkpoints stay outside the repository. The measured seconds per epoch are recorded in `training_curves.csv` and the training time of every run in `training_runs.csv`. A run that does not finish is reported as such and is not used as a final result.
 
 ## 8. Limitations
 

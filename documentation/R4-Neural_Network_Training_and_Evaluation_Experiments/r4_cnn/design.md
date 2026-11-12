@@ -64,8 +64,8 @@ The grid follows [R4-allocation.md](../../overview/R4-allocation.md) section 3 a
 ## 5. Early stopping and checkpoints
 
 - **Criterion:** validation Macro-F1, never training loss and never test.
-- **Maximum epochs:** 40 and **patience:** 8, taken from the provisional reference settings of `nn_common.yaml`.
-- These values are provisional until Yuwei's timing benchmark on the Windows GPU machine is written into this document. The grid may be reduced, never enlarged, if the measured cost is too high, with Yuwei's approval and a note here.
+- **Maximum epochs:** 100 and **patience:** 10, from `nn_common.yaml` and repeated in `nn_cnn.yaml`. Yuwei set them on 12/11/2026, before any run, replacing the provisional 40 and 8 of the allocation that were chosen for the laptop budget: the limit is generous on purpose because early stopping decides the real length, and a patience of 10 tolerates the epoch-to-epoch noise of the Macro-F1 on 532 validation songs. They are not changed after the first result.
+- The grid may be reduced, never enlarged, if the measured cost (`results/benchmark_cuda.json`) turns out to be too high, with Yuwei's approval and a note here.
 - The best checkpoint (highest validation Macro-F1, earlier epoch on a tie) is kept for validation predictions. Checkpoints are written to `data/processed/logmel_cache/checkpoints/`, which is ignored by Git and never committed.
 - The final training run does not stop early on a test score; test is evaluated once by Yuwei after freezing.
 

@@ -13,7 +13,7 @@ Author: Yuwei ZHAO
 @par Outputs
     A JSON report on stdout (and in --out): device, whether the cache was used, seconds to read a
     batch from the input pipeline, seconds per training batch, and the projected seconds per epoch
-    and for a full 40-epoch run of the reference CNN, and the number of trainable parameters.
+    and for a run of the reference CNN of the configured maximum number of epochs, and the number of trainable parameters.
 
 @see documentation/overview/R4-allocation.md (sections 1.1 and 7), scripts/nn_common.py
 """

@@ -27,11 +27,11 @@ fixed:
   weight_decay: 0.0001
   batch_size: 32
 
-## @brief Early stopping. Provisional until the Windows GPU timing benchmark is written
-##        into design.md; the grid may be reduced, never enlarged, with Yuwei's approval.
+## @brief Early stopping on validation Macro-F1. The limit is an upper bound only (early stopping decides the real
+##        length); set to 100 and 10 on 12/11/2026, before any run, and equal to nn_common.yaml.
 training:
-  max_epochs: 40
-  patience: 8
+  max_epochs: 100
+  patience: 10
 
 ## @brief Seeds.
 seed_grid: 42                  ##< one seed for the 16-run grid
