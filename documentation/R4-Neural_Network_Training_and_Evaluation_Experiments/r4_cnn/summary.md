@@ -3,57 +3,72 @@
 | Item | Content |
 |---|---|
 | Owner | Guandu ZHAO |
-| Date | 09/11/2026 |
+| Date | 13/11/2026 |
 | Code | `scripts/nn_cnn.py`, `scripts/nn_common.py` |
 | Config | `scripts/configs/nn_cnn.yaml` |
-| Refs | [design.md](./design.md); [R4-allocation.md](../../overview/R4-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
+| Refs | [design.md](./design.md); [selected.json](./results/selected.json); [R4-allocation.md](../../overview/R4-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
 ---
 
-## Status: pending official training
+## 1. Grid and frozen configuration
 
-This file is a **placeholder**, not a results summary. The CNN code, the declared grid
-and the unit tests are ready, but the official grid and the three
-final seeds have **not** been run: the current machine has no raw audio / log-Mel cache,
-no NVIDIA GPU, and the Windows GPU timing benchmark of the R4 prerequisites is not yet
-written down. The notebook `notebooks/R4/R4_cnn.ipynb` is added when the results exist.
+All **16 grid runs** (seed 42) and the **3 final runs** (one per seed) were run on `cuda` with 2,490 train and 532 validation songs; no test data was read. The winner by validation Macro-F1 is **4 blocks, 32 first-block channels, dropout 0.3, lr 0.0003** (389,828 trainable parameters, validation Macro-F1 0.7080), frozen in [nn_cnn.yaml](../../../scripts/configs/nn_cnn.yaml) (`frozen: true`).
 
-**No validation or test number is claimed here.** The file must be completed only after
-`python scripts/nn_cnn.py --device cuda` has produced `results/selected.json`,
-`results/model_results.csv`, `results/training_curves.csv` and the confusion matrix on
-the training machine.
+| blocks | channels | dropout | lr | parameters | val Macro-F1 | best epoch | epochs run |
+|---|---|---|---|---:|---:|---:|---:|
+| 4 | 32 | 0.3 | 0.0003 | 389,828 | 0.7080 | 32 | 42 |
+| 4 | 32 | 0.3 | 0.001 | 389,828 | 0.6864 | 35 | 45 |
+| 4 | 16 | 0.3 | 0.0003 | 98,148 | 0.6624 | 11 | 21 |
+| 4 | 32 | 0.5 | 0.0003 | 389,828 | 0.6573 | 6 | 16 |
+| 3 | 32 | 0.5 | 0.0003 | 93,636 | 0.6566 | 27 | 37 |
+| 4 | 16 | 0.3 | 0.001 | 98,148 | 0.6489 | 11 | 21 |
 
-## What will be reported
+The best 6 of the 16 grid runs; the full table is [grid_results.csv](./results/grid_results.csv). The spread of the grid (best 0.7080, worst 0.5660) comes from one seed, so small differences between neighbouring settings are not interpreted.
 
-When the run is available, this summary will contain, using only the saved result files:
+## 2. Final runs
 
-1. the grid winner (blocks, channels, dropout, learning rate) and its validation
-   Macro-F1 at seed 42;
-2. the three final-seed results (42, 43, 44): mean ± standard deviation of validation
-   Macro-F1 and accuracy;
-3. per-class precision, recall, F1 and support, with the Q3/Q4 confusion;
-4. trainable parameters, device, seconds per epoch and total training time;
-5. the comparison with the R3 Decision Tree, Random Forest, Gaussian Naive Bayes and
-   RBF SVM on the same validation split, with the modality difference stated;
-6. limitations: single validation split, the coarse 16-run grid, the fixed reference
-   architecture, and no test result in this stage.
+| seed | val Macro-F1 | val accuracy | best epoch | epochs run | training seconds |
+|---|---:|---:|---:|---:|---:|
+| 42 | 0.7080 | 0.7124 | 32 | 42 | 919 |
+| 43 | 0.6245 | 0.6372 | 2 | 12 | 262 |
+| 44 | 0.7002 | 0.7049 | 30 | 40 | 879 |
 
-## Why it is not filled yet
+Validation Macro-F1 over the 3 seeds: **0.6776 ± 0.0461** (mean ± sample SD); accuracy 0.6848 ± 0.0414. The seed SD is the spread caused by initialisation and batch order only.
 
-- `data/raw/` is absent, so the train/validation log-Mel cache cannot be built here.
-- `torch` is not part of the default local environment; the shared module is prepared
-  for the GPU machine.
-- R4 allocation requires Yuwei's timing benchmark and reference settings before the
-  grid starts; the checklist is still open.
-- Running a reduced or synthetic grid here would not produce a valid validation result,
-  so none is reported.
+## 3. Per-class results and the Q3/Q4 confusion
 
-## Reproduction once the environment is ready
+| class | precision | recall | f1 | support |
+|---|---:|---:|---:|---:|
+| Q1 | 0.6626 | 0.8045 | 0.7249 | 133 |
+| Q2 | 0.8939 | 0.7543 | 0.8180 | 137 |
+| Q3 | 0.5913 | 0.4553 | 0.5129 | 123 |
+| Q4 | 0.6173 | 0.7050 | 0.6543 | 139 |
+
+Mean over the final seeds. The weakest class is Q3 (F1 0.5129). 39.8% of the Q3 songs are predicted as Q4 and 18.7% of the Q4 songs as Q3, from [confusion_matrix.csv](./results/confusion_matrix.csv).
+
+![Training curves of the final seeds](results/training_curves.png)
+
+![Row-normalised confusion matrix of the first final seed](results/confusion_matrix.png)
+
+## 4. Compute cost
+
+Device `cuda`, 389,828 trainable parameters, batch size 32. One epoch takes 21.9 s on average (training and the validation pass); the 3 final runs took 34.3 min and the grid 142.0 min in total.
+
+## 5. Comparison with the R3 baselines
+
+On the same validation split the best R3 setting is RBF SVM on `low_variance` (mean Macro-F1 0.6426). The CNN is 0.0350 above it (0.6776 against 0.6426). The CNN reads log-Mel spectrograms and the R3 models read the 75 handcrafted features, so the comparison is between modalities as well as model families. The unified comparison with test results is in [r4_evaluation/summary.md](../r4_evaluation/summary.md).
+
+## 6. Limitations
+
+- **Single validation split.** Early stopping and the selection use the validation split, so the validation scores are optimistic; the unbiased estimate is the test evaluation, done once by Yuwei on the frozen configuration.
+- **Coarse grid.** 16 runs at one seed are not an architecture search.
+- **Modality comparison.** A difference to the R3 models cannot be attributed to the model family alone.
+- **No paper reproduction.** The CNN follows the direction of the 2024 arXiv v1 (Mel spectrogram and 2D convolutions) as an independent coursework implementation; it does not reproduce the paper's deep-learning result.
+- **Devices.** Results on `cuda`, `mps` and `cpu` differ slightly; all runs of this stage used the device above.
+
+## 7. Reproduction
 
 ```bash
 python scripts/nn_common.py --build-cache --jobs 4
-python scripts/nn_cnn.py --device cuda
+python scripts/nn_cnn.py --device cuda --freeze
 ```
-
-The script writes only to `documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/results/`
-and `data/processed/logmel_cache/checkpoints/` (ignored); the test split is never read.

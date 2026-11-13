@@ -45,5 +45,9 @@ selection: validation_macro_f1
 checkpoint_dir: data/processed/logmel_cache/checkpoints
 
 ## @brief Freezing. Yuwei evaluates the frozen configuration on test exactly once.
-frozen: false                  ##< set to true when the results are delivered
-selected: null                 ##< {blocks, base_channels, dropout, lr}
+frozen: true                   ##< frozen by the stage script after a complete run; do not change
+selected:
+  blocks: 4
+  base_channels: 32
+  dropout: 0.3
+  lr: 0.0003

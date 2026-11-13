@@ -38,5 +38,7 @@ class_weights:
 
 ## @brief Declared selection rule and freeze state.
 selection: validation_macro_f1 ##< highest mean validation Macro-F1 over the seeds
-frozen: false                  ##< true once the stage is delivered and parsed by Yuwei
-selected: null                 ##< {"variant": "A4", "class_weights": "weighted"}
+frozen: true                   ##< frozen by the stage script after a complete run; do not change
+selected:
+  variant: A4
+  class_weights: unweighted
