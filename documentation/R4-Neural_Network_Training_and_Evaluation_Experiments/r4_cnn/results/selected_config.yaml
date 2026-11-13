@@ -1,0 +1,21 @@
+version: 1
+model: Log-Mel CNN
+input_type: log_mel_spectrogram
+feature_set: logmel
+fixed:
+  weight_decay: 0.0001
+  batch_size: 32
+training:
+  max_epochs: 100
+  patience: 10
+seeds_final:
+- 42
+- 43
+- 44
+selection: validation_macro_f1
+frozen: true
+selected:
+  blocks: 4
+  base_channels: 32
+  dropout: 0.3
+  lr: 0.0003

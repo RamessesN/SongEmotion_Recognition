@@ -1,0 +1,14 @@
+{
+  "device": "cuda",
+  "cache_used": true,
+  "batch_size": 32,
+  "timed_batches": 20,
+  "read_seconds_per_batch": 0.03196,
+  "train_step_seconds_per_batch": 0.483115,
+  "train_batches_per_epoch": 78,
+  "projected_seconds_per_epoch_train_only": 40.2,
+  "projected_hours_for_max_epochs_train_only": 1.12,
+  "trainable_parameters": 389828,
+  "torch": "2.11.0+cu128",
+  "note": "validation passes add about 20 percent; the projection assumes the same speed for every batch"
+}

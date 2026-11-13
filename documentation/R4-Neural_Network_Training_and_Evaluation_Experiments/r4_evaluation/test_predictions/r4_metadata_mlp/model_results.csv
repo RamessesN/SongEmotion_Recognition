@@ -1,0 +1,19 @@
+model,input_type,feature_set,split,seed,run_count,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Metadata MLP,metadata,M0,test,42,1,0.288937,0.319549,0.314675,0.29004,0.314675
+Metadata LR,metadata,M0,test,42,1,0.199342,0.296992,0.286638,0.211276,0.286638
+ZeroR,metadata,M0,test,42,1,0.103577,0.261278,0.25,0.06532,0.25
+Metadata MLP,metadata,M0,test,43,1,0.308985,0.323308,0.319149,0.314431,0.319149
+Metadata LR,metadata,M0,test,43,1,0.199342,0.296992,0.286638,0.211276,0.286638
+ZeroR,metadata,M0,test,43,1,0.103577,0.261278,0.25,0.06532,0.25
+Metadata MLP,metadata,M0,test,44,1,0.306966,0.317669,0.315601,0.317231,0.315601
+Metadata LR,metadata,M0,test,44,1,0.199342,0.296992,0.286638,0.211276,0.286638
+ZeroR,metadata,M0,test,44,1,0.103577,0.261278,0.25,0.06532,0.25
+Metadata MLP,metadata,M1,test,42,1,0.531739,0.546992,0.541475,0.539069,0.541475
+Metadata LR,metadata,M1,test,42,1,0.517363,0.537594,0.530727,0.525584,0.530727
+ZeroR,metadata,M1,test,42,1,0.103577,0.261278,0.25,0.06532,0.25
+Metadata MLP,metadata,M1,test,43,1,0.509434,0.518797,0.514344,0.515805,0.514344
+Metadata LR,metadata,M1,test,43,1,0.517363,0.537594,0.530727,0.525584,0.530727
+ZeroR,metadata,M1,test,43,1,0.103577,0.261278,0.25,0.06532,0.25
+Metadata MLP,metadata,M1,test,44,1,0.512215,0.535714,0.527771,0.519829,0.527771
+Metadata LR,metadata,M1,test,44,1,0.517363,0.537594,0.530727,0.525584,0.530727
+ZeroR,metadata,M1,test,44,1,0.103577,0.261278,0.25,0.06532,0.25

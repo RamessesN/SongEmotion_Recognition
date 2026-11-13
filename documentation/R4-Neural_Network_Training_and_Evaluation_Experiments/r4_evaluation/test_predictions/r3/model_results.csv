@@ -1,0 +1,10 @@
+model,input_type,feature_set,split,seed,run_count,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+Decision Tree,acoustic_features,low_variance,test,42,1,0.581232,0.592105,0.585566,0.594552,0.585566
+Decision Tree,acoustic_features,low_variance,test,43,1,0.581232,0.592105,0.585566,0.594552,0.585566
+Decision Tree,acoustic_features,low_variance,test,44,1,0.581232,0.592105,0.585566,0.594552,0.585566
+Random Forest,acoustic_features,low_variance,test,42,1,0.608728,0.618421,0.611452,0.628602,0.611452
+Random Forest,acoustic_features,low_variance,test,43,1,0.612969,0.62406,0.616829,0.629522,0.616829
+Random Forest,acoustic_features,low_variance,test,44,1,0.591607,0.601504,0.594454,0.60499,0.594454
+Gaussian Naive Bayes,acoustic_features,mutual_information,test,42,1,0.554122,0.56391,0.558222,0.562579,0.558222
+Logistic Regression (softmax),acoustic_features,none,test,42,1,0.629148,0.631579,0.627112,0.63751,0.627112
+RBF SVM,acoustic_features,low_variance,test,42,1,0.605451,0.605263,0.602663,0.614965,0.602663

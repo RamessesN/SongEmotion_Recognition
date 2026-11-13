@@ -1,0 +1,4 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+CNN,logmel,test,42,1,cuda,,305.970549,27.084427,532,32,389828
+CNN,logmel,test,43,1,cuda,,553.773712,26.980065,532,32,389828
+CNN,logmel,test,44,1,cuda,,278.174432,23.608487,532,32,389828

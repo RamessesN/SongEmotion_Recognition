@@ -1,0 +1,49 @@
+{
+  "model": "Log-Mel CNN",
+  "input_type": "log_mel_spectrogram",
+  "feature_set": "logmel",
+  "grid_winner": {
+    "blocks": 4,
+    "base_channels": 32,
+    "dropout": 0.3,
+    "lr": 0.0003,
+    "seed": 42,
+    "val_macro_f1": 0.707957,
+    "trainable_parameters": 389828
+  },
+  "final_runs": [
+    {
+      "seed": 42,
+      "val_macro_f1": 0.707957,
+      "val_accuracy": 0.712406,
+      "trainable_parameters": 389828,
+      "training_seconds": 918.597232,
+      "best_epoch": 32,
+      "epochs_run": 42,
+      "device": "cuda"
+    },
+    {
+      "seed": 43,
+      "val_macro_f1": 0.624488,
+      "val_accuracy": 0.637218,
+      "trainable_parameters": 389828,
+      "training_seconds": 262.196742,
+      "best_epoch": 2,
+      "epochs_run": 12,
+      "device": "cuda"
+    },
+    {
+      "seed": 44,
+      "val_macro_f1": 0.700208,
+      "val_accuracy": 0.704887,
+      "trainable_parameters": 389828,
+      "training_seconds": 878.823482,
+      "best_epoch": 30,
+      "epochs_run": 40,
+      "device": "cuda"
+    }
+  ],
+  "selection_rule": "highest validation Macro-F1; ties: fewer parameters, declared grid order",
+  "n_grid_runs": 16,
+  "n_final_runs": 3
+}

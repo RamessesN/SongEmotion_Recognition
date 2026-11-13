@@ -1,0 +1,4 @@
+model,input,seed,config_id,epochs_run,best_epoch,best_val_macro_f1,stopped_early,device,trainable_parameters,training_seconds
+CNN,logmel,42,A4;unweighted,25,15,0.630023,True,cuda,389828,305.970549
+CNN,logmel,43,A4;unweighted,43,33,0.700537,True,cuda,389828,553.773712
+CNN,logmel,44,A4;unweighted,23,13,0.687222,True,cuda,389828,278.174432

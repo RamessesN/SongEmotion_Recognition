@@ -1,0 +1,25 @@
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+Log-Mel CNN,logmel,test,42,count,Q1,109.0,3.0,9.0,12.0
+Log-Mel CNN,logmel,test,42,count,Q2,22.0,111.0,4.0,0.0
+Log-Mel CNN,logmel,test,42,count,Q3,9.0,1.0,65.0,48.0
+Log-Mel CNN,logmel,test,42,count,Q4,19.0,0.0,44.0,76.0
+Log-Mel CNN,logmel,test,42,row_normalised,Q1,0.819549,0.022556,0.067669,0.090226
+Log-Mel CNN,logmel,test,42,row_normalised,Q2,0.160584,0.810219,0.029197,0.0
+Log-Mel CNN,logmel,test,42,row_normalised,Q3,0.073171,0.00813,0.528455,0.390244
+Log-Mel CNN,logmel,test,42,row_normalised,Q4,0.136691,0.0,0.316547,0.546763
+Log-Mel CNN,logmel,test,43,count,Q1,91.0,16.0,8.0,18.0
+Log-Mel CNN,logmel,test,43,count,Q2,26.0,106.0,3.0,2.0
+Log-Mel CNN,logmel,test,43,count,Q3,13.0,1.0,43.0,66.0
+Log-Mel CNN,logmel,test,43,count,Q4,24.0,0.0,29.0,86.0
+Log-Mel CNN,logmel,test,43,row_normalised,Q1,0.684211,0.120301,0.06015,0.135338
+Log-Mel CNN,logmel,test,43,row_normalised,Q2,0.189781,0.773723,0.021898,0.014599
+Log-Mel CNN,logmel,test,43,row_normalised,Q3,0.105691,0.00813,0.349593,0.536585
+Log-Mel CNN,logmel,test,43,row_normalised,Q4,0.172662,0.0,0.208633,0.618705
+Log-Mel CNN,logmel,test,44,count,Q1,96.0,1.0,11.0,25.0
+Log-Mel CNN,logmel,test,44,count,Q2,30.0,100.0,6.0,1.0
+Log-Mel CNN,logmel,test,44,count,Q3,5.0,1.0,62.0,55.0
+Log-Mel CNN,logmel,test,44,count,Q4,8.0,0.0,33.0,98.0
+Log-Mel CNN,logmel,test,44,row_normalised,Q1,0.721805,0.007519,0.082707,0.18797
+Log-Mel CNN,logmel,test,44,row_normalised,Q2,0.218978,0.729927,0.043796,0.007299
+Log-Mel CNN,logmel,test,44,row_normalised,Q3,0.04065,0.00813,0.504065,0.447154
+Log-Mel CNN,logmel,test,44,row_normalised,Q4,0.057554,0.0,0.23741,0.705036

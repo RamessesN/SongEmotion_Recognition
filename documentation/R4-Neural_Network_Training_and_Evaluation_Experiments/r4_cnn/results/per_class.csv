@@ -1,0 +1,13 @@
+model,feature_set,split,seed,label,precision,recall,f1,support
+Log-Mel CNN,logmel,validation,42,Q1,0.655556,0.887218,0.753994,133
+Log-Mel CNN,logmel,validation,42,Q2,0.889831,0.766423,0.823529,137
+Log-Mel CNN,logmel,validation,42,Q3,0.650943,0.560976,0.60262,123
+Log-Mel CNN,logmel,validation,42,Q4,0.679688,0.625899,0.651685,139
+Log-Mel CNN,logmel,validation,43,Q1,0.6,0.744361,0.66443,133
+Log-Mel CNN,logmel,validation,43,Q2,0.863248,0.737226,0.795276,137
+Log-Mel CNN,logmel,validation,43,Q3,0.5125,0.333333,0.403941,123
+Log-Mel CNN,logmel,validation,43,Q4,0.576471,0.705036,0.634304,139
+Log-Mel CNN,logmel,validation,44,Q1,0.732394,0.781955,0.756364,133
+Log-Mel CNN,logmel,validation,44,Q2,0.928571,0.759124,0.835341,137
+Log-Mel CNN,logmel,validation,44,Q3,0.610526,0.471545,0.53211,123
+Log-Mel CNN,logmel,validation,44,Q4,0.595628,0.784173,0.677019,139

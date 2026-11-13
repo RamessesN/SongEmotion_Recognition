@@ -1,0 +1,4 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+Log-Mel CNN,logmel,validation,42,1,cuda,,918.597232,1.643651,532,32,389828
+Log-Mel CNN,logmel,validation,43,1,cuda,,262.196742,1.641965,532,32,389828
+Log-Mel CNN,logmel,validation,44,1,cuda,,878.823482,1.71917,532,32,389828

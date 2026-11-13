@@ -1,0 +1,13 @@
+stage,model,feature_set,seed,config_id,validation_macro_f1_committed,validation_macro_f1_refit,difference,status
+r4_cnn,Log-Mel CNN,logmel,42,blocks=4;channels=32;dropout=0.3;lr=0.0003,0.707957,0.707957,0.0,identical
+r4_cnn,Log-Mel CNN,logmel,43,blocks=4;channels=32;dropout=0.3;lr=0.0003,0.624488,0.624488,0.0,identical
+r4_cnn,Log-Mel CNN,logmel,44,blocks=4;channels=32;dropout=0.3;lr=0.0003,0.700208,0.700208,0.0,identical
+r4_cnn_ablation,CNN,logmel,42,A4;unweighted,0.630023,0.630023,0.0,identical
+r4_cnn_ablation,CNN,logmel,43,A4;unweighted,0.700537,0.700537,0.0,identical
+r4_cnn_ablation,CNN,logmel,44,A4;unweighted,0.687222,0.687222,0.0,identical
+r4_metadata_mlp,Metadata MLP,M0,42,M0-g03,0.336502,0.336502,0.0,identical
+r4_metadata_mlp,Metadata MLP,M0,43,M0-g03,0.352056,0.352056,0.0,identical
+r4_metadata_mlp,Metadata MLP,M0,44,M0-g03,0.336995,0.336995,0.0,identical
+r4_metadata_mlp,Metadata MLP,M1,42,M1-g31,0.583736,0.583736,0.0,identical
+r4_metadata_mlp,Metadata MLP,M1,43,M1-g31,0.578306,0.578306,0.0,identical
+r4_metadata_mlp,Metadata MLP,M1,44,M1-g31,0.565246,0.567954,0.002707,platform difference

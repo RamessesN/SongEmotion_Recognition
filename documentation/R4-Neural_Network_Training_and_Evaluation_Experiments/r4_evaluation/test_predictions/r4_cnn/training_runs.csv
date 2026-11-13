@@ -1,0 +1,4 @@
+model,input,seed,config_id,epochs_run,best_epoch,best_val_macro_f1,stopped_early,device,trainable_parameters,training_seconds
+Log-Mel CNN,logmel,42,blocks=4;channels=32;dropout=0.3;lr=0.0003,42,32,0.707957,True,cuda,389828,496.633225
+Log-Mel CNN,logmel,43,blocks=4;channels=32;dropout=0.3;lr=0.0003,12,2,0.624488,True,cuda,389828,131.185865
+Log-Mel CNN,logmel,44,blocks=4;channels=32;dropout=0.3;lr=0.0003,40,30,0.700208,True,cuda,389828,448.27734

@@ -1,0 +1,19 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+Metadata MLP,M0,test,42,1,cuda,,3.217494,0.008191,532,64.0,1412.0
+Metadata LR,M0,test,42,1,cpu,,,,532,,
+ZeroR,M0,test,42,1,cpu,,,,532,,
+Metadata MLP,M0,test,43,1,cuda,,6.940283,0.007971,532,64.0,1412.0
+Metadata LR,M0,test,43,1,cpu,,,,532,,
+ZeroR,M0,test,43,1,cpu,,,,532,,
+Metadata MLP,M0,test,44,1,cuda,,4.046489,0.007763,532,64.0,1412.0
+Metadata LR,M0,test,44,1,cpu,,,,532,,
+ZeroR,M0,test,44,1,cpu,,,,532,,
+Metadata MLP,M1,test,42,1,cuda,,4.292253,0.00874,532,64.0,21124.0
+Metadata LR,M1,test,42,1,cpu,,,,532,,
+ZeroR,M1,test,42,1,cpu,,,,532,,
+Metadata MLP,M1,test,43,1,cuda,,3.023082,0.007804,532,64.0,21124.0
+Metadata LR,M1,test,43,1,cpu,,,,532,,
+ZeroR,M1,test,43,1,cpu,,,,532,,
+Metadata MLP,M1,test,44,1,cuda,,3.683332,0.008646,532,64.0,21124.0
+Metadata LR,M1,test,44,1,cpu,,,,532,,
+ZeroR,M1,test,44,1,cpu,,,,532,,
