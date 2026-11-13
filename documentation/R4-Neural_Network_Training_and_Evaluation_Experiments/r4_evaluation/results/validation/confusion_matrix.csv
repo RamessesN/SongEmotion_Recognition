@@ -1,0 +1,497 @@
+model,feature_set,split,seed,kind,true_label,pred_Q1,pred_Q2,pred_Q3,pred_Q4
+r3_decision_tree/Decision Tree,low_variance,validation,42,count,Q1,88.0,19.0,8.0,18.0
+r3_decision_tree/Decision Tree,low_variance,validation,42,count,Q2,31.0,98.0,3.0,5.0
+r3_decision_tree/Decision Tree,low_variance,validation,42,count,Q3,29.0,2.0,44.0,48.0
+r3_decision_tree/Decision Tree,low_variance,validation,42,count,Q4,22.0,3.0,25.0,89.0
+r3_decision_tree/Decision Tree,low_variance,validation,42,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+r3_decision_tree/Decision Tree,low_variance,validation,42,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+r3_decision_tree/Decision Tree,low_variance,validation,42,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+r3_decision_tree/Decision Tree,low_variance,validation,42,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+r3_decision_tree/Decision Tree,low_variance,validation,43,count,Q1,88.0,19.0,8.0,18.0
+r3_decision_tree/Decision Tree,low_variance,validation,43,count,Q2,31.0,98.0,3.0,5.0
+r3_decision_tree/Decision Tree,low_variance,validation,43,count,Q3,29.0,2.0,44.0,48.0
+r3_decision_tree/Decision Tree,low_variance,validation,43,count,Q4,22.0,3.0,25.0,89.0
+r3_decision_tree/Decision Tree,low_variance,validation,43,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+r3_decision_tree/Decision Tree,low_variance,validation,43,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+r3_decision_tree/Decision Tree,low_variance,validation,43,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+r3_decision_tree/Decision Tree,low_variance,validation,43,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+r3_decision_tree/Decision Tree,low_variance,validation,44,count,Q1,88.0,19.0,8.0,18.0
+r3_decision_tree/Decision Tree,low_variance,validation,44,count,Q2,31.0,98.0,3.0,5.0
+r3_decision_tree/Decision Tree,low_variance,validation,44,count,Q3,29.0,2.0,44.0,48.0
+r3_decision_tree/Decision Tree,low_variance,validation,44,count,Q4,22.0,3.0,25.0,89.0
+r3_decision_tree/Decision Tree,low_variance,validation,44,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+r3_decision_tree/Decision Tree,low_variance,validation,44,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+r3_decision_tree/Decision Tree,low_variance,validation,44,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+r3_decision_tree/Decision Tree,low_variance,validation,44,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+r3_decision_tree/Decision Tree,none,validation,42,count,Q1,88.0,19.0,8.0,18.0
+r3_decision_tree/Decision Tree,none,validation,42,count,Q2,31.0,98.0,3.0,5.0
+r3_decision_tree/Decision Tree,none,validation,42,count,Q3,29.0,2.0,44.0,48.0
+r3_decision_tree/Decision Tree,none,validation,42,count,Q4,22.0,3.0,25.0,89.0
+r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+r3_decision_tree/Decision Tree,none,validation,42,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+r3_decision_tree/Decision Tree,none,validation,43,count,Q1,88.0,19.0,8.0,18.0
+r3_decision_tree/Decision Tree,none,validation,43,count,Q2,31.0,98.0,3.0,5.0
+r3_decision_tree/Decision Tree,none,validation,43,count,Q3,29.0,2.0,44.0,48.0
+r3_decision_tree/Decision Tree,none,validation,43,count,Q4,22.0,3.0,25.0,89.0
+r3_decision_tree/Decision Tree,none,validation,43,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+r3_decision_tree/Decision Tree,none,validation,43,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+r3_decision_tree/Decision Tree,none,validation,43,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+r3_decision_tree/Decision Tree,none,validation,43,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+r3_decision_tree/Decision Tree,none,validation,44,count,Q1,88.0,19.0,8.0,18.0
+r3_decision_tree/Decision Tree,none,validation,44,count,Q2,31.0,98.0,3.0,5.0
+r3_decision_tree/Decision Tree,none,validation,44,count,Q3,29.0,2.0,44.0,48.0
+r3_decision_tree/Decision Tree,none,validation,44,count,Q4,22.0,3.0,25.0,89.0
+r3_decision_tree/Decision Tree,none,validation,44,row_normalised,Q1,0.661654,0.142857,0.06015,0.135338
+r3_decision_tree/Decision Tree,none,validation,44,row_normalised,Q2,0.226277,0.715328,0.021898,0.036496
+r3_decision_tree/Decision Tree,none,validation,44,row_normalised,Q3,0.235772,0.01626,0.357724,0.390244
+r3_decision_tree/Decision Tree,none,validation,44,row_normalised,Q4,0.158273,0.021583,0.179856,0.640288
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,count,Q1,89.0,19.0,15.0,10.0
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,count,Q2,23.0,106.0,7.0,1.0
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,count,Q3,12.0,6.0,57.0,48.0
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,count,Q4,27.0,2.0,35.0,75.0
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q1,0.669173,0.142857,0.112782,0.075188
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q2,0.167883,0.773723,0.051095,0.007299
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q3,0.097561,0.04878,0.463415,0.390244
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,row_normalised,Q4,0.194245,0.014388,0.251799,0.539568
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,count,Q1,75.0,31.0,13.0,14.0
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,count,Q2,22.0,107.0,6.0,2.0
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,count,Q3,15.0,7.0,52.0,49.0
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,count,Q4,28.0,1.0,31.0,79.0
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q1,0.56391,0.233083,0.097744,0.105263
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q2,0.160584,0.781022,0.043796,0.014599
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q3,0.121951,0.056911,0.422764,0.398374
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,row_normalised,Q4,0.201439,0.007194,0.223022,0.568345
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,count,Q1,82.0,27.0,15.0,9.0
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,count,Q2,23.0,110.0,3.0,1.0
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,count,Q3,12.0,6.0,47.0,58.0
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,count,Q4,22.0,1.0,29.0,87.0
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,row_normalised,Q1,0.616541,0.203008,0.112782,0.067669
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,row_normalised,Q2,0.167883,0.80292,0.021898,0.007299
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,row_normalised,Q3,0.097561,0.04878,0.382114,0.471545
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,row_normalised,Q4,0.158273,0.007194,0.208633,0.625899
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,count,Q1,92.0,16.0,14.0,11.0
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,count,Q2,20.0,105.0,10.0,2.0
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,count,Q3,15.0,5.0,63.0,40.0
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,count,Q4,19.0,1.0,49.0,70.0
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q1,0.691729,0.120301,0.105263,0.082707
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q2,0.145985,0.766423,0.072993,0.014599
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q3,0.121951,0.04065,0.512195,0.325203
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,row_normalised,Q4,0.136691,0.007194,0.352518,0.503597
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,count,Q1,82.0,26.0,12.0,13.0
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,count,Q2,30.0,100.0,5.0,2.0
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,count,Q3,18.0,3.0,57.0,45.0
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,count,Q4,25.0,0.0,39.0,75.0
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q1,0.616541,0.195489,0.090226,0.097744
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q2,0.218978,0.729927,0.036496,0.014599
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q3,0.146341,0.02439,0.463415,0.365854
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,row_normalised,Q4,0.179856,0.0,0.280576,0.539568
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,count,Q1,91.0,13.0,14.0,15.0
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,count,Q2,22.0,104.0,8.0,3.0
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,count,Q3,13.0,6.0,59.0,45.0
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,count,Q4,18.0,1.0,44.0,76.0
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,row_normalised,Q1,0.684211,0.097744,0.105263,0.112782
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,row_normalised,Q2,0.160584,0.759124,0.058394,0.021898
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,row_normalised,Q3,0.105691,0.04878,0.479675,0.365854
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,row_normalised,Q4,0.129496,0.007194,0.316547,0.546763
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,count,Q1,83.0,23.0,16.0,11.0
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,count,Q2,37.0,92.0,7.0,1.0
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,count,Q3,33.0,2.0,36.0,52.0
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,count,Q4,28.0,0.0,31.0,80.0
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q1,0.62406,0.172932,0.120301,0.082707
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q2,0.270073,0.671533,0.051095,0.007299
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q3,0.268293,0.01626,0.292683,0.422764
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,row_normalised,Q4,0.201439,0.0,0.223022,0.57554
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,count,Q1,85.0,24.0,16.0,8.0
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,count,Q2,33.0,98.0,6.0,0.0
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,count,Q3,34.0,2.0,38.0,49.0
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,count,Q4,29.0,1.0,27.0,82.0
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q1,0.639098,0.180451,0.120301,0.06015
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q2,0.240876,0.715328,0.043796,0.0
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q3,0.276423,0.01626,0.308943,0.398374
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,row_normalised,Q4,0.208633,0.007194,0.194245,0.589928
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,count,Q1,84.0,24.0,15.0,10.0
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,count,Q2,34.0,94.0,7.0,2.0
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,count,Q3,32.0,2.0,38.0,51.0
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,count,Q4,27.0,0.0,27.0,85.0
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,row_normalised,Q1,0.631579,0.180451,0.112782,0.075188
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,row_normalised,Q2,0.248175,0.686131,0.051095,0.014599
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,row_normalised,Q3,0.260163,0.01626,0.308943,0.414634
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,row_normalised,Q4,0.194245,0.0,0.194245,0.611511
+r3_random_forest/Random Forest,low_variance,validation,42,count,Q1,97.0,12.0,8.0,16.0
+r3_random_forest/Random Forest,low_variance,validation,42,count,Q2,24.0,106.0,3.0,4.0
+r3_random_forest/Random Forest,low_variance,validation,42,count,Q3,20.0,5.0,51.0,47.0
+r3_random_forest/Random Forest,low_variance,validation,42,count,Q4,22.0,0.0,23.0,94.0
+r3_random_forest/Random Forest,low_variance,validation,42,row_normalised,Q1,0.729323,0.090226,0.06015,0.120301
+r3_random_forest/Random Forest,low_variance,validation,42,row_normalised,Q2,0.175182,0.773723,0.021898,0.029197
+r3_random_forest/Random Forest,low_variance,validation,42,row_normalised,Q3,0.162602,0.04065,0.414634,0.382114
+r3_random_forest/Random Forest,low_variance,validation,42,row_normalised,Q4,0.158273,0.0,0.165468,0.676259
+r3_random_forest/Random Forest,low_variance,validation,43,count,Q1,98.0,12.0,8.0,15.0
+r3_random_forest/Random Forest,low_variance,validation,43,count,Q2,24.0,107.0,3.0,3.0
+r3_random_forest/Random Forest,low_variance,validation,43,count,Q3,19.0,5.0,49.0,50.0
+r3_random_forest/Random Forest,low_variance,validation,43,count,Q4,22.0,0.0,24.0,93.0
+r3_random_forest/Random Forest,low_variance,validation,43,row_normalised,Q1,0.736842,0.090226,0.06015,0.112782
+r3_random_forest/Random Forest,low_variance,validation,43,row_normalised,Q2,0.175182,0.781022,0.021898,0.021898
+r3_random_forest/Random Forest,low_variance,validation,43,row_normalised,Q3,0.154472,0.04065,0.398374,0.406504
+r3_random_forest/Random Forest,low_variance,validation,43,row_normalised,Q4,0.158273,0.0,0.172662,0.669065
+r3_random_forest/Random Forest,low_variance,validation,44,count,Q1,98.0,11.0,8.0,16.0
+r3_random_forest/Random Forest,low_variance,validation,44,count,Q2,25.0,106.0,2.0,4.0
+r3_random_forest/Random Forest,low_variance,validation,44,count,Q3,20.0,5.0,48.0,50.0
+r3_random_forest/Random Forest,low_variance,validation,44,count,Q4,23.0,1.0,24.0,91.0
+r3_random_forest/Random Forest,low_variance,validation,44,row_normalised,Q1,0.736842,0.082707,0.06015,0.120301
+r3_random_forest/Random Forest,low_variance,validation,44,row_normalised,Q2,0.182482,0.773723,0.014599,0.029197
+r3_random_forest/Random Forest,low_variance,validation,44,row_normalised,Q3,0.162602,0.04065,0.390244,0.406504
+r3_random_forest/Random Forest,low_variance,validation,44,row_normalised,Q4,0.165468,0.007194,0.172662,0.654676
+r3_random_forest/Random Forest,none,validation,42,count,Q1,96.0,12.0,8.0,17.0
+r3_random_forest/Random Forest,none,validation,42,count,Q2,24.0,106.0,3.0,4.0
+r3_random_forest/Random Forest,none,validation,42,count,Q3,22.0,3.0,46.0,52.0
+r3_random_forest/Random Forest,none,validation,42,count,Q4,20.0,1.0,24.0,94.0
+r3_random_forest/Random Forest,none,validation,42,row_normalised,Q1,0.721805,0.090226,0.06015,0.12782
+r3_random_forest/Random Forest,none,validation,42,row_normalised,Q2,0.175182,0.773723,0.021898,0.029197
+r3_random_forest/Random Forest,none,validation,42,row_normalised,Q3,0.178862,0.02439,0.373984,0.422764
+r3_random_forest/Random Forest,none,validation,42,row_normalised,Q4,0.143885,0.007194,0.172662,0.676259
+r3_random_forest/Random Forest,none,validation,43,count,Q1,97.0,11.0,9.0,16.0
+r3_random_forest/Random Forest,none,validation,43,count,Q2,24.0,106.0,3.0,4.0
+r3_random_forest/Random Forest,none,validation,43,count,Q3,20.0,4.0,50.0,49.0
+r3_random_forest/Random Forest,none,validation,43,count,Q4,22.0,0.0,26.0,91.0
+r3_random_forest/Random Forest,none,validation,43,row_normalised,Q1,0.729323,0.082707,0.067669,0.120301
+r3_random_forest/Random Forest,none,validation,43,row_normalised,Q2,0.175182,0.773723,0.021898,0.029197
+r3_random_forest/Random Forest,none,validation,43,row_normalised,Q3,0.162602,0.03252,0.406504,0.398374
+r3_random_forest/Random Forest,none,validation,43,row_normalised,Q4,0.158273,0.0,0.18705,0.654676
+r3_random_forest/Random Forest,none,validation,44,count,Q1,95.0,12.0,10.0,16.0
+r3_random_forest/Random Forest,none,validation,44,count,Q2,23.0,106.0,4.0,4.0
+r3_random_forest/Random Forest,none,validation,44,count,Q3,22.0,3.0,51.0,47.0
+r3_random_forest/Random Forest,none,validation,44,count,Q4,22.0,0.0,22.0,95.0
+r3_random_forest/Random Forest,none,validation,44,row_normalised,Q1,0.714286,0.090226,0.075188,0.120301
+r3_random_forest/Random Forest,none,validation,44,row_normalised,Q2,0.167883,0.773723,0.029197,0.029197
+r3_random_forest/Random Forest,none,validation,44,row_normalised,Q3,0.178862,0.02439,0.414634,0.382114
+r3_random_forest/Random Forest,none,validation,44,row_normalised,Q4,0.158273,0.0,0.158273,0.683453
+r3_svm/RBF SVM,low_variance,validation,42,count,Q1,95.0,10.0,10.0,18.0
+r3_svm/RBF SVM,low_variance,validation,42,count,Q2,25.0,105.0,6.0,1.0
+r3_svm/RBF SVM,low_variance,validation,42,count,Q3,19.0,5.0,59.0,40.0
+r3_svm/RBF SVM,low_variance,validation,42,count,Q4,17.0,0.0,38.0,84.0
+r3_svm/RBF SVM,low_variance,validation,42,row_normalised,Q1,0.714286,0.075188,0.075188,0.135338
+r3_svm/RBF SVM,low_variance,validation,42,row_normalised,Q2,0.182482,0.766423,0.043796,0.007299
+r3_svm/RBF SVM,low_variance,validation,42,row_normalised,Q3,0.154472,0.04065,0.479675,0.325203
+r3_svm/RBF SVM,low_variance,validation,42,row_normalised,Q4,0.122302,0.0,0.273381,0.604317
+r3_svm/RBF SVM,none,validation,42,count,Q1,98.0,10.0,14.0,11.0
+r3_svm/RBF SVM,none,validation,42,count,Q2,22.0,108.0,6.0,1.0
+r3_svm/RBF SVM,none,validation,42,count,Q3,19.0,5.0,48.0,51.0
+r3_svm/RBF SVM,none,validation,42,count,Q4,21.0,1.0,33.0,84.0
+r3_svm/RBF SVM,none,validation,42,row_normalised,Q1,0.736842,0.075188,0.105263,0.082707
+r3_svm/RBF SVM,none,validation,42,row_normalised,Q2,0.160584,0.788321,0.043796,0.007299
+r3_svm/RBF SVM,none,validation,42,row_normalised,Q3,0.154472,0.04065,0.390244,0.414634
+r3_svm/RBF SVM,none,validation,42,row_normalised,Q4,0.151079,0.007194,0.23741,0.604317
+r4_cnn/Log-Mel CNN,logmel,validation,42,count,Q1,118.0,7.0,4.0,4.0
+r4_cnn/Log-Mel CNN,logmel,validation,42,count,Q2,26.0,105.0,4.0,2.0
+r4_cnn/Log-Mel CNN,logmel,validation,42,count,Q3,14.0,5.0,69.0,35.0
+r4_cnn/Log-Mel CNN,logmel,validation,42,count,Q4,22.0,1.0,29.0,87.0
+r4_cnn/Log-Mel CNN,logmel,validation,42,row_normalised,Q1,0.887218,0.052632,0.030075,0.030075
+r4_cnn/Log-Mel CNN,logmel,validation,42,row_normalised,Q2,0.189781,0.766423,0.029197,0.014599
+r4_cnn/Log-Mel CNN,logmel,validation,42,row_normalised,Q3,0.113821,0.04065,0.560976,0.284553
+r4_cnn/Log-Mel CNN,logmel,validation,42,row_normalised,Q4,0.158273,0.007194,0.208633,0.625899
+r4_cnn/Log-Mel CNN,logmel,validation,43,count,Q1,99.0,14.0,8.0,12.0
+r4_cnn/Log-Mel CNN,logmel,validation,43,count,Q2,29.0,101.0,7.0,0.0
+r4_cnn/Log-Mel CNN,logmel,validation,43,count,Q3,20.0,2.0,41.0,60.0
+r4_cnn/Log-Mel CNN,logmel,validation,43,count,Q4,17.0,0.0,24.0,98.0
+r4_cnn/Log-Mel CNN,logmel,validation,43,row_normalised,Q1,0.744361,0.105263,0.06015,0.090226
+r4_cnn/Log-Mel CNN,logmel,validation,43,row_normalised,Q2,0.211679,0.737226,0.051095,0.0
+r4_cnn/Log-Mel CNN,logmel,validation,43,row_normalised,Q3,0.162602,0.01626,0.333333,0.487805
+r4_cnn/Log-Mel CNN,logmel,validation,43,row_normalised,Q4,0.122302,0.0,0.172662,0.705036
+r4_cnn/Log-Mel CNN,logmel,validation,44,count,Q1,104.0,4.0,5.0,20.0
+r4_cnn/Log-Mel CNN,logmel,validation,44,count,Q2,24.0,104.0,7.0,2.0
+r4_cnn/Log-Mel CNN,logmel,validation,44,count,Q3,10.0,3.0,58.0,52.0
+r4_cnn/Log-Mel CNN,logmel,validation,44,count,Q4,4.0,1.0,25.0,109.0
+r4_cnn/Log-Mel CNN,logmel,validation,44,row_normalised,Q1,0.781955,0.030075,0.037594,0.150376
+r4_cnn/Log-Mel CNN,logmel,validation,44,row_normalised,Q2,0.175182,0.759124,0.051095,0.014599
+r4_cnn/Log-Mel CNN,logmel,validation,44,row_normalised,Q3,0.081301,0.02439,0.471545,0.422764
+r4_cnn/Log-Mel CNN,logmel,validation,44,row_normalised,Q4,0.028777,0.007194,0.179856,0.784173
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,count,Q1,100.0,20.0,4.0,9.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,count,Q2,13.0,120.0,2.0,2.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,count,Q3,10.0,12.0,56.0,45.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,count,Q4,18.0,2.0,24.0,95.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,row_normalised,Q1,0.75188,0.150376,0.030075,0.067669
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,row_normalised,Q2,0.094891,0.875912,0.014599,0.014599
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,row_normalised,Q3,0.081301,0.097561,0.455285,0.365854
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,row_normalised,Q4,0.129496,0.014388,0.172662,0.683453
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,count,Q1,84.0,2.0,26.0,21.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,count,Q2,40.0,77.0,16.0,4.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,count,Q3,4.0,1.0,64.0,54.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,count,Q4,10.0,0.0,31.0,98.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,row_normalised,Q1,0.631579,0.015038,0.195489,0.157895
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,row_normalised,Q2,0.291971,0.562044,0.116788,0.029197
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,row_normalised,Q3,0.03252,0.00813,0.520325,0.439024
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,row_normalised,Q4,0.071942,0.0,0.223022,0.705036
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,count,Q1,80.0,20.0,12.0,21.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,count,Q2,10.0,121.0,3.0,3.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,count,Q3,5.0,8.0,66.0,44.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,count,Q4,2.0,3.0,35.0,99.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,row_normalised,Q1,0.601504,0.150376,0.090226,0.157895
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,row_normalised,Q2,0.072993,0.883212,0.021898,0.021898
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,row_normalised,Q3,0.04065,0.065041,0.536585,0.357724
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,row_normalised,Q4,0.014388,0.021583,0.251799,0.71223
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,count,Q1,115.0,10.0,5.0,3.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,count,Q2,27.0,104.0,6.0,0.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,count,Q3,26.0,6.0,72.0,19.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,count,Q4,35.0,1.0,54.0,49.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,row_normalised,Q1,0.864662,0.075188,0.037594,0.022556
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,row_normalised,Q2,0.19708,0.759124,0.043796,0.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,row_normalised,Q3,0.211382,0.04878,0.585366,0.154472
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,row_normalised,Q4,0.251799,0.007194,0.388489,0.352518
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,count,Q1,82.0,17.0,11.0,23.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,count,Q2,10.0,117.0,6.0,4.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,count,Q3,5.0,9.0,49.0,60.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,count,Q4,6.0,2.0,25.0,106.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,row_normalised,Q1,0.616541,0.12782,0.082707,0.172932
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,row_normalised,Q2,0.072993,0.854015,0.043796,0.029197
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,row_normalised,Q3,0.04065,0.073171,0.398374,0.487805
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,row_normalised,Q4,0.043165,0.014388,0.179856,0.76259
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,count,Q1,106.0,2.0,16.0,9.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,count,Q2,38.0,90.0,5.0,4.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,count,Q3,11.0,2.0,71.0,39.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,count,Q4,12.0,1.0,45.0,81.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,row_normalised,Q1,0.796992,0.015038,0.120301,0.067669
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,row_normalised,Q2,0.277372,0.656934,0.036496,0.029197
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,row_normalised,Q3,0.089431,0.01626,0.577236,0.317073
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,row_normalised,Q4,0.086331,0.007194,0.323741,0.582734
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,count,Q1,92.0,4.0,23.0,14.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,count,Q2,32.0,95.0,7.0,3.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,count,Q3,14.0,3.0,62.0,44.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,count,Q4,9.0,0.0,52.0,78.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,row_normalised,Q1,0.691729,0.030075,0.172932,0.105263
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,row_normalised,Q2,0.233577,0.693431,0.051095,0.021898
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,row_normalised,Q3,0.113821,0.02439,0.504065,0.357724
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,row_normalised,Q4,0.064748,0.0,0.374101,0.561151
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,count,Q1,84.0,9.0,4.0,36.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,count,Q2,12.0,112.0,7.0,6.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,count,Q3,8.0,3.0,59.0,53.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,count,Q4,5.0,1.0,28.0,105.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,row_normalised,Q1,0.631579,0.067669,0.030075,0.270677
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,row_normalised,Q2,0.087591,0.817518,0.051095,0.043796
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,row_normalised,Q3,0.065041,0.02439,0.479675,0.430894
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,row_normalised,Q4,0.035971,0.007194,0.201439,0.755396
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,count,Q1,115.0,3.0,4.0,11.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,count,Q2,34.0,98.0,5.0,0.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,count,Q3,22.0,2.0,52.0,47.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,count,Q4,24.0,1.0,42.0,72.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,row_normalised,Q1,0.864662,0.022556,0.030075,0.082707
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,row_normalised,Q2,0.248175,0.715328,0.036496,0.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,row_normalised,Q3,0.178862,0.01626,0.422764,0.382114
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,row_normalised,Q4,0.172662,0.007194,0.302158,0.517986
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,count,Q1,55.0,19.0,49.0,10.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,count,Q2,7.0,114.0,11.0,5.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,count,Q3,3.0,3.0,82.0,35.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,count,Q4,1.0,1.0,57.0,80.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,row_normalised,Q1,0.413534,0.142857,0.368421,0.075188
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,row_normalised,Q2,0.051095,0.832117,0.080292,0.036496
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,row_normalised,Q3,0.02439,0.02439,0.666667,0.284553
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,row_normalised,Q4,0.007194,0.007194,0.410072,0.57554
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,count,Q1,114.0,3.0,4.0,12.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,count,Q2,21.0,107.0,3.0,6.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,count,Q3,10.0,4.0,62.0,47.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,count,Q4,13.0,1.0,25.0,100.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,row_normalised,Q1,0.857143,0.022556,0.030075,0.090226
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,row_normalised,Q2,0.153285,0.781022,0.021898,0.043796
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,row_normalised,Q3,0.081301,0.03252,0.504065,0.382114
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,row_normalised,Q4,0.093525,0.007194,0.179856,0.719424
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,count,Q1,106.0,9.0,11.0,7.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,count,Q2,29.0,100.0,6.0,2.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,count,Q3,13.0,3.0,79.0,28.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,count,Q4,13.0,1.0,58.0,67.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,row_normalised,Q1,0.796992,0.067669,0.082707,0.052632
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,row_normalised,Q2,0.211679,0.729927,0.043796,0.014599
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,row_normalised,Q3,0.105691,0.02439,0.642276,0.227642
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,row_normalised,Q4,0.093525,0.007194,0.417266,0.482014
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,count,Q1,78.0,23.0,13.0,19.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,count,Q2,11.0,117.0,4.0,5.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,count,Q3,3.0,9.0,47.0,64.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,count,Q4,5.0,1.0,35.0,98.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,row_normalised,Q1,0.586466,0.172932,0.097744,0.142857
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,row_normalised,Q2,0.080292,0.854015,0.029197,0.036496
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,row_normalised,Q3,0.02439,0.073171,0.382114,0.520325
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,row_normalised,Q4,0.035971,0.007194,0.251799,0.705036
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,count,Q1,106.0,12.0,3.0,12.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,count,Q2,16.0,112.0,5.0,4.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,count,Q3,11.0,5.0,60.0,47.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,count,Q4,17.0,1.0,23.0,98.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,row_normalised,Q1,0.796992,0.090226,0.022556,0.090226
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,row_normalised,Q2,0.116788,0.817518,0.036496,0.029197
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,row_normalised,Q3,0.089431,0.04065,0.487805,0.382114
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,row_normalised,Q4,0.122302,0.007194,0.165468,0.705036
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,count,Q1,94.0,14.0,9.0,16.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,count,Q2,19.0,111.0,5.0,2.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,count,Q3,9.0,5.0,73.0,36.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,count,Q4,8.0,1.0,42.0,88.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,row_normalised,Q1,0.706767,0.105263,0.067669,0.120301
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,row_normalised,Q2,0.138686,0.810219,0.036496,0.014599
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,row_normalised,Q3,0.073171,0.04065,0.593496,0.292683
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,row_normalised,Q4,0.057554,0.007194,0.302158,0.633094
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,count,Q1,86.0,4.0,28.0,15.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,count,Q2,48.0,78.0,7.0,4.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,count,Q3,10.0,1.0,69.0,43.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,count,Q4,6.0,0.0,64.0,69.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,row_normalised,Q1,0.646617,0.030075,0.210526,0.112782
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,row_normalised,Q2,0.350365,0.569343,0.051095,0.029197
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,row_normalised,Q3,0.081301,0.00813,0.560976,0.349593
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,row_normalised,Q4,0.043165,0.0,0.460432,0.496403
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,count,Q1,66.0,9.0,49.0,9.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,count,Q2,8.0,104.0,22.0,3.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,count,Q3,3.0,3.0,78.0,39.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,count,Q4,6.0,0.0,58.0,75.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,row_normalised,Q1,0.496241,0.067669,0.368421,0.067669
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,row_normalised,Q2,0.058394,0.759124,0.160584,0.021898
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,row_normalised,Q3,0.02439,0.02439,0.634146,0.317073
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,row_normalised,Q4,0.043165,0.0,0.417266,0.539568
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,count,Q1,91.0,8.0,12.0,22.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,count,Q2,14.0,101.0,17.0,5.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,count,Q3,5.0,3.0,73.0,42.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,count,Q4,5.0,0.0,30.0,104.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,row_normalised,Q1,0.684211,0.06015,0.090226,0.165414
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,row_normalised,Q2,0.10219,0.737226,0.124088,0.036496
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,row_normalised,Q3,0.04065,0.02439,0.593496,0.341463
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,row_normalised,Q4,0.035971,0.0,0.215827,0.748201
+r4_metadata_mlp/Metadata LR,M0,validation,42,count,Q1,0.0,62.0,0.0,71.0
+r4_metadata_mlp/Metadata LR,M0,validation,42,count,Q2,0.0,87.0,2.0,48.0
+r4_metadata_mlp/Metadata LR,M0,validation,42,count,Q3,0.0,61.0,3.0,59.0
+r4_metadata_mlp/Metadata LR,M0,validation,42,count,Q4,0.0,65.0,3.0,71.0
+r4_metadata_mlp/Metadata LR,M0,validation,42,row_normalised,Q1,0.0,0.466165,0.0,0.533835
+r4_metadata_mlp/Metadata LR,M0,validation,42,row_normalised,Q2,0.0,0.635036,0.014599,0.350365
+r4_metadata_mlp/Metadata LR,M0,validation,42,row_normalised,Q3,0.0,0.495935,0.02439,0.479675
+r4_metadata_mlp/Metadata LR,M0,validation,42,row_normalised,Q4,0.0,0.467626,0.021583,0.510791
+r4_metadata_mlp/Metadata LR,M0,validation,43,count,Q1,0.0,62.0,0.0,71.0
+r4_metadata_mlp/Metadata LR,M0,validation,43,count,Q2,0.0,87.0,2.0,48.0
+r4_metadata_mlp/Metadata LR,M0,validation,43,count,Q3,0.0,61.0,3.0,59.0
+r4_metadata_mlp/Metadata LR,M0,validation,43,count,Q4,0.0,65.0,3.0,71.0
+r4_metadata_mlp/Metadata LR,M0,validation,43,row_normalised,Q1,0.0,0.466165,0.0,0.533835
+r4_metadata_mlp/Metadata LR,M0,validation,43,row_normalised,Q2,0.0,0.635036,0.014599,0.350365
+r4_metadata_mlp/Metadata LR,M0,validation,43,row_normalised,Q3,0.0,0.495935,0.02439,0.479675
+r4_metadata_mlp/Metadata LR,M0,validation,43,row_normalised,Q4,0.0,0.467626,0.021583,0.510791
+r4_metadata_mlp/Metadata LR,M0,validation,44,count,Q1,0.0,62.0,0.0,71.0
+r4_metadata_mlp/Metadata LR,M0,validation,44,count,Q2,0.0,87.0,2.0,48.0
+r4_metadata_mlp/Metadata LR,M0,validation,44,count,Q3,0.0,61.0,3.0,59.0
+r4_metadata_mlp/Metadata LR,M0,validation,44,count,Q4,0.0,65.0,3.0,71.0
+r4_metadata_mlp/Metadata LR,M0,validation,44,row_normalised,Q1,0.0,0.466165,0.0,0.533835
+r4_metadata_mlp/Metadata LR,M0,validation,44,row_normalised,Q2,0.0,0.635036,0.014599,0.350365
+r4_metadata_mlp/Metadata LR,M0,validation,44,row_normalised,Q3,0.0,0.495935,0.02439,0.479675
+r4_metadata_mlp/Metadata LR,M0,validation,44,row_normalised,Q4,0.0,0.467626,0.021583,0.510791
+r4_metadata_mlp/Metadata LR,M1,validation,42,count,Q1,51.0,36.0,18.0,28.0
+r4_metadata_mlp/Metadata LR,M1,validation,42,count,Q2,10.0,108.0,7.0,12.0
+r4_metadata_mlp/Metadata LR,M1,validation,42,count,Q3,11.0,38.0,43.0,31.0
+r4_metadata_mlp/Metadata LR,M1,validation,42,count,Q4,20.0,14.0,12.0,93.0
+r4_metadata_mlp/Metadata LR,M1,validation,42,row_normalised,Q1,0.383459,0.270677,0.135338,0.210526
+r4_metadata_mlp/Metadata LR,M1,validation,42,row_normalised,Q2,0.072993,0.788321,0.051095,0.087591
+r4_metadata_mlp/Metadata LR,M1,validation,42,row_normalised,Q3,0.089431,0.308943,0.349593,0.252033
+r4_metadata_mlp/Metadata LR,M1,validation,42,row_normalised,Q4,0.143885,0.100719,0.086331,0.669065
+r4_metadata_mlp/Metadata LR,M1,validation,43,count,Q1,51.0,36.0,18.0,28.0
+r4_metadata_mlp/Metadata LR,M1,validation,43,count,Q2,10.0,108.0,7.0,12.0
+r4_metadata_mlp/Metadata LR,M1,validation,43,count,Q3,11.0,38.0,43.0,31.0
+r4_metadata_mlp/Metadata LR,M1,validation,43,count,Q4,20.0,14.0,12.0,93.0
+r4_metadata_mlp/Metadata LR,M1,validation,43,row_normalised,Q1,0.383459,0.270677,0.135338,0.210526
+r4_metadata_mlp/Metadata LR,M1,validation,43,row_normalised,Q2,0.072993,0.788321,0.051095,0.087591
+r4_metadata_mlp/Metadata LR,M1,validation,43,row_normalised,Q3,0.089431,0.308943,0.349593,0.252033
+r4_metadata_mlp/Metadata LR,M1,validation,43,row_normalised,Q4,0.143885,0.100719,0.086331,0.669065
+r4_metadata_mlp/Metadata LR,M1,validation,44,count,Q1,51.0,36.0,18.0,28.0
+r4_metadata_mlp/Metadata LR,M1,validation,44,count,Q2,10.0,108.0,7.0,12.0
+r4_metadata_mlp/Metadata LR,M1,validation,44,count,Q3,11.0,38.0,43.0,31.0
+r4_metadata_mlp/Metadata LR,M1,validation,44,count,Q4,20.0,14.0,12.0,93.0
+r4_metadata_mlp/Metadata LR,M1,validation,44,row_normalised,Q1,0.383459,0.270677,0.135338,0.210526
+r4_metadata_mlp/Metadata LR,M1,validation,44,row_normalised,Q2,0.072993,0.788321,0.051095,0.087591
+r4_metadata_mlp/Metadata LR,M1,validation,44,row_normalised,Q3,0.089431,0.308943,0.349593,0.252033
+r4_metadata_mlp/Metadata LR,M1,validation,44,row_normalised,Q4,0.143885,0.100719,0.086331,0.669065
+r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q1,60.0,44.0,9.0,20.0
+r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q2,31.0,71.0,9.0,26.0
+r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q3,35.0,41.0,21.0,26.0
+r4_metadata_mlp/Metadata MLP,M0,validation,42,count,Q4,45.0,38.0,20.0,36.0
+r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q1,0.451128,0.330827,0.067669,0.150376
+r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q2,0.226277,0.518248,0.065693,0.189781
+r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q3,0.284553,0.333333,0.170732,0.211382
+r4_metadata_mlp/Metadata MLP,M0,validation,42,row_normalised,Q4,0.323741,0.273381,0.143885,0.258993
+r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q1,41.0,51.0,14.0,27.0
+r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q2,13.0,84.0,11.0,29.0
+r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q3,25.0,46.0,29.0,23.0
+r4_metadata_mlp/Metadata MLP,M0,validation,43,count,Q4,27.0,45.0,26.0,41.0
+r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q1,0.308271,0.383459,0.105263,0.203008
+r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q2,0.094891,0.613139,0.080292,0.211679
+r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q3,0.203252,0.373984,0.235772,0.186992
+r4_metadata_mlp/Metadata MLP,M0,validation,43,row_normalised,Q4,0.194245,0.323741,0.18705,0.294964
+r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q1,47.0,43.0,27.0,16.0
+r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q2,21.0,80.0,21.0,15.0
+r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q3,24.0,52.0,32.0,15.0
+r4_metadata_mlp/Metadata MLP,M0,validation,44,count,Q4,30.0,42.0,39.0,28.0
+r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q1,0.353383,0.323308,0.203008,0.120301
+r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q2,0.153285,0.583942,0.153285,0.109489
+r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q3,0.195122,0.422764,0.260163,0.121951
+r4_metadata_mlp/Metadata MLP,M0,validation,44,row_normalised,Q4,0.215827,0.302158,0.280576,0.201439
+r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q1,64.0,28.0,15.0,26.0
+r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q2,14.0,104.0,6.0,13.0
+r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q3,11.0,34.0,57.0,21.0
+r4_metadata_mlp/Metadata MLP,M1,validation,42,count,Q4,21.0,11.0,17.0,90.0
+r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q1,0.481203,0.210526,0.112782,0.195489
+r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q2,0.10219,0.759124,0.043796,0.094891
+r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q3,0.089431,0.276423,0.463415,0.170732
+r4_metadata_mlp/Metadata MLP,M1,validation,42,row_normalised,Q4,0.151079,0.079137,0.122302,0.647482
+r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q1,55.0,24.0,23.0,31.0
+r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q2,12.0,100.0,13.0,12.0
+r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q3,10.0,25.0,61.0,27.0
+r4_metadata_mlp/Metadata MLP,M1,validation,43,count,Q4,15.0,11.0,16.0,97.0
+r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q1,0.413534,0.180451,0.172932,0.233083
+r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q2,0.087591,0.729927,0.094891,0.087591
+r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q3,0.081301,0.203252,0.495935,0.219512
+r4_metadata_mlp/Metadata MLP,M1,validation,43,row_normalised,Q4,0.107914,0.079137,0.115108,0.697842
+r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q1,61.0,26.0,13.0,33.0
+r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q2,13.0,109.0,3.0,12.0
+r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q3,18.0,33.0,40.0,32.0
+r4_metadata_mlp/Metadata MLP,M1,validation,44,count,Q4,17.0,10.0,10.0,102.0
+r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q1,0.458647,0.195489,0.097744,0.24812
+r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q2,0.094891,0.79562,0.021898,0.087591
+r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q3,0.146341,0.268293,0.325203,0.260163
+r4_metadata_mlp/Metadata MLP,M1,validation,44,row_normalised,Q4,0.122302,0.071942,0.071942,0.733813
+r4_metadata_mlp/ZeroR,M0,validation,42,count,Q1,0.0,0.0,0.0,133.0
+r4_metadata_mlp/ZeroR,M0,validation,42,count,Q2,0.0,0.0,0.0,137.0
+r4_metadata_mlp/ZeroR,M0,validation,42,count,Q3,0.0,0.0,0.0,123.0
+r4_metadata_mlp/ZeroR,M0,validation,42,count,Q4,0.0,0.0,0.0,139.0
+r4_metadata_mlp/ZeroR,M0,validation,42,row_normalised,Q1,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,42,row_normalised,Q2,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,42,row_normalised,Q3,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,42,row_normalised,Q4,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,43,count,Q1,0.0,0.0,0.0,133.0
+r4_metadata_mlp/ZeroR,M0,validation,43,count,Q2,0.0,0.0,0.0,137.0
+r4_metadata_mlp/ZeroR,M0,validation,43,count,Q3,0.0,0.0,0.0,123.0
+r4_metadata_mlp/ZeroR,M0,validation,43,count,Q4,0.0,0.0,0.0,139.0
+r4_metadata_mlp/ZeroR,M0,validation,43,row_normalised,Q1,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,43,row_normalised,Q2,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,43,row_normalised,Q3,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,43,row_normalised,Q4,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,44,count,Q1,0.0,0.0,0.0,133.0
+r4_metadata_mlp/ZeroR,M0,validation,44,count,Q2,0.0,0.0,0.0,137.0
+r4_metadata_mlp/ZeroR,M0,validation,44,count,Q3,0.0,0.0,0.0,123.0
+r4_metadata_mlp/ZeroR,M0,validation,44,count,Q4,0.0,0.0,0.0,139.0
+r4_metadata_mlp/ZeroR,M0,validation,44,row_normalised,Q1,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,44,row_normalised,Q2,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,44,row_normalised,Q3,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M0,validation,44,row_normalised,Q4,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,42,count,Q1,0.0,0.0,0.0,133.0
+r4_metadata_mlp/ZeroR,M1,validation,42,count,Q2,0.0,0.0,0.0,137.0
+r4_metadata_mlp/ZeroR,M1,validation,42,count,Q3,0.0,0.0,0.0,123.0
+r4_metadata_mlp/ZeroR,M1,validation,42,count,Q4,0.0,0.0,0.0,139.0
+r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q1,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q2,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q3,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,42,row_normalised,Q4,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,43,count,Q1,0.0,0.0,0.0,133.0
+r4_metadata_mlp/ZeroR,M1,validation,43,count,Q2,0.0,0.0,0.0,137.0
+r4_metadata_mlp/ZeroR,M1,validation,43,count,Q3,0.0,0.0,0.0,123.0
+r4_metadata_mlp/ZeroR,M1,validation,43,count,Q4,0.0,0.0,0.0,139.0
+r4_metadata_mlp/ZeroR,M1,validation,43,row_normalised,Q1,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,43,row_normalised,Q2,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,43,row_normalised,Q3,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,43,row_normalised,Q4,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,44,count,Q1,0.0,0.0,0.0,133.0
+r4_metadata_mlp/ZeroR,M1,validation,44,count,Q2,0.0,0.0,0.0,137.0
+r4_metadata_mlp/ZeroR,M1,validation,44,count,Q3,0.0,0.0,0.0,123.0
+r4_metadata_mlp/ZeroR,M1,validation,44,count,Q4,0.0,0.0,0.0,139.0
+r4_metadata_mlp/ZeroR,M1,validation,44,row_normalised,Q1,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,44,row_normalised,Q2,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,44,row_normalised,Q3,0.0,0.0,0.0,1.0
+r4_metadata_mlp/ZeroR,M1,validation,44,row_normalised,Q4,0.0,0.0,0.0,1.0

@@ -1,0 +1,40 @@
+model,feature_set,split,seed,reference_seed,difference,method
+r4_cnn/Log-Mel CNN,logmel,validation,42,42,0.065381,fixed_single_seed_reference
+r4_cnn/Log-Mel CNN,logmel,validation,43,42,-0.018089,fixed_single_seed_reference
+r4_cnn/Log-Mel CNN,logmel,validation,44,42,0.057632,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,42,0.043856,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,42,-0.032035,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,42,0.040519,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,42,-0.014767,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,42,0.012724,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,42,0.013492,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,42,-0.023153,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,42,0.033069,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,42,-0.015079,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,42,-0.020328,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,42,0.072933,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,42,0.018155,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,42,-0.012553,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,42,0.057961,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,42,0.044645,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,42,-0.067026,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,42,-0.024574,fixed_single_seed_reference
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,42,0.053507,fixed_single_seed_reference
+r4_metadata_mlp/Metadata LR,M0,validation,42,42,-0.434048,fixed_single_seed_reference
+r4_metadata_mlp/Metadata LR,M0,validation,43,42,-0.434048,fixed_single_seed_reference
+r4_metadata_mlp/Metadata LR,M0,validation,44,42,-0.434048,fixed_single_seed_reference
+r4_metadata_mlp/Metadata LR,M1,validation,42,42,-0.107704,fixed_single_seed_reference
+r4_metadata_mlp/Metadata LR,M1,validation,43,42,-0.107704,fixed_single_seed_reference
+r4_metadata_mlp/Metadata LR,M1,validation,44,42,-0.107704,fixed_single_seed_reference
+r4_metadata_mlp/Metadata MLP,M0,validation,42,42,-0.306074,fixed_single_seed_reference
+r4_metadata_mlp/Metadata MLP,M0,validation,43,42,-0.290520,fixed_single_seed_reference
+r4_metadata_mlp/Metadata MLP,M0,validation,44,42,-0.305582,fixed_single_seed_reference
+r4_metadata_mlp/Metadata MLP,M1,validation,42,42,-0.058841,fixed_single_seed_reference
+r4_metadata_mlp/Metadata MLP,M1,validation,43,42,-0.064270,fixed_single_seed_reference
+r4_metadata_mlp/Metadata MLP,M1,validation,44,42,-0.077330,fixed_single_seed_reference
+r4_metadata_mlp/ZeroR,M0,validation,42,42,-0.538999,fixed_single_seed_reference
+r4_metadata_mlp/ZeroR,M0,validation,43,42,-0.538999,fixed_single_seed_reference
+r4_metadata_mlp/ZeroR,M0,validation,44,42,-0.538999,fixed_single_seed_reference
+r4_metadata_mlp/ZeroR,M1,validation,42,42,-0.538999,fixed_single_seed_reference
+r4_metadata_mlp/ZeroR,M1,validation,43,42,-0.538999,fixed_single_seed_reference
+r4_metadata_mlp/ZeroR,M1,validation,44,42,-0.538999,fixed_single_seed_reference
