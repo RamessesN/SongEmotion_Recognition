@@ -86,6 +86,8 @@ class ReportTests(unittest.TestCase):
         self.assertIn("| Date | 12/11/2026 |", text)
         self.assertIn("Q3 songs are predicted as Q4", text)
         self.assertIn("R3 validation results are not in this checkout", text)
+        self.assertIn("moves a lot from one epoch to the next", text)
+        self.assertIn("test scores are the unbiased numbers", text)
 
     def test_ablation_summary_reports_effects_against_a0(self):
         text = report.ablation_summary(self.root, "12/11/2026")

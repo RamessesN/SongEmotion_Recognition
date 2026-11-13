@@ -138,6 +138,7 @@ The best CNN setting (r4_cnn_ablation/CNN [A4;unweighted], 0.6681) against the b
 
 - **One test split.** About 532 songs per evaluation; the R3 intervals show how wide the uncertainty is.
 - **Three seeds.** Seed spread is a coarse estimate, and R3 models other than the Random Forest have one seed.
+- **CNN seeds.** Seed 43 was stopped at epoch 12 with its best epoch at 2, while the other seeds peaked at epochs 32, 30: the patience ran out before the run could improve again. Its validation Macro-F1 (0.6245) is the lowest of the seeds and lowers the mean and raises the SD.
 - **Different devices.** The metadata MLP was selected on another GPU than the one used for the refit; `refit_check.csv` shows the size of the difference.
 - **Same-source metadata.** The metadata scores are not evidence that metadata is more objective than audio.
 - **No paper reproduction.** The comparison with the MERGE paper is context only.

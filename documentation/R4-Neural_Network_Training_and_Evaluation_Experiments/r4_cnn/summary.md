@@ -35,6 +35,8 @@ The best 6 of the 16 grid runs; the full table is [grid_results.csv](./results/g
 
 Validation Macro-F1 over the 3 seeds: **0.6776 ± 0.0461** (mean ± sample SD); accuracy 0.6848 ± 0.0414. The seed SD is the spread caused by initialisation and batch order only.
 
+Seed 43 was stopped at epoch 12 with its best epoch at 2, while the other seeds peaked at epochs 32, 30: the patience ran out before the run could improve again. Its validation Macro-F1 (0.6245) is the lowest of the seeds and lowers the mean and raises the SD. The validation Macro-F1 of a run moves a lot from one epoch to the next (lowest and highest value per run: seed 42: 0.3707 to 0.7080; seed 43: 0.4266 to 0.6245; seed 44: 0.2604 to 0.7002), because the validation split is small and the learning rate is constant. The best epoch is the maximum of such a noisy curve, so the validation scores are optimistic and the seed means are a coarse estimate; the test scores are the unbiased numbers.
+
 ## 3. Per-class results and the Q3/Q4 confusion
 
 | class | precision | recall | f1 | support |

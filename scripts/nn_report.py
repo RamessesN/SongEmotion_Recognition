@@ -140,6 +140,39 @@ def class_rates(root_results: Path) -> tuple:
     return rows, float(q3), float(q4)
 
 
+def seed_note(res: Path, short: bool = False) -> str:
+    """@brief Statements about the seed differences and the noise of the validation curves of a stage.
+
+    Reports a seed that was stopped early long before the others peaked (its best epoch below a quarter of the
+    latest best epoch), the range of the validation Macro-F1 within each run, and why the best epoch of a noisy
+    curve makes the validation score optimistic. Empty when the stage has fewer than two runs or no curves.
+
+    @param res    Results folder of a stage with training_runs.csv and training_curves.csv.
+    @param short  Only the statement about early-stopped seeds (for the limitations of the evaluation).
+    @return Text of one or two sentences per statement, or "".
+    """
+    if not (res / "training_runs.csv").is_file() or not (res / "training_curves.csv").is_file():
+        return ""
+    runs, curves = read(res / "training_runs.csv"), read(res / "training_curves.csv")
+    if len(runs) < 2:
+        return ""
+    parts, latest = [], runs.best_epoch.max()
+    for r in runs[(runs.stopped_early.astype(str) == "True") & (runs.best_epoch < 0.25 * latest)].itertuples():
+        others = ", ".join(str(int(e)) for e in runs[runs.seed != r.seed].best_epoch)
+        lowest = r.best_val_macro_f1 <= runs.best_val_macro_f1.min()
+        parts.append(f"Seed {int(r.seed)} was stopped at epoch {int(r.epochs_run)} with its best epoch at {int(r.best_epoch)}, while the other seeds peaked at "
+                     f"epochs {others}: the patience ran out before the run could improve again. Its validation Macro-F1 ({f4(r.best_val_macro_f1)}) is "
+                     f"{'the lowest of the seeds and ' if lowest else ''}lowers the mean and raises the SD.")
+    if short:
+        return " ".join(parts)
+    spans = curves.groupby("seed").val_macro_f1.agg(["min", "max"])
+    ranges = "; ".join(f"seed {int(seed)}: {f4(row['min'])} to {f4(row['max'])}" for seed, row in spans.iterrows())
+    parts.append(f"The validation Macro-F1 of a run moves a lot from one epoch to the next (lowest and highest value per run: {ranges}), because the "
+                 "validation split is small and the learning rate is constant. The best epoch is the maximum of such a noisy curve, so the validation "
+                 "scores are optimistic and the seed means are a coarse estimate; the test scores are the unbiased numbers.")
+    return " ".join(parts)
+
+
 # ----------------------------------------------------------------------------------------------
 # CNN
 # ----------------------------------------------------------------------------------------------
@@ -190,6 +223,9 @@ def cnn_summary(root: Path = ROOT, day: Optional[str] = None) -> str:
     f1 = [r["val_macro_f1"] for r in finals]
     out.append(f"\nValidation Macro-F1 over the {len(f1)} seeds: **{pm(f1)}** (mean ± sample SD); accuracy {pm([r['val_accuracy'] for r in finals])}. "
                "The seed SD is the spread caused by initialisation and batch order only.\n")
+    note = seed_note(res)
+    if note:
+        out.append(note + "\n")
     out.append("## 3. Per-class results and the Q3/Q4 confusion\n")
     rows, q3q4, q4q3 = class_rates(res)
     out.append(md_table(rows, ["class", "precision", "recall", "f1", "support"], {"precision", "recall", "f1", "support"}))
@@ -424,6 +460,7 @@ def evaluation_summary(root: Path = ROOT, day: Optional[str] = None) -> str:
     out.append("## 9. Limitations\n")
     out += ["- **One test split.** About 532 songs per evaluation; the R3 intervals show how wide the uncertainty is.",
             "- **Three seeds.** Seed spread is a coarse estimate, and R3 models other than the Random Forest have one seed.",
+            *([f"- **CNN seeds.** {n}"] if (n := seed_note(root / R4 / "r4_cnn" / "results", short=True)) else []),
             "- **Different devices.** The metadata MLP was selected on another GPU than the one used for the refit; `refit_check.csv` shows the size of the difference.",
             "- **Same-source metadata.** The metadata scores are not evidence that metadata is more objective than audio.",
             "- **No paper reproduction.** The comparison with the MERGE paper is context only.\n"]
