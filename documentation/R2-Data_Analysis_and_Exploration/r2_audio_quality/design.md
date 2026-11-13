@@ -4,13 +4,13 @@
 |---|---|
 | Owner | Yuwei ZHAO |
 | Date | 09/10/2026 |
-| Code | `scripts/audio_loader.py`, `scripts/audio_quality.py`, `scripts/audio_quality_plot.py` |
+| Code | `scripts/audio_loader.py`, `scripts/data_prep/audio_quality.py`, `scripts/data_prep/audio_quality_plot.py` |
 | Config | `scripts/configs/audio_preprocessing.yaml` |
 | Refs | [summary.md](./summary.md); [Master_Plan-v1.2.md](../../overview/Master_Plan-v1.2.md); [R1_R2-allocation.md](../../overview/R1_R2-allocation.md) |
 
 ---
 
-Dataset: MERGE Audio Complete (3,554 30-second clips, MD5 verified). Sections 1–3 are design and trade-offs; sections 4–6 are audit results, anomaly handling and interfaces. All numbers come from actual runs of `python scripts/audio_quality.py` (`data/processed/audio_quality/audio_quality.csv`).
+Dataset: MERGE Audio Complete (3,554 30-second clips, MD5 verified). Sections 1–3 are design and trade-offs; sections 4–6 are audit results, anomaly handling and interfaces. All numbers come from actual runs of `python scripts/data_prep/audio_quality.py` (`data/processed/audio_quality/audio_quality.csv`).
 
 ## 1. Processing pipeline
 
@@ -73,7 +73,7 @@ High-arousal Q1/Q2 is clearly louder. Per-sample normalization would lose this i
 
 ## 4. Audio quality audit results (R2)
 
-Command: `python scripts/audio_quality.py`. One row per song is written to `data/processed/audio_quality/audio_quality.csv`, with fields including: whether it can be decoded, native sample rate/channels, actual duration, silence ratio, clipping ratio, RMS, peak, file MD5, content MD5, etc.
+Command: `python scripts/data_prep/audio_quality.py`. One row per song is written to `data/processed/audio_quality/audio_quality.csv`, with fields including: whether it can be decoded, native sample rate/channels, actual duration, silence ratio, clipping ratio, RMS, peak, file MD5, content MD5, etc.
 
 **Decoding: 3,554 / 3,554 all succeeded, with no missing files.**
 
@@ -165,9 +165,9 @@ Conventions:
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-python scripts/data_download.py                 # download and verify MERGE Audio Complete (or place it manually in data/raw/)
-.venv/bin/python scripts/audio_quality.py       # generate audio_quality.csv and documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/*
-.venv/bin/python scripts/audio_quality_plot.py  # generate distribution plots and representative waveforms
+python scripts/data_prep/data_download.py                 # download and verify MERGE Audio Complete (or place it manually in data/raw/)
+.venv/bin/python scripts/data_prep/audio_quality.py       # generate audio_quality.csv and documentation/R2-Data_Analysis_and_Exploration/r2_audio_quality/results/*
+.venv/bin/python scripts/data_prep/audio_quality_plot.py  # generate distribution plots and representative waveforms
 .venv/bin/python scripts/tests/test_audio_loader.py     # loader unit tests
 ```
 

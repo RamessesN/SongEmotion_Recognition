@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Liangkun CHEN |
 | Date | 13/11/2026 |
-| Code | `scripts/nn_cnn_ablation.py`, `scripts/nn_common.py` |
+| Code | `scripts/neural/nn_cnn_ablation.py`, `scripts/neural/nn_common.py` |
 | Config | `scripts/configs/nn_cnn_ablation.yaml` |
 | Refs | [design.md](./design.md); [ablation_summary.csv](./results/ablation_summary.csv); [R4-allocation.md](../../overview/R4-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
@@ -59,7 +59,7 @@ The inverse-frequency weights (frozen: {'variant': 'A4', 'class_weights': 'unwei
 
 ## 4. Frozen selection
 
-`selected`: `{'variant': 'A4', 'class_weights': 'unweighted'}`, `frozen: true` in [nn_cnn_ablation.yaml](../../../scripts/configs/nn_cnn_ablation.yaml). The selected variant and weighting on the reference CNN are evaluated once on the test split by [nn_test_evaluation.py](../../../scripts/nn_test_evaluation.py), in addition to the grid winner of [r4_cnn](../r4_cnn/summary.md).
+`selected`: `{'variant': 'A4', 'class_weights': 'unweighted'}`, `frozen: true` in [nn_cnn_ablation.yaml](../../../scripts/configs/nn_cnn_ablation.yaml). The selected variant and weighting on the reference CNN are evaluated once on the test split by [nn_test_evaluation.py](../../../scripts/neural/nn_test_evaluation.py), in addition to the grid winner of [r4_cnn](../r4_cnn/summary.md).
 
 ## 5. Limitations
 
@@ -72,6 +72,6 @@ The inverse-frequency weights (frozen: {'variant': 'A4', 'class_weights': 'unwei
 ## 6. Reproduction
 
 ```bash
-python scripts/nn_common.py --build-cache --jobs 4
-python scripts/nn_cnn_ablation.py --device cuda --freeze
+python scripts/neural/nn_common.py --build-cache --jobs 4
+python scripts/neural/nn_cnn_ablation.py --device cuda --freeze
 ```

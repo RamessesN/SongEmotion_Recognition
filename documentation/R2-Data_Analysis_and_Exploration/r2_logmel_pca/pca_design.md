@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG |
 | Date | 11/10/2026 |
-| Code | `scripts/pca_analysis.py` |
+| Code | `scripts/features/pca_analysis.py` |
 | Refs | [pca_summary.md](./pca_summary.md); [feature_dictionary.md](../r2_acoustic_features/feature_dictionary.md) |
 
 ---
@@ -63,7 +63,7 @@ must be examined descriptively here and assessed later with model errors.
 From the project root, run:
 
 ```bash
-.venv/bin/python scripts/pca_analysis.py
+.venv/bin/python scripts/features/pca_analysis.py
 ```
 
 | Output in `documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/pca/` | Use |

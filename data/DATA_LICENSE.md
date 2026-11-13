@@ -27,9 +27,9 @@ The original files are kept read-only. This project:
 
 - decodes the MP3 files, converts them to mono, resamples them to 16 kHz and crops or zero-pads them
   to 30 s in memory (`scripts/audio_loader.py`, `scripts/configs/audio_preprocessing.yaml`);
-- extracts 75 handcrafted acoustic features (`scripts/audio_features.py`);
-- computes log-Mel spectrograms and their training statistics (`scripts/logmel_spectrogram.py`);
-- encodes the metadata fields Duration, ActualYear and Genres (`scripts/metadata_preprocessing.py`);
+- extracts 75 handcrafted acoustic features (`scripts/features/audio_features.py`);
+- computes log-Mel spectrograms and their training statistics (`scripts/features/logmel_spectrogram.py`);
+- encodes the metadata fields Duration, ActualYear and Genres (`scripts/features/metadata_preprocessing.py`);
 - uses the official train, validation and test split without change.
 
 ## Rules followed

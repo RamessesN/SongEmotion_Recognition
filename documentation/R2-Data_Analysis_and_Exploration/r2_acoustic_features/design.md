@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Liangkun CHEN |
 | Date | 09/10/2026 |
-| Code | `scripts/audio_features.py` |
+| Code | `scripts/features/audio_features.py` |
 | Refs | [feature_dictionary.md](./feature_dictionary.md); [summary.md](./summary.md); Louro et al. (2026), *MERGE: A Bimodal Audio-Lyrics Dataset For Static Music Emotion Recognition*, arXiv:2407.06060v3 |
 
 ---
@@ -225,7 +225,7 @@ Every hypothesis gives **Falsifiable expectations**, **Experiment and Figure for
 R2 deliverables (all done):
 
 - [x] [design.md](./design.md) (this document)
-- [x] feature module (`scripts/audio_features.py`)
+- [x] feature module (`scripts/features/audio_features.py`)
 - [x] `audio_features` table and [feature_dictionary.md](./feature_dictionary.md)
 - [x] distribution plots of the acoustic features, correlation heatmap and the analysis in [summary.md](./summary.md)
 

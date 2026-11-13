@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO |
 | Date | 12/11/2026 |
-| Code | [nn_run_all.py](../../scripts/nn_run_all.py), [nn_test_evaluation.py](../../scripts/nn_test_evaluation.py), [nn_report.py](../../scripts/nn_report.py) |
+| Code | [nn_run_all.py](../../scripts/neural/nn_run_all.py), [nn_test_evaluation.py](../../scripts/neural/nn_test_evaluation.py), [nn_report.py](../../scripts/neural/nn_report.py) |
 | Config | [nn_common.yaml](../../scripts/configs/nn_common.yaml) and the stage configs `nn_cnn.yaml`, `nn_cnn_ablation.yaml`, `nn_metadata_mlp.yaml` |
 | Refs | [R4-allocation.md](../overview/R4-allocation.md); [evaluation_protocol.md](../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
@@ -34,13 +34,13 @@ py -3.13 -m venv .venv
 .venv\Scripts\python.exe -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 ```
 
-The RTX 5070 Ti needs the CUDA 12.8 build of PyTorch (the `cu128` index above). `scripts\nn_run_all.py --check-only --device cuda` checks the same things and the presence of the data. If the unit tests fail on Windows (one R2 test was reported to fail on path separators), note it and continue: the R4 tests do not depend on it.
+The RTX 5070 Ti needs the CUDA 12.8 build of PyTorch (the `cu128` index above). `scripts\neural\nn_run_all.py --check-only --device cuda` checks the same things and the presence of the data. If the unit tests fail on Windows (one R2 test was reported to fail on path separators), note it and continue: the R4 tests do not depend on it.
 
 ## 3. Run everything
 
 ```powershell
-.venv\Scripts\python.exe scripts\nn_run_all.py --device cuda --dry-run     # shows the plan
-.venv\Scripts\python.exe scripts\nn_run_all.py --device cuda               # runs it
+.venv\Scripts\python.exe scripts\neural\nn_run_all.py --device cuda --dry-run     # shows the plan
+.venv\Scripts\python.exe scripts\neural\nn_run_all.py --device cuda               # runs it
 ```
 
 | Step | What it does | Result files |

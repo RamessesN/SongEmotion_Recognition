@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG (tooling); Yuwei ZHAO (integration, test evaluation) |
 | Date | 11/11/2026 |
-| Code | [baseline_evaluation.py](../../../scripts/baseline_evaluation.py); [baseline_test_evaluation.py](../../../scripts/baseline_test_evaluation.py) |
+| Code | [baseline_evaluation.py](../../../scripts/baselines/baseline_evaluation.py); [baseline_test_evaluation.py](../../../scripts/baselines/baseline_test_evaluation.py) |
 | Config | [baseline_evaluation.yaml](../../../scripts/configs/baseline_evaluation.yaml) |
 | Refs | [design.md](./design.md); [R3 allocation](../../overview/R3-allocation.md); [evaluation protocol](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
@@ -72,7 +72,7 @@ The intervals describe the sampling uncertainty of one validation sample; they d
 
 ## 4. Test evaluation of the frozen configurations
 
-Source: [test_predictions/](./test_predictions/) (refit and predictions), [results/integration/](./results/integration/) (analysis tables). Yuwei ran [baseline_test_evaluation.py](../../../scripts/baseline_test_evaluation.py) once on 11/11/2026 and then [baseline_evaluation.py](../../../scripts/baseline_evaluation.py) with `--integration-test`. Every model was refitted on the **train split only** with the settings of its frozen config; nothing was tuned on test. The test split has 532 songs.
+Source: [test_predictions/](./test_predictions/) (refit and predictions), [results/integration/](./results/integration/) (analysis tables). Yuwei ran [baseline_test_evaluation.py](../../../scripts/baselines/baseline_test_evaluation.py) once on 11/11/2026 and then [baseline_evaluation.py](../../../scripts/baselines/baseline_evaluation.py) with `--integration-test`. Every model was refitted on the **train split only** with the settings of its frozen config; nothing was tuned on test. The test split has 532 songs.
 
 ### 4.1 Validation against test
 
@@ -158,7 +158,7 @@ The hypotheses are defined in [r2_acoustic_features/design.md](../../R2-Data_Ana
 From the repository root, after the standard project environment and data-index setup:
 
 ```bash
-python scripts/baseline_evaluation.py
+python scripts/baselines/baseline_evaluation.py
 python -m unittest discover -s scripts/tests -p "test_baseline_*.py"
 python scripts/run_pipeline.py --verify
 ```
@@ -170,8 +170,8 @@ Outputs are deterministic for unchanged inputs and environment (the bootstrap us
 The test evaluation was produced by the paired interface of Yuwei:
 
 ```bash
-python scripts/baseline_test_evaluation.py
-python scripts/baseline_evaluation.py --integration-test \
+python scripts/baselines/baseline_test_evaluation.py
+python scripts/baselines/baseline_evaluation.py --integration-test \
     --test-predictions documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/test_predictions/predictions.csv
 ```
 

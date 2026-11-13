@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Guandu ZHAO |
 | Date | 09/11/2026 |
-| Code | `scripts/nn_cnn.py`, `scripts/nn_common.py` |
+| Code | `scripts/neural/nn_cnn.py`, `scripts/neural/nn_common.py` |
 | Config | `scripts/configs/nn_cnn.yaml` |
 | Refs | [summary.md](./summary.md); [R4-allocation.md](../../overview/R4-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [logmel_design.md](../../R2-Data_Analysis_and_Exploration/r2_logmel_pca/logmel_design.md) |
 
@@ -18,16 +18,16 @@ The CNN is the image-like route: R2's log-Mel representation is a 128 x 938 matr
 
 ## 2. Input and data rules
 
-- **Input:** the standardised log-Mel matrix from `scripts/logmel_spectrogram.py`, shape **128 x 938**, float32.
+- **Input:** the standardised log-Mel matrix from `scripts/features/logmel_spectrogram.py`, shape **128 x 938**, float32.
 - **Statistics:** the one global mean and population standard deviation fitted on the official train split only; validation is transformed with the same statistics.
 - **Padding:** the valid-frame mask marks frames fully inside real audio; padded frames are not used for the training statistics. The matrix is used as-is; no per-clip renormalisation is added in this stage.
-- **Cache:** the float16 train and validation cache built by `python scripts/nn_common.py --build-cache --jobs 4`; it is not committed. The cache is a speed-up, not a different preprocessing.
+- **Cache:** the float16 train and validation cache built by `python scripts/neural/nn_common.py --build-cache --jobs 4`; it is not committed. The cache is a speed-up, not a different preprocessing.
 - **Rows:** 2,490 train and 532 validation songs from the official MERGE Audio Complete 70/15/15 split. The test split is never returned by the shared loader and is never cached.
 - **No augmentation** in the reference configuration (`augmentation: none`); augmentation belongs to the separate ablation stage.
 
 ## 3. Model
 
-`scripts/nn_common.build_cnn` provides the reference network of master plan section 8.2:
+`scripts/neural/nn_common.build_cnn` provides the reference network of master plan section 8.2:
 
 ```text
 Conv2D 3x3 + BatchNorm + ReLU + MaxPool 2x2
@@ -108,7 +108,7 @@ Training is expected on the Windows NVIDIA RTX 5070 Ti with a CUDA 12.8+ PyTorch
 
 ## 9. Status and limitations
 
-- **Status:** design, code and tests are ready. The official grid and the final runs are produced on the Windows GPU machine by `python scripts/nn_run_all.py --device cuda` (see the [run book](../README.md)), which also writes the timing benchmark (`results/benchmark_cuda.json`), freezes the winner in `nn_cnn.yaml` and generates `summary.md`. No validation result is claimed in this document.
+- **Status:** design, code and tests are ready. The official grid and the final runs are produced on the Windows GPU machine by `python scripts/neural/nn_run_all.py --device cuda` (see the [run book](../README.md)), which also writes the timing benchmark (`results/benchmark_cuda.json`), freezes the winner in `nn_cnn.yaml` and generates `summary.md`. No validation result is claimed in this document.
 - **Single validation split.** Selection on one 532-song split is optimistic; no outer cross-validation or confidence interval is reported.
 - **Grid scope.** The 16-run grid is deliberately small; it is not a full architecture search.
 - **Modality comparison.** The CNN uses log-Mel and the R3 models use handcrafted features, so a difference cannot be attributed to the model family alone.

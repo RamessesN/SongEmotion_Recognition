@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG |
 | Date | 08/11/2026 |
-| Code | [nn_evaluation.py](../../../scripts/nn_evaluation.py) |
+| Code | [nn_evaluation.py](../../../scripts/neural/nn_evaluation.py) |
 | Config | [nn_evaluation.yaml](../../../scripts/configs/nn_evaluation.yaml) |
 | Refs | [design.md](./design.md); [R4 allocation](../../overview/R4-allocation.md); [protocol](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [Notebook](../../../notebooks/R4/R4_evaluation.ipynb) |
 
@@ -56,18 +56,18 @@ The five protocol tables are in [results/synthetic/report/](./results/synthetic/
 From the repository root:
 
 ```bash
-python scripts/nn_evaluation.py --demo
+python scripts/neural/nn_evaluation.py --demo
 python -m unittest discover -s scripts/tests -p "test_nn_evaluation.py"
 ```
 
-For real deliveries, run `python scripts/nn_evaluation.py`. If indexed metadata is unavailable, add `--metadata path/to/merge_audio_complete_metadata.csv`.
+For real deliveries, run `python scripts/neural/nn_evaluation.py`. If indexed metadata is unavailable, add `--metadata path/to/merge_audio_complete_metadata.csv`.
 
 Predictions use the seven shared columns. Companion model_results.csv identifies feature_set and input_type; explicit columns resolve variants that share a configuration ID. Repeated seeds describe the same setting. Costs and training tables are read from sibling files. See [design.md](./design.md) for the comparison rules.
 
 At integration, Yuwei runs:
 
 ```bash
-python scripts/nn_evaluation.py --integration-test --test-predictions path/to/final_predictions.csv
+python scripts/neural/nn_evaluation.py --integration-test --test-predictions path/to/final_predictions.csv
 ```
 
 The argument accepts multiple files. Consolidated predictions need source_stage; include it in companion tables when model names collide. Validation determines the reference, while final settings/seeds must match the validation deliveries. Reports use separate validation, integration and synthetic directories.

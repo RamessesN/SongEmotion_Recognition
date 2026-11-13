@@ -4,12 +4,12 @@
 |---|---|
 | Owner | Liangkun CHEN |
 | Date | 09/10/2026 |
-| Code | `scripts/audio_features_plot.py` |
+| Code | `scripts/features/audio_features_plot.py` |
 | Refs | [feature_dictionary.md](./feature_dictionary.md); [design.md](./design.md) |
 
 ---
 
-Written from the figures of `scripts/audio_features_plot.py`, computed on `data/processed/acoustic_features/audio_features.csv`. Companion to [feature_dictionary.md](./feature_dictionary.md).
+Written from the figures of `scripts/features/audio_features_plot.py`, computed on `data/processed/acoustic_features/audio_features.csv`. Companion to [feature_dictionary.md](./feature_dictionary.md).
 
 **Scope and rules.** Everything below is computed on the **train split only** (n = 2490), so it cannot leak into any later modelling decision. Values are raw (no standardisation). This is *descriptive* evidence, not a model result, and it deliberately contains **no feature ranking or selection** - that belongs to the feature-selection step ([`r2_metadata_selection/`](../r2_metadata_selection/summary.md)).
 

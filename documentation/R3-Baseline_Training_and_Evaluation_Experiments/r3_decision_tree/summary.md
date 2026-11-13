@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Guandu ZHAO |
 | Date | 09/11/2026 |
-| Code | `scripts/baseline_decision_tree.py`, `scripts/baseline_common.py` |
+| Code | `scripts/baselines/baseline_decision_tree.py`, `scripts/baselines/baseline_common.py` |
 | Config | `scripts/configs/baseline_decision_tree.yaml` |
 | Refs | [design.md](./design.md); [R3-allocation.md](../../overview/R3-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
@@ -159,7 +159,7 @@ The committed numbers come from the author's machine. A rerun with the same pinn
 From the repository root, with the pinned environment:
 
 ```bash
-.venv/bin/python scripts/baseline_decision_tree.py
+.venv/bin/python scripts/baselines/baseline_decision_tree.py
 ```
 
 The script reads only `train` and `validation` through `baseline_common.load_split`, writes the five protocol files with `ResultWriter`, and reproduces the grid, the overfitting tables, the feature importance, the tree text/plot and the confusion matrix in [`results/`](./results/). The frozen configuration is in [`scripts/configs/baseline_decision_tree.yaml`](../../../scripts/configs/baseline_decision_tree.yaml).

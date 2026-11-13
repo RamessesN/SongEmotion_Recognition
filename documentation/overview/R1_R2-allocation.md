@@ -47,8 +47,8 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 ### Deliverables
 
 - `r1_project_definition/problem_definition.md`
-- `data/processed/index/manifest.csv`, written by `scripts/data_index.py`
-- `notebooks/R2/R2_data_split_audit.ipynb` and `scripts/data_genre_split.py`
+- `data/processed/index/manifest.csv`, written by `scripts/data_prep/data_index.py`
+- `notebooks/R2/R2_data_split_audit.ipynb` and `scripts/data_prep/data_genre_split.py`
 - `r2_data_audit/results/` (class and genre distribution plots, anomaly list, genre counts) and `r2_data_audit/summary.md`, `index_report.md`, `genre_split_analysis.md`
 
 ### Acceptance Criteria
@@ -60,7 +60,7 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 
 ### Final state
 
-- The manifest was first assembled in a notebook; it is now written by `scripts/data_index.py` so that the whole pipeline runs from the command line, and the notebook only cross-checks it against an independent rebuild (byte-identical).
+- The manifest was first assembled in a notebook; it is now written by `scripts/data_prep/data_index.py` so that the whole pipeline runs from the command line, and the notebook only cross-checks it against an independent rebuild (byte-identical).
 - Results: class distribution is consistent across splits (chi-square p = 0.9975), genre distribution differs significantly (p ≈ 0), artist overlap is 230 / 217 / 119 shared artists (train–validation / train–test / validation–test).
 
 ## 4. Kaiyuan: Dataset Rationale, Metadata and Feature Selection
@@ -81,8 +81,8 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 ### Deliverables
 
 - `r1_project_definition/dataset_rationale.md`; the licence and citation text is also in `data/DATA_LICENSE.md`
-- `scripts/metadata_preprocessing.py` (audit, cleaning and encoder) and the field audit tables in `r2_metadata_selection/results/`
-- `scripts/feature_selection.py`, `scripts/metadata_selection.py`, `scripts/metadata_selection_verify.py` and the comparison table and figure in `r2_metadata_selection/results/`
+- `scripts/features/metadata_preprocessing.py` (audit, cleaning and encoder) and the field audit tables in `r2_metadata_selection/results/`
+- `scripts/features/feature_selection.py`, `scripts/features/metadata_selection.py`, `scripts/features/metadata_selection_verify.py` and the comparison table and figure in `r2_metadata_selection/results/`
 - `r2_metadata_selection/design.md`, `reproduction.md`, `summary.md`
 
 ### Acceptance Criteria
@@ -120,7 +120,7 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 - `r2_audio_quality/design.md` (the audio processing design)
 - `data/processed/audio_quality/audio_quality.csv`
 - `scripts/audio_loader.py` and `scripts/configs/audio_preprocessing.yaml` (shared loader and configuration)
-- `scripts/audio_quality.py`, `scripts/audio_quality_plot.py`, and the plots, anomaly list and duplicate review in `r2_audio_quality/results/`; `r2_audio_quality/summary.md`
+- `scripts/data_prep/audio_quality.py`, `scripts/data_prep/audio_quality_plot.py`, and the plots, anomaly list and duplicate review in `r2_audio_quality/results/`; `r2_audio_quality/summary.md`
 
 ### Acceptance Criteria
 
@@ -152,9 +152,9 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 ### Deliverables
 
 - `r2_acoustic_features/design.md`
-- `scripts/audio_features.py` and `scripts/configs/acoustic_features.yaml`
+- `scripts/features/audio_features.py` and `scripts/configs/acoustic_features.yaml`
 - `data/processed/acoustic_features/audio_features.csv` (75 features) and `r2_acoustic_features/feature_dictionary.md`
-- `scripts/audio_features_plot.py`, the figures in `r2_acoustic_features/results/` and `r2_acoustic_features/summary.md`
+- `scripts/features/audio_features_plot.py`, the figures in `r2_acoustic_features/results/` and `r2_acoustic_features/summary.md`
 
 ### Acceptance Criteria
 
@@ -185,9 +185,9 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 ### Deliverables
 
 - `r1_evaluation/evaluation_protocol.md` and the result templates in `r1_evaluation/templates/`
-- `scripts/logmel_spectrogram.py` and `scripts/configs/logmel_spectrogram.yaml`
+- `scripts/features/logmel_spectrogram.py` and `scripts/configs/logmel_spectrogram.yaml`
 - Train standardisation statistics: `data/processed/logmel/logmel_train_statistics.json`
-- `r2_logmel_pca/` (design and summary documents, representative spectrograms, PCA outputs) and `scripts/pca_analysis.py`
+- `r2_logmel_pca/` (design and summary documents, representative spectrograms, PCA outputs) and `scripts/features/pca_analysis.py`
 
 ### Acceptance Criteria
 
@@ -208,8 +208,8 @@ The Logistic Regression here is only used to answer R2's question of "whether fi
 | Manifest | Guandu | Kaiyuan, Yuwei, Liangkun, Yiheng | Unified Song ID, labels, file paths and official split | `data/processed/index/manifest.csv` |
 | Audio loader | Yuwei | Liangkun, Yiheng | Unified mono, 16 kHz, length handling; `normalize=none` | `scripts/audio_loader.py` |
 | Handcrafted features | Liangkun | Kaiyuan, Yiheng, clustering, and later R3 | One row per song, aligned via Song ID | `data/processed/acoustic_features/audio_features.csv` |
-| Metadata encoder | Kaiyuan | the later Metadata MLP | Train-only fit, fixed safe fields | `scripts/metadata_preprocessing.py`, `data/processed/metadata_selection/` |
-| Spectrogram interface | Yiheng | the later CNN | Fixed configuration, train-only statistics, consistent output size | `scripts/logmel_spectrogram.py` (`load_logmel`) |
+| Metadata encoder | Kaiyuan | the later Metadata MLP | Train-only fit, fixed safe fields | `scripts/features/metadata_preprocessing.py`, `data/processed/metadata_selection/` |
+| Spectrogram interface | Yiheng | the later CNN | Fixed configuration, train-only statistics, consistent output size | `scripts/features/logmel_spectrogram.py` (`load_logmel`) |
 
 Statistical analysis may check the counts and quality of each split; analyses that affect feature selection, model design or parameter decisions are based mainly on train. Test is not used to select features, tune parameters, decide k, or repeatedly experiment with models.
 
@@ -239,7 +239,7 @@ The plan was to decide on K-Means only after the core tasks, spread over all mem
 | Interpret the feature differences between clusters | `r2_clustering/summary.md`: loud-bright against quiet-dark clusters |
 | Stability across seeds | 20 subsample re-clusterings, mean ARI 0.98 |
 
-Result: K-Means selects k = 2 (silhouette 0.197, weak structure). The clusters match the high/low-arousal split for 81% of train songs but do not capture valence (ARI 0.23 against the four quadrants). Clustering does not fit or select k using test or validation labels; the quadrants are used only afterwards for interpretation. Code: `scripts/clustering_analysis.py`; documents: `r2_clustering/design.md` and `summary.md`; notebook: `notebooks/R2/R2_clustering.ipynb`.
+Result: K-Means selects k = 2 (silhouette 0.197, weak structure). The clusters match the high/low-arousal split for 81% of train songs but do not capture valence (ARI 0.23 against the four quadrants). Clustering does not fit or select k using test or validation labels; the quadrants are used only afterwards for interpretation. Code: `scripts/features/clustering_analysis.py`; documents: `r2_clustering/design.md` and `summary.md`; notebook: `notebooks/R2/R2_clustering.ipynb`.
 
 ## 11. R1, R2 Completion Checklist
 

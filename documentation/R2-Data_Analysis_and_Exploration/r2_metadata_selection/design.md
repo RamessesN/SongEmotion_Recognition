@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Kaiyuan ZHANG |
 | Date | 10/10/2026 |
-| Code | `scripts/metadata_selection.py`, `scripts/metadata_preprocessing.py`, `scripts/feature_selection.py` |
+| Code | `scripts/features/metadata_selection.py`, `scripts/features/metadata_preprocessing.py`, `scripts/features/feature_selection.py` |
 | Config | `scripts/configs/metadata_selection.yaml` |
 | Refs | [summary.md](./summary.md); [reproduction.md](./reproduction.md); [dataset_rationale.md](../../R1-Project_Topic_and_Direction/r1_project_definition/dataset_rationale.md) |
 
@@ -79,8 +79,8 @@ All paths below are relative to the project root; Python imports assume that roo
 import json
 from pathlib import Path
 import numpy as np
-from scripts.metadata_preprocessing import MetadataEncoder
-from scripts.feature_selection import transform_acoustic
+from scripts.features.metadata_preprocessing import MetadataEncoder
+from scripts.features.feature_selection import transform_acoustic
 
 encoder = MetadataEncoder.load('data/processed/metadata_selection/metadata_state.json')
 X_meta = encoder.transform(new_metadata)  # dataframe containing the three safe fields
