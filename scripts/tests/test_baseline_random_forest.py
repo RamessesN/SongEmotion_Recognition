@@ -3,7 +3,7 @@ R3: Unit tests of the Random Forest baseline
 Author: Guandu ZHAO
 
 @brief Guard the declared grid, the mean-over-seeds selection rule and its tie-breaks, the
-       frozen configuration and the output files of scripts/baseline_random_forest.py.
+       frozen configuration and the output files of scripts/baselines/baseline_random_forest.py.
        Everything runs on a small synthetic repository; no dataset is needed.
 
 @par Usage
@@ -24,10 +24,9 @@ import pandas as pd
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-import baseline_common as bc
-import baseline_random_forest as rf
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.baselines import baseline_common as bc
+from scripts.baselines import baseline_random_forest as rf
 
 FEATURES = ["mfcc01_mean", "mfcc02_mean", "mfcc03_mean", "chroma01_mean", "chroma02_mean",
             "centroid_mean", "bandwidth_mean", "rolloff_mean", "rms_mean", "tempo"]
@@ -184,7 +183,7 @@ class BaselineRandomForestTests(unittest.TestCase):
 
     def test_the_stage_never_asks_for_the_test_split(self):
         """@brief Every load_split call of the script names the train or the validation split."""
-        source = (HERE.parent / "baseline_random_forest.py").read_text()
+        source = (HERE.parent / "baselines" / "baseline_random_forest.py").read_text()
         calls = re.findall(r"load_split\(([^)]*)\)", source)
         self.assertTrue(calls)
         for args in calls:

@@ -1,7 +1,7 @@
 # R2: Handcrafted acoustic feature configuration
 # Author: Liangkun CHEN
 #
-# Parameters for scripts/audio_features.py (MFCC, chroma, spectral contrast,
+# Parameters for scripts/features/audio_features.py (MFCC, chroma, spectral contrast,
 # rolloff, tempo, ...). Waveform-level parameters live in
 # scripts/configs/audio_preprocessing.yaml and are read through scripts/audio_loader.py;
 # nothing here changes the waveform.

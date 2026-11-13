@@ -4,7 +4,7 @@ Author: Liangkun CHEN
 
 @brief Guard the declared grid, the selection rule with its tie-breaks, the prior
        mapping, the assumption analysis and the output files of
-       scripts/baseline_naive_bayes.py. Everything runs on a small synthetic
+       scripts/baselines/baseline_naive_bayes.py. Everything runs on a small synthetic
        repository; no dataset is needed.
 
 @par Usage
@@ -22,10 +22,9 @@ import pandas as pd
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-import baseline_common as bc
-import baseline_naive_bayes as gnb
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.baselines import baseline_common as bc
+from scripts.baselines import baseline_naive_bayes as gnb
 
 FEATURES = ["mfcc01_mean", "mfcc02_mean", "mfcc03_mean", "chroma01_mean", "chroma02_mean",
             "centroid_mean", "bandwidth_mean", "rolloff_mean", "rms_mean", "tempo"]
@@ -215,7 +214,7 @@ class BaselineNaiveBayesTests(unittest.TestCase):
 
     def test_the_stage_never_asks_for_the_test_split(self):
         """@brief Every load_split call of the script names the train or the validation split."""
-        source = (HERE.parent / "baseline_naive_bayes.py").read_text()
+        source = (HERE.parent / "baselines" / "baseline_naive_bayes.py").read_text()
         calls = re.findall(r"load_split\(([^)]*)\)", source)
         self.assertTrue(calls)
         for args in calls:

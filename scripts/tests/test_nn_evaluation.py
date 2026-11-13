@@ -16,9 +16,9 @@ import numpy as np
 import pandas as pd
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nn_evaluation as ne
-from baseline_common import ResultWriter, evaluate
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.neural import nn_evaluation as ne
+from scripts.baselines.baseline_common import ResultWriter, evaluate
 
 
 class NeuralEvaluationTests(unittest.TestCase):

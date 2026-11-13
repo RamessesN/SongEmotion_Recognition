@@ -3,7 +3,7 @@ R4: Unit tests of the summary generator
 Author: Yuwei ZHAO
 
 @brief Run the CNN and ablation stages and the evaluation on a tiny synthetic repository and check that
-       scripts/nn_report.py writes complete summaries from the saved results: header table, numbered sections,
+       scripts/neural/nn_report.py writes complete summaries from the saved results: header table, numbered sections,
        numbers taken from the files and no placeholder text.
 
 @par Usage
@@ -20,13 +20,12 @@ import pandas as pd
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-import nn_cnn
-import nn_cnn_ablation as abl
-import nn_evaluation as ne
-import nn_report as report
-import nn_test_evaluation as nte
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.neural import nn_cnn
+from scripts.neural import nn_cnn_ablation as abl
+from scripts.neural import nn_evaluation as ne
+from scripts.neural import nn_report as report
+from scripts.neural import nn_test_evaluation as nte
 from test_nn_test_evaluation import configs, fake_loader, make_repo
 
 SCRIPTS = HERE.parent

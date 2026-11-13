@@ -3,7 +3,7 @@ R2: Unit tests of the clustering module
 Author: Yuwei ZHAO
 
 @brief Guard the train-only fitting, the label-free choice of k and the
-       agreement metrics of scripts/clustering_analysis.py. No audio or real
+       agreement metrics of scripts/features/clustering_analysis.py. No audio or real
        feature table is needed.
 
 @par Usage
@@ -16,8 +16,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from clustering_analysis import (arousal_agreement, choose_k, cluster_profiles, fit_embedding,
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.features.clustering_analysis import (arousal_agreement, choose_k, cluster_profiles, fit_embedding,
                                  label_agreement, load_config, purity, search_k, stability)
 
 CONFIG = dict(seed=3, k_min=2, k_max=6, kmeans_n_init=5, gmm_covariance="diag", gmm_n_init=2,

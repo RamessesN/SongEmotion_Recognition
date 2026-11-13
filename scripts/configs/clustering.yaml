@@ -1,7 +1,7 @@
 # R2: Clustering configuration
 # Author: Yuwei ZHAO
 #
-# Parameters for scripts/clustering_analysis.py: K-Means and Gaussian-mixture
+# Parameters for scripts/features/clustering_analysis.py: K-Means and Gaussian-mixture
 # (EM) clustering of the 75 acoustic features, fitted on the train split only.
 # Changing any value -> bump `version` and regenerate the results folder.
 
