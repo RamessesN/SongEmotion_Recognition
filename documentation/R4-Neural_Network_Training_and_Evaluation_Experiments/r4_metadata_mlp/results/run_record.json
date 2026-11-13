@@ -1,8 +1,8 @@
 {
   "definition_sha256": "46216e56fc2a96f90ab3b527e830dc48bd5a5488a4da067cdb9c7f0b6469b87a",
-  "script_sha256": "67635e337da9fd4d26268b87f811883feff89e8455f570cb86db874e5cfa9af3",
-  "shared_sha256": "4b3d8e2bb32063ddb78d4415e0c42d02a86d112249754151700230d3015d00e8",
-  "shared_config_sha256": "a3b70474fcc98d5d63ef9a68e87f5837df8b866afd5b05b72d5b1938380d5970",
+  "script_sha256": "16d9c760c0cea958e37b5d5be338d72628d5574a7891711c8b0c275dc315abd7",
+  "shared_sha256": "662fd0e9dfc0bbc4d7cf2cec71568d965fe9f296c284a4f2864125a14ce440ca",
+  "shared_config_sha256": "713c8ccf820c87b912230025ae2f43dc55ad9b54bb2c9acacba985cef7083da6",
   "input_receipt_sha256": "4658c2df92ba437cb8718d9b07fc083293f83360ccbc7d927e866e9b5239b49a",
   "torch": "2.11.0+cu128",
   "python": "3.12.5",
@@ -10,7 +10,7 @@
   "device": "cuda",
   "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
   "status": "complete",
-  "design_sha256": "049277846df02ac53a4afe5b7e2ffc2f0fe75d2bf09cd5d664ab5e2f0e47446b",
+  "design_sha256": "4aba2481c385f6b47227bca29a3b9c3b6a15d99a3aa7fb4035d5ed796060c640",
   "splits": [
     "train",
     "validation"
