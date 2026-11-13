@@ -48,7 +48,7 @@ Weeks follow the coursework calendar (Week 1 starts on 14/09/2026; report deadli
 - [x] **M1 — Reproducible installation and data validation.** Pinned dependencies, archive checksum, audio and metadata checks, official split, licence file.
 - [x] **Week 8 (w/c 02/11/2026) — M2: data preparation and exploration (R2).** Quality audit, standardisation, 75 acoustic features, log-Mel statistics, metadata encoding, EDA, PCA, clustering and train-only feature selection; one-command pipeline with MD5 verification.
 - [x] **Week 9 (w/c 09/11/2026) — M3: traditional baselines (R3).** Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression and RBF SVM on the acoustic features; settings chosen on validation from grids declared in advance, the frozen configurations evaluated once on test, with bootstrap intervals, paired tests and the hypothesis check.
-- [ ] **Week 10 (w/c 16/11/2026) — M4: neural networks (R4).** Log-Mel CNN and an independent metadata MLP (with and without Genres); three fixed seeds where resources permit.
+- [x] **Week 10 (w/c 16/11/2026) — M4: neural networks (R4).** Log-Mel CNN and an independent metadata MLP (with and without Genres); three fixed seeds where resources permit.
 - [ ] **Week 11 (w/c 23/11/2026) — M5: final evaluation and report.** Freeze configurations, evaluate the test split once, add the two duplicate sensitivity checks, finish the 6-page report; the repository is final on 27/11/2026.
 - [ ] **Week 12 (w/c 30/11/2026) — presentation and peer assessment.**
 
@@ -56,7 +56,7 @@ The weeks for M3 to M5 are our plan and will be updated as the project progresse
 
 ## Project status
 
-R1 (topic and direction), R2 (data analysis and exploration) and R3 (baselines) are done; R4 (neural networks) is in progress. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocation and what each task delivered is [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md).
+R1 (topic and direction), R2 (data analysis and exploration) and R3 (baselines) and R4 (neural networks) are done; what remains is the final report. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocation and what each task delivered is [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md).
 
 ## Repository layout
 
@@ -199,17 +199,18 @@ On the reference machines Naive Bayes, SVM and Decision Tree reproduce the commi
 
 ### R4. Neural Networks
 
-**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN, and 29 encoded safe metadata dimensions (M1) or their 4 numeric columns (M0) for the MLP. **Method:** PyTorch (`torch==2.11.0`); a shared module ([`nn_common.py`](scripts/nn_common.py)) with the reference networks and settings ([`nn_common.yaml`](scripts/configs/nn_common.yaml)); every grid, selection rule and early stopping on validation Macro-F1 is declared in advance in [`R4-allocation.md`](documentation/overview/R4-allocation.md) and each stage's `design.md`; three fixed seeds (42, 43, 44). **Status:** everything is implemented and tested; only the training runs on the GPU machine are missing. The metadata MLP is done and frozen; the CNN and its augmentation ablation, the one-time test evaluation, the unified R3/R4 evaluation, the summaries and the notebooks are run by one command (below); nothing has been evaluated on the test split yet. **Location:** [`documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/), `notebooks/R4/`; protocol in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN, and 29 encoded safe metadata dimensions (M1) or their 4 numeric columns (M0) for the MLP. **Method:** PyTorch (`torch==2.11.0`); a shared module ([`nn_common.py`](scripts/nn_common.py)) with the reference networks and settings ([`nn_common.yaml`](scripts/configs/nn_common.yaml)); every grid, selection rule and early stopping on validation Macro-F1 is declared in advance in [`R4-allocation.md`](documentation/overview/R4-allocation.md) and each stage's `design.md`; three fixed seeds (42, 43, 44). **Status:** done (13/11/2026): the CNN, its augmentation ablation and the metadata MLP were trained on an RTX 5070 Ti laptop GPU, every frozen configuration was evaluated once on the test split, and the unified R3/R4 evaluation (seeds, test, sensitivity, hypothesis check) is written. **Location:** [`documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/), `notebooks/R4/`; protocol in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
 
-| Model | Validation Macro-F1 (mean ± SD, seeds 42–44) | Test Macro-F1 |
+| Model (frozen configuration) | Validation Macro-F1 (mean ± SD, seeds 42–44) | Test Macro-F1 (mean ± SD) |
 |---|---|---|
-| Metadata MLP, M1 (29 columns) | 0.5758 ± 0.0095 | Pending |
-| Metadata MLP, M0 (4 numeric columns) | 0.3419 ± 0.0088 | Pending |
-| Metadata Logistic Regression, M1 / M0 (reference) | 0.5349 / 0.2085 | — |
-| ZeroR (reference) | 0.1036 | — |
-| Log-Mel CNN | Pending | Pending |
+| Log-Mel CNN, ablation selection A4 (masks and time shift), unweighted | 0.6726 ± 0.0375 | **0.6681 ± 0.0273** |
+| Log-Mel CNN, grid winner (4 blocks, 32 channels, dropout 0.3, lr 3e-4) | 0.6776 ± 0.0461 | 0.6515 ± 0.0403 |
+| Metadata MLP, M1 (29 columns) | 0.5758 ± 0.0095 | 0.5178 ± 0.0122 |
+| Metadata MLP, M0 (4 numeric columns) | 0.3419 ± 0.0088 | 0.3016 ± 0.0110 |
+| Metadata Logistic Regression, M1 / M0 (reference) | 0.5349 / 0.2085 | 0.5174 / 0.1993 |
+| ZeroR (reference) | 0.1036 | 0.1036 |
 
-The genre flags carry almost all the signal of the metadata: Duration and year alone reach 0.34, and the MLP gains about 0.04 over Logistic Regression on the same input. The best metadata model stays below the RBF SVM (0.6426) and above Gaussian Naive Bayes (0.5603) on validation. Details: [`r4_metadata_mlp/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md).
+The CNN has the highest test Macro-F1 of all models (the best R3 model on test is Logistic Regression with 0.6291), but the difference of 0.02 to 0.04 is smaller than the width of an R3 bootstrap interval (about 0.08), so the hypothesis H5 (CNN against the traditional models) is **not decided**. The seeds of the CNN differ more than those of the R3 models (validation 0.708, 0.624 and 0.700 for the grid winner; the second seed stopped early at epoch 12 with its best epoch at 2). None of the augmentation variants differs from no augmentation by more than the seed spread, and the inverse-frequency class weights lower the mean. The genre flags carry almost all the signal of the metadata: Duration and year alone reach 0.30 on test, and the MLP gains almost nothing over Logistic Regression on the same input (0.5178 against 0.5174). Details: [`r4_evaluation/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md), [`r4_cnn/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/summary.md), [`r4_cnn_ablation/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/summary.md) and [`r4_metadata_mlp/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md).
 
 <details>
 <summary>Reproduce R4 (not part of <code>run_pipeline.py</code>; run after the R2 pipeline, training on a GPU machine)</summary>

@@ -4,7 +4,7 @@
 |---|---|
 | Version | v1.2 |
 | Date | 23/09/2026 |
-| Status | R1, R2 and R3 implemented; R4 in progress (metadata MLP done; CNN, ablation and test evaluation pending). |
+| Status | R1, R2, R3 and R4 implemented; the final report remains. |
 | Topic | Coursework Topic 5 — Predict the emotion of a song from audio features and metadata |
 
 ---
@@ -379,9 +379,16 @@ The loss uses cross-entropy; if class weights are used, they must be compared wi
 - the CNN of this project follows the same direction as the v1 method, but is implemented as an independent coursework experiment;
 - we do not claim to reproduce the DL results of the latest version of the paper.
 
-### 8.5 Status (12/11/2026)
+### 8.5 R4 Result (13/11/2026)
 
-The network, the 16-run grid, the three-seed final runs, the augmentation ablation (A0 to A4 and class weights) and the evaluation tool are implemented and tested ([`r4_cnn/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/design.md), [`r4_cnn_ablation/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/design.md)). The official runs need the GPU machine and have not been done, so no CNN result exists yet; `scripts/nn_run_all.py` runs them, the one-time test evaluation, the unified evaluation and the summaries in one go.
+The reference CNN, the 16-run grid, the three-seed final runs, the augmentation ablation (A0 to A4 and class weights) and the one-time test evaluation were run on an RTX 5070 Ti laptop GPU:
+
+| Model (frozen) | Validation Macro-F1 | Test Macro-F1 |
+|---|---:|---:|
+| CNN, ablation selection A4 (time and frequency masks, time shift), unweighted | 0.6726 ± 0.0375 | 0.6681 ± 0.0273 |
+| CNN, grid winner (4 blocks, 32 channels, dropout 0.3, lr 3e-4) | 0.6776 ± 0.0461 | 0.6515 ± 0.0403 |
+
+The CNN has the highest test Macro-F1 of all models, 0.02 to 0.04 above the best R3 model (Logistic Regression, 0.6291), which is less than the width of an R3 bootstrap interval (about 0.08); H5 is therefore not decided. Q3 remains the weakest class (recall about 0.46 for the grid winner). The seeds differ more than for the R3 models, and none of the augmentation variants differs from no augmentation by more than the seed spread ([`r4_cnn/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/summary.md), [`r4_cnn_ablation/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/summary.md), [`r4_evaluation/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md)).
 
 ---
 
@@ -437,9 +444,9 @@ flowchart LR
 
 The Metadata MLP is an auxiliary experiment and is not fused with the CNN. Its results are interpreted as "the predictive power of same-source non-emotion metadata" and are not used to prove that metadata is more objective than audio.
 
-### 9.5 Result on validation (12/11/2026)
+### 9.5 Result (13/11/2026)
 
-Both inputs were trained with seeds 42, 43 and 44 over a declared 36-setting grid (216 fits), chosen by the mean validation Macro-F1 over the seeds; the configurations are frozen and nothing has been evaluated on test ([`r4_metadata_mlp/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md)):
+Both inputs were trained with seeds 42, 43 and 44 over a declared 36-setting grid (216 fits), chosen by the mean validation Macro-F1 over the seeds; the configurations are frozen, and the frozen configurations were evaluated once on test (M1: MLP 0.5178 ± 0.0122, Logistic Regression 0.5174; M0: MLP 0.3016 ± 0.0110, Logistic Regression 0.1993) ([`r4_metadata_mlp/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md)):
 
 | Input | Metadata MLP | Logistic Regression (same input) | ZeroR |
 |---|---:|---:|---:|
@@ -551,7 +558,7 @@ Also report:
 4. Metadata MLP M0/M1;
 5. Optional M2 Styles ablation.
 
-Status (12/11/2026): step 4 is done; steps 1 to 3 are implemented and tested and wait for the GPU machine; step 5 is deferred to the evaluation phase.
+Status (13/11/2026): steps 1 to 4 are done; step 5 is deferred to the evaluation phase.
 
 ### Phase 5: Unified Evaluation
 

@@ -36,11 +36,11 @@ Final training runs on a **Windows machine with an NVIDIA RTX 5070 Ti GPU** (PyT
 
 | Member | R4 task | Models | Stage folder | Status |
 |---|---|---|---|---|
-| Guandu | CNN architecture and training | 2D CNN on log-Mel: depth, width, regularisation, learning rate; three-seed final runs | `r4_cnn/` | Design, code and tests merged; the grid and the three final seeds still have to run on the GPU machine |
-| Liangkun | CNN ablations | The reference CNN with augmentation and class-weight variants | `r4_cnn_ablation/` | Design, code and tests merged; the 18 runs, summary and notebook are pending |
+| Guandu | CNN architecture and training | 2D CNN on log-Mel: depth, width, regularisation, learning rate; three-seed final runs | `r4_cnn/` | Done: grid, three final seeds, frozen (13/11/2026) |
+| Liangkun | CNN ablations | The reference CNN with augmentation and class-weight variants | `r4_cnn_ablation/` | Done: 18 runs, selection A4 unweighted, frozen (13/11/2026) |
 | Kaiyuan | Metadata network | Metadata MLP (M0 and M1 inputs) and its Logistic Regression reference | `r4_metadata_mlp/` | Done, merged (frozen, validation only) |
-| Yiheng | Evaluation and comparison tooling | none (consumes the others' predictions and the R3 results) | `r4_evaluation/` | Done, merged; works on the real R3 and MLP predictions after a fix at integration, CNN predictions pending |
-| Yuwei | Prerequisites before kick-off (shared module, reference settings, PyTorch environment); integration after all tasks | — | `nn_common.py`, `r4_*/`, README, plan | Prerequisites, test evaluation, summary generator, notebooks and one-command runner done (12/11/2026); only the GPU runs are pending |
+| Yiheng | Evaluation and comparison tooling | none (consumes the others' predictions and the R3 results) | `r4_evaluation/` | Done, merged; the real R3 and R4 deliveries and the final test tables are evaluated (13/11/2026) |
+| Yuwei | Prerequisites before kick-off (shared module, reference settings, PyTorch environment); integration after all tasks | — | `nn_common.py`, `r4_*/`, README, plan | Done (13/11/2026): prerequisites, tooling, the GPU runs with Yiheng and the one-time test evaluation |
 
 The mapping of members to tasks is a proposal until the team confirms it.
 
@@ -50,7 +50,7 @@ Yuwei's prerequisites (finished before the tasks start):
 
 - [x] PyTorch pinned in `requirements.txt` (and installed in `.venv`), the source hashes in `r2_metadata_selection/results/run_record.json` refreshed, and `python scripts/metadata_selection_verify.py` rerun.
 - [x] `scripts/nn_common.py` and its tests (`scripts/tests/test_nn_common.py`): the shared interface of section 9.
-- [ ] The environment set up and checked on the Windows GPU machine (`torch.cuda.is_available()`, data restored), and a timing benchmark of the reference CNN there (seconds per epoch, input pipeline cost) written into `r4_cnn/design.md` (section 1.1).
+- [x] The environment set up and checked on the Windows GPU machine (`torch.cuda.is_available()`, data restored), and a timing benchmark of the reference CNN there (seconds per epoch, input pipeline cost) written into `r4_cnn/design.md` (section 1.1).
 - [x] `.gitignore` exceptions for the R4 result figures, and rules that keep checkpoints (`*.pt`, `*.pth`) out of git.
 - [x] The empty stage folders and `notebooks/R4/`, so that nobody creates folders by hand.
 
@@ -58,12 +58,12 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### R4: 2D CNN on log-Mel spectrograms
 
-- [ ] Train the 2D CNN of master plan section 8.2: blocks of Conv2D + BatchNorm + ReLU + MaxPool, global average pooling, dropout, Dense(4 logits), cross-entropy loss, AdamW. The input is the 128 x 938 log-Mel matrix from `load_logmel` with the train-only global statistics; padded frames are marked by the mask and are not used for the standardisation statistics.
-- [ ] Select settings by validation Macro-F1 from this grid (seed 42): number of conv blocks ∈ {3, 4}; channels of the first block ∈ {16, 32} (doubling at each block); dropout ∈ {0.3, 0.5}; learning rate ∈ {1e-3, 3e-4}; weight decay 1e-4, batch size 32, augmentation and class weights fixed to the reference settings of section 8 (16 runs).
-- [ ] Early stopping and checkpointing on validation Macro-F1 (patience and maximum number of epochs fixed in `design.md` from the timing benchmark of 1.1). The best checkpoint is used for validation predictions; checkpoints stay outside git.
-- [ ] Run the selected setting with seeds 42, 43 and 44, and report the mean and standard deviation over seeds. If compute does not allow three seeds, state this explicitly in `summary.md`.
-- [ ] Report trainable parameters, device, seconds per epoch and training time; plot training and validation loss and Macro-F1 per epoch (one figure per seed, small PNG).
-- [ ] Interpret the result: per-class scores, the Q3/Q4 confusion, and the relationship to the original paper (the 2024 arXiv v1 uses four 2D conv blocks on Mel spectrograms; do not claim a reproduction of any deep learning result of the paper).
+- [x] Train the 2D CNN of master plan section 8.2: blocks of Conv2D + BatchNorm + ReLU + MaxPool, global average pooling, dropout, Dense(4 logits), cross-entropy loss, AdamW. The input is the 128 x 938 log-Mel matrix from `load_logmel` with the train-only global statistics; padded frames are marked by the mask and are not used for the standardisation statistics.
+- [x] Select settings by validation Macro-F1 from this grid (seed 42): number of conv blocks ∈ {3, 4}; channels of the first block ∈ {16, 32} (doubling at each block); dropout ∈ {0.3, 0.5}; learning rate ∈ {1e-3, 3e-4}; weight decay 1e-4, batch size 32, augmentation and class weights fixed to the reference settings of section 8 (16 runs).
+- [x] Early stopping and checkpointing on validation Macro-F1 (patience and maximum number of epochs fixed in `design.md` from the timing benchmark of 1.1). The best checkpoint is used for validation predictions; checkpoints stay outside git.
+- [x] Run the selected setting with seeds 42, 43 and 44, and report the mean and standard deviation over seeds. If compute does not allow three seeds, state this explicitly in `summary.md`.
+- [x] Report trainable parameters, device, seconds per epoch and training time; plot training and validation loss and Macro-F1 per epoch (one figure per seed, small PNG).
+- [x] Interpret the result: per-class scores, the Q3/Q4 confusion, and the relationship to the original paper (the 2024 arXiv v1 uses four 2D conv blocks on Mel spectrograms; do not claim a reproduction of any deep learning result of the paper).
 
 ### Deliverables
 
@@ -73,20 +73,20 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### Acceptance Criteria
 
-- [ ] The grid, the reference settings and the stopping rule are written in `design.md` before the first run and are not changed afterwards.
-- [ ] Only train and validation data are read; the frozen configuration is delivered (selected architecture, seeds, epochs).
-- [ ] Results are written by the shared `ResultWriter` with the seed in every row, plus the training-curve table.
-- [ ] A synthetic test checks the output shape, the number of trainable parameters for a tiny configuration, that augmentation is switched off in evaluation mode, and that a run with fixed seed repeats exactly on `cpu`.
+- [x] The grid, the reference settings and the stopping rule are written in `design.md` before the first run and are not changed afterwards.
+- [x] Only train and validation data are read; the frozen configuration is delivered (selected architecture, seeds, epochs).
+- [x] Results are written by the shared `ResultWriter` with the seed in every row, plus the training-curve table.
+- [x] A synthetic test checks the output shape, the number of trainable parameters for a tiny configuration, that augmentation is switched off in evaluation mode, and that a run with fixed seed repeats exactly on `cpu`.
 
 ## 4. Liangkun: CNN Ablations
 
 ### R4: Augmentation and class-weight ablation
 
-- [ ] Use the **reference CNN** declared in section 9 (not Guandu's selected architecture, so that the two tasks stay independent) and compare these variants with seeds 42, 43, 44 on validation: (A0) no augmentation; (A1) time masking; (A2) frequency masking; (A3) time masking + frequency masking; (A4) A3 + light random time shift. Mask widths and the shift range are fixed in `design.md` before the first run.
-- [ ] Compare unweighted cross-entropy with inverse-frequency class weights computed on the train split only, for the best augmentation variant (the master plan requires a weighted loss to be compared with the unweighted version).
-- [ ] Measure the effect on the train/validation gap (overfitting) and on the per-class recall of the small classes.
-- [ ] Augmentation is applied only to train batches; validation never uses random augmentation. Implement augmentations as functions of the shared module in a new file of this task and keep them deterministic for a given seed.
-- [ ] Recommend the variant that Guandu's frozen configuration should use only through Yuwei (section 13); Guandu's reference settings are not changed during R4 work.
+- [x] Use the **reference CNN** declared in section 9 (not Guandu's selected architecture, so that the two tasks stay independent) and compare these variants with seeds 42, 43, 44 on validation: (A0) no augmentation; (A1) time masking; (A2) frequency masking; (A3) time masking + frequency masking; (A4) A3 + light random time shift. Mask widths and the shift range are fixed in `design.md` before the first run.
+- [x] Compare unweighted cross-entropy with inverse-frequency class weights computed on the train split only, for the best augmentation variant (the master plan requires a weighted loss to be compared with the unweighted version).
+- [x] Measure the effect on the train/validation gap (overfitting) and on the per-class recall of the small classes.
+- [x] Augmentation is applied only to train batches; validation never uses random augmentation. Implement augmentations as functions of the shared module in a new file of this task and keep them deterministic for a given seed.
+- [x] Recommend the variant that Guandu's frozen configuration should use only through Yuwei (section 13); Guandu's reference settings are not changed during R4 work.
 
 ### Deliverables
 
@@ -96,10 +96,10 @@ Yuwei's prerequisites (finished before the tasks start):
 
 ### Acceptance Criteria
 
-- [ ] The variants and the mask parameters are declared before the first run.
-- [ ] Each variant has three seeds, or the missing seeds are stated; the effect is reported as a mean difference with the spread over seeds, not as a single run.
-- [ ] Tests check that masks keep the tensor shape, are reproducible for a given seed, do nothing when disabled, and that the class weights come from train labels only.
-- [ ] Only train and validation data are read.
+- [x] The variants and the mask parameters are declared before the first run.
+- [x] Each variant has three seeds, or the missing seeds are stated; the effect is reported as a mean difference with the spread over seeds, not as a single run.
+- [x] Tests check that masks keep the tensor shape, are reproducible for a given seed, do nothing when disabled, and that the class weights come from train labels only.
+- [x] Only train and validation data are read.
 
 ## 5. Kaiyuan: Metadata MLP
 
@@ -155,7 +155,7 @@ Yuwei's prerequisites (finished before the tasks start):
 - [x] Pin PyTorch for both platforms (Apple `mps`/`cpu` for development, `cuda` 12.8 or newer for the RTX 5070 Ti), add it to `requirements.txt`, refresh the source hashes in `r2_metadata_selection/results/run_record.json` and rerun `scripts/metadata_selection_verify.py`.
 - [x] Implement `scripts/nn_common.py` (interface in section 9): train and validation datasets (the test split is refused), seeding and device selection, the training loop with early stopping and checkpointing on validation Macro-F1, the reference CNN and reference MLP builders, parameter counting, and result writing through `ResultWriter`.
 - [x] Fix the reference settings in `scripts/configs/nn_common.yaml` (reference CNN, augmentation, class weights, patience, maximum epochs) from a short smoke run, so that Guandu's grid and Liangkun's ablation do not depend on each other.
-- [ ] Set up the Windows GPU machine, check that `torch.cuda.is_available()` is true and that the data is restored, and measure the seconds per epoch and the cost of the on-demand log-Mel pipeline there (section 1.1); write the result into `r4_cnn/design.md`.
+- [x] Set up the Windows GPU machine, check that `torch.cuda.is_available()` is true and that the data is restored, and measure the seconds per epoch and the cost of the on-demand log-Mel pipeline there (section 1.1); write the result into `r4_cnn/design.md`.
 - [x] Prepare `.gitignore` rules (R4 result figures in, checkpoints out), and the empty stage folders and `notebooks/R4/`.
 
 ### R4: Tooling that finishes the stages (after the member tasks)
@@ -179,7 +179,7 @@ Done as described in section 13: the runner performs the test evaluation once, t
 
 ### Acceptance Criteria
 
-- [ ] The shared module never returns test data, runs on `cuda`, `mps` and `cpu`, and its synthetic tests pass on `cpu` without the dataset.
+- [x] The shared module never returns test data, runs on `cuda`, `mps` and `cpu`, and its synthetic tests pass on `cpu` without the dataset.
 - [x] A fixed seed repeats exactly on `cpu` for the reference CNN and MLP.
 - [x] `python scripts/run_pipeline.py --verify` and `python scripts/metadata_selection_verify.py` still pass after PyTorch is added.
 - [x] The reference settings are committed before any member starts, and are not changed afterwards.
@@ -248,23 +248,23 @@ After all merge requests are ready, Yuwei:
 
 - [x] Reviews and merges the merge requests one by one (CNN, ablation and MLP first, evaluation tooling last), rebasing and checking `git diff --stat` for stray files.
 - [x] Decides how the ablation result enters the final comparison: the ablation's selected variant and weighting on the reference CNN is a second frozen CNN configuration, evaluated on test next to the grid winner; neither is retrained with the other's settings and the grid is not searched again.
-- [ ] (GPU machine, `nn_run_all.py`) Freezes both CNN stages, runs `nn_test_evaluation.py` **once**, and adds the test predictions to the evaluation tooling (`nn_evaluation.py --integration-test`).
-- [ ] (GPU machine, `nn_run_all.py`) Produces the combined tables, confusion matrices, Q3/Q4 analysis and the two sensitivity checks, and writes the cross-model summary (R3 against R4) with `nn_report.py`; Yuwei reviews the generated text.
+- [x] (GPU machine, `nn_run_all.py`) Freezes both CNN stages, runs `nn_test_evaluation.py` **once**, and adds the test predictions to the evaluation tooling (`nn_evaluation.py --integration-test`).
+- [x] (GPU machine, `nn_run_all.py`) Produces the combined tables, confusion matrices, Q3/Q4 analysis and the two sensitivity checks, and writes the cross-model summary (R3 against R4) with `nn_report.py`; Yuwei reviews the generated text.
 - [x] Adds the pipeline diagram to the R4 notebooks; the runner executes them in a kernel after the results exist (CNN, ablation and evaluation notebooks are executed on the GPU machine).
 - [x] Updates `README.md` (R4 section, milestones, pipeline table if a step was added), `Master_Plan-v1.2.md` and this document with the final state of each task.
-- [ ] Runs the unit tests and `python scripts/run_pipeline.py --verify`, refreshes `data/checksums.md5` only if a pipeline output changed on purpose, and pushes.
+- [x] Runs the unit tests and `python scripts/run_pipeline.py --verify`, refreshes `data/checksums.md5` only if a pipeline output changed on purpose, and pushes.
 
 ## 14. R4 Completion Checklist
 
-- [ ] A CNN and an MLP are implemented in PyTorch, trained, fine-tuned on validation and assessed.
-- [ ] Every model has a declared grid, a frozen configuration and validation results in the template format, with three seeds (or the missing seeds stated).
-- [ ] The augmentation and class-weight ablations compare variants against the reference with the spread over seeds.
+- [x] A CNN and an MLP are implemented in PyTorch, trained, fine-tuned on validation and assessed.
+- [x] Every model has a declared grid, a frozen configuration and validation results in the template format, with three seeds (or the missing seeds stated).
+- [x] The augmentation and class-weight ablations compare variants against the reference with the spread over seeds.
 - [x] M0 and M1 of the metadata MLP are compared with Logistic Regression and ZeroR on the same input.
-- [ ] The test split was evaluated once, by Yuwei, after freezing.
-- [ ] Overall and per-class metrics, confusion matrices, trainable parameters, device and compute cost are reported for all neural models.
-- [ ] The neural models are compared with the R3 baselines; Q3/Q4 confusion, error overlap, artist overlap and the two duplicate sensitivity checks are analysed.
+- [x] The test split was evaluated once, by Yuwei, after freezing.
+- [x] Overall and per-class metrics, confusion matrices, trainable parameters, device and compute cost are reported for all neural models.
+- [x] The neural models are compared with the R3 baselines; Q3/Q4 confusion, error overlap, artist overlap and the two duplicate sensitivity checks are analysed.
 - [ ] The results are placed against the MERGE paper reference with the differences stated, without claiming a reproduction.
-- [ ] All code is tested and reproducible, and the documents and notebooks follow the repository format.
+- [x] All code is tested and reproducible, and the documents and notebooks follow the repository format.
 
 ## 15. Reference Documents
 
