@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Kaiyuan ZHANG |
 | Date | 10/10/2026 |
-| Code | `scripts/metadata_selection.py`, `scripts/eda_plot.py` |
+| Code | `scripts/features/metadata_selection.py`, `scripts/data_prep/eda_plot.py` |
 | Refs | [design.md](./design.md); [reproduction.md](./reproduction.md) |
 
 ---
@@ -56,7 +56,7 @@ cv_preprocessor_states.json, and run_record.json for traceable evidence.
 
 ## 4. Metadata EDA (train split)
 
-Figures are produced by `scripts/eda_plot.py`; all statistics use the 2,490 train songs.
+Figures are produced by `scripts/data_prep/eda_plot.py`; all statistics use the 2,490 train songs.
 
 ![missingness](results/metadata_missingness.png)
 ![Duration and ActualYear](results/duration_year_distribution.png)

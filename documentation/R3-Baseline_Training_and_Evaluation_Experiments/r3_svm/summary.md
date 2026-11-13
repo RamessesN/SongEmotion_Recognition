@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO |
 | Date | 08/11/2026 |
-| Code | `scripts/baseline_svm.py` |
+| Code | `scripts/baselines/baseline_svm.py` |
 | Config | `scripts/configs/baseline_svm.yaml` |
 | Refs | [design.md](./design.md); [R3-allocation.md](../../overview/R3-allocation.md) |
 

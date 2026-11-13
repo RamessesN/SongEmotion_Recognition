@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Kaiyuan ZHANG |
 | Date | 10/10/2026 |
-| Code | `scripts/metadata_selection.py`, `scripts/metadata_selection_verify.py`, `scripts/tests/test_metadata_selection.py` |
+| Code | `scripts/features/metadata_selection.py`, `scripts/features/metadata_selection_verify.py`, `scripts/tests/test_metadata_selection.py` |
 | Config | `scripts/configs/metadata_selection.yaml` |
 | Refs | [design.md](./design.md); [summary.md](./summary.md); [dataset_rationale.md](../../R1-Project_Topic_and_Direction/r1_project_definition/dataset_rationale.md) |
 
@@ -17,26 +17,26 @@ Dataset: **MERGE Audio Complete**.
 | Requirement | Delivered evidence |
 |---|---|
 | Dataset selection, labels, variants, attribution, storage (R1) | [dataset_rationale.md](../../R1-Project_Topic_and_Direction/r1_project_definition/dataset_rationale.md) |
-| Field types, missingness, cardinality, numeric validity, Genres (R2) | `scripts/metadata_preprocessing.py`; `results/metadata_*.csv`, `results/genre_*.csv` |
+| Field types, missingness, cardinality, numeric validity, Genres (R2) | `scripts/features/metadata_preprocessing.py`; `results/metadata_*.csv`, `results/genre_*.csv` |
 | Reusable safe encoder, train-only fitting | `MetadataEncoder`; `data/processed/metadata_selection/metadata_state.json` and three NPZ files |
-| Three acoustic filtering candidates and a fixed Logistic Regression | `scripts/feature_selection.py`; config; summary and fold CSVs and the comparison figure in `results/` |
-| One entry point | `scripts/metadata_selection.py` |
-| Automated acceptance | `scripts/tests/test_metadata_selection.py`; `scripts/metadata_selection_verify.py`; `results/acceptance_results.json` |
+| Three acoustic filtering candidates and a fixed Logistic Regression | `scripts/features/feature_selection.py`; config; summary and fold CSVs and the comparison figure in `results/` |
+| One entry point | `scripts/features/metadata_selection.py` |
+| Automated acceptance | `scripts/tests/test_metadata_selection.py`; `scripts/features/metadata_selection_verify.py`; `results/acceptance_results.json` |
 
 ## 2. Reproduce
 
 From the project root (environment setup: see the README):
 
 ```bash
-.venv/bin/python scripts/metadata_selection.py --self-test
+.venv/bin/python scripts/features/metadata_selection.py --self-test
 # Existing outputs are protected, so a rerun needs a fresh output root.
-.venv/bin/python scripts/metadata_selection.py --output-root review_evidence/run1
-.venv/bin/python scripts/metadata_selection_verify.py --output-root review_evidence/run1
+.venv/bin/python scripts/features/metadata_selection.py --output-root review_evidence/run1
+.venv/bin/python scripts/features/metadata_selection_verify.py --output-root review_evidence/run1
 ```
 
 - A run writes `documentation/R2-Data_Analysis_and_Exploration/r2_metadata_selection/results/` and `data/processed/metadata_selection/` under the output root. Existing output directories cause an explicit error.
 - `run_record.json` and `run_status.json` must both say complete before use. A failed partial run is kept for diagnosis and rerun into a new output root.
-- On a fresh clone the arrays and fitted states in `data/processed/metadata_selection/` do not exist (they are not committed). `python scripts/metadata_selection.py --restore-cache` rebuilds them and moves them into place only when every array and state matches the hashes in the committed `run_record.json`; the committed reports are not touched. `scripts/run_pipeline.py` runs this step automatically.
+- On a fresh clone the arrays and fitted states in `data/processed/metadata_selection/` do not exist (they are not committed). `python scripts/features/metadata_selection.py --restore-cache` rebuilds them and moves them into place only when every array and state matches the hashes in the committed `run_record.json`; the committed reports are not touched. `scripts/run_pipeline.py` runs this step automatically.
 - To compare a new full run with the committed results, run the verifier with `--compare-root review_evidence/run1` instead of `--output-root`.
 - `run_record.json` records the SHA-256 hashes of its source files (scripts, config, `feature_dictionary.md`, `duplicate_review.csv`, `requirements.txt`). After editing any of them, refresh the hashes and rerun the verifier.
 - Inputs: the metadata is read from `data/raw/MERGE_Audio_Complete`; other locations can be passed with `--metadata`. Other options: `--manifest`, `--features`, `--duplicates`, `--official-split-dir`, `--config`. Defaults work from any current working directory; relative paths, including the output root, resolve against the caller's working directory.

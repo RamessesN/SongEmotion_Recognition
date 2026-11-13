@@ -2,13 +2,13 @@
 R2: Unit tests of metadata encoding and feature selection
 Author: Kaiyuan ZHANG
 
-@brief Acceptance tests of scripts/metadata_preprocessing.py and
-       scripts/feature_selection.py: field leakage, held-out immutability,
+@brief Acceptance tests of scripts/features/metadata_preprocessing.py and
+       scripts/features/feature_selection.py: field leakage, held-out immutability,
        grouped folds and reuse of the saved JSON states.
 
 @par Usage
     python -m unittest discover -s scripts/tests -p "test_*.py"
-    python scripts/metadata_selection.py --self-test
+    python scripts/features/metadata_selection.py --self-test
 """
 import contextlib
 import io
@@ -22,10 +22,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from metadata_preprocessing import MetadataEncoder, keyed
-from metadata_selection import cache_hashes
-from feature_selection import FEATURES, recording_groups, evaluate_train, make_pipeline, preprocessor_state, transform_acoustic, mutual_information_scores
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.features.metadata_preprocessing import MetadataEncoder, keyed
+from scripts.features.metadata_selection import cache_hashes
+from scripts.features.feature_selection import FEATURES, recording_groups, evaluate_train, make_pipeline, preprocessor_state, transform_acoustic, mutual_information_scores
 
 CONFIG = dict(folds=5, seed=42, variance_threshold=.01, mi_k=30, max_iter=10000)
 

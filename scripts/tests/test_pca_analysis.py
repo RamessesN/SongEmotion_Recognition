@@ -3,7 +3,7 @@ R2: Unit tests of the PCA module
 Author: Yiheng WANG
 
 @brief Guard the train-only fitting and the strict input schema of
-       scripts/pca_analysis.py. No raw audio is needed.
+       scripts/features/pca_analysis.py. No raw audio is needed.
 
 @par Usage
     python -m unittest discover -s scripts/tests -p "test_*.py"
@@ -16,8 +16,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from pca_analysis import FEATURE_COLUMNS, fit_training_projection, load_inputs
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.features.pca_analysis import FEATURE_COLUMNS, fit_training_projection, load_inputs
 
 
 class PCAAnalysisTests(unittest.TestCase):

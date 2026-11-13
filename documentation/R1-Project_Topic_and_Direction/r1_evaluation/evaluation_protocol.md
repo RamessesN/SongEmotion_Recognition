@@ -75,7 +75,7 @@ Record preprocessing, training and prediction time separately. Prediction measur
 
 ## 6. Result templates
 
-The R3 files are written by `scripts/baseline_common.py`; every row is identified by `model`, `feature_set`, `split` and `seed`. Use separate validation and final test tables. Fill values only from actual classifier runs; multi-seed summaries also retain individual-run results. The templates in [`templates/`](./templates/) are currently blank because R1/R2 does not train classifiers.
+The R3 files are written by `scripts/baselines/baseline_common.py`; every row is identified by `model`, `feature_set`, `split` and `seed`. Use separate validation and final test tables. Fill values only from actual classifier runs; multi-seed summaries also retain individual-run results. The templates in [`templates/`](./templates/) are currently blank because R1/R2 does not train classifiers.
 
 | Template | Contents |
 |---|---|

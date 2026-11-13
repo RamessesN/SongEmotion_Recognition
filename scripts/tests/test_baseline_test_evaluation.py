@@ -3,7 +3,7 @@ R3: Unit tests of the one-time test evaluation
 Author: Yuwei ZHAO
 
 @brief Guard the frozen-config requirement, the single-run rule, the test gate of the
-       shared module and the output files of scripts/baseline_test_evaluation.py. Everything
+       shared module and the output files of scripts/baselines/baseline_test_evaluation.py. Everything
        runs on a small synthetic repository with a synthetic test split; no dataset is needed.
 
 @par Usage
@@ -22,9 +22,9 @@ import yaml
 from sklearn.naive_bayes import GaussianNB
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
-import baseline_common as bc
-import baseline_test_evaluation as te
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.baselines import baseline_common as bc
+from scripts.baselines import baseline_test_evaluation as te
 from test_baseline_common import make_repo
 
 

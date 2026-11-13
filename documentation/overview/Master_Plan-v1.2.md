@@ -260,7 +260,7 @@ flowchart LR
     A["Train handcrafted features"] --> B["StandardScaler"] --> C["PCA<br/>90% variance, 30 components"] --> D["K-Means / Gaussian mixture (EM)<br/>k = 2..10"] --> E["k by silhouette / BIC<br/>(label-free)"] --> F["Cluster × quadrant table,<br/>ARI, NMI, feature profiles"]
 ```
 
-Implemented in `scripts/clustering_analysis.py`; no test or validation labels are used and k is never chosen from labels. K-Means selects **k = 2** (silhouette 0.197) and the EM mixture k = 5. The silhouette values are all below 0.2, so the cluster structure is weak. The two K-Means clusters are a loud, bright group (90% Q1/Q2) and a quiet, dark group (76% Q3/Q4), matching the high/low-arousal split for 81% of train songs (ARI 0.39) and staying stable under subsampling (mean ARI 0.98); valence is not captured (agreement with the four quadrants: ARI 0.23, NMI 0.27). Details: [`r2_clustering/summary.md`](../R2-Data_Analysis_and_Exploration/r2_clustering/summary.md).
+Implemented in `scripts/features/clustering_analysis.py`; no test or validation labels are used and k is never chosen from labels. K-Means selects **k = 2** (silhouette 0.197) and the EM mixture k = 5. The silhouette values are all below 0.2, so the cluster structure is weak. The two K-Means clusters are a loud, bright group (90% Q1/Q2) and a quiet, dark group (76% Q3/Q4), matching the high/low-arousal split for 81% of train songs (ARI 0.39) and staying stable under subsampling (mean ARI 0.98); valence is not captured (agreement with the four quadrants: ARI 0.23, NMI 0.27). Details: [`r2_clustering/summary.md`](../R2-Data_Analysis_and_Exploration/r2_clustering/summary.md).
 
 ---
 
@@ -341,7 +341,7 @@ Bootstrap intervals are about 0.08 wide, so close models cannot be ranked. H1, H
 
 ### 8.1 Input Generation
 
-Implemented in `scripts/logmel_spectrogram.py`, parameters in `scripts/configs/logmel_spectrogram.yaml` (output shape **128 × 938**, float32):
+Implemented in `scripts/features/logmel_spectrogram.py`, parameters in `scripts/configs/logmel_spectrogram.yaml` (output shape **128 × 938**, float32):
 
 | Parameter | Value (the original plan suggested) |
 |---|---|
@@ -402,7 +402,7 @@ ActualYear
 Genres
 ```
 
-Processing as implemented (`scripts/metadata_preprocessing.py`, **29 dimensions**, all parameters fitted on the official train split only):
+Processing as implemented (`scripts/features/metadata_preprocessing.py`, **29 dimensions**, all parameters fitted on the official train split only):
 
 - Duration: values that are not finite or are ≤ 0 are invalid (0 s entries exist); ActualYear: valid integers in [1800, 2026] (strings such as `195?` are not guessed). Invalid → missing, no song is dropped;
 - Duration, ActualYear: train median imputation (217 s, 1998) + standardisation, plus **two binary missing-indicator columns**;

@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Guandu ZHAO |
 | Date | 07/10/2026 |
-| Code | `scripts/data_genre_split.py` |
+| Code | `scripts/data_prep/data_genre_split.py` |
 | Refs | [summary.md](./summary.md) |
 
 ---

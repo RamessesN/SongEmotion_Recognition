@@ -15,7 +15,7 @@ input_type: log_mel_spectrogram
 input: logmel                  ##< value of the feature_set column
 
 ## @brief Seeds of the protocol; every variant is run with each of them.
-seeds: [42, 43, 44]            ##< SEEDS of scripts/baseline_common.py
+seeds: [42, 43, 44]            ##< SEEDS of scripts/baselines/baseline_common.py
 
 ## @brief Declared augmentation variants (design.md section 3).
 ##        Widths are in frames (of 938) and bins (of 128); 0 disables the operation.

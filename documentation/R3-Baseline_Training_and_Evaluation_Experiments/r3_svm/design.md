@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO |
 | Date | 08/11/2026 |
-| Code | `scripts/baseline_svm.py`, `scripts/baseline_common.py` |
+| Code | `scripts/baselines/baseline_svm.py`, `scripts/baselines/baseline_common.py` |
 | Config | `scripts/configs/baseline_svm.yaml` |
 | Refs | [summary.md](./summary.md); [R3-allocation.md](../../overview/R3-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [Master_Plan-v1.2.md](../../overview/Master_Plan-v1.2.md) |
 
@@ -40,7 +40,7 @@ The validation scores are the scores on which the settings were chosen, so they 
 
 ## 4. Outputs
 
-All files are written to `results/` by `scripts/baseline_svm.py`:
+All files are written to `results/` by `scripts/baselines/baseline_svm.py`:
 
 | File | Content |
 |---|---|

@@ -1,11 +1,11 @@
 # R2: Log-Mel spectrogram configuration
 # Author: Yiheng WANG
 #
-# Parameters for scripts/logmel_spectrogram.py, the CNN input representation. The audio is
+# Parameters for scripts/features/logmel_spectrogram.py, the CNN input representation. The audio is
 # first standardised by scripts/configs/audio_preprocessing.yaml (16 kHz, 30 s), so the
 # output shape is fixed (128 x 938).
 # Changing any value requires regenerating the training statistics:
-#   scripts/logmel_spectrogram.py fit-stats
+#   scripts/features/logmel_spectrogram.py fit-stats
 
 ## @brief Config identity.
 version: 1                     ##< bump on every change

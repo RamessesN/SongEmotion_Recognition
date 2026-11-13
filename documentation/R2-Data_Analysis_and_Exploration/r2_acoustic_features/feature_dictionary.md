@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Liangkun CHEN |
 | Date | 09/10/2026 |
-| Code | `scripts/audio_features.py` |
+| Code | `scripts/features/audio_features.py` |
 | Config | `scripts/configs/acoustic_features.yaml` |
 | Refs | [design.md](./design.md); [R1_R2-allocation.md](../../overview/R1_R2-allocation.md) |
 
@@ -30,8 +30,8 @@ units and computation parameters of each field" to be recorded; this is that rec
 
 | Item | Value |
 |---|---|
-| Generation command | `python scripts/audio_features.py --jobs 8` |
-| Extraction module | `scripts/audio_features.py` |
+| Generation command | `python scripts/features/audio_features.py --jobs 8` |
+| Extraction module | `scripts/features/audio_features.py` |
 | Waveform source | `scripts/audio_loader.py` **only** (never `librosa.load` directly) |
 | Parameter files | `scripts/configs/acoustic_features.yaml` (version 1), `scripts/configs/audio_preprocessing.yaml` (version 1) |
 | Alignment key | `song_id`, joined to `data/processed/index/manifest.csv` |

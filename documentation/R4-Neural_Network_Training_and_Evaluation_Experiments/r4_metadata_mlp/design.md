@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Kaiyuan ZHANG |
 | Date | 08/11/2026 |
-| Code | [nn_metadata_mlp.py](../../../scripts/nn_metadata_mlp.py); [nn_common.py](../../../scripts/nn_common.py) |
+| Code | [nn_metadata_mlp.py](../../../scripts/neural/nn_metadata_mlp.py); [nn_common.py](../../../scripts/neural/nn_common.py) |
 | Config | [nn_metadata_mlp.yaml](../../../scripts/configs/nn_metadata_mlp.yaml); [shared settings](../../../scripts/configs/nn_common.yaml) |
 | Refs | [R4 allocation](../../overview/R4-allocation.md); [evaluation protocol](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [metadata results](../../R2-Data_Analysis_and_Exploration/r2_metadata_selection/summary.md) |
 
@@ -94,8 +94,8 @@ modality difference, not as an architecture-only experiment.
 From the project root, using the existing pinned requirements and CUDA build:
 
 ```text
-.venv/Scripts/python.exe scripts/baseline_logistic_regression.py --prepare-inputs
-.venv/Scripts/python.exe scripts/nn_metadata_mlp.py --freeze
+.venv/Scripts/python.exe scripts/baselines/baseline_logistic_regression.py --prepare-inputs
+.venv/Scripts/python.exe scripts/neural/nn_metadata_mlp.py --freeze
 .venv/Scripts/python.exe -m unittest discover -s scripts/tests -p "test_*.py"
 .venv/Scripts/python.exe scripts/run_pipeline.py --verify
 ```

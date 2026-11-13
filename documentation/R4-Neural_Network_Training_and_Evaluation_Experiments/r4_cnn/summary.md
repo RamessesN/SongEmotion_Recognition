@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Guandu ZHAO |
 | Date | 13/11/2026 |
-| Code | `scripts/nn_cnn.py`, `scripts/nn_common.py` |
+| Code | `scripts/neural/nn_cnn.py`, `scripts/neural/nn_common.py` |
 | Config | `scripts/configs/nn_cnn.yaml` |
 | Refs | [design.md](./design.md); [selected.json](./results/selected.json); [R4-allocation.md](../../overview/R4-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
@@ -71,6 +71,6 @@ On the same validation split the best R3 setting is RBF SVM on `low_variance` (m
 ## 7. Reproduction
 
 ```bash
-python scripts/nn_common.py --build-cache --jobs 4
-python scripts/nn_cnn.py --device cuda --freeze
+python scripts/neural/nn_common.py --build-cache --jobs 4
+python scripts/neural/nn_cnn.py --device cuda --freeze
 ```

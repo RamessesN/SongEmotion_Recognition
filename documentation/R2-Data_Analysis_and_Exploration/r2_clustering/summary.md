@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO |
 | Date | 07/11/2026 |
-| Code | `scripts/clustering_analysis.py` |
+| Code | `scripts/features/clustering_analysis.py` |
 | Refs | [design.md](./design.md) |
 
 ---

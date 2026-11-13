@@ -77,7 +77,7 @@ The four-quadrant model arranges emotion on a valence (pleasantness) × arousal 
 
 The R1 definition has to become a data contract that R2 can execute and audit:
 
-- **Unified manifest:** one row per song (`song_id`, `audio_path`, `label`, `split`), written by `scripts/data_index.py`. It is the only data entry point of the whole pipeline, and all scripts follow it.
+- **Unified manifest:** one row per song (`song_id`, `audio_path`, `label`, `split`), written by `scripts/data_prep/data_index.py`. It is the only data entry point of the whole pipeline, and all scripts follow it.
 - **Split consistency:** the official MERGE 70/15/15 train/validation/test split is used and no split is created by the project. The audit checks that the Song IDs of the three splits do not intersect and reports artist overlap as a limitation.
 - **Evaluation protocol:** inputs, outputs and split definition agree with [evaluation_protocol.md](../r1_evaluation/evaluation_protocol.md) (tuning on validation, test only after the configuration is frozen, Macro-F1 as the primary metric); this document does not repeat the evaluation details.
 

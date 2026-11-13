@@ -1,7 +1,7 @@
 # R2: Metadata encoding and acoustic feature selection configuration
 # Author: Kaiyuan ZHANG
 #
-# Parameters for scripts/metadata_selection.py: train-only metadata encoding
+# Parameters for scripts/features/metadata_selection.py: train-only metadata encoding
 # and the "none / low variance / mutual information" feature-selection
 # comparison, evaluated by a fixed Logistic Regression in train-only grouped CV.
 # Changing any value -> bump `version` and rerun the script into a new folder.

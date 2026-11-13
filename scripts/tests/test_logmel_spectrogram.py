@@ -3,7 +3,7 @@ R2: Unit tests of the log-Mel module
 Author: Yiheng WANG
 
 @brief Check the log-Mel contract and the leakage policy of
-       scripts/logmel_spectrogram.py with synthetic signals: fixed shape,
+       scripts/features/logmel_spectrogram.py with synthetic signals: fixed shape,
        padding excluded from statistics, train-only fitting and signature checks.
 
 @par Usage
@@ -17,8 +17,8 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import logmel_spectrogram as lm
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.features import logmel_spectrogram as lm
 
 
 class LogMelTests(unittest.TestCase):

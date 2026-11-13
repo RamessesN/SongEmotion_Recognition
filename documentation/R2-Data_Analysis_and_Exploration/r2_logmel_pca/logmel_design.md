@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG |
 | Date | 11/10/2026 |
-| Code | `scripts/logmel_spectrogram.py` |
+| Code | `scripts/features/logmel_spectrogram.py` |
 | Config | `scripts/configs/logmel_spectrogram.yaml` |
 | Refs | [audio_quality design](../r2_audio_quality/design.md); [feature_dictionary.md](../r2_acoustic_features/feature_dictionary.md) |
 
@@ -18,7 +18,7 @@ CNN input configuration for review; it does not include CNN training.
 
 ## 1. Shared waveform contract
 
-`scripts/logmel_spectrogram.py` calls the shared `scripts/audio_loader.py` through
+`scripts/features/logmel_spectrogram.py` calls the shared `scripts/audio_loader.py` through
 `load_audio_with_info`, using `scripts/configs/audio_preprocessing.yaml`. It does not
 decode or resample independently. Longer recordings use the shared centre
 crop; shorter recordings receive trailing zero padding. `normalize=none`
@@ -92,9 +92,9 @@ Dependencies are pinned in `requirements.txt` (environment setup: see the README
 
 ```bash
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-.venv/bin/python scripts/logmel_spectrogram.py fit-stats --jobs 4
-.venv/bin/python scripts/logmel_spectrogram.py plot
-.venv/bin/python scripts/logmel_spectrogram.py check-held-out --jobs 4
+.venv/bin/python scripts/features/logmel_spectrogram.py fit-stats --jobs 4
+.venv/bin/python scripts/features/logmel_spectrogram.py plot
+.venv/bin/python scripts/features/logmel_spectrogram.py check-held-out --jobs 4
 .venv/bin/python -m unittest scripts/tests/test_logmel_spectrogram.py -v
 ```
 
@@ -102,14 +102,14 @@ To obtain an input without building a bulk cache:
 
 ```python
 import sys
-sys.path.insert(0, "scripts")
-from logmel_spectrogram import load_logmel
+sys.path.insert(0, ".")  # repository root
+from scripts.features.logmel_spectrogram import load_logmel
 
 matrix, valid_frames = load_logmel("A002")  # uses saved train statistics
 cnn_input = matrix[None, ...]               # shape (1, 128, 938)
 ```
 
-The command `python scripts/logmel_spectrogram.py export --song-id A002 --output
+The command `python scripts/features/logmel_spectrogram.py export --song-id A002 --output
 data/processed/example_logmel.npy` also writes a standardised matrix and its
 mask. The on-demand interface uses the same rule for held-out songs and never
 refits. Raw audio, archives and bulk spectrogram arrays remain local.
@@ -119,7 +119,7 @@ for validation/test using the saved training statistics. It does not fit
 anything, generate class analysis or calculate model performance. Its output
 is `documentation/R2-Data_Analysis_and_Exploration/r2_logmel_pca/results/logmel/held_out_input_check.json`.
 
-To regenerate these outputs run `scripts/logmel_spectrogram.py fit-stats --jobs 4`, `plot` and `check-held-out` (commands in section 4); unit tests: `python -m unittest discover -s scripts/tests -p "test_*.py"`.
+To regenerate these outputs run `scripts/features/logmel_spectrogram.py fit-stats --jobs 4`, `plot` and `check-held-out` (commands in section 4); unit tests: `python -m unittest discover -s scripts/tests -p "test_*.py"`.
 
 ## 5. Representative plots and limitations
 

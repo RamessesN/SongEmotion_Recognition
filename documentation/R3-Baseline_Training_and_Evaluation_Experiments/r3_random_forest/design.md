@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Guandu ZHAO |
 | Date | 09/11/2026 |
-| Code | `scripts/baseline_random_forest.py`, `scripts/baseline_common.py` |
+| Code | `scripts/baselines/baseline_random_forest.py`, `scripts/baselines/baseline_common.py` |
 | Config | `scripts/configs/baseline_random_forest.yaml` |
 | Refs | [summary.md](./summary.md); [R3-allocation.md](../../overview/R3-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [feature_dictionary.md](../../R2-Data_Analysis_and_Exploration/r2_acoustic_features/feature_dictionary.md) |
 

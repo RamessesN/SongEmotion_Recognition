@@ -15,13 +15,13 @@
 
 ### Source of Datasets
 
-1. **MERGE Audio Complete** (MERGE Dataset v1.1.0), one dataset in total.
-   - **Source:** [Zenodo record 13939205](https://zenodo.org/records/13939205), DOI [10.5281/zenodo.13939205](https://doi.org/10.5281/zenodo.13939205). Creators: Pedro Lima Louro, Hugo Redinho, Ricardo Santos, Ricardo Malheiro, Renato Panda and Rui Pedro Paiva.
-   - **Licence:** [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). Attribution and the changes this project makes to the data are collected in [`data/DATA_LICENSE.md`](data/DATA_LICENSE.md).
-   - **Archive:** `MERGE_Audio_Complete.zip`, 1,162,604,519 bytes, MD5 `167f7ba80ab8eca8eee5a8668498a419`. The audio is **not** stored in this repository; `scripts/data_download.py` downloads, verifies and extracts it.
-   - **Content:** 3,554 nominally 30-second MP3 excerpts, each labelled with one of four Russell valence–arousal quadrants, plus song metadata and the official 70/15/15 train/validation/test split.
-   - **Reference paper:** Louro et al. (2026), *MERGE: A Bimodal Audio-Lyrics Dataset For Static Music Emotion Recognition*, IEEE Transactions on Affective Computing, [DOI 10.1109/TAFFC.2026.3668037](https://doi.org/10.1109/TAFFC.2026.3668037).
-   - **Expanding the dataset:** no additional data was collected; we only derive features from the original files.
+**MERGE Audio Complete** (MERGE Dataset v1.1.0), one dataset in total.
+- **Source:** [Zenodo record 13939205](https://zenodo.org/records/13939205), DOI [10.5281/zenodo.13939205](https://doi.org/10.5281/zenodo.13939205). Creators: Pedro Lima Louro, Hugo Redinho, Ricardo Santos, Ricardo Malheiro, Renato Panda and Rui Pedro Paiva.
+- **Licence:** [Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/). Attribution and the changes this project makes to the data are collected in [`data/DATA_LICENSE.md`](data/DATA_LICENSE.md).
+- **Archive:** `MERGE_Audio_Complete.zip`, 1,162,604,519 bytes, MD5 `167f7ba80ab8eca8eee5a8668498a419`. The audio is **not** stored in this repository; `scripts/data_prep/data_download.py` downloads, verifies and extracts it.
+- **Content:** 3,554 nominally 30-second MP3 excerpts, each labelled with one of four Russell valence–arousal quadrants, plus song metadata and the official 70/15/15 train/validation/test split.
+- **Reference paper:** Louro et al. (2026), *MERGE: A Bimodal Audio-Lyrics Dataset For Static Music Emotion Recognition*, IEEE Transactions on Affective Computing, [DOI 10.1109/TAFFC.2026.3668037](https://doi.org/10.1109/TAFFC.2026.3668037).
+- **Expanding the dataset:** no additional data was collected; we only derive features from the original files.
 
 | Quadrant | Valence | Arousal | Illustrative emotion | Clips | Train | Validation | Test |
 |---|---|---|---|---:|---:|---:|---:|
@@ -56,21 +56,21 @@ The weeks for M3 to M5 are our plan and will be updated as the project progresse
 
 ## Project status
 
-R1 (topic and direction), R2 (data analysis and exploration) and R3 (baselines) and R4 (neural networks) are done; what remains is the final report. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocation and what each task delivered is [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md).
+R1 (topic and direction), R2 (data analysis and exploration) and R3 (baselines) and R4 (neural networks) are done; what remains is the final report. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocations and what each task delivered are [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md), [`R3-allocation.md`](documentation/overview/R3-allocation.md) and [`R4-allocation.md`](documentation/overview/R4-allocation.md).
 
 ## Repository layout
 
 | Path | Content |
 |---|---|
-| `documentation/` | `overview/` (plan, task allocation), `R1-Project_Topic_and_Direction/`, `R2-Data_Analysis_and_Exploration/` (one folder per stage with `design.md`, `summary.md` and a `results/` folder of generated files) and `meetings/` |
-| `scripts/` | Pipeline code (flat on purpose: modules import each other), `configs/*.yaml` (all parameters), `tests/` (unit tests) |
+| `documentation/` | `overview/` (plan, task allocations), `R1-Project_Topic_and_Direction/`, `R2-Data_Analysis_and_Exploration/`, `R3-Baseline_Training_and_Evaluation_Experiments/` and `R4-Neural_Network_Training_and_Evaluation_Experiments/` (one folder per stage with `design.md`, `summary.md` and a `results/` folder of generated files) and `meetings/` |
+| `scripts/` | Pipeline code by stage: `data_prep/` (index, split, audio quality, EDA), `features/` (acoustic features, log-Mel, PCA, clustering, metadata selection), `baselines/` (R3), `neural/` (R4), `audio_loader.py` (shared decoder, hash-pinned so it stays at this level), `run_pipeline.py`; `configs/*.yaml` (all parameters), `tests/` (unit tests) |
 | `notebooks/` | `R1/` to `R4/`: one notebook per stage; they display saved results and do not recompute them |
 | `data/` | `raw/` (downloaded dataset, never committed), `processed/` (manifest, features, statistics, arrays), `checksums.md5`, `DATA_LICENSE.md` |
 | `requirements.txt` | The single dependency file, with exact versions |
 
 ## Installing the project
 
-Tested on macOS (Apple silicon) with Python 3.13. Every dependency appears once in `requirements.txt` with its exact version.
+Tested on macOS (Apple silicon) with Python 3.13; the R4 training runs used Python 3.12.5 and the CUDA build of PyTorch on Windows, with the same pinned versions, so Python 3.12 and 3.13 are both supported. Every dependency appears once in `requirements.txt` with its exact version.
 
 macOS / Linux:
 
@@ -83,7 +83,7 @@ python3.13 -m venv .venv
 Windows (PowerShell):
 
 ```powershell
-py -3.13 -m venv .venv
+py -3.12 -m venv .venv   # 3.13 also works
 # NVIDIA GPU (RTX 50 series needs CUDA 12.8 or newer): install the CUDA build of PyTorch first (R4)
 .venv\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 .venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -106,14 +106,14 @@ It runs the steps below in order and then verifies the output checksums.
 
 | Step | Script | Result |
 |---|---|---|
-| download | `data_download.py` | Downloads, MD5-verifies and extracts the archive to `data/raw/` (skipped when present) |
-| index | `data_index.py` | `labels.csv`, `splits.csv`, `metadata.csv`, `audio_listing.txt` and the unified `manifest.csv` in `data/processed/index/` |
-| genre_split | `data_genre_split.py` | Genre distribution across the splits |
-| audio_quality (+ plot) | `audio_quality.py`, `audio_quality_plot.py` | Decodes every clip; quality table, anomaly and duplicate lists, figures |
-| audio_features (+ plot) | `audio_features.py`, `audio_features_plot.py` | 75 handcrafted features per clip and the analysis figures |
-| logmel_stats (+ plot) | `logmel_spectrogram.py` | Train-only log-Mel statistics (128 × 938 input) and example spectrograms |
-| pca, clustering, eda | `pca_analysis.py`, `clustering_analysis.py`, `eda_plot.py` | PCA, K-Means/EM clustering and the label and metadata EDA figures |
-| metadata_cache | `metadata_selection.py --restore-cache` | Rebuilds the metadata encoder states and the NPZ arrays of the metadata and acoustic-selection variants in `data/processed/metadata_selection/` (not committed) and checks every array against the committed run record; nothing happens when they are present |
+| download | `data_prep/data_download.py` | Downloads, MD5-verifies and extracts the archive to `data/raw/` (skipped when present) |
+| index | `data_prep/data_index.py` | `labels.csv`, `splits.csv`, `metadata.csv`, `audio_listing.txt` and the unified `manifest.csv` in `data/processed/index/` |
+| genre_split | `data_prep/data_genre_split.py` | Genre distribution across the splits |
+| audio_quality (+ plot) | `data_prep/audio_quality.py`, `data_prep/audio_quality_plot.py` | Decodes every clip; quality table, anomaly and duplicate lists, figures |
+| audio_features (+ plot) | `features/audio_features.py`, `features/audio_features_plot.py` | 75 handcrafted features per clip and the analysis figures |
+| logmel_stats (+ plot) | `features/logmel_spectrogram.py` | Train-only log-Mel statistics (128 × 938 input) and example spectrograms |
+| pca, clustering, eda | `features/pca_analysis.py`, `features/clustering_analysis.py`, `data_prep/eda_plot.py` | PCA, K-Means/EM clustering and the label and metadata EDA figures |
+| metadata_cache | `features/metadata_selection.py --restore-cache` | Rebuilds the metadata encoder states and the NPZ arrays of the metadata and acoustic-selection variants in `data/processed/metadata_selection/` (not committed) and checks every array against the committed run record; nothing happens when they are present |
 
 The committed metadata and feature-selection results are not overwritten. To rerun the whole selection and check it with its own independent verifier, write it to a new folder (`--steps` runs a subset of the steps above):
 
@@ -138,10 +138,11 @@ Other notes:
 
 | Date | Change | Reason |
 |---|---|---|
-| 07/11/2026 | `manifest.csv` is written by `scripts/data_index.py` (it was built in a notebook) | The whole pipeline now runs from the command line |
+| 07/11/2026 | `manifest.csv` is written by `scripts/data_prep/data_index.py` (it was built in a notebook) | The whole pipeline now runs from the command line |
 | 07/11/2026 | Amplitude policy `normalize=none` confirmed for every consumer | Clip loudness is an arousal cue; normalising would remove it |
 | 07/11/2026 | Added `clustering_analysis.py`, `eda_plot.py`, `run_pipeline.py` and `data/checksums.md5` | Clustering and EDA for R2; single command with MD5 verification |
 | 07/11/2026 | Clustering outputs are rounded to 6 decimals | The last float digits varied with thread order, which broke exact checksums |
+| 13/11/2026 | Scripts regrouped into `scripts/data_prep/`, `features/`, `baselines/` and `neural/`; imports are `from scripts.<group> import ...`; `audio_loader.py` stays in `scripts/` | Readability; the log-Mel statistics and the R4 cache signature hash `audio_loader.py`, so it was not changed. All checksums, tests and notebooks were rerun unchanged |
 
 ## Coursework Requirements
 
@@ -164,7 +165,7 @@ Other notes:
 
 ### R3. Baseline Training and Evaluation Experiments
 
-**What is predicted:** the quadrant Q1–Q4. **Predicting from:** the 75 handcrafted acoustic features, optionally filtered (`none` 75, `low_variance` 67, `mutual_information` 30 features). **Method:** five models (Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression and RBF SVM); every grid and selection rule was declared in advance in [`R3-allocation.md`](documentation/overview/R3-allocation.md) and each stage's `design.md`, settings were chosen on the validation split only, and the frozen configurations were evaluated on the test split once ([`baseline_test_evaluation.py`](scripts/baseline_test_evaluation.py)). **Status:** done (Week 9). **Location:** `notebooks/R3/`, `documentation/R3-Baseline_Training_and_Evaluation_Experiments/`; protocol and result templates in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** the 75 handcrafted acoustic features, optionally filtered (`none` 75, `low_variance` 67, `mutual_information` 30). **Method:** five models (Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM); every grid and selection rule was declared in advance, settings were chosen on the validation split only, and the frozen configurations were evaluated on test once. **Location:** `scripts/baselines/`, `notebooks/R3/`, [`documentation/R3-Baseline_Training_and_Evaluation_Experiments/`](documentation/R3-Baseline_Training_and_Evaluation_Experiments/).
 
 | Model (frozen configuration) | Validation Macro-F1 | Test Macro-F1 | 95% interval (test) |
 |---|---:|---:|---|
@@ -174,9 +175,14 @@ Other notes:
 | Decision Tree, `low_variance` | 0.5916 | 0.5812 | 0.539 to 0.623 |
 | Gaussian Naive Bayes, `mutual_information` | 0.5603 | 0.5541 | 0.514 to 0.594 |
 
-The intervals (bootstrap over songs) are about 0.08 wide, so neighbouring models cannot be ranked; only Logistic Regression against Gaussian Naive Bayes is significant on test after the Holm correction. Q3 and Q4 are confused most for every model, and arousal is predicted far better than valence. The cross-model analysis, the duplicate-recording and artist sensitivity checks and the mapping of the hypotheses H1 to H6 are in [`r3_evaluation/summary.md`](documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/summary.md).
-
 ![Validation (left) and test (right) Macro-F1 of the five frozen baselines with 95% bootstrap intervals](documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/results/integration/macro_f1_intervals.png)
+
+<details>
+<summary>Findings, protocol and caveats</summary>
+
+The intervals (bootstrap over songs) are about 0.08 wide, so neighbouring models cannot be ranked; only Logistic Regression against Gaussian Naive Bayes is significant on test after the Holm correction. Q3 and Q4 are confused most for every model, and arousal is predicted far better than valence. The cross-model analysis, the duplicate-recording and artist sensitivity checks and the mapping of the hypotheses H1 to H6 are in [`r3_evaluation/summary.md`](documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/summary.md). The grids and selection rules are declared in [`R3-allocation.md`](documentation/overview/R3-allocation.md) and each stage's `design.md`; the test evaluation is [`baseline_test_evaluation.py`](scripts/baselines/baseline_test_evaluation.py); the protocol and result templates are in [`r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+
+</details>
 
 <details>
 <summary>Reproduce R3 (not part of <code>run_pipeline.py</code>; run after the R2 pipeline)</summary>
@@ -184,22 +190,22 @@ The intervals (bootstrap over songs) are about 0.08 wide, so neighbouring models
 Each stage reads the R2 arrays, writes its results into its own `documentation/R3-.../r3_*/results/` folder and takes about 2 s (Naive Bayes), 13 s (SVM), 1 min (Decision Tree) and 5 min (Random Forest) on a laptop CPU.
 
 ```bash
-.venv/bin/python scripts/baseline_naive_bayes.py
-.venv/bin/python scripts/baseline_svm.py
-.venv/bin/python scripts/baseline_decision_tree.py
-.venv/bin/python scripts/baseline_random_forest.py
-.venv/bin/python scripts/baseline_logistic_regression.py --freeze
-.venv/bin/python scripts/baseline_logistic_regression.py --verify
-.venv/bin/python scripts/baseline_evaluation.py
+.venv/bin/python scripts/baselines/baseline_naive_bayes.py
+.venv/bin/python scripts/baselines/baseline_svm.py
+.venv/bin/python scripts/baselines/baseline_decision_tree.py
+.venv/bin/python scripts/baselines/baseline_random_forest.py
+.venv/bin/python scripts/baselines/baseline_logistic_regression.py --freeze
+.venv/bin/python scripts/baselines/baseline_logistic_regression.py --verify
+.venv/bin/python scripts/baselines/baseline_evaluation.py
 ```
 
-On the reference machines Naive Bayes, SVM and Decision Tree reproduce the committed validation scores exactly; the Random Forest chooses the same configuration but its scores move by up to 0.008 between platforms. `scripts/baseline_test_evaluation.py` evaluates the frozen configurations on the test split once and refuses to run again when `test_predictions/` exists, so it is not part of this list.
+On the reference machines Naive Bayes, SVM and Decision Tree reproduce the committed validation scores exactly; the Random Forest chooses the same configuration but its scores move by up to 0.008 between platforms. `scripts/baselines/baseline_test_evaluation.py` evaluates the frozen configurations on the test split once and refuses to run again when `test_predictions/` exists, so it is not part of this list.
 
 </details>
 
 ### R4. Neural Networks
 
-**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN, and 29 encoded safe metadata dimensions (M1) or their 4 numeric columns (M0) for the MLP. **Method:** PyTorch (`torch==2.11.0`); a shared module ([`nn_common.py`](scripts/nn_common.py)) with the reference networks and settings ([`nn_common.yaml`](scripts/configs/nn_common.yaml)); every grid, selection rule and early stopping on validation Macro-F1 is declared in advance in [`R4-allocation.md`](documentation/overview/R4-allocation.md) and each stage's `design.md`; three fixed seeds (42, 43, 44). **Status:** done (13/11/2026): the CNN, its augmentation ablation and the metadata MLP were trained on an RTX 5070 Ti laptop GPU, every frozen configuration was evaluated once on the test split, and the unified R3/R4 evaluation (seeds, test, sensitivity, hypothesis check) is written. **Location:** [`documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/), `notebooks/R4/`; protocol in [`documentation/R1-Project_Topic_and_Direction/r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN; 29 encoded safe metadata columns (M1) or their 4 numeric columns (M0) for the MLP. **Method:** PyTorch; a shared module with the reference networks, grids declared in advance, early stopping on validation Macro-F1, three seeds (42–44), and every frozen configuration evaluated once on test. **Location:** `scripts/neural/`, `notebooks/R4/`, [`documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/).
 
 | Model (frozen configuration) | Validation Macro-F1 (mean ± SD, seeds 42–44) | Test Macro-F1 (mean ± SD) |
 |---|---|---|
@@ -210,7 +216,16 @@ On the reference machines Naive Bayes, SVM and Decision Tree reproduce the commi
 | Metadata Logistic Regression, M1 / M0 (reference) | 0.5349 / 0.2085 | 0.5174 / 0.1993 |
 | ZeroR (reference) | 0.1036 | 0.1036 |
 
+![Test Macro-F1 of the frozen R4 models with the best R3 model and ZeroR as references](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/results/integration/test_macro_f1_summary.png)
+
+<details>
+<summary>Findings, protocol and caveats</summary>
+
+**Status:** done (13/11/2026): the CNN, its augmentation ablation and the metadata MLP were trained on an RTX 5070 Ti laptop GPU, every frozen configuration was evaluated once on the test split, and the unified R3/R4 evaluation (seeds, test, sensitivity, hypothesis check) is written. The grids, selection rules and early stopping are declared in [`R4-allocation.md`](documentation/overview/R4-allocation.md) and each stage's `design.md`; the shared settings are [`nn_common.yaml`](scripts/configs/nn_common.yaml) and the reference networks are in [`nn_common.py`](scripts/neural/nn_common.py); the protocol is in [`r1_evaluation/`](documentation/R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md).
+
 The CNN has the highest test Macro-F1 of all models (the best R3 model on test is Logistic Regression with 0.6291), but the difference of 0.02 to 0.04 is smaller than the width of an R3 bootstrap interval (about 0.08), so the hypothesis H5 (CNN against the traditional models) is **not decided**. The seeds of the CNN differ more than those of the R3 models (validation 0.708, 0.624 and 0.700 for the grid winner; the second seed stopped early at epoch 12 with its best epoch at 2). None of the augmentation variants differs from no augmentation by more than the seed spread, and the inverse-frequency class weights lower the mean. The genre flags carry almost all the signal of the metadata: Duration and year alone reach 0.30 on test, and the MLP gains almost nothing over Logistic Regression on the same input (0.5178 against 0.5174). The MERGE paper reports 70.12% F1 for handcrafted features with an SVM and 68.90% for frozen wav2vec2 embeddings with a dense network on the same dataset and split (Table III), so our best CNN (66.81% on test) is 2.1 points below its deep baseline; the setups differ and nothing is reproduced ([section 9 of the evaluation summary](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md)). Details: [`r4_evaluation/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md), [`r4_cnn/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/summary.md), [`r4_cnn_ablation/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/summary.md) and [`r4_metadata_mlp/summary.md`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md).
+
+</details>
 
 <details>
 <summary>Reproduce R4 (not part of <code>run_pipeline.py</code>; run after the R2 pipeline, training on a GPU machine)</summary>
@@ -218,11 +233,11 @@ The CNN has the highest test Macro-F1 of all models (the best R3 model on test i
 On Windows with an NVIDIA GPU install the CUDA build of PyTorch first (see [Installing the project](#installing-the-project)). The log-Mel cache holds float16 copies of the train and validation spectrograms (about 0.7 GB, not committed).
 
 ```bash
-.venv/bin/python scripts/nn_run_all.py --device cuda --dry-run    # the plan
-.venv/bin/python scripts/nn_run_all.py --device cuda              # log-Mel cache, benchmark, CNN, ablation, one-time test evaluation, unified evaluation, summaries, notebooks, checks
+.venv/bin/python scripts/neural/nn_run_all.py --device cuda --dry-run    # the plan
+.venv/bin/python scripts/neural/nn_run_all.py --device cuda              # log-Mel cache, benchmark, CNN, ablation, one-time test evaluation, unified evaluation, summaries, notebooks, checks
 ```
 
-The steps, the expected files and what to check are in the [run book](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/README.md). Checkpoints, the cache and the logs are written outside Git; results on `cuda`, `mps` and `cpu` differ slightly, so all reported runs of a stage use one device.
+The steps, the expected files and what to check are in the [run book](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/README.md). Checkpoints, the cache and the logs are written outside Git; results on `cuda`, `mps` and `cpu` differ slightly, so all reported runs of a stage use one device. The notebooks in `notebooks/R4/` only display the saved results and run without a GPU. Training needs a GPU in practice (the reported runs used one; `--device cpu` and `--device mps` exist but were not used for the reported results). The independent grid check `nn_metadata_mlp.py --verify` reads per-trial records that training writes to a git-ignored folder, so it only works on the machine that trained. The README figure is redrawn with `python scripts/neural/nn_readme_figure.py`.
 
 </details>
 

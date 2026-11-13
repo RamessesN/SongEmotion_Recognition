@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO and Yiheng WANG |
 | Date | 13/11/2026 |
-| Code | `scripts/nn_evaluation.py`, `scripts/nn_test_evaluation.py` |
+| Code | `scripts/neural/nn_evaluation.py`, `scripts/neural/nn_test_evaluation.py` |
 | Config | `scripts/configs/nn_evaluation.yaml` |
 | Refs | [design.md](./design.md); [validation results](./results/validation/); [test results](./results/integration/); [synthetic hand-over](./synthetic_validation.md); [R4-allocation.md](../../overview/R4-allocation.md) |
 
@@ -12,7 +12,7 @@
 
 ## 1. Status
 
-Validation predictions of 16 R3 and R4 models and the single test evaluation of the frozen configurations (33 test runs) are combined here with the shared protocol metrics (class order Q1–Q4, Macro-F1 primary). The test split was evaluated once by Yuwei with [nn_test_evaluation.py](../../../scripts/nn_test_evaluation.py); the refit check against the committed validation results is [refit_check.csv](./test_predictions/refit_check.csv).
+Validation predictions of 16 R3 and R4 models and the single test evaluation of the frozen configurations (33 test runs) are combined here with the shared protocol metrics (class order Q1–Q4, Macro-F1 primary). The test split was evaluated once by Yuwei with [nn_test_evaluation.py](../../../scripts/neural/nn_test_evaluation.py); the refit check against the committed validation results is [refit_check.csv](./test_predictions/refit_check.csv).
 
 ## 2. Validation Macro-F1 of every model
 

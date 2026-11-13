@@ -1,5 +1,6 @@
-# Single environment for the whole R1/R2 pipeline. Python 3.13 on macOS (arm64).
-#   /opt/homebrew/bin/python3.13 -m venv .venv
+# Single environment for the whole project: the R1/R2 pipeline, the R3 baselines and the R4 neural networks.
+# Python 3.13 on macOS (arm64); the R4 GPU runs used Python 3.12.5 on Windows with the same versions.
+#   python3.13 -m venv .venv
 #   .venv/bin/python -m pip install -r requirements.txt
 # R4 (PyTorch). On macOS the line below installs the CPU/MPS build from PyPI. On Windows with an NVIDIA GPU
 # (RTX 50 series needs CUDA 12.8 or newer) install the CUDA build first, then the rest:

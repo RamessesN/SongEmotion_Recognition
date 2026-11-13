@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG |
 | Date | 08/11/2026 |
-| Code | [nn_evaluation.py](../../../scripts/nn_evaluation.py) |
+| Code | [nn_evaluation.py](../../../scripts/neural/nn_evaluation.py) |
 | Config | [nn_evaluation.yaml](../../../scripts/configs/nn_evaluation.yaml) |
 | Refs | [R4 allocation](../../overview/R4-allocation.md); [evaluation protocol](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [R3 design](../../R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/design.md) |
 
