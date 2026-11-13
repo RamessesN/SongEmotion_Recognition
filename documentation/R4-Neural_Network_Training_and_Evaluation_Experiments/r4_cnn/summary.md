@@ -65,7 +65,7 @@ On the same validation split the best R3 setting is RBF SVM on `low_variance` (m
 - **Single validation split.** Early stopping and the selection use the validation split, so the validation scores are optimistic; the unbiased estimate is the test evaluation, done once by Yuwei on the frozen configuration.
 - **Coarse grid.** 16 runs at one seed are not an architecture search.
 - **Modality comparison.** A difference to the R3 models cannot be attributed to the model family alone.
-- **No paper reproduction.** The CNN follows the direction of the 2024 arXiv v1 (Mel spectrogram and 2D convolutions) as an independent coursework implementation; it does not reproduce the paper's deep-learning result.
+- **No paper reproduction.** The deep baseline of the published paper (IEEE TAFFC 2026) is a frozen wav2vec2 embedding with dense layers; the CNN here is an independent coursework implementation trained from scratch on log-Mel spectrograms (the master plan notes that the 2024 arXiv v1 used Mel spectrograms and 2D convolutions). The comparison is in [r4_evaluation/summary.md](../r4_evaluation/summary.md), section 9.
 - **Devices.** Results on `cuda`, `mps` and `cpu` differ slightly; all runs of this stage used the device above.
 
 ## 7. Reproduction

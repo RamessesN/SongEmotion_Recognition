@@ -375,7 +375,7 @@ The loss uses cross-entropy; if class weights are used, they must be compared wi
 ### 8.4 Relationship to the Original Paper
 
 - 2024 arXiv v1 uses Mel spectrogram + four 2D convolutional blocks;
-- the arXiv v3 / 2026 paper changes to wav2vec2 embedding + DNN;
+- the arXiv v3 / 2026 paper changes to wav2vec2 embedding + DNN (the published IEEE TAFFC 2026 version reports 68.90% F1 for it on MERGE Audio Complete with the 70-15-15 split, against 70.12% for handcrafted features with an SVM; our comparison is in [`r4_evaluation/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md), section 9);
 - the CNN of this project follows the same direction as the v1 method, but is implemented as an independent coursework experiment;
 - we do not claim to reproduce the DL results of the latest version of the paper.
 

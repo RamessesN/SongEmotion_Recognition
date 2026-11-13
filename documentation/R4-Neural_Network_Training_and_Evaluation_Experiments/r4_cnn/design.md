@@ -113,5 +113,5 @@ Training is expected on the Windows NVIDIA RTX 5070 Ti with a CUDA 12.8+ PyTorch
 - **Grid scope.** The 16-run grid is deliberately small; it is not a full architecture search.
 - **Modality comparison.** The CNN uses log-Mel and the R3 models use handcrafted features, so a difference cannot be attributed to the model family alone.
 - **Q3/Q4.** The low-arousal pair is expected to remain the hardest boundary; the summary must report it rather than hide it.
-- **No paper reproduction.** The CNN follows the direction of the 2024 arXiv v1 (Mel spectrogram + 2D convolutions), but it is an independent coursework implementation, not a reproduction of the paper's deep-learning result.
+- **No paper reproduction.** The deep baseline of the published paper (Louro et al., IEEE TAFFC 2026) is a frozen wav2vec2 embedding with dense layers; this CNN is an independent coursework implementation trained from scratch on log-Mel spectrograms (the master plan notes that the 2024 arXiv v1 used Mel spectrograms and 2D convolutions). The paper's numbers are compared with ours in [r4_evaluation/summary.md](../r4_evaluation/summary.md), section 9, as context only.
 - **No test result here.** Yuwei evaluates the frozen configuration on test once.

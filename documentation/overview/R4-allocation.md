@@ -263,7 +263,7 @@ After all merge requests are ready, Yuwei:
 - [x] The test split was evaluated once, by Yuwei, after freezing.
 - [x] Overall and per-class metrics, confusion matrices, trainable parameters, device and compute cost are reported for all neural models.
 - [x] The neural models are compared with the R3 baselines; Q3/Q4 confusion, error overlap, artist overlap and the two duplicate sensitivity checks are analysed.
-- [ ] The results are placed against the MERGE paper reference with the differences stated, without claiming a reproduction.
+- [x] The results are placed against the MERGE paper reference with the differences stated, without claiming a reproduction.
 - [x] All code is tested and reproducible, and the documents and notebooks follow the repository format.
 
 ## 15. Reference Documents

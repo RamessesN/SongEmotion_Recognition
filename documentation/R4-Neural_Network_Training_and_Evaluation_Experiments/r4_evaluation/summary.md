@@ -134,7 +134,24 @@ Test Macro-F1 (mean over seeds) for the songs whose artist also appears in the t
 
 The best CNN setting (r4_cnn_ablation/CNN [A4;unweighted], 0.6681) against the best R3 model (r3_logistic_regression/Logistic Regression (softmax) on `none`, 0.6291) differs by +0.0390; H5 is **not decided**: the difference is smaller than the width of an R3 bootstrap interval (about 0.08). The CNN reads log-Mel spectrograms and the R3 models the handcrafted features, so the result compares modalities as well as models.
 
-## 9. Limitations
+## 9. Comparison with the MERGE paper
+
+| source | model | F1 on the 70-15-15 split |
+|---|---|---:|
+| Paper | Handcrafted features + SVM (ReliefF, Bayesian search) | 70.12% |
+| Paper | Frozen wav2vec2 embeddings + dense network | 68.90% |
+| This project | r4_cnn_ablation/CNN [A4;unweighted] (log-Mel CNN) | 66.81% |
+| This project | r4_cnn/Log-Mel CNN (log-Mel CNN) | 65.15% |
+| This project | r3_logistic_regression/Logistic Regression (softmax) on `none` (best R3 on test) | 62.91% |
+| This project | r3_svm/RBF SVM on `low_variance` | 60.55% |
+
+The paper (MERGE Audio Complete, the same dataset and the MERGE 70-15-15 split) reports 70.12% for handcrafted features with an SVM and 68.90% for a deep baseline on frozen wav2vec2 embeddings. Our best CNN is 2.1 points below the paper's deep baseline and 3.3 points below its SVM; our RBF SVM on the 75 compact features is 9.6 points below the paper's SVM.
+
+These are differences of setup, not a reproduction: the paper's F1 averaging is not stated; its deep baseline reads frozen speech-pretrained embeddings while ours is a CNN trained from scratch on log-Mel spectrograms; its classical features are specialised and selected with ReliefF while ours are 75 compact features; its hyperparameters come from a Bayesian search (early stopping on validation accuracy, patience 15) while ours come from small grids declared in advance (Macro-F1, patience 10); and our test split has 532 songs, so a difference of a few points is within the uncertainty (an R3 interval is about 0.08 wide).
+
+The error pattern agrees with the paper's confusion matrix (audio only, deep baseline, MERGE Bimodal Complete): there 37.6% of the Q3 songs are predicted as Q4 and 33.3% of the Q4 songs as Q3 (Q3 and Q4 correct 55.5% and 54.9%); for our best CNN on test the shares are 47.2% and 26.4% (mean over seeds, from section 5). Both find the low-arousal pair Q3/Q4 the hardest boundary.
+
+## 10. Limitations
 
 - **One test split.** About 532 songs per evaluation; the R3 intervals show how wide the uncertainty is.
 - **Three seeds.** Seed spread is a coarse estimate, and R3 models other than the Random Forest have one seed.

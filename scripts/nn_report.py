@@ -42,6 +42,11 @@ R4 = "documentation/R4-Neural_Network_Training_and_Evaluation_Experiments"
 DESIGN = "../../overview/R4-allocation.md"
 PROTOCOL = "../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md"
 
+## @brief Numbers of the MERGE paper (Louro et al., IEEE TAFFC 17(2), 2026), MERGE Audio Complete, Table III and Table IV.
+##        Classification F1 (%) on the official 70-15-15 split; the paper does not state the averaging of its F1.
+PAPER = {"svm_hf": 70.12, "dnn_wav2vec2": 68.90, "svm_hf_cv": 71.01, "dnn_wav2vec2_cv": 67.88,
+         "q3_correct": 55.5, "q4_correct": 54.9, "q3_to_q4": 37.6, "q4_to_q3": 33.3}
+
 
 # ----------------------------------------------------------------------------------------------
 # Small helpers
@@ -257,8 +262,9 @@ def cnn_summary(root: Path = ROOT, day: Optional[str] = None) -> str:
             "optimistic; the unbiased estimate is the test evaluation, done once by Yuwei on the frozen configuration.",
             f"- **Coarse grid.** {len(grid)} runs at one seed are not an architecture search.",
             "- **Modality comparison.** A difference to the R3 models cannot be attributed to the model family alone.",
-            "- **No paper reproduction.** The CNN follows the direction of the 2024 arXiv v1 (Mel spectrogram and 2D convolutions) as an "
-            "independent coursework implementation; it does not reproduce the paper's deep-learning result.",
+            "- **No paper reproduction.** The deep baseline of the published paper (IEEE TAFFC 2026) is a frozen wav2vec2 embedding with dense layers; the CNN here is an "
+            "independent coursework implementation trained from scratch on log-Mel spectrograms (the master plan notes that the 2024 arXiv v1 used Mel spectrograms and 2D convolutions). "
+            "The comparison is in [r4_evaluation/summary.md](../r4_evaluation/summary.md), section 9.",
             "- **Devices.** Results on `cuda`, `mps` and `cpu` differ slightly; all runs of this stage used the device above.\n"]
     out.append("## 7. Reproduction\n")
     out.append("```bash\npython scripts/nn_common.py --build-cache --jobs 4\npython scripts/nn_cnn.py --device cuda --freeze\n```\n")
@@ -457,7 +463,37 @@ def evaluation_summary(root: Path = ROOT, day: Optional[str] = None) -> str:
         out.append(f"The best CNN setting ({best_cnn.model}, {f4(best_cnn['mean'])}) against the best R3 model ({best_r3.model} on `{best_r3.feature_set}`, "
                    f"{f4(best_r3['mean'])}) differs by {diff:+.4f}; H5 is {verdict}. The CNN reads log-Mel spectrograms and the R3 models the handcrafted features, "
                    "so the result compares modalities as well as models.\n")
-    out.append("## 9. Limitations\n")
+    out.append("## 9. Comparison with the MERGE paper\n")
+    if cnn.empty or r3.empty:
+        out.append("The CNN or the R3 test results are missing, so no comparison with the paper is written here.\n")
+    else:
+        svm = test[test.model.str.contains("RBF SVM")]
+        rows = [("Paper", "Handcrafted features + SVM (ReliefF, Bayesian search)", f"{PAPER['svm_hf']:.2f}%"),
+                ("Paper", "Frozen wav2vec2 embeddings + dense network", f"{PAPER['dnn_wav2vec2']:.2f}%")]
+        rows += [("This project", f"{r.model} (log-Mel CNN)", f"{r['mean'] * 100:.2f}%") for _, r in cnn.iterrows()]
+        rows += [("This project", f"{best_r3.model} on `{best_r3.feature_set}` (best R3 on test)", f"{best_r3['mean'] * 100:.2f}%")]
+        if not svm.empty:
+            rows += [("This project", f"{svm.iloc[0].model} on `{svm.iloc[0].feature_set}`", f"{svm.iloc[0]['mean'] * 100:.2f}%")]
+        out.append(md_table([{"source": a_, "model": b_, "F1 on the 70-15-15 split": c_} for a_, b_, c_ in rows], ["source", "model", "F1 on the 70-15-15 split"], {"F1 on the 70-15-15 split"}))
+        gap_dnn, gap_svm = best_cnn["mean"] * 100 - PAPER["dnn_wav2vec2"], best_cnn["mean"] * 100 - PAPER["svm_hf"]
+        sentence = (f"\nThe paper (MERGE Audio Complete, the same dataset and the MERGE 70-15-15 split) reports {PAPER['svm_hf']:.2f}% for handcrafted features with an SVM and "
+                    f"{PAPER['dnn_wav2vec2']:.2f}% for a deep baseline on frozen wav2vec2 embeddings. Our best CNN is {abs(gap_dnn):.1f} points {'above' if gap_dnn > 0 else 'below'} the paper's deep baseline "
+                    f"and {abs(gap_svm):.1f} points {'above' if gap_svm > 0 else 'below'} its SVM")
+        if not svm.empty:
+            gap = svm.iloc[0]["mean"] * 100 - PAPER["svm_hf"]
+            sentence += f"; our RBF SVM on the 75 compact features is {abs(gap):.1f} points {'above' if gap > 0 else 'below'} the paper's SVM"
+        out.append(sentence + ".\n")
+        out.append("These are differences of setup, not a reproduction: the paper's F1 averaging is not stated; its deep baseline reads frozen speech-pretrained embeddings "
+                   "while ours is a CNN trained from scratch on log-Mel spectrograms; its classical features are specialised and selected with ReliefF while ours are 75 compact "
+                   "features; its hyperparameters come from a Bayesian search (early stopping on validation accuracy, patience 15) while ours come from small grids declared in advance "
+                   "(Macro-F1, patience 10); and our test split has 532 songs, so a difference of a few points is within the uncertainty (an R3 interval is about 0.08 wide).\n")
+        if "Q3_to_Q4" in q and (best_cnn.model, best_cnn.feature_set) in q.index:
+            row = q.loc[(best_cnn.model, best_cnn.feature_set)]
+            q34_ours = (f"{row['Q3_to_Q4']:.1%}", f"{row['Q4_to_Q3']:.1%}")
+            out.append(f"The error pattern agrees with the paper's confusion matrix (audio only, deep baseline, MERGE Bimodal Complete): there {PAPER['q3_to_q4']:.1f}% of the Q3 songs are predicted as Q4 and "
+                       f"{PAPER['q4_to_q3']:.1f}% of the Q4 songs as Q3 (Q3 and Q4 correct {PAPER['q3_correct']:.1f}% and {PAPER['q4_correct']:.1f}%); for our best CNN on test the shares are "
+                       f"{q34_ours[0]} and {q34_ours[1]} (mean over seeds, from section 5). Both find the low-arousal pair Q3/Q4 the hardest boundary.\n")
+    out.append("## 10. Limitations\n")
     out += ["- **One test split.** About 532 songs per evaluation; the R3 intervals show how wide the uncertainty is.",
             "- **Three seeds.** Seed spread is a coarse estimate, and R3 models other than the Random Forest have one seed.",
             *([f"- **CNN seeds.** {n}"] if (n := seed_note(root / R4 / "r4_cnn" / "results", short=True)) else []),
