@@ -112,7 +112,11 @@ class CnnAblationTests(unittest.TestCase):
         self.assertEqual(config["seeds"], [42, 43, 44])
         self.assertEqual(config["selection"], "validation_macro_f1")
         self.assertEqual(config["class_weights"], {"unweighted": "none", "weighted": "inverse_frequency"})
-        self.assertFalse(config["frozen"])
+        if config["frozen"]:                              # frozen after the official run: the selection is a declared pair
+            self.assertIn(config["selected"]["variant"], config["variants"])
+            self.assertIn(config["selected"]["class_weights"], config["class_weights"])
+        else:
+            self.assertIsNone(config["selected"])
 
     def test_invalid_configurations_are_rejected(self):
         """@brief Version, seeds, variants, widths, weighting and frozen errors raise."""
