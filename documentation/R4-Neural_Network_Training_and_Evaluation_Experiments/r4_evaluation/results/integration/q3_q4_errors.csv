@@ -1,0 +1,191 @@
+model,feature_set,split,seed,direction,errors,support,proportion
+r3_decision_tree/Decision Tree,low_variance,test,42,Q3_to_Q4,60,123,0.487805
+r3_decision_tree/Decision Tree,low_variance,test,42,Q4_to_Q3,27,139,0.194245
+r3_decision_tree/Decision Tree,low_variance,test,43,Q3_to_Q4,60,123,0.487805
+r3_decision_tree/Decision Tree,low_variance,test,43,Q4_to_Q3,27,139,0.194245
+r3_decision_tree/Decision Tree,low_variance,test,44,Q3_to_Q4,60,123,0.487805
+r3_decision_tree/Decision Tree,low_variance,test,44,Q4_to_Q3,27,139,0.194245
+r3_decision_tree/Decision Tree,low_variance,validation,42,Q3_to_Q4,48,123,0.390244
+r3_decision_tree/Decision Tree,low_variance,validation,42,Q4_to_Q3,25,139,0.179856
+r3_decision_tree/Decision Tree,low_variance,validation,43,Q3_to_Q4,48,123,0.390244
+r3_decision_tree/Decision Tree,low_variance,validation,43,Q4_to_Q3,25,139,0.179856
+r3_decision_tree/Decision Tree,low_variance,validation,44,Q3_to_Q4,48,123,0.390244
+r3_decision_tree/Decision Tree,low_variance,validation,44,Q4_to_Q3,25,139,0.179856
+r3_decision_tree/Decision Tree,none,validation,42,Q3_to_Q4,48,123,0.390244
+r3_decision_tree/Decision Tree,none,validation,42,Q4_to_Q3,25,139,0.179856
+r3_decision_tree/Decision Tree,none,validation,43,Q3_to_Q4,48,123,0.390244
+r3_decision_tree/Decision Tree,none,validation,43,Q4_to_Q3,25,139,0.179856
+r3_decision_tree/Decision Tree,none,validation,44,Q3_to_Q4,48,123,0.390244
+r3_decision_tree/Decision Tree,none,validation,44,Q4_to_Q3,25,139,0.179856
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,Q3_to_Q4,48,123,0.390244
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,Q4_to_Q3,35,139,0.251799
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,Q3_to_Q4,49,123,0.398374
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,Q4_to_Q3,31,139,0.223022
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,Q3_to_Q4,58,123,0.471545
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,Q4_to_Q3,29,139,0.208633
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,Q3_to_Q4,40,123,0.325203
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,Q4_to_Q3,49,139,0.352518
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,Q3_to_Q4,45,123,0.365854
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,Q4_to_Q3,39,139,0.280576
+r3_logistic_regression/Logistic Regression (softmax),none,test,42,Q3_to_Q4,58,123,0.471545
+r3_logistic_regression/Logistic Regression (softmax),none,test,42,Q4_to_Q3,43,139,0.309353
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,Q3_to_Q4,45,123,0.365854
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,Q4_to_Q3,44,139,0.316547
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,Q3_to_Q4,52,123,0.422764
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,Q4_to_Q3,31,139,0.223022
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,test,42,Q3_to_Q4,56,123,0.455285
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,test,42,Q4_to_Q3,36,139,0.258993
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,Q3_to_Q4,49,123,0.398374
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,Q4_to_Q3,27,139,0.194245
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,Q3_to_Q4,51,123,0.414634
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,Q4_to_Q3,27,139,0.194245
+r3_random_forest/Random Forest,low_variance,test,42,Q3_to_Q4,62,123,0.504065
+r3_random_forest/Random Forest,low_variance,test,42,Q4_to_Q3,22,139,0.158273
+r3_random_forest/Random Forest,low_variance,test,43,Q3_to_Q4,64,123,0.520325
+r3_random_forest/Random Forest,low_variance,test,43,Q4_to_Q3,25,139,0.179856
+r3_random_forest/Random Forest,low_variance,test,44,Q3_to_Q4,65,123,0.528455
+r3_random_forest/Random Forest,low_variance,test,44,Q4_to_Q3,30,139,0.215827
+r3_random_forest/Random Forest,low_variance,validation,42,Q3_to_Q4,47,123,0.382114
+r3_random_forest/Random Forest,low_variance,validation,42,Q4_to_Q3,23,139,0.165468
+r3_random_forest/Random Forest,low_variance,validation,43,Q3_to_Q4,50,123,0.406504
+r3_random_forest/Random Forest,low_variance,validation,43,Q4_to_Q3,24,139,0.172662
+r3_random_forest/Random Forest,low_variance,validation,44,Q3_to_Q4,50,123,0.406504
+r3_random_forest/Random Forest,low_variance,validation,44,Q4_to_Q3,24,139,0.172662
+r3_random_forest/Random Forest,none,validation,42,Q3_to_Q4,52,123,0.422764
+r3_random_forest/Random Forest,none,validation,42,Q4_to_Q3,24,139,0.172662
+r3_random_forest/Random Forest,none,validation,43,Q3_to_Q4,49,123,0.398374
+r3_random_forest/Random Forest,none,validation,43,Q4_to_Q3,26,139,0.187050
+r3_random_forest/Random Forest,none,validation,44,Q3_to_Q4,47,123,0.382114
+r3_random_forest/Random Forest,none,validation,44,Q4_to_Q3,22,139,0.158273
+r3_svm/RBF SVM,low_variance,test,42,Q3_to_Q4,42,123,0.341463
+r3_svm/RBF SVM,low_variance,test,42,Q4_to_Q3,44,139,0.316547
+r3_svm/RBF SVM,low_variance,validation,42,Q3_to_Q4,40,123,0.325203
+r3_svm/RBF SVM,low_variance,validation,42,Q4_to_Q3,38,139,0.273381
+r3_svm/RBF SVM,none,validation,42,Q3_to_Q4,51,123,0.414634
+r3_svm/RBF SVM,none,validation,42,Q4_to_Q3,33,139,0.237410
+r4_cnn/Log-Mel CNN,logmel,test,42,Q3_to_Q4,48,123,0.390244
+r4_cnn/Log-Mel CNN,logmel,test,42,Q4_to_Q3,44,139,0.316547
+r4_cnn/Log-Mel CNN,logmel,test,43,Q3_to_Q4,66,123,0.536585
+r4_cnn/Log-Mel CNN,logmel,test,43,Q4_to_Q3,29,139,0.208633
+r4_cnn/Log-Mel CNN,logmel,test,44,Q3_to_Q4,55,123,0.447154
+r4_cnn/Log-Mel CNN,logmel,test,44,Q4_to_Q3,33,139,0.237410
+r4_cnn/Log-Mel CNN,logmel,validation,42,Q3_to_Q4,35,123,0.284553
+r4_cnn/Log-Mel CNN,logmel,validation,42,Q4_to_Q3,29,139,0.208633
+r4_cnn/Log-Mel CNN,logmel,validation,43,Q3_to_Q4,60,123,0.487805
+r4_cnn/Log-Mel CNN,logmel,validation,43,Q4_to_Q3,24,139,0.172662
+r4_cnn/Log-Mel CNN,logmel,validation,44,Q3_to_Q4,52,123,0.422764
+r4_cnn/Log-Mel CNN,logmel,validation,44,Q4_to_Q3,25,139,0.179856
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,Q3_to_Q4,45,123,0.365854
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,Q4_to_Q3,24,139,0.172662
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,Q3_to_Q4,54,123,0.439024
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,Q4_to_Q3,31,139,0.223022
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,Q3_to_Q4,44,123,0.357724
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,Q4_to_Q3,35,139,0.251799
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,Q3_to_Q4,19,123,0.154472
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,Q4_to_Q3,54,139,0.388489
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,Q3_to_Q4,60,123,0.487805
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,Q4_to_Q3,25,139,0.179856
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,Q3_to_Q4,39,123,0.317073
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,Q4_to_Q3,45,139,0.323741
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,Q3_to_Q4,44,123,0.357724
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,Q4_to_Q3,52,139,0.374101
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,Q3_to_Q4,53,123,0.430894
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,Q4_to_Q3,28,139,0.201439
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,Q3_to_Q4,47,123,0.382114
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,Q4_to_Q3,42,139,0.302158
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,Q3_to_Q4,35,123,0.284553
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,Q4_to_Q3,57,139,0.410072
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,Q3_to_Q4,47,123,0.382114
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,Q4_to_Q3,25,139,0.179856
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,Q3_to_Q4,28,123,0.227642
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,Q4_to_Q3,58,139,0.417266
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,42,Q3_to_Q4,66,123,0.536585
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,42,Q4_to_Q3,32,139,0.230216
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,43,Q3_to_Q4,57,123,0.463415
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,43,Q4_to_Q3,26,139,0.187050
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,44,Q3_to_Q4,51,123,0.414634
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,44,Q4_to_Q3,52,139,0.374101
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,Q3_to_Q4,64,123,0.520325
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,Q4_to_Q3,35,139,0.251799
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,Q3_to_Q4,47,123,0.382114
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,Q4_to_Q3,23,139,0.165468
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,Q3_to_Q4,36,123,0.292683
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,Q4_to_Q3,42,139,0.302158
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,Q3_to_Q4,43,123,0.349593
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,Q4_to_Q3,64,139,0.460432
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,Q3_to_Q4,39,123,0.317073
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,Q4_to_Q3,58,139,0.417266
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,Q3_to_Q4,42,123,0.341463
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,Q4_to_Q3,30,139,0.215827
+r4_metadata_mlp/Metadata LR,M0,test,42,Q3_to_Q4,69,123,0.560976
+r4_metadata_mlp/Metadata LR,M0,test,42,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/Metadata LR,M0,test,43,Q3_to_Q4,69,123,0.560976
+r4_metadata_mlp/Metadata LR,M0,test,43,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/Metadata LR,M0,test,44,Q3_to_Q4,69,123,0.560976
+r4_metadata_mlp/Metadata LR,M0,test,44,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/Metadata LR,M0,validation,42,Q3_to_Q4,59,123,0.479675
+r4_metadata_mlp/Metadata LR,M0,validation,42,Q4_to_Q3,3,139,0.021583
+r4_metadata_mlp/Metadata LR,M0,validation,43,Q3_to_Q4,59,123,0.479675
+r4_metadata_mlp/Metadata LR,M0,validation,43,Q4_to_Q3,3,139,0.021583
+r4_metadata_mlp/Metadata LR,M0,validation,44,Q3_to_Q4,59,123,0.479675
+r4_metadata_mlp/Metadata LR,M0,validation,44,Q4_to_Q3,3,139,0.021583
+r4_metadata_mlp/Metadata LR,M1,test,42,Q3_to_Q4,27,123,0.219512
+r4_metadata_mlp/Metadata LR,M1,test,42,Q4_to_Q3,24,139,0.172662
+r4_metadata_mlp/Metadata LR,M1,test,43,Q3_to_Q4,27,123,0.219512
+r4_metadata_mlp/Metadata LR,M1,test,43,Q4_to_Q3,24,139,0.172662
+r4_metadata_mlp/Metadata LR,M1,test,44,Q3_to_Q4,27,123,0.219512
+r4_metadata_mlp/Metadata LR,M1,test,44,Q4_to_Q3,24,139,0.172662
+r4_metadata_mlp/Metadata LR,M1,validation,42,Q3_to_Q4,31,123,0.252033
+r4_metadata_mlp/Metadata LR,M1,validation,42,Q4_to_Q3,12,139,0.086331
+r4_metadata_mlp/Metadata LR,M1,validation,43,Q3_to_Q4,31,123,0.252033
+r4_metadata_mlp/Metadata LR,M1,validation,43,Q4_to_Q3,12,139,0.086331
+r4_metadata_mlp/Metadata LR,M1,validation,44,Q3_to_Q4,31,123,0.252033
+r4_metadata_mlp/Metadata LR,M1,validation,44,Q4_to_Q3,12,139,0.086331
+r4_metadata_mlp/Metadata MLP,M0,test,42,Q3_to_Q4,35,123,0.284553
+r4_metadata_mlp/Metadata MLP,M0,test,42,Q4_to_Q3,13,139,0.093525
+r4_metadata_mlp/Metadata MLP,M0,test,43,Q3_to_Q4,39,123,0.317073
+r4_metadata_mlp/Metadata MLP,M0,test,43,Q4_to_Q3,20,139,0.143885
+r4_metadata_mlp/Metadata MLP,M0,test,44,Q3_to_Q4,25,123,0.203252
+r4_metadata_mlp/Metadata MLP,M0,test,44,Q4_to_Q3,24,139,0.172662
+r4_metadata_mlp/Metadata MLP,M0,validation,42,Q3_to_Q4,26,123,0.211382
+r4_metadata_mlp/Metadata MLP,M0,validation,42,Q4_to_Q3,20,139,0.143885
+r4_metadata_mlp/Metadata MLP,M0,validation,43,Q3_to_Q4,23,123,0.186992
+r4_metadata_mlp/Metadata MLP,M0,validation,43,Q4_to_Q3,26,139,0.187050
+r4_metadata_mlp/Metadata MLP,M0,validation,44,Q3_to_Q4,15,123,0.121951
+r4_metadata_mlp/Metadata MLP,M0,validation,44,Q4_to_Q3,39,139,0.280576
+r4_metadata_mlp/Metadata MLP,M1,test,42,Q3_to_Q4,22,123,0.178862
+r4_metadata_mlp/Metadata MLP,M1,test,42,Q4_to_Q3,31,139,0.223022
+r4_metadata_mlp/Metadata MLP,M1,test,43,Q3_to_Q4,29,123,0.235772
+r4_metadata_mlp/Metadata MLP,M1,test,43,Q4_to_Q3,34,139,0.244604
+r4_metadata_mlp/Metadata MLP,M1,test,44,Q3_to_Q4,34,123,0.276423
+r4_metadata_mlp/Metadata MLP,M1,test,44,Q4_to_Q3,24,139,0.172662
+r4_metadata_mlp/Metadata MLP,M1,validation,42,Q3_to_Q4,21,123,0.170732
+r4_metadata_mlp/Metadata MLP,M1,validation,42,Q4_to_Q3,17,139,0.122302
+r4_metadata_mlp/Metadata MLP,M1,validation,43,Q3_to_Q4,27,123,0.219512
+r4_metadata_mlp/Metadata MLP,M1,validation,43,Q4_to_Q3,16,139,0.115108
+r4_metadata_mlp/Metadata MLP,M1,validation,44,Q3_to_Q4,32,123,0.260163
+r4_metadata_mlp/Metadata MLP,M1,validation,44,Q4_to_Q3,10,139,0.071942
+r4_metadata_mlp/ZeroR,M0,test,42,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M0,test,42,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M0,test,43,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M0,test,43,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M0,test,44,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M0,test,44,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M0,validation,42,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M0,validation,42,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M0,validation,43,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M0,validation,43,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M0,validation,44,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M0,validation,44,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M1,test,42,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M1,test,42,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M1,test,43,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M1,test,43,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M1,test,44,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M1,test,44,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M1,validation,42,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M1,validation,42,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M1,validation,43,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M1,validation,43,Q4_to_Q3,0,139,0.000000
+r4_metadata_mlp/ZeroR,M1,validation,44,Q3_to_Q4,123,123,1.000000
+r4_metadata_mlp/ZeroR,M1,validation,44,Q4_to_Q3,0,139,0.000000

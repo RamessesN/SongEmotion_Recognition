@@ -1,0 +1,96 @@
+model,feature_set,split,seed,run_count,device,preprocessing_seconds,training_seconds,prediction_seconds,prediction_samples,batch_size,trainable_parameters
+r3_decision_tree/Decision Tree,low_variance,test,42,1,cpu,,0.051518,0.000138,532,,
+r3_decision_tree/Decision Tree,low_variance,test,43,1,cpu,,0.051214,0.000123,532,,
+r3_decision_tree/Decision Tree,low_variance,test,44,1,cpu,,0.05113,0.000111,532,,
+r3_decision_tree/Decision Tree,low_variance,validation,42,1,cpu,,0.062584,0.00026,532,,
+r3_decision_tree/Decision Tree,low_variance,validation,43,1,cpu,,0.062062,0.000328,532,,
+r3_decision_tree/Decision Tree,low_variance,validation,44,1,cpu,,0.063379,0.000327,532,,
+r3_decision_tree/Decision Tree,none,validation,42,1,cpu,,0.210513,0.000454,532,,
+r3_decision_tree/Decision Tree,none,validation,43,1,cpu,,0.225706,0.000619,532,,
+r3_decision_tree/Decision Tree,none,validation,44,1,cpu,,0.228694,0.000574,532,,
+r3_logistic_regression/Logistic Regression (ovr),low_variance,validation,42,1,cpu,,0.027715,0.000187,532,,
+r3_logistic_regression/Logistic Regression (ovr),mutual_information,validation,42,1,cpu,,0.017697,0.000159,532,,
+r3_logistic_regression/Logistic Regression (ovr),none,validation,42,1,cpu,,0.008978,0.000205,532,,
+r3_logistic_regression/Logistic Regression (softmax),low_variance,validation,42,1,cpu,,0.032826,9.8e-05,532,,
+r3_logistic_regression/Logistic Regression (softmax),mutual_information,validation,42,1,cpu,,0.007861,8.1e-05,532,,
+r3_logistic_regression/Logistic Regression (softmax),none,test,42,1,cpu,,0.04548,0.000148,532,,
+r3_logistic_regression/Logistic Regression (softmax),none,validation,42,1,cpu,,0.041319,9.9e-05,532,,
+r3_naive_bayes/Gaussian Naive Bayes,low_variance,validation,42,1,cpu,,0.000824,0.000215,532,,
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,test,42,1,cpu,,0.000819,0.000187,532,,
+r3_naive_bayes/Gaussian Naive Bayes,mutual_information,validation,42,1,cpu,,0.000666,0.000151,532,,
+r3_naive_bayes/Gaussian Naive Bayes,none,validation,42,1,cpu,,0.000711,0.000213,532,,
+r3_random_forest/Random Forest,low_variance,test,42,1,cpu,,9.869864,0.025611,532,,
+r3_random_forest/Random Forest,low_variance,test,43,1,cpu,,9.905631,0.02257,532,,
+r3_random_forest/Random Forest,low_variance,test,44,1,cpu,,9.833024,0.026597,532,,
+r3_random_forest/Random Forest,low_variance,validation,42,1,cpu,,14.629256,0.034276,532,,
+r3_random_forest/Random Forest,low_variance,validation,43,1,cpu,,14.495152,0.034771,532,,
+r3_random_forest/Random Forest,low_variance,validation,44,1,cpu,,14.520228,0.033448,532,,
+r3_random_forest/Random Forest,none,validation,42,1,cpu,,15.985225,0.034437,532,,
+r3_random_forest/Random Forest,none,validation,43,1,cpu,,16.056306,0.034416,532,,
+r3_random_forest/Random Forest,none,validation,44,1,cpu,,16.029109,0.036285,532,,
+r3_svm/RBF SVM,low_variance,test,42,1,cpu,,0.114903,0.036151,532,,
+r3_svm/RBF SVM,low_variance,validation,42,1,cpu,,0.111314,0.038199,532,,
+r3_svm/RBF SVM,none,validation,42,1,cpu,,0.09437,0.04211,532,,
+r4_cnn/Log-Mel CNN,logmel,test,42,1,cuda,,496.633225,29.9546,532,32.0,389828.0
+r4_cnn/Log-Mel CNN,logmel,test,43,1,cuda,,131.185865,26.422028,532,32.0,389828.0
+r4_cnn/Log-Mel CNN,logmel,test,44,1,cuda,,448.27734,26.256173,532,32.0,389828.0
+r4_cnn/Log-Mel CNN,logmel,validation,42,1,cuda,,918.597232,1.643651,532,32.0,389828.0
+r4_cnn/Log-Mel CNN,logmel,validation,43,1,cuda,,262.196742,1.641965,532,32.0,389828.0
+r4_cnn/Log-Mel CNN,logmel,validation,44,1,cuda,,878.823482,1.71917,532,32.0,389828.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,42,1,cuda,,1507.184016,3.015603,532,32.0,389828.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,43,1,cuda,,667.39871,1.046646,532,32.0,389828.0
+r4_cnn_ablation/CNN [A0;unweighted],logmel,validation,44,1,cuda,,404.301049,1.030166,532,32.0,389828.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,42,1,cuda,,247.948259,1.009888,532,32.0,389828.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,43,1,cuda,,269.18295,1.005339,532,32.0,389828.0
+r4_cnn_ablation/CNN [A1;unweighted],logmel,validation,44,1,cuda,,296.085159,0.937044,532,32.0,389828.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,42,1,cuda,,155.067403,0.99473,532,32.0,389828.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,43,1,cuda,,440.10241,1.06107,532,32.0,389828.0
+r4_cnn_ablation/CNN [A2;unweighted],logmel,validation,44,1,cuda,,202.361111,1.011695,532,32.0,389828.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,42,1,cuda,,236.38864,0.966754,532,32.0,389828.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,43,1,cuda,,499.431334,0.993222,532,32.0,389828.0
+r4_cnn_ablation/CNN [A3;unweighted],logmel,validation,44,1,cuda,,265.017486,1.049349,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,42,1,cuda,,305.970549,27.084427,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,43,1,cuda,,553.773712,26.980065,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,test,44,1,cuda,,278.174432,23.608487,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,42,1,cuda,,293.45327,0.99327,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,43,1,cuda,,507.862588,0.996178,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;unweighted],logmel,validation,44,1,cuda,,275.873932,1.012754,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,42,1,cuda,,145.221551,0.969934,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,43,1,cuda,,249.839263,1.033871,532,32.0,389828.0
+r4_cnn_ablation/CNN [A4;weighted],logmel,validation,44,1,cuda,,597.114298,1.047124,532,32.0,389828.0
+r4_metadata_mlp/Metadata LR,M0,test,42,1,cpu,,,,532,,
+r4_metadata_mlp/Metadata LR,M0,test,43,1,cpu,,,,532,,
+r4_metadata_mlp/Metadata LR,M0,test,44,1,cpu,,,,532,,
+r4_metadata_mlp/Metadata LR,M0,validation,42,1,cpu,,0.010174,0.000214,532,,
+r4_metadata_mlp/Metadata LR,M0,validation,43,1,cpu,,0.010271,0.000301,532,,
+r4_metadata_mlp/Metadata LR,M0,validation,44,1,cpu,,0.010722,0.000225,532,,
+r4_metadata_mlp/Metadata LR,M1,test,42,1,cpu,,,,532,,
+r4_metadata_mlp/Metadata LR,M1,test,43,1,cpu,,,,532,,
+r4_metadata_mlp/Metadata LR,M1,test,44,1,cpu,,,,532,,
+r4_metadata_mlp/Metadata LR,M1,validation,42,1,cpu,,0.029991,0.000401,532,,
+r4_metadata_mlp/Metadata LR,M1,validation,43,1,cpu,,0.029861,0.000253,532,,
+r4_metadata_mlp/Metadata LR,M1,validation,44,1,cpu,,0.026255,0.000253,532,,
+r4_metadata_mlp/Metadata MLP,M0,test,42,1,cuda,,3.217494,0.008191,532,64.0,1412.0
+r4_metadata_mlp/Metadata MLP,M0,test,43,1,cuda,,6.940283,0.007971,532,64.0,1412.0
+r4_metadata_mlp/Metadata MLP,M0,test,44,1,cuda,,4.046489,0.007763,532,64.0,1412.0
+r4_metadata_mlp/Metadata MLP,M0,validation,42,1,cuda,,6.165535,0.01743,532,64.0,1412.0
+r4_metadata_mlp/Metadata MLP,M0,validation,43,1,cuda,,12.808057,0.015431,532,64.0,1412.0
+r4_metadata_mlp/Metadata MLP,M0,validation,44,1,cuda,,6.810652,0.017897,532,64.0,1412.0
+r4_metadata_mlp/Metadata MLP,M1,test,42,1,cuda,,4.292253,0.00874,532,64.0,21124.0
+r4_metadata_mlp/Metadata MLP,M1,test,43,1,cuda,,3.023082,0.007804,532,64.0,21124.0
+r4_metadata_mlp/Metadata MLP,M1,test,44,1,cuda,,3.683332,0.008646,532,64.0,21124.0
+r4_metadata_mlp/Metadata MLP,M1,validation,42,1,cuda,,7.525008,0.015877,532,64.0,21124.0
+r4_metadata_mlp/Metadata MLP,M1,validation,43,1,cuda,,5.468218,0.013517,532,64.0,21124.0
+r4_metadata_mlp/Metadata MLP,M1,validation,44,1,cuda,,6.335197,0.015876,532,64.0,21124.0
+r4_metadata_mlp/ZeroR,M0,test,42,1,cpu,,,,532,,
+r4_metadata_mlp/ZeroR,M0,test,43,1,cpu,,,,532,,
+r4_metadata_mlp/ZeroR,M0,test,44,1,cpu,,,,532,,
+r4_metadata_mlp/ZeroR,M0,validation,42,1,cpu,,0.00036,0.000303,532,,
+r4_metadata_mlp/ZeroR,M0,validation,43,1,cpu,,0.000388,0.000304,532,,
+r4_metadata_mlp/ZeroR,M0,validation,44,1,cpu,,0.000329,0.000293,532,,
+r4_metadata_mlp/ZeroR,M1,test,42,1,cpu,,,,532,,
+r4_metadata_mlp/ZeroR,M1,test,43,1,cpu,,,,532,,
+r4_metadata_mlp/ZeroR,M1,test,44,1,cpu,,,,532,,
+r4_metadata_mlp/ZeroR,M1,validation,42,1,cpu,,0.000368,0.000297,532,,
+r4_metadata_mlp/ZeroR,M1,validation,43,1,cpu,,0.000366,0.000296,532,,
+r4_metadata_mlp/ZeroR,M1,validation,44,1,cpu,,0.000423,0.000454,532,,

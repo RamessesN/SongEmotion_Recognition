@@ -1,0 +1,64 @@
+r4_run,r3_run,split,n_samples,r4_errors,r3_errors,common_errors,union_errors,jaccard,both_correct,prediction_disagreements
+"[""r4_cnn/Log-Mel CNN"",""logmel"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,171,210,107,274,0.390511,258,190
+"[""r4_cnn/Log-Mel CNN"",""logmel"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,206,210,125,291,0.429553,241,196
+"[""r4_cnn/Log-Mel CNN"",""logmel"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,176,210,107,279,0.383513,253,202
+"[""r4_cnn/Log-Mel CNN"",""logmel"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,153,189,95,247,0.384615,285,175
+"[""r4_cnn/Log-Mel CNN"",""logmel"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,193,189,114,268,0.425373,264,186
+"[""r4_cnn/Log-Mel CNN"",""logmel"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,157,189,104,242,0.429752,290,168
+"[""r4_cnn_ablation/CNN [A0;unweighted]"",""logmel"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,161,189,101,249,0.405622,283,174
+"[""r4_cnn_ablation/CNN [A0;unweighted]"",""logmel"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,209,189,115,283,0.406360,249,207
+"[""r4_cnn_ablation/CNN [A0;unweighted]"",""logmel"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,166,189,100,255,0.392157,277,183
+"[""r4_cnn_ablation/CNN [A1;unweighted]"",""logmel"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,192,189,112,269,0.416357,263,189
+"[""r4_cnn_ablation/CNN [A1;unweighted]"",""logmel"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,178,189,109,258,0.422481,274,180
+"[""r4_cnn_ablation/CNN [A1;unweighted]"",""logmel"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,184,189,108,265,0.407547,267,192
+"[""r4_cnn_ablation/CNN [A2;unweighted]"",""logmel"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,205,189,113,281,0.402135,251,200
+"[""r4_cnn_ablation/CNN [A2;unweighted]"",""logmel"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,172,189,106,255,0.415686,277,180
+"[""r4_cnn_ablation/CNN [A2;unweighted]"",""logmel"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,195,189,114,270,0.422222,262,189
+"[""r4_cnn_ablation/CNN [A3;unweighted]"",""logmel"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,201,189,117,273,0.428571,259,199
+"[""r4_cnn_ablation/CNN [A3;unweighted]"",""logmel"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,149,189,98,240,0.408333,292,168
+"[""r4_cnn_ablation/CNN [A3;unweighted]"",""logmel"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,180,189,111,258,0.430233,274,183
+"[""r4_cnn_ablation/CNN [A4;unweighted]"",""logmel"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,185,210,98,297,0.329966,235,233
+"[""r4_cnn_ablation/CNN [A4;unweighted]"",""logmel"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,159,210,102,267,0.382022,265,189
+"[""r4_cnn_ablation/CNN [A4;unweighted]"",""logmel"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,180,210,109,281,0.387900,251,208
+"[""r4_cnn_ablation/CNN [A4;unweighted]"",""logmel"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,192,189,109,272,0.400735,260,198
+"[""r4_cnn_ablation/CNN [A4;unweighted]"",""logmel"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,156,189,104,241,0.431535,291,161
+"[""r4_cnn_ablation/CNN [A4;unweighted]"",""logmel"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,166,189,106,249,0.425703,283,174
+"[""r4_cnn_ablation/CNN [A4;weighted]"",""logmel"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,230,189,118,301,0.392027,231,223
+"[""r4_cnn_ablation/CNN [A4;weighted]"",""logmel"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,209,189,117,281,0.416370,251,210
+"[""r4_cnn_ablation/CNN [A4;weighted]"",""logmel"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,163,189,100,252,0.396825,280,178
+"[""r4_metadata_mlp/Metadata LR"",""M0"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,374,210,156,428,0.364486,104,388
+"[""r4_metadata_mlp/Metadata LR"",""M0"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,374,210,156,428,0.364486,104,388
+"[""r4_metadata_mlp/Metadata LR"",""M0"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,374,210,156,428,0.364486,104,388
+"[""r4_metadata_mlp/Metadata LR"",""M0"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,371,189,147,413,0.355932,119,367
+"[""r4_metadata_mlp/Metadata LR"",""M0"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,371,189,147,413,0.355932,119,367
+"[""r4_metadata_mlp/Metadata LR"",""M0"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,371,189,147,413,0.355932,119,367
+"[""r4_metadata_mlp/Metadata LR"",""M1"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,246,210,109,347,0.314121,185,300
+"[""r4_metadata_mlp/Metadata LR"",""M1"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,246,210,109,347,0.314121,185,300
+"[""r4_metadata_mlp/Metadata LR"",""M1"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,246,210,109,347,0.314121,185,300
+"[""r4_metadata_mlp/Metadata LR"",""M1"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,237,189,113,313,0.361022,219,261
+"[""r4_metadata_mlp/Metadata LR"",""M1"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,237,189,113,313,0.361022,219,261
+"[""r4_metadata_mlp/Metadata LR"",""M1"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,237,189,113,313,0.361022,219,261
+"[""r4_metadata_mlp/Metadata MLP"",""M0"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,362,210,153,419,0.365155,113,372
+"[""r4_metadata_mlp/Metadata MLP"",""M0"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,360,210,153,417,0.366906,115,366
+"[""r4_metadata_mlp/Metadata MLP"",""M0"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,363,210,155,418,0.370813,114,372
+"[""r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,344,189,143,390,0.366667,142,345
+"[""r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,337,189,136,390,0.348718,142,347
+"[""r4_metadata_mlp/Metadata MLP"",""M0"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,345,189,141,393,0.358779,139,342
+"[""r4_metadata_mlp/Metadata MLP"",""M1"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,241,210,105,346,0.303468,186,303
+"[""r4_metadata_mlp/Metadata MLP"",""M1"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,256,210,113,353,0.320113,179,306
+"[""r4_metadata_mlp/Metadata MLP"",""M1"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,247,210,113,344,0.328488,188,295
+"[""r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,217,189,106,300,0.353333,232,251
+"[""r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,219,189,107,301,0.355482,231,249
+"[""r4_metadata_mlp/Metadata MLP"",""M1"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,220,189,109,300,0.363333,232,248
+"[""r4_metadata_mlp/ZeroR"",""M0"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,393,210,146,457,0.319475,75,394
+"[""r4_metadata_mlp/ZeroR"",""M0"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,393,210,146,457,0.319475,75,394
+"[""r4_metadata_mlp/ZeroR"",""M0"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,393,210,146,457,0.319475,75,394
+"[""r4_metadata_mlp/ZeroR"",""M0"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,393,189,134,448,0.299107,84,389
+"[""r4_metadata_mlp/ZeroR"",""M0"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,393,189,134,448,0.299107,84,389
+"[""r4_metadata_mlp/ZeroR"",""M0"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,393,189,134,448,0.299107,84,389
+"[""r4_metadata_mlp/ZeroR"",""M1"",""test"",42]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,393,210,146,457,0.319475,75,394
+"[""r4_metadata_mlp/ZeroR"",""M1"",""test"",43]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,393,210,146,457,0.319475,75,394
+"[""r4_metadata_mlp/ZeroR"",""M1"",""test"",44]","[""r3_svm/RBF SVM"",""low_variance"",""test"",42]",test,532,393,210,146,457,0.319475,75,394
+"[""r4_metadata_mlp/ZeroR"",""M1"",""validation"",42]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,393,189,134,448,0.299107,84,389
+"[""r4_metadata_mlp/ZeroR"",""M1"",""validation"",43]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,393,189,134,448,0.299107,84,389
+"[""r4_metadata_mlp/ZeroR"",""M1"",""validation"",44]","[""r3_svm/RBF SVM"",""low_variance"",""validation"",42]",validation,532,393,189,134,448,0.299107,84,389

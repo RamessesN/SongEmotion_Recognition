@@ -1,0 +1,96 @@
+model,input_type,feature_set,split,seed,run_count,macro_f1,accuracy,balanced_accuracy,macro_precision,macro_recall
+r3_decision_tree/Decision Tree,acoustic_features,low_variance,test,42,1,0.581232,0.592105,0.585566,0.594552,0.585566
+r3_decision_tree/Decision Tree,acoustic_features,low_variance,test,43,1,0.581232,0.592105,0.585566,0.594552,0.585566
+r3_decision_tree/Decision Tree,acoustic_features,low_variance,test,44,1,0.581232,0.592105,0.585566,0.594552,0.585566
+r3_decision_tree/Decision Tree,acoustic_features,low_variance,validation,42,1,0.591608,0.599624,0.593748,0.606794,0.593748
+r3_decision_tree/Decision Tree,acoustic_features,low_variance,validation,43,1,0.591608,0.599624,0.593748,0.606794,0.593748
+r3_decision_tree/Decision Tree,acoustic_features,low_variance,validation,44,1,0.591608,0.599624,0.593748,0.606794,0.593748
+r3_decision_tree/Decision Tree,acoustic_features,none,validation,42,1,0.591608,0.599624,0.593748,0.606794,0.593748
+r3_decision_tree/Decision Tree,acoustic_features,none,validation,43,1,0.591608,0.599624,0.593748,0.606794,0.593748
+r3_decision_tree/Decision Tree,acoustic_features,none,validation,44,1,0.591608,0.599624,0.593748,0.606794,0.593748
+r3_logistic_regression/Logistic Regression (ovr),acoustic_features,low_variance,validation,42,1,0.610602,0.614662,0.61147,0.611524,0.61147
+r3_logistic_regression/Logistic Regression (ovr),acoustic_features,mutual_information,validation,42,1,0.58154,0.588346,0.58401,0.581752,0.58401
+r3_logistic_regression/Logistic Regression (ovr),acoustic_features,none,validation,42,1,0.602719,0.612782,0.606869,0.603777,0.606869
+r3_logistic_regression/Logistic Regression (softmax),acoustic_features,low_variance,validation,42,1,0.618948,0.620301,0.618486,0.622312,0.618486
+r3_logistic_regression/Logistic Regression (softmax),acoustic_features,mutual_information,validation,42,1,0.587955,0.590226,0.587363,0.591052,0.587363
+r3_logistic_regression/Logistic Regression (softmax),acoustic_features,none,test,42,1,0.629148,0.631579,0.627112,0.63751,0.627112
+r3_logistic_regression/Logistic Regression (softmax),acoustic_features,none,validation,42,1,0.619136,0.620301,0.617443,0.622354,0.617443
+r3_naive_bayes/Gaussian Naive Bayes,acoustic_features,low_variance,validation,42,1,0.539118,0.546992,0.540954,0.550111,0.540954
+r3_naive_bayes/Gaussian Naive Bayes,acoustic_features,mutual_information,test,42,1,0.554122,0.56391,0.558222,0.562579,0.558222
+r3_naive_bayes/Gaussian Naive Bayes,acoustic_features,mutual_information,validation,42,1,0.560331,0.569549,0.563324,0.570081,0.563324
+r3_naive_bayes/Gaussian Naive Bayes,acoustic_features,none,validation,42,1,0.556923,0.565789,0.559541,0.567254,0.559541
+r3_random_forest/Random Forest,acoustic_features,low_variance,test,42,1,0.608728,0.618421,0.611452,0.628602,0.611452
+r3_random_forest/Random Forest,acoustic_features,low_variance,test,43,1,0.612969,0.62406,0.616829,0.629522,0.616829
+r3_random_forest/Random Forest,acoustic_features,low_variance,test,44,1,0.591607,0.601504,0.594454,0.60499,0.594454
+r3_random_forest/Random Forest,acoustic_features,low_variance,validation,42,1,0.64696,0.654135,0.648485,0.660183,0.648485
+r3_random_forest/Random Forest,acoustic_features,low_variance,validation,43,1,0.643879,0.652256,0.646326,0.656276,0.646326
+r3_random_forest/Random Forest,acoustic_features,low_variance,validation,44,1,0.636466,0.644737,0.638871,0.650683,0.638871
+r3_random_forest/Random Forest,acoustic_features,none,validation,42,1,0.633685,0.642857,0.636442,0.648055,0.636442
+r3_random_forest/Random Forest,acoustic_features,none,validation,43,1,0.639935,0.646617,0.641057,0.652014,0.641057
+r3_random_forest/Random Forest,acoustic_features,none,validation,44,1,0.645679,0.652256,0.646524,0.65877,0.646524
+r3_svm/RBF SVM,acoustic_features,low_variance,test,42,1,0.605451,0.605263,0.602663,0.614965,0.602663
+r3_svm/RBF SVM,acoustic_features,low_variance,validation,42,1,0.642576,0.644737,0.641175,0.648378,0.641175
+r3_svm/RBF SVM,acoustic_features,none,validation,42,1,0.628128,0.635338,0.629931,0.632536,0.629931
+r4_cnn/Log-Mel CNN,log_mel_spectrogram,logmel,test,42,1,0.677717,0.678571,0.676246,0.685591,0.676246
+r4_cnn/Log-Mel CNN,log_mel_spectrogram,logmel,test,43,1,0.605015,0.612782,0.606558,0.617692,0.606558
+r4_cnn/Log-Mel CNN,log_mel_spectrogram,logmel,test,44,1,0.671679,0.669173,0.665208,0.693024,0.665208
+r4_cnn/Log-Mel CNN,log_mel_spectrogram,logmel,validation,42,1,0.707957,0.712406,0.710129,0.719004,0.710129
+r4_cnn/Log-Mel CNN,log_mel_spectrogram,logmel,validation,43,1,0.624488,0.637218,0.629989,0.638055,0.629989
+r4_cnn/Log-Mel CNN,log_mel_spectrogram,logmel,validation,44,1,0.700208,0.704887,0.699199,0.71678,0.699199
+r4_cnn_ablation/CNN [A0;unweighted],log_mel_spectrogram,logmel,validation,42,1,0.686432,0.697368,0.691632,0.692186,0.691632
+r4_cnn_ablation/CNN [A0;unweighted],log_mel_spectrogram,logmel,validation,43,1,0.610541,0.607143,0.604746,0.648005,0.604746
+r4_cnn_ablation/CNN [A0;unweighted],log_mel_spectrogram,logmel,validation,44,1,0.683096,0.68797,0.683383,0.695644,0.683383
+r4_cnn_ablation/CNN [A1;unweighted],log_mel_spectrogram,logmel,validation,42,1,0.62781,0.639098,0.640417,0.660424,0.640417
+r4_cnn_ablation/CNN [A1;unweighted],log_mel_spectrogram,logmel,validation,43,1,0.6553,0.665414,0.65788,0.672674,0.65788
+r4_cnn_ablation/CNN [A1;unweighted],log_mel_spectrogram,logmel,validation,44,1,0.656068,0.654135,0.653474,0.677342,0.653474
+r4_cnn_ablation/CNN [A2;unweighted],log_mel_spectrogram,logmel,validation,42,1,0.619423,0.614662,0.612594,0.637232,0.612594
+r4_cnn_ablation/CNN [A2;unweighted],log_mel_spectrogram,logmel,validation,43,1,0.675646,0.676692,0.671042,0.698421,0.671042
+r4_cnn_ablation/CNN [A2;unweighted],log_mel_spectrogram,logmel,validation,44,1,0.627498,0.633459,0.630185,0.647688,0.630185
+r4_cnn_ablation/CNN [A3;unweighted],log_mel_spectrogram,logmel,validation,42,1,0.622248,0.62218,0.621964,0.673224,0.621964
+r4_cnn_ablation/CNN [A3;unweighted],log_mel_spectrogram,logmel,validation,43,1,0.715509,0.719925,0.715414,0.729397,0.715414
+r4_cnn_ablation/CNN [A3;unweighted],log_mel_spectrogram,logmel,validation,44,1,0.660731,0.661654,0.662803,0.67514,0.662803
+r4_cnn_ablation/CNN [A4;unweighted],log_mel_spectrogram,logmel,test,42,1,0.644604,0.652256,0.645517,0.66903,0.645517
+r4_cnn_ablation/CNN [A4;unweighted],log_mel_spectrogram,logmel,test,43,1,0.698092,0.701128,0.695807,0.712324,0.695807
+r4_cnn_ablation/CNN [A4;unweighted],log_mel_spectrogram,logmel,test,44,1,0.661712,0.661654,0.658611,0.666016,0.658611
+r4_cnn_ablation/CNN [A4;unweighted],log_mel_spectrogram,logmel,validation,42,1,0.630023,0.639098,0.631908,0.646438,0.631908
+r4_cnn_ablation/CNN [A4;unweighted],log_mel_spectrogram,logmel,validation,43,1,0.700537,0.706767,0.701838,0.70906,0.701838
+r4_cnn_ablation/CNN [A4;unweighted],log_mel_spectrogram,logmel,validation,44,1,0.687222,0.68797,0.685894,0.689004,0.685894
+r4_cnn_ablation/CNN [A4;weighted],log_mel_spectrogram,logmel,validation,42,1,0.575551,0.567669,0.568335,0.612631,0.568335
+r4_cnn_ablation/CNN [A4;weighted],log_mel_spectrogram,logmel,validation,43,1,0.618003,0.607143,0.60727,0.665946,0.60727
+r4_cnn_ablation/CNN [A4;weighted],log_mel_spectrogram,logmel,validation,44,1,0.696083,0.693609,0.690784,0.711819,0.690784
+r4_metadata_mlp/Metadata LR,metadata,M0,test,42,1,0.199342,0.296992,0.286638,0.211276,0.286638
+r4_metadata_mlp/Metadata LR,metadata,M0,test,43,1,0.199342,0.296992,0.286638,0.211276,0.286638
+r4_metadata_mlp/Metadata LR,metadata,M0,test,44,1,0.199342,0.296992,0.286638,0.211276,0.286638
+r4_metadata_mlp/Metadata LR,metadata,M0,validation,42,1,0.208528,0.302632,0.292555,0.244126,0.292555
+r4_metadata_mlp/Metadata LR,metadata,M0,validation,43,1,0.208528,0.302632,0.292555,0.244126,0.292555
+r4_metadata_mlp/Metadata LR,metadata,M0,validation,44,1,0.208528,0.302632,0.292555,0.244126,0.292555
+r4_metadata_mlp/Metadata LR,metadata,M1,test,42,1,0.517363,0.537594,0.530727,0.525584,0.530727
+r4_metadata_mlp/Metadata LR,metadata,M1,test,43,1,0.517363,0.537594,0.530727,0.525584,0.530727
+r4_metadata_mlp/Metadata LR,metadata,M1,test,44,1,0.517363,0.537594,0.530727,0.525584,0.530727
+r4_metadata_mlp/Metadata LR,metadata,M1,validation,42,1,0.534872,0.554511,0.54761,0.552485,0.54761
+r4_metadata_mlp/Metadata LR,metadata,M1,validation,43,1,0.534872,0.554511,0.54761,0.552485,0.54761
+r4_metadata_mlp/Metadata LR,metadata,M1,validation,44,1,0.534872,0.554511,0.54761,0.552485,0.54761
+r4_metadata_mlp/Metadata MLP,metadata,M0,test,42,1,0.288937,0.319549,0.314675,0.29004,0.314675
+r4_metadata_mlp/Metadata MLP,metadata,M0,test,43,1,0.308985,0.323308,0.319149,0.314431,0.319149
+r4_metadata_mlp/Metadata MLP,metadata,M0,test,44,1,0.306966,0.317669,0.315601,0.317231,0.315601
+r4_metadata_mlp/Metadata MLP,metadata,M0,validation,42,1,0.336502,0.353383,0.349775,0.351531,0.349775
+r4_metadata_mlp/Metadata MLP,metadata,M0,validation,43,1,0.352056,0.366541,0.363036,0.36566,0.363036
+r4_metadata_mlp/Metadata MLP,metadata,M0,validation,44,1,0.336995,0.351504,0.349732,0.350299,0.349732
+r4_metadata_mlp/Metadata MLP,metadata,M1,test,42,1,0.531739,0.546992,0.541475,0.539069,0.541475
+r4_metadata_mlp/Metadata MLP,metadata,M1,test,43,1,0.509434,0.518797,0.514344,0.515805,0.514344
+r4_metadata_mlp/Metadata MLP,metadata,M1,test,44,1,0.512215,0.535714,0.527771,0.519829,0.527771
+r4_metadata_mlp/Metadata MLP,metadata,M1,validation,42,1,0.583736,0.592105,0.587806,0.592347,0.587806
+r4_metadata_mlp/Metadata MLP,metadata,M1,validation,43,1,0.578306,0.588346,0.584309,0.585872,0.584309
+r4_metadata_mlp/Metadata MLP,metadata,M1,validation,44,1,0.565246,0.586466,0.578321,0.586971,0.578321
+r4_metadata_mlp/ZeroR,metadata,M0,test,42,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M0,test,43,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M0,test,44,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M0,validation,42,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M0,validation,43,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M0,validation,44,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M1,test,42,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M1,test,43,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M1,test,44,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M1,validation,42,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M1,validation,43,1,0.103577,0.261278,0.25,0.06532,0.25
+r4_metadata_mlp/ZeroR,metadata,M1,validation,44,1,0.103577,0.261278,0.25,0.06532,0.25
