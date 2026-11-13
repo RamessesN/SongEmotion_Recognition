@@ -120,7 +120,7 @@ class ReportTests(unittest.TestCase):
                         loader=fake_loader, configs=self.frozen_configs())
         ne.run(config, root=self.root, integration=True, test_predictions=[self.root / p for p in final["prediction_files"]])
         text = report.evaluation_summary(self.root, "12/11/2026")
-        self.assertComplete(text, 8)
+        self.assertComplete(text, 9)
         self.assertIn("H5 stays open", text)
         self.assertIn("Validation Macro-F1 of every model", text)
 

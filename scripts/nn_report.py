@@ -390,7 +390,24 @@ def evaluation_summary(root: Path = ROOT, day: Optional[str] = None) -> str:
         out.append(f"Test Macro-F1 without the {int(kept.n_excluded.max())} test songs whose confirmed duplicate recording is in validation "
                    "([duplicate_sensitivity.csv](./results/integration/duplicate_sensitivity.csv)); the largest change against the table in "
                    f"section 3 is {float((merged['after'] - merged['mean']).abs().max()):.4f}.\n")
-    out.append("## 7. Hypothesis H5 (CNN against the traditional models)\n")
+    out.append("## 7. Artist overlap\n")
+    artist = read(fin / "artist_overlap.csv")
+    artist = artist[(artist.split == "test") & artist.cohort.isin(["seen_in_train", "unseen_in_train"])]
+    if artist.empty:
+        out.append("The artist cohorts are not available in this checkout ([artist_overlap.csv](./results/integration/artist_overlap.csv)); Artist is used for this analysis only, never as a model input.\n")
+    else:
+        cohort = artist.groupby(["model", "feature_set", "cohort"]).agg(n=("n_samples", "first"), f1=("macro_f1", "mean")).reset_index()
+        wide = cohort.pivot(index=["model", "feature_set"], columns="cohort", values=["f1", "n"])
+        rows = [{"model": m, "input": f, "artist in train (n)": int(r[("n", "seen_in_train")]), "artist in train F1": f4(r[("f1", "seen_in_train")]),
+                 "artist not in train (n)": int(r[("n", "unseen_in_train")]), "artist not in train F1": f4(r[("f1", "unseen_in_train")]),
+                 "difference": f"{r[('f1', 'seen_in_train')] - r[('f1', 'unseen_in_train')]:+.4f}"} for (m, f), r in wide.iterrows()]
+        out.append(md_table(rows, ["model", "input", "artist in train (n)", "artist in train F1", "artist not in train (n)", "artist not in train F1", "difference"],
+                            {"artist in train (n)", "artist in train F1", "artist not in train (n)", "artist not in train F1", "difference"}))
+        higher = sum(1 for row in rows if float(row["difference"]) > 0)
+        out.append(f"\nTest Macro-F1 (mean over seeds) for the songs whose artist also appears in the train split and for the others "
+                   f"([artist_overlap.csv](./results/integration/artist_overlap.csv)); {higher} of the {len(rows)} settings score higher on the songs whose artist is in train. "
+                   "Artist is used for this analysis only, never as a model input, and the two groups differ in class and genre composition, so the difference is descriptive.\n")
+    out.append("## 8. Hypothesis H5 (CNN against the traditional models)\n")
     cnn = test[test.model.str.contains("CNN")]
     r3 = test[test.model.str.startswith("r3_")]
     if cnn.empty or r3.empty:
@@ -404,7 +421,7 @@ def evaluation_summary(root: Path = ROOT, day: Optional[str] = None) -> str:
         out.append(f"The best CNN setting ({best_cnn.model}, {f4(best_cnn['mean'])}) against the best R3 model ({best_r3.model} on `{best_r3.feature_set}`, "
                    f"{f4(best_r3['mean'])}) differs by {diff:+.4f}; H5 is {verdict}. The CNN reads log-Mel spectrograms and the R3 models the handcrafted features, "
                    "so the result compares modalities as well as models.\n")
-    out.append("## 8. Limitations\n")
+    out.append("## 9. Limitations\n")
     out += ["- **One test split.** About 532 songs per evaluation; the R3 intervals show how wide the uncertainty is.",
             "- **Three seeds.** Seed spread is a coarse estimate, and R3 models other than the Random Forest have one seed.",
             "- **Different devices.** The metadata MLP was selected on another GPU than the one used for the refit; `refit_check.csv` shows the size of the difference.",
