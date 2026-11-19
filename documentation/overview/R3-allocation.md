@@ -222,12 +222,12 @@ These rules keep the repository in the structure agreed in R1 and R2. If a rule 
 
 ### 9.9 Checks before a merge request
 
-- [ ] `python -m unittest discover -s scripts/tests -p "test_*.py"` passes.
-- [ ] Your script runs from the repository root and reproduces your `results/`.
-- [ ] `python scripts/run_pipeline.py --verify` still reports all checksums matching (your work must not change R2 outputs).
-- [ ] The notebook runs without errors and has no absolute paths.
-- [ ] Links in your documents resolve; dates are `DD/MM/YYYY`; no files outside your own paths changed (`git diff --stat origin/main` shows only your files).
-- [ ] No test data was used, the commit messages follow Conventional Commits, and nothing was committed to `main` directly.
+- [x] `python -m unittest discover -s scripts/tests -p "test_*.py"` passes.
+- [x] Your script runs from the repository root and reproduces your `results/`.
+- [x] `python scripts/run_pipeline.py --verify` still reports all checksums matching (your work must not change R2 outputs).
+- [x] The notebook runs without errors and has no absolute paths.
+- [x] Links in your documents resolve; dates are `DD/MM/YYYY`; no files outside your own paths changed (`git diff --stat origin/main` shows only your files).
+- [x] No test data was used, the commit messages follow Conventional Commits, and nothing was committed to `main` directly.
 
 ### 9.10 When something goes wrong
 
