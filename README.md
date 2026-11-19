@@ -1,15 +1,17 @@
 # Data Mining and Machine Learning Group Coursework
 
-**Group:** Group 13
-**Project:** Song emotion recognition: predicting the valence–arousal quadrant (Q1–Q4) of a 30-second clip from audio and metadata.
+**Group:** Undergraduate-Group-13
+**Project:** Four-Quadrant Song Emotion Recognition from Audio Representations and Metadata
 
 ## Group Members
 
-1. Liangkun Chen - lc2108
-2. Yuwei Zhao - yz2135
-3. Yiheng Wang - yw2092
-4. Kaiyuan Zhang - kz2021
-5. Guandu Zhao - gz2007
+| Name | HWU ID | Git commit author(s) |
+|---|---|---|
+| Liangkun Chen | lc2108 | `KunLiangChen` |
+| Yuwei Zhao | yz2135 | `Stanley Zhao`, `RamessesN` |
+| Yiheng Wang | yw2092 | `WANG, Yiheng`, `man_tou` |
+| Kaiyuan Zhang | kz2021 | `ZHANG, Kaiyuan` |
+| Guandu Zhao | gz2007 | `ZHAO, Guandu`, `KagamineRia` |
 
 ## Initial Project Proposal
 
@@ -49,14 +51,14 @@ Weeks follow the coursework calendar (Week 1 starts on 14/09/2026; report deadli
 - [x] **Week 8 (w/c 02/11/2026) — M2: data preparation and exploration (R2).** Quality audit, standardisation, 75 acoustic features, log-Mel statistics, metadata encoding, EDA, PCA, clustering and train-only feature selection; one-command pipeline with MD5 verification.
 - [x] **Week 9 (w/c 09/11/2026) — M3: traditional baselines (R3).** Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression and RBF SVM on the acoustic features; settings chosen on validation from grids declared in advance, the frozen configurations evaluated once on test, with bootstrap intervals, paired tests and the hypothesis check.
 - [x] **Week 10 (w/c 16/11/2026) — M4: neural networks (R4).** Log-Mel CNN and an independent metadata MLP (with and without Genres); three fixed seeds where resources permit.
-- [ ] **Week 11 (w/c 23/11/2026) — M5: final evaluation and report.** Freeze configurations, evaluate the test split once, add the two duplicate sensitivity checks, finish the 6-page report; the repository is final on 27/11/2026.
+- [ ] **Week 11 (w/c 23/11/2026) — M5: final report and repository check.** The configurations were frozen and the test split was evaluated once in M3 and M4, including the two duplicate sensitivity checks. What remains is the 6-page report and the final check of the repository, which is final on 27/11/2026.
 - [ ] **Week 12 (w/c 30/11/2026) — presentation and peer assessment.**
 
-The weeks for M3 to M5 are our plan and will be updated as the project progresses.
+M0 to M4 are completed; M5 and the presentation follow the coursework calendar.
 
 ## Project status
 
-R1 (topic and direction), R2 (data analysis and exploration) and R3 (baselines) and R4 (neural networks) are done; what remains is the final report. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocations and what each task delivered are [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md), [`R3-allocation.md`](documentation/overview/R3-allocation.md) and [`R4-allocation.md`](documentation/overview/R4-allocation.md).
+R1 (topic and direction), R2 (data analysis and exploration), R3 (baselines) and R4 (neural networks) are done; what remains is the final report. The plan, with the status of every part, is [`Master_Plan-v1.2.md`](documentation/overview/Master_Plan-v1.2.md); the task allocations and what each task delivered are [`R1_R2-allocation.md`](documentation/overview/R1_R2-allocation.md), [`R3-allocation.md`](documentation/overview/R3-allocation.md) and [`R4-allocation.md`](documentation/overview/R4-allocation.md).
 
 ## Repository layout
 
@@ -152,7 +154,7 @@ Other notes:
 
 ### R2. Data Analysis and Exploration
 
-**What is predicted:** nothing yet; R2 prepares the inputs of the Q1–Q4 classifiers (clustering is unsupervised). **Predicting from:** the 3,554 clips and their metadata. **Contents:** manifest, audio quality audit, standardised audio, 75 acoustic features, log-Mel statistics, 29 metadata dimensions, EDA, PCA, K-Means/EM clustering and train-only feature selection, all fitted on the training split. **Location:** `scripts/`, `notebooks/R2/` and [`documentation/R2-Data_Analysis_and_Exploration/`](documentation/R2-Data_Analysis_and_Exploration/).
+**What is predicted:** nothing yet; R2 prepares the inputs of the Q1–Q4 classifiers (clustering is unsupervised). **Predicting from:** the 3,554 clips and their metadata. **Contents:** manifest, audio quality audit, standardised audio, 75 acoustic features, log-Mel statistics, 29 metadata dimensions, EDA, PCA, K-Means/EM clustering and train-only feature selection, all fitted on the training split. **Location:** [`scripts/data_prep/`](scripts/data_prep/), [`scripts/features/`](scripts/features/), [`notebooks/R2/`](notebooks/R2/) and [`documentation/R2-Data_Analysis_and_Exploration/`](documentation/R2-Data_Analysis_and_Exploration/).
 
 | Result | Value | Details |
 |---|---|---|
@@ -165,7 +167,7 @@ Other notes:
 
 ### R3. Baseline Training and Evaluation Experiments
 
-**What is predicted:** the quadrant Q1–Q4. **Predicting from:** the 75 handcrafted acoustic features, optionally filtered (`none` 75, `low_variance` 67, `mutual_information` 30). **Method:** five models (Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM); every grid and selection rule was declared in advance, settings were chosen on the validation split only, and the frozen configurations were evaluated on test once. **Location:** `scripts/baselines/`, `notebooks/R3/`, [`documentation/R3-Baseline_Training_and_Evaluation_Experiments/`](documentation/R3-Baseline_Training_and_Evaluation_Experiments/).
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** the 75 handcrafted acoustic features, optionally filtered (`none` 75, `low_variance` 67, `mutual_information` 30). **Method:** five models (Decision Tree, Random Forest, Gaussian Naive Bayes, Logistic Regression, RBF SVM); every grid and selection rule was declared in advance, settings were chosen on the validation split only, and the frozen configurations were evaluated on test once. **Location:** [`scripts/baselines/`](scripts/baselines/), [`notebooks/R3/`](notebooks/R3/), [`documentation/R3-Baseline_Training_and_Evaluation_Experiments/`](documentation/R3-Baseline_Training_and_Evaluation_Experiments/).
 
 | Model (frozen configuration) | Validation Macro-F1 | Test Macro-F1 | 95% interval (test) |
 |---|---:|---:|---|
@@ -205,7 +207,7 @@ On the reference machines Naive Bayes, SVM and Decision Tree reproduce the commi
 
 ### R4. Neural Networks
 
-**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN; 29 encoded safe metadata columns (M1) or their 4 numeric columns (M0) for the MLP. **Method:** PyTorch; a shared module with the reference networks, grids declared in advance, early stopping on validation Macro-F1, three seeds (42–44), and every frozen configuration evaluated once on test. **Location:** `scripts/neural/`, `notebooks/R4/`, [`documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/).
+**What is predicted:** the quadrant Q1–Q4. **Predicting from:** log-Mel spectrograms (128 × 938) for the 2D CNN; 29 encoded safe metadata columns (M1) or their 4 numeric columns (M0) for the MLP. **Method:** PyTorch; a shared module with the reference networks, grids declared in advance, early stopping on validation Macro-F1, three seeds (42–44), and every frozen configuration evaluated once on test. **Location:** [`scripts/neural/`](scripts/neural/), [`notebooks/R4/`](notebooks/R4/), [`documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/).
 
 | Model (frozen configuration) | Validation Macro-F1 (mean ± SD, seeds 42–44) | Test Macro-F1 (mean ± SD) |
 |---|---|---|
@@ -243,4 +245,8 @@ The steps, the expected files and what to check are in the [run book](documentat
 
 ## Documentation
 
-The `documentation/` directory is updated weekly with completed work, decisions, experiment settings and remaining tasks: [`overview/`](documentation/overview/) (plan and task allocation), [`R1-Project_Topic_and_Direction/`](documentation/R1-Project_Topic_and_Direction/), [`R2-Data_Analysis_and_Exploration/`](documentation/R2-Data_Analysis_and_Exploration/) and the weekly [`meetings/`](documentation/meetings/).
+The `documentation/` directory is updated weekly with completed work, decisions, experiment settings and remaining tasks: [`overview/`](documentation/overview/) (plan, task allocations and GenAI disclosure), [`R1-Project_Topic_and_Direction/`](documentation/R1-Project_Topic_and_Direction/), [`R2-Data_Analysis_and_Exploration/`](documentation/R2-Data_Analysis_and_Exploration/), [`R3-Baseline_Training_and_Evaluation_Experiments/`](documentation/R3-Baseline_Training_and_Evaluation_Experiments/), [`R4-Neural_Network_Training_and_Evaluation_Experiments/`](documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/) and the weekly [`meetings/`](documentation/meetings/).
+
+## Use of Generative AI
+
+Generative AI tools were used in a limited manner for coding assistance, debugging and English proofreading in accordance with Section 8 of the coursework specification. All code and outputs were reviewed and verified by the team (unit tests, MD5 checksums and frozen configurations), and no GenAI tool was used to generate the prose of the final report. Full details are recorded in [`GenAI_Disclosure.md`](documentation/overview/GenAI_Disclosure.md) and reproduced in the report appendix.
