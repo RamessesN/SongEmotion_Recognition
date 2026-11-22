@@ -41,13 +41,8 @@ flowchart TD
     OUT --> EVAL["Unified model evaluation"]
 
     classDef done fill:#fde68a,stroke:#b45309,color:#000;
-    classDef todo fill:#e5e7eb,stroke:#6b7280,color:#000;
-    class DS,SPLIT,AUD,META,WAV,HF,LM,FS,CLU,ALLOW done;
-    class ML,CNN,MLP,OUT,EVAL todo;
-    class ML done;
+    class DS,SPLIT,AUD,META,WAV,HF,LM,FS,CLU,ALLOW,ML,CNN,MLP,OUT,EVAL done;
 ```
-
-Yellow: implemented in R1/R2/R3 and the R4 metadata MLP. Grey: the R4 CNN and the final cross-model evaluation, in progress.
 
 ---
 
@@ -517,7 +512,7 @@ Also report:
 - [x] Completes the metadata leakage audit;
 - [x] Has an interpretable comparison against the paper baseline;
 - [x] Includes License, attribution and data distribution rules;
-- [ ] Fill in the actual model results and compute cost after implementation;
+- [x] Fill in the actual model results and compute cost after implementation (README, the stage `summary.md` files and `compute_cost.csv`);
 - [ ] Re-check the Canvas rubric and the submission details before submitting.
 
 ---
@@ -541,7 +536,7 @@ Also report:
 5. Spectrograms are generated on demand; only the train statistics are cached (`data/processed/logmel/`);
 6. feature selection and clustering (done).
 
-### Phase 3: R3
+### Phase 3: R3 *(done)*
 
 1. DT;
 2. GNB;
@@ -550,7 +545,7 @@ Also report:
 5. validation hyperparameter tuning;
 6. Interpret feature importance and Decision Tree rules.
 
-### Phase 4: R4
+### Phase 4: R4 *(done)*
 
 1. Small CNN sanity check;
 2. Full CNN + early stopping;
@@ -558,9 +553,7 @@ Also report:
 4. Metadata MLP M0/M1;
 5. Optional M2 Styles ablation.
 
-Status (13/11/2026): steps 1 to 4 are done; step 5 is deferred to the evaluation phase.
-
-### Phase 5: Unified Evaluation
+### Phase 5: Unified Evaluation *(done)*
 
 1. Freeze the configuration;
 2. One-time test evaluation;

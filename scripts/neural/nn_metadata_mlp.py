@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """R4: metadata MLP M0/M1 and same-input linear/majority references.
 Author: Kaiyuan ZHANG
 

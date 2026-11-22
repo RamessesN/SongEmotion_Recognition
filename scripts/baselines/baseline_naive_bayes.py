@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R3: Gaussian Naive Bayes baseline on the handcrafted acoustic features
 Author: Liangkun CHEN

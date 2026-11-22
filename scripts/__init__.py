@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """Project scripts, grouped by stage.
 
 data_prep/  index, split, audio quality, EDA   (R2)

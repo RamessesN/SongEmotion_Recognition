@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R2: One-command data preparation pipeline with MD5 verification
 Author: Yuwei ZHAO

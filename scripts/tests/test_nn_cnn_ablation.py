@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the CNN augmentation and class-weight ablation
 Author: Liangkun CHEN

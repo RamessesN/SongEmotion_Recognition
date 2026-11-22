@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """Draw the small test-result figure shown in the README (R4 section).
 
 @brief  One dot per seed, a diamond for the mean and a bar for the sample SD of the test Macro-F1 of the

@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """Synthetic contract and hand-calculation tests for unified R4 evaluation.
 Author: Yiheng WANG
 @brief Verify seed comparison, analysis, curves and isolation without torch/data.

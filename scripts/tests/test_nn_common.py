@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the shared neural network interface
 Author: Yuwei ZHAO

@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """Synthetic CPU tests for the metadata MLP stage.
 Author: Kaiyuan ZHANG
 
