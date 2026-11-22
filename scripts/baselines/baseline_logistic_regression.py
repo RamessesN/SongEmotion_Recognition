@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """R3: acoustic Logistic Regression and stage-local train/validation input restoration.
 Author: Kaiyuan ZHANG
 

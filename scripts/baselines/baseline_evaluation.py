@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """R3 unified evaluation and cross-model error analysis.
 Author: Yiheng WANG
 

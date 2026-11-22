@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R4: Timing benchmark of the reference CNN
 Author: Yuwei ZHAO

@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R1/R2: Shared audio loader
 Author: Yuwei ZHAO

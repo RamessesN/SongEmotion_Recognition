@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R2: Train-only PCA exploration of the acoustic features
 Author: Yiheng WANG

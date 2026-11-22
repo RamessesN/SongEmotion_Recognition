@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R2: Metadata encoding and acoustic feature selection (entry point)
 Author: Kaiyuan ZHANG

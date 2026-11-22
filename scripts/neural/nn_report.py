@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R4: Write the stage summaries from the saved result files
 Author: Yuwei ZHAO

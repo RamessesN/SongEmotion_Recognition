@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """Synthetic tests for the R3 unified evaluation contract.
 Author: Yiheng WANG
 @brief Test metrics, alignment, sensitivity, metadata and test isolation without data.
