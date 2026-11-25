@@ -1,0 +1,55 @@
+% Title page in the style of the Heriot-Watt MACS letter template
+% (Overleaf, Oliver Lemon, CC BY 4.0): small header block on the left,
+% university logo on the right, centred bold title below.
+% Content is limited to the four items required by the Submission Details:
+% title, group name, repository link, members with matriculation numbers.
+\begin{titlepage}
+\onecolumn
+\thispagestyle{empty}
+\noindent\hfill
+\begin{minipage}[t]{16.4cm}
+  \vspace{0pt}
+  % ---------- header: group block (left) and logo (right) ----------
+  \begin{minipage}[t]{11.6cm}
+    \vspace{0pt}
+    \normalsize
+    {\Large\bfseries Undergraduate-Group-13}\\[18pt]
+    Repository:\\[3pt]
+    {\color{blue}
+     \url{https://gitlab-student.macs.hw.ac.uk/lc2108/f-21-dl-2026-27-ug-group-13}}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{4.35cm}
+    \hspace{-0.5pt}% logo top level with the cap height of the group name
+    \raggedleft
+    \includegraphics[width=4.35cm]{hw_logo.pdf}\hspace*{-1.5pt}% the image has a thin white margin on the right
+  \end{minipage}
+
+  \vspace{5cm}
+
+  % ---------- title ----------
+  \begin{center}
+    {\fontsize{23}{28}\selectfont\bfseries Four-Quadrant Song Emotion Recognition from\\[0.2em]
+     Audio Representations and Metadata\par}
+
+    \vspace{3.2cm}
+
+    % ---------- members ----------
+    \renewcommand{\arraystretch}{1.4}
+    % two equal-width columns, each centred
+    \begin{tabular}{@{}>{\centering\arraybackslash}p{5.4cm}>{\centering\arraybackslash}p{5.4cm}@{}}
+      \toprule
+      \textbf{Group Member} & \textbf{Matriculation Number} \\
+      \midrule
+      Yuwei Zhao    & H00460398 \\
+      Liangkun Chen & H00460464 \\
+      Kaiyuan Zhang & H00460468 \\
+      Guandu Zhao   & H00460397 \\
+      Yiheng Wang   & H00460378 \\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+\end{minipage}%
+\hfill\null
+\end{titlepage}
+\twocolumn

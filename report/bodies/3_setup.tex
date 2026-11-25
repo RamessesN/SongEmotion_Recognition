@@ -1,4 +1,33 @@
 \section{Experimental Setup}
 \label{sec:setup}
 
-TODO
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig2_pipeline_v2.pdf}
+\caption{Overview of the experimental pipeline, comparing R3 classical machine learning baselines, R4 log-Mel CNN models and ablations, and R4 metadata models checked for leakage.}
+\label{fig:pipeline}
+\end{figure*}
+
+Fig.~\ref{fig:pipeline} shows how the classical baselines (R3), the log-Mel CNN and the metadata models (R4) share one protocol. Every scaler, selector, metadata encoder, and normalisation statistic is fitted on the 2,490 training songs. Hyperparameters are chosen from pre-declared grids on the 532 validation songs, frozen in YAML, and each configuration is evaluated once on the 532 test songs. For the R2 clustering described in Section~\ref{sec:dataset}, K-Means and diagonal covariance EM were run on the 30 PCs obtained from the training split, with $k\in\{2,\dots,10\}$, selecting $k$ without labels: silhouette score for K-Means ($k=2$) and BIC for EM ($k=5$). The clusters were used for analysis, not as inputs to R3 or R4.
+
+\subsection{Traditional Acoustic Baselines (R3)}
+We compared three feature sets using \texttt{StratifiedGroupKFold}, with groups formed from confirmed duplicate recordings, and an L2 logistic regression ($C=1$): \texttt{low\_variance} (MinMax scaling + variance $>0.01$, 67 features; CV Macro-F1 $0.6303\pm0.0195$), \texttt{none} (all 75; $0.6271\pm0.0177$), and \texttt{mutual\_information} (top 30; $0.6215\pm0.0198$). Five \texttt{scikit-learn}~\cite{pedregosa2011scikit} classifiers were tuned over the applicable feature sets.
+\begin{itemize}
+  \item Decision Tree: a grid of 240 configurations ($\times 3$ seeds) over \texttt{none}/\texttt{low\_var}, Gini/entropy, depth $\in\{3,5,8,12,\text{None}\}$, leaf $\in\{1,5,20\}$, \texttt{ccp\_alpha}. Frozen: \texttt{low\_var}, Gini, depth 5, leaf 20, $\alpha=0$. We also report overfitting diagnostics across depths and training shares (30\%, 60\%, 100\%), together with impurity-based feature importance.
+  \item Random Forest: 16 settings ($\times 3$ seeds)~\cite{breiman2001rf}. Frozen: \texttt{low\_var}, 500 trees, \texttt{max\_features} $=0.3$, leaf 1.
+  \item Gaussian Naive Bayes: All 3 feature sets, \texttt{var\_smoothing} $\in[10^{-9},10^{-1}]$. Frozen: \texttt{MI}, $10^{-3}$.
+  \item Logistic Regression: L2 softmax/OvR across 3 feature sets and $C$. Frozen: softmax, \texttt{none}, $C=100$, unweighted.
+  \item RBF SVM: Grid over \texttt{none}/\texttt{low\_var}, $C\in\{0.1,1,10,100\}$, $\gamma\in\{\text{scale},10^{-3},10^{-2},10^{-1}\}$~\cite{cortes1995svm}. Frozen: \texttt{low\_var}, $C=10$, $\gamma=0.01$.
+\end{itemize}
+
+\subsection{Log-Mel 2D CNN and Ablations (R4)}
+Our 2D CNN in \texttt{PyTorch}~\cite{paszke2019pytorch} takes the $128\times 938$ standardised log-Mel spectrograms and passes them through sequential \texttt{Conv2d--BN--ReLU--MaxPool} blocks, global pooling, dropout, and a 4-way linear head. Training uses AdamW~\cite{loshchilov2019adamw} with weight decay $10^{-4}$, batch 32, up to 100 epochs, and early stopping with patience 10 on validation Macro-F1. A grid of 16 runs (seed 42) selected four blocks, 32 base channels (389,828 params), dropout $0.3$, and learning rate $\text{lr}=3\times 10^{-4}$. The frozen configuration was repeated over seeds 42--44.
+
+An ablation over three seeds was run on the four-block reference CNN ($\text{lr}=10^{-3}$), evaluating masking in the SpecAugment style~\cite{park2019specaugment} and time shifts under five settings: no augmentation, time masking (94 frames), frequency masking (13 bins), time+frequency masking, and SpecAugment with time shift ($\pm 47$ frames; \texttt{SpecAug+Shift}). On the best \texttt{SpecAug+Shift} setting, unweighted cross-entropy was compared with inverse-frequency class weights. All CNN runs were executed on CUDA GPUs using a float16 spectrum cache.
+
+\subsection{Leakage-free Metadata MLP (R4)}
+MLPs with two hidden layers were tuned separately on the metadata 4 dims set and 29 dims set, over 36 configurations $\times 3$ seeds (216 fits; AdamW, batch 64, up to 200 epochs, patience 20). The frozen winners use LayerNorm and learning rate $\text{lr}=0.003$, with hidden width 32 and dropout $0.1$ for the 4 dims set (1,412 params), and hidden width 128 and dropout $0.3$ for the 29 dims set (21,124 params). As non-neural references, we include an L2 logistic regression on the same inputs ($C=10$ on the 4 dims set, $C=1$ on 29 dims set) and majority-class ZeroR baseline that predicts Q4.
+
+\subsection{Evaluation Metrics and Statistical Tests}
+
+We benchmark models by Macro-F1. Q2 is the easiest quadrant, and accuracy alone would let its high scores cover the poor Q3 results. We also report accuracy, per-class F1, and row-normalised confusion matrices. Most R3 models give the same result on every run, so we measure their uncertainty with paired bootstrap 95\% confidence intervals over 2,000 resamples and exact McNemar tests with Holm correction~\cite{holm1979simple}. Models trained with several seeds report the standard deviation over seeds 42--44. Table~\ref{tab:hyper_cost} lists the full hyperparameters and inference timings.

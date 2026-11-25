@@ -1,4 +1,94 @@
 \section{Results}
 \label{sec:results}
 
-TODO
+\subsection{Overall Model Performance}
+
+Table~\ref{tab:main_results} lists the 12 frozen configurations, and Fig.~\ref{fig:macro_f1} visualises their test Macro-F1, with 95\% bootstrap confidence intervals for R3 and three-seed standard deviations for R4.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\caption{Validation and Test Results. The Bold and Underline Denote the Best and Second Best}
+\label{tab:main_results}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lllrrrrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Input} & \textbf{Seeds} & \textbf{Val. F1} & \textbf{Test F1} & \textbf{Test Acc.} & \textbf{Q3 F1} & \textbf{Q3$\rightarrow$Q4} & \textbf{Q4$\rightarrow$Q3} \\
+\midrule
+\rowcolor{rowtint}
+CNN (SpecAug+Shift) & \texttt{logmel} & 3 & $\underline{0.6726 \pm 0.0375}$ & $\mathbf{0.6681 \pm 0.0273}$ & \textbf{0.6717} & \textbf{0.502} & 47.2\% & 26.4\% \\
+Log-Mel CNN (no aug.) & \texttt{logmel} & 3 & $\mathbf{0.6776 \pm 0.0461}$ & $\underline{0.6515 \pm 0.0403}$ & \underline{0.6535} & \underline{0.492} & 45.8\% & 25.4\% \\
+\midrule
+Log.\ Reg.\ (softmax) & \texttt{none} (75) & 1 & 0.6191 & 0.6291 & 0.6316 & 0.448 & 47.2\% & 30.9\% \\
+RBF SVM & \texttt{low\_var} (67) & 1 & 0.6426 & 0.6055 & 0.6053 & 0.479 & 34.1\% & 31.7\% \\
+Random Forest & \texttt{low\_var} (67) & 3 & $0.6424 \pm 0.0054$ & $0.6044 \pm 0.0113$ & 0.6147 & 0.407 & 51.8\% & 18.5\% \\
+Decision Tree & \texttt{low\_var} (67) & 3 & $0.5916 \pm 0.0000$ & $0.5812 \pm 0.0000$ & 0.5921 & 0.398 & 48.8\% & 19.4\% \\
+Gaussian Naive Bayes & \texttt{MI} (30) & 1 & 0.5603 & 0.5541 & 0.5639 & 0.365 & 45.5\% & 25.9\% \\
+\midrule
+Metadata MLP & Set 1 (29) & 3 & $0.5758 \pm 0.0095$ & $0.5178 \pm 0.0122$ & 0.5338 & 0.364 & 23.0\% & 21.3\% \\
+Metadata LR & Set 1 (29) & 3 & $0.5349 \pm 0.0000$ & $0.5174 \pm 0.0000$ & 0.5376 & 0.348 & 22.0\% & 17.3\% \\
+Metadata MLP & Set 0 (4) & 3 & $0.3419 \pm 0.0088$ & $0.3016 \pm 0.0110$ & 0.3202 & 0.175 & 26.8\% & 13.7\% \\
+Metadata LR & Set 0 (4) & 3 & $0.2085 \pm 0.0000$ & $0.1993 \pm 0.0000$ & 0.2970 & 0.016 & 56.1\% & 0.0\% \\
+ZeroR (majority: Q4) & Set 0 / 1 & 3 & $0.1036 \pm 0.0000$ & $0.1036 \pm 0.0000$ & 0.2613 & 0.000 & 100.0\% & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig3a_macro_f1.pdf}
+\caption{Macro-F1 experimental results across all the routes.}
+\label{fig:macro_f1}
+\end{figure}
+
+Among the R3 acoustic baselines, RBF SVM ($0.6426$) and Random Forest ($0.6424$) led on validation, whereas Logistic Regression led on test ($0.6291$, 95\% CI $[0.5893, 0.6682]$). The other R3 test scores are in Table~\ref{tab:main_results}, and each CI spans about $0.08$ (Fig.~\ref{fig:macro_f1}). We ran exact McNemar tests on all 10 pairs of R3 models on the test set. After Holm correction, only LR versus GNB is significant ($\Delta=0.075$, $p=0.026$). The other pairs cannot be told apart on 532 test songs. On validation, \texttt{low\_var} changed Macro-F1 by $0.0000$ (DT), $+0.0026$ (RF), $-0.0002$ (LR), $+0.0145$ (SVM), and $-0.0178$ (GNB) compared with \texttt{none}. GNB peaked at $0.5603$ on \texttt{MI}.
+
+For neural audio modelling, the unweighted \texttt{CNN (SpecAug+Shift)} reached the highest test Macro-F1 ($0.6681\pm0.0273$, accuracy $0.6717$), ahead of the CNN without augmentation ($0.6515\pm0.0403$) by $+0.0166$, RBF SVM by $+0.0627$, and Logistic Regression by $+0.0390$. In the final Log-Mel CNN runs, seed 43 stopped at epoch 12 (best epoch 2, val F1 $0.6245$), while seeds 42 and 44 peaked at epochs 32 ($0.7080$) and 30 ($0.7002$). On the reference CNN, validation Macro-F1 across the five augmentation settings was $0.6600\pm0.0429$ (no augmentation), $0.6464\pm0.0161$ (time mask), $0.6409\pm0.0304$ (frequency mask), $0.6662\pm0.0469$ (time+frequency mask), and $0.6726\pm0.0375$ (\texttt{SpecAug+Shift}). Adding inverse-frequency class weights to \texttt{SpecAug+Shift} raised validation Q3 recall from $0.4878$ to $0.5962$, but lowered validation Macro-F1 to $0.6299\pm0.0611$.
+
+For metadata, the 29 dims set MLP reached validation Macro-F1 $0.5758\pm0.0095$, compared with $0.3419\pm0.0088$ on the 4 dims set, a paired gain of $+0.2339$. On the test set, the 29 dims set MLP ($0.5178\pm0.0122$) and the 29 dims set LR ($0.5174$) converged closely, while the 4 dims set MLP scored $0.3016\pm0.0110$ (LR $0.1993$, ZeroR $0.1036$). Both 29 dims set models rank below every R3 audio baseline on test.
+
+\subsection{Quadrant Errors and Confusion Analysis}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig3b_per_class_f1.pdf}
+\caption{Comparison of test F1 across emotion quadrants for the representative models.}
+\label{fig:per_class_f1}
+\end{figure}
+
+Fig.~\ref{fig:per_class_f1} shows the same ranking across models: Q2 has the highest test F1 ($0.67$--$0.88$), while Q3 has the lowest ($0.36$--$0.50$). 
+
+Across the R3 test runs, arousal accuracy ranges from $84.0\%$ to $89.5\%$, compared with $65.2\%$ to $71.1\%$ for valence. Fig.~\ref{fig:conf_mats} shows that both \texttt{CNN (SpecAug+Shift)} and LR place most errors in the Q3/Q4 block: $47.2\%$ of Q3 predictions are mistaken as Q4 in both, and Q4$\rightarrow$Q3 errors reach $26.4\%$ and $30.9\%$.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig4_confusion_matrices.pdf}
+\caption{Comparison of row-normalised test confusion matrices for the best neural network and classical machine learning models.}
+\label{fig:conf_mats}
+\end{figure*}
+
+Decision Tree diagnostics show train Macro-F1 rising with depth from $0.330$ (depth 1) to $0.649$ (depth 5) and $0.724$ (depth 12 or unlimited), while validation Macro-F1 peaks at depth 5 ($0.592$) and falls to $0.588$ at depth 12. With 30\%, 60\% and 100\% of the training data, validation Macro-F1 was $0.551$, $0.542$ and $0.592$, which causes only the full split clearly helped. In the frozen tree (51 nodes, 26 leaves), five features carry 85.5\% of the impurity-based importance. The top tw are \texttt{contrast3\_mean} ($0.470$) and \texttt{contrast2\_mean} ($0.252$).
+
+\subsection{Sensitivity Analysis and Hypothesis Evaluation}
+\label{sec:sensitivity}
+Removing the two test songs that have a validation duplicate ($532\rightarrow 530$) changes test Macro-F1 by no more than $0.0019$ across all 12 frozen settings, with no change in model ranking. Splitting the test set into seen ($n=322$) and unseen ($n=210$) artists shows large gaps for the 29 dims set MLP ($+0.1416$: $0.5722$ vs.\ $0.4306$) and 29 dims set LR ($+0.1366$), moderate gaps for RF ($+0.0644$), DT ($+0.0531$), and SVM ($+0.0479$), small gaps for \texttt{CNN (SpecAug+Shift)} ($+0.0135$), Log-Mel CNN ($+0.0148$), and LR ($+0.0060$), and a change of $-0.0371$ for GNB. Table~\ref{tab:hypotheses} summarises the outcomes for hypotheses 1--6.
+
+\begin{table}[!t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.94}
+\caption{Evaluation of Pre-Declared Hypotheses}
+\label{tab:hypotheses}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}p{0.45cm}p{1.65cm}p{6.10cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Status} & \textbf{Evidence} \\
+\midrule
+\textbf{1} & Supported & Audio models outperform the random baseline. Performance is uneven across four quadrants. \\
+\textbf{2} & Supported & Q2 F1 0.67--0.88, Q3 0.36--0.50. Errors mostly Q3$\rightarrow$Q4. \\
+\textbf{3} & Partly supp. & Arousal 84--90\% \& valence 65--71\% accuracy. Tree features mostly valence-related. \\
+\textbf{4} & Supported & All R3 baselines remain below the paper's SVM benchmark. \\
+\textbf{5} & Not decided & Best CNN leads all R3 baselines, but within single split confidence interval uncertainty. \\
+\textbf{6} & Mostly supp. & Removing low-variance features preserves Macro-F1, with only a small drop for GNB. \\
+\bottomrule
+\end{tabular}
+\end{table}
