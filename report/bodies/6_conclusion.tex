@@ -1,0 +1,8 @@
+\section{Conclusions}
+\label{sec:conclusion}
+
+We set out to see whether song emotion can be predicted from audio, and whether cheap metadata could do the same job. We used MERGE Audio Complete because it is openly licensed and has a fixed split, so our results can be compared with earlier work. On the audio side we compared five classical classifiers on compact handcrafted features with a small CNN on log-Mel spectrograms. The metadata models only saw duration, release year and genre. Every model was tuned on validation and tested once.
+
+The CNN with data augmentation scored best, but plain logistic regression came close, and one test split cannot separate the two. Metadata did not replace audio. Its signal came mostly from genre, and it dropped sharply on artists the models had not seen. Every approach found it easy to tell energetic songs from quiet ones and hard to tell sad songs from calm ones.
+
+For a music app, audio models are worth their extra cost, and a shallow decision tree is enough for a quick first sort by energy. Separating sad from calm music will probably need lyrics or pretrained audio models, and a fairer test should keep each artist in a single split.

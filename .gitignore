@@ -77,9 +77,6 @@
 *.svg
 *.svgz
 
-# Portable Document Format
-*.pdf
-
 # X BitMap
 *.xbm
 
@@ -432,3 +429,22 @@ data/processed/logmel_cache/
 *.pt
 *.pth
 *.ckpt
+
+### LaTeX ###
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb

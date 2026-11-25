@@ -1,0 +1,46 @@
+\section{Dataset Description and Analysis}
+\label{sec:dataset}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig1_eda_pca_clustering.pdf}
+\caption{Relationship between acoustic feature structure and emotion quadrants on the training split. (a) 2D PCA projection. (b) Quadrant composition of K-Means ($k=2$) clusters.}
+\label{fig:eda_pca_clu}
+\end{figure*}
+
+\subsection{Source, Licence, and Official Split}
+We use MERGE Audio Complete (v1.1.0), released on Zenodo under CC BY-NC 4.0~\cite{louro2024merge_zenodo,louro2026merge}. The dataset holds 3,554 nominally 30-second MP3 excerpts labelled with Q1--Q4 and song-level metadata, under an official 70/15/15 train/validation/test split (2,490/532/532) summarised in Table~\ref{tab:dataset_split}. All our inputs come from this MD5-checked archive. Louro et al. built the labels from AllMusic mood tags. Each song was placed in a quadrant through Warriner's word ratings and kept only if a human annotator agreed.
+
+\begin{table}[!t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\caption{MERGE Audio Complete Class Counts Across Official Splits}
+\label{tab:dataset_split}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Class} & \textbf{Affect (V, A)} & \textbf{Train} & \textbf{Val.} & \textbf{Test} & \textbf{Total} \\
+\midrule
+Q1 & Excited ($V^+, A^+$) & 609 & 133 & 133 & 875 \\
+Q2 & Angry ($V^-, A^+$)   & 641 & 137 & 137 & 915 \\
+Q3 & Sad ($V^-, A^-$)     & 562 & 123 & 123 & 808 \\
+Q4 & Calm ($V^+, A^-$)    & 678 & 139 & 139 & 956 \\
+\midrule
+\textbf{Total} & \textbf{All quadrants} & \textbf{2,490} & \textbf{532} & \textbf{532} & \textbf{3,554} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Data Quality and Leakage Audit}
+We checked all 3,554 songs with the manifest and found there is no missing files, duplicate record IDs, or decode errors. However, there are still some issues as follows.
+\begin{enumerate}
+  \item \emph{Audio characteristics:} The clips do not share one format. Most are 32~kHz (2,476), but 853 are 22.05~kHz, 221 are 44.1~kHz and four are 16~kHz. Only six clips are mono, and in 206 of the stereo clips the two channels are almost the same. Lengths vary more than the nominal 30~s suggests. The shortest clip lasts 4.75~s, 531 clips run more than half a second past 30~s, and five are heavily clipped. None of this breaks the audio, so we kept every clip and let the shared loader resample and trim them, as described below.
+  \item \emph{Duplicate recordings:} We flagged every pair of clips with a fingerprint cosine similarity of at least 0.9995 and found eight pairs. Half of them are exact file copies. We listened to the other four and found that each pair is the same recording. Two pairs lie between validation and test, and two between validation and training. Each pair has the same label. We kept the official split to stay comparable with Louro et al.~\cite{louro2026merge}. Because two validation songs also exist in the test set, we never refitted the final models on training and validation together. Section~\ref{sec:sensitivity} shows how the duplicates affect the test score.
+  \item \emph{Artist leakage and genre distribution:} The quadrant distribution matches across splits ($\chi^2=0.524$, $p=0.9975$). By comparison, artist names overlap across splits (230 train$\cap$val, 217 train$\cap$test, 119 val$\cap$test), and the genre distribution differs significantly ($\chi^2=724.275$, $p\approx 0$).
+  \item \emph{Metadata missing and leakage:} Missing or invalid metadata rates are 10.3\% (\texttt{Duration}), 4.6\% (\texttt{ActualYear}), and 1.3\% (\texttt{Genres}). Label-defining \texttt{Arousal}/\texttt{Valence} values and leaky fields (\texttt{Artist}, \texttt{Title}, \texttt{Styles}, \texttt{Themes}, mood tags) were excluded from inputs.
+\end{enumerate}
+
+\subsection{Preprocessing and Exploratory Findings}
+Every clip is decoded by a shared loader to mono 16~kHz and fixed to 30.0~s (2,147 cropped, 1,368 padded, 39 unchanged). A 16~kHz rate keeps content up to 8~kHz. That is enough for MFCC, chroma and log-Mel features, and no clip has to be upsampled. We did not normalise loudness because RMS energy is one of the arousal cues we wanted to keep. Using \texttt{librosa}~\cite{mcfee2015librosa}, we extract: (i) 75 handcrafted acoustic features (RMS, spectral centroid/bandwidth/rolloff/flatness, contrast, ZCR, tempo, chroma, MFCCs); (ii) 128$\times$938 log-Mel spectrograms, standardised by a mean ($-9.2265$) and SD ($15.8593$) over real training frames. Safe metadata are fitted on the training split into the 4 dims set (\texttt{Duration}, \texttt{ActualYear}, 2 missing flags) and the 29 dims set (set~0 + 25 binary \texttt{Genres}).
+
+Exploratory analysis on the training split shows high collinearity within feature groups ($|r|$ up to $0.970$ spectral shape, $0.838$ MFCCs) and heavy Q3/Q4 histogram overlap ($0.85$--$0.90$ on \texttt{rms\_mean}, \texttt{centroid\_mean}, \texttt{chroma01\_mean}, vs. $0.59$--$0.67$ for Q1/Q2). In Fig.~\ref{fig:eda_pca_clu}, the 2D PCA projection (Fig.~\ref{fig:eda_pca_clu}(a)) and K-Means clusters (Fig.~\ref{fig:eda_pca_clu}(b)) separate arousal groups more clearly than the four quadrants. Clustering on 30 PCs (90.1\% var) confirms that four-way clusterability is weak. The best K-Means silhouette is $0.197$ at $k=2$ (subsample stability ARI $0.98$), while EM selects $k=5$ by BIC (ARI $0.14$). At $k=2$, the clusters follow high and low arousal (81\% agreement, ARI $0.39$), but their match with the four quadrants is weak (ARI $0.23$, NMI $0.27$).

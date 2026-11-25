@@ -1,0 +1,65 @@
+\documentclass[11pt,a4paper,journal]{IEEEtran}
+
+\usepackage[a4paper,top=1.40cm,bottom=1.45cm,left=1.35cm,right=1.35cm,includefoot,headheight=0pt,headsep=0pt,columnsep=0.45cm]{geometry}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{colortbl}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  citecolor=blue
+}
+
+\definecolor{accent}{HTML}{1B365D}
+\definecolor{rowtint}{HTML}{ECF4FE}
+
+% Title page only: slate grey of the Heriot-Watt logo
+\definecolor{hwslate}{HTML}{475865}
+
+\setlist{nosep,leftmargin=1.15em}
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{1pt}
+
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\input{bodies/0_titlepage.tex}
+
+\clearpage
+\pagestyle{plain}
+\setcounter{page}{1}
+
+\input{bodies/1_introduction.tex}
+\input{bodies/2_dataset.tex}
+\input{bodies/3_setup.tex}
+\input{bodies/4_results.tex}
+\input{bodies/5_discussion.tex}
+\input{bodies/6_conclusion.tex}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\clearpage
+\pagestyle{empty}
+
+\appendix
+\input{bodies/7_appendices.tex}
+
+\end{document}

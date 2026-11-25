@@ -1,0 +1,10 @@
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{M}{usic} apps often group songs by mood, but mood tags are usually added manually. In contrast, genre and release year are already stored for almost every track. If these fields could predict emotion well, there would be less need to analyse the audio itself. Music emotion recognition (MER) over four quadrants assigns audio recordings to four affective categories. We evaluate this task on MERGE Audio Complete~\cite{louro2026merge}, chosen for its open licence, fixed 70/15/15 split, and corresponding metadata. Labels follow Russell's valence and arousal circumplex~\cite{russell1980circumplex} and are grouped into four quadrants listed in Table~\ref{tab:dataset_split}.
+
+On this benchmark, Louro et al.~\cite{louro2026merge} reached $70.12\%$ F1 with handcrafted features and an SVM. Their neural baseline on frozen wav2vec2 embeddings scored $68.90\%$. Because the two results use different features and classifiers, their gap says little about which input works better. Therefore, we put handcrafted features, log-Mel spectrograms and leakage-free metadata through one fixed split and one protocol.
+
+We investigate this task along three routes: (1) how well do classical classifiers on compact handcrafted acoustic features predict Q1--Q4? (2) how does a log-Mel 2D CNN, with spectrum augmentation and class weighting, compare with traditional baselines? (3) how predictive is metadata checked for leakage on its own, and to what extent does its signal come from genre tags?
+
+Six hypotheses were pre-declared before evaluation: (1) acoustic models outperform the random baseline with uneven per-class scores; (2) Q3/Q4 is the hardest boundary, mainly Q3$\rightarrow$Q4, and Q2 is the easiest; (3) arousal cues outweigh valence cues; (4) compact handcrafted features remain below the reference paper's $70\%$ F1; (5) the log-Mel CNN is compared against classical baselines without presupposing neural superiority; (6) removing redundant acoustic features causes little Macro-F1 degradation.

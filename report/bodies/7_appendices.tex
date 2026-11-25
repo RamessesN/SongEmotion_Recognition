@@ -1,0 +1,78 @@
+\subsection{Team Contributions and Git Alias Mapping}
+\label{app:contributions}
+
+All five members contributed across project stages R1--M5. Table~\ref{tab:contributions} lists each member's HWU ID, Git commit author alias and deliverables.
+
+\begin{table*}[!tp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.04}
+\caption{Group 13 Member Responsibilities, Deliverables, and Git Author Aliases}
+\label{tab:contributions}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{10.2cm}}
+\toprule
+\textbf{Member} & \textbf{HWU ID} & \textbf{Git Author(s)} & \textbf{Primary Stages and Deliverables} \\
+\midrule
+Yuwei Zhao & \texttt{H00460398} (\texttt{yz2135}) & \texttt{Stanley Zhao}, \texttt{RamessesN} & Project planning, audio standardisation, quality audit, K-Means/EM clustering, R3 RBF SVM, R4 shared neural framework, unified pipeline \& MD5 verification, test evaluations, repository integration. \\
+\rowcolor{rowtint}
+Liangkun Chen & \texttt{H00460464} (\texttt{lc2108}) & \texttt{KunLiangChen} & Research hypotheses, 75 handcrafted acoustic feature extraction \& statistical EDA, R3 Gaussian Naive Bayes, R4 CNN augmentation (SpecAugment/shift) \& class-weight ablation. \\
+Kaiyuan Zhang & \texttt{H00460468} (\texttt{kz2021}) & \texttt{ZHANG, Kaiyuan} & Dataset rationale, metadata cleaning \& leakage-audited metadata encoding, grouped cross-validation feature selection, R3 Logistic Regression (softmax/OvR), R4 Metadata MLP \& LR benchmark. \\
+\rowcolor{rowtint}
+Guandu Zhao & \texttt{H00460397} (\texttt{gz2007}) & \texttt{ZHAO, Guandu}, \texttt{KagamineRia} & Problem scope \& research question definition, unified manifest \& split/artist/genre audit, R3 Decision Tree (overfitting \& practical deployment) and Random Forest, R4 Log-Mel 2D CNN architecture grid \& 3-seed runs. \\
+Yiheng Wang & \texttt{H00460378} (\texttt{yw2092}) & \texttt{WANG, Yiheng}, \texttt{man\_tou} & Shared evaluation protocol, 128$\times$938 log-Mel extraction \& train-only PCA exploration, R3/R4 unified evaluation tooling (bootstrap Confidence Intervals, McNemar--Holm, duplicate \& artist sensitivity), R4 GPU integration runs. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Project Gantt Chart}
+\label{app:gantt}
+
+Fig.~\ref{fig:gantt} shows our project milestones across Weeks~1--11 alongside the Week~12 mini-viva and peer assessment schedule.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=0.92\textwidth]{figB1_gantt.pdf}
+\caption{Week 1--12 Undergraduate-Group-13 project Gantt chart and milestones.}
+\label{fig:gantt}
+\end{figure*}
+
+\subsection{Disclosure of GenAI Use}
+\label{app:genai}
+
+In the F21DL Group Coursework, the declarations of Generative AI tools are as follows:
+\begin{itemize}
+  \item \textbf{Tools used:} \\
+  Claude Code: claude-opus-5-5, claude-sonnet-5-5  \\
+  ChatGPT: chatgpt-6.2-astra, chatgpt-6.1-sol  \\
+  Antigravity: gemini-4-neon
+  \item \textbf{Scope of use:} (i) Assist with code implementation, script refactoring, and chart/table export utilities. All independently reviewed, executed, and verified by team members. Summarised README in repository is authored without GenAI. (ii) English spelling, grammar, clarity checks, and LaTeX/Markdown/figure formatting on text drafted by the authors.
+  \item \textbf{Prompt record:} Representative operational prompts for coding, refactoring, and formatting tasks are archived in \path{documentation/overview/GenAI_Disclosure.md}, and generated scripts are annotated in source comments.
+\end{itemize}
+
+\subsection{Hyperparameters and Compute Cost}
+\label{app:hyperparams}
+
+Table~\ref{tab:hyper_cost} lists the frozen hyperparameters selected on validation and the test inference timings recorded in \path{r4_evaluation/results/integration/compute_cost.csv}.
+
+\begin{table*}[!tp]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.02}
+\caption{Frozen Model Configurations and Single-Run Test Compute Cost \\ (Train Fit on 2,490 Songs; Inference on 532 Test Songs)}
+\label{tab:hyper_cost}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+\textbf{Model} & \textbf{Configuration} & \textbf{Device} & \textbf{Params} & \textbf{Fit (s)} & \textbf{Pred. (s)} \\
+\midrule
+CNN (SpecAug+Shift) & 4 blocks, 32 ch, drop 0.3, lr $10^{-3}$, SpecAug+Shift, unweighted & CUDA & 389,828 & 379.3 & 25.89 \\
+Log-Mel CNN & 4 blocks, 32 ch, drop 0.3, lr $3\times 10^{-4}$, no aug. & CUDA & 389,828 & 358.7 & 27.54 \\
+Metadata MLP (Set 1) & 29d, hidden 128, drop 0.3, LayerNorm, lr $3\times 10^{-3}$ & CUDA & 21,124 & 3.67 & 0.008 \\
+Metadata MLP (Set 0) & 4d, hidden 32, drop 0.1, LayerNorm, lr $3\times 10^{-3}$ & CUDA & 1,412 & 4.73 & 0.008 \\
+Random Forest & \texttt{low\_var} (67), 500 trees, \texttt{max\_feat} 0.3, leaf 1 & CPU & --- & 9.87 & 0.025 \\
+RBF SVM & \texttt{low\_var} (67), $C=10$, $\gamma=0.01$ & CPU & --- & 0.115 & 0.036 \\
+Decision Tree & \texttt{low\_var} (67), Gini, depth 5, leaf 20, $\alpha=0$ & CPU & 51 nodes & 0.051 & 0.0001 \\
+Logistic Regression & \texttt{none} (75), softmax, L2, $C=100$ & CPU & 304 & 0.045 & 0.0001 \\
+Gaussian Naive Bayes & \texttt{MI} (30), \texttt{var\_smoothing} $=10^{-3}$ & CPU & --- & 0.0008 & 0.0002 \\
+\bottomrule
+\end{tabular}
+\end{table*}
