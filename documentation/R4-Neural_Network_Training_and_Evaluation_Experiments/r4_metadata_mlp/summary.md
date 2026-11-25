@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Kaiyuan ZHANG |
 | Date | 08/11/2026 |
-| Code | [nn_metadata_mlp.py](../../../scripts/nn_metadata_mlp.py) |
+| Code | [nn_metadata_mlp.py](../../../scripts/neural/nn_metadata_mlp.py) |
 | Config | [frozen configuration](../../../scripts/configs/nn_metadata_mlp.yaml) |
 | Refs | [design.md](./design.md); [selected.json](./results/selected.json); [model_comparison.csv](./results/model_comparison.csv) |
 

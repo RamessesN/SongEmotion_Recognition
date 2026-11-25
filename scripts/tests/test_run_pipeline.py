@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R2: Unit tests of the pipeline checksum helpers
 Author: Yuwei ZHAO
@@ -14,8 +15,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from run_pipeline import STEPS, TRACKED, md5_of, read_checksums, verify, write_checksums
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.run_pipeline import STEPS, TRACKED, md5_of, read_checksums, verify, write_checksums
 
 
 class PipelineChecksumTests(unittest.TestCase):

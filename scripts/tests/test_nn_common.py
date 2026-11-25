@@ -1,10 +1,11 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the shared neural network interface
 Author: Yuwei ZHAO
 
 @brief Guard the refusal of the test split, the networks (shapes and parameter counts), the seeding,
        the deterministic augmentation (train only), the training loop with early stopping and
-       the format of the training tables of scripts/nn_common.py. Everything runs on cpu with small
+       the format of the training tables of scripts/neural/nn_common.py. Everything runs on cpu with small
        synthetic data; no dataset is needed.
 
 @par Usage
@@ -20,8 +21,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nn_common as nc
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.neural import nn_common as nc
 
 CPU = torch.device("cpu")
 

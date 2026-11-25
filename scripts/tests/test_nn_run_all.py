@@ -1,9 +1,10 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the GPU runner
 Author: Yuwei ZHAO
 
 @brief Guard the order of the steps, the skipping of finished steps, --only, --from and --force, and the refusal
-       of unknown step names of scripts/nn_run_all.py. Nothing is trained: the tests only build the plan.
+       of unknown step names of scripts/neural/nn_run_all.py. Nothing is trained: the tests only build the plan.
 
 @par Usage
     python -m unittest discover -s scripts/tests -p "test_*.py"
@@ -14,8 +15,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import nn_run_all as run_all
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.neural import nn_run_all as run_all
 
 NAMES = ["check", "cache", "benchmark", "cnn", "ablation", "test", "evaluate", "report", "notebooks", "verify"]
 

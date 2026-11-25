@@ -1,7 +1,7 @@
 # R3: RBF SVM baseline configuration
 # Author: Yuwei ZHAO
 #
-# Parameters for scripts/baseline_svm.py. The grid below is declared before the first run
+# Parameters for scripts/baselines/baseline_svm.py. The grid below is declared before the first run
 # (see documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_svm/design.md) and
 # must not be changed after the results have been seen. Settings are chosen on the
 # validation split only; the test split is evaluated once by Yuwei.

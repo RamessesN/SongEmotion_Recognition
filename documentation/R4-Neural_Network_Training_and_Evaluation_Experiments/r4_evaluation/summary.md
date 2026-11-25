@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO and Yiheng WANG |
 | Date | 13/11/2026 |
-| Code | `scripts/nn_evaluation.py`, `scripts/nn_test_evaluation.py` |
+| Code | `scripts/neural/nn_evaluation.py`, `scripts/neural/nn_test_evaluation.py` |
 | Config | `scripts/configs/nn_evaluation.yaml` |
 | Refs | [design.md](./design.md); [validation results](./results/validation/); [test results](./results/integration/); [synthetic hand-over](./synthetic_validation.md); [R4-allocation.md](../../overview/R4-allocation.md) |
 
@@ -12,7 +12,7 @@
 
 ## 1. Status
 
-Validation predictions of 16 R3 and R4 models and the single test evaluation of the frozen configurations (33 test runs) are combined here with the shared protocol metrics (class order Q1–Q4, Macro-F1 primary). The test split was evaluated once by Yuwei with [nn_test_evaluation.py](../../../scripts/nn_test_evaluation.py); the refit check against the committed validation results is [refit_check.csv](./test_predictions/refit_check.csv).
+Validation predictions of 16 R3 and R4 models and the single test evaluation of the frozen configurations (33 test runs) are combined here with the shared protocol metrics (class order Q1–Q4, Macro-F1 primary). The test split was evaluated once by Yuwei with [nn_test_evaluation.py](../../../scripts/neural/nn_test_evaluation.py); the refit check against the committed validation results is [refit_check.csv](./test_predictions/refit_check.csv).
 
 ## 2. Validation Macro-F1 of every model
 
@@ -110,14 +110,52 @@ Share of the true Q3 (Q4) songs predicted as Q4 (Q3) on test, mean over seeds ([
 
 Test Macro-F1 without the 2 test songs whose confirmed duplicate recording is in validation ([duplicate_sensitivity.csv](./results/integration/duplicate_sensitivity.csv)); the largest change against the table in section 3 is 0.0019.
 
-## 7. Hypothesis H5 (CNN against the traditional models)
+## 7. Artist overlap
+
+| model | input | artist in train (n) | artist in train F1 | artist not in train (n) | artist not in train F1 | difference |
+|---|---|---:|---:|---:|---:|---:|
+| r3_decision_tree/Decision Tree | low_variance | 322 | 0.6015 | 210 | 0.5484 | +0.0531 |
+| r3_logistic_regression/Logistic Regression (softmax) | none | 322 | 0.6308 | 210 | 0.6248 | +0.0060 |
+| r3_naive_bayes/Gaussian Naive Bayes | mutual_information | 322 | 0.5358 | 210 | 0.5729 | -0.0371 |
+| r3_random_forest/Random Forest | low_variance | 322 | 0.6281 | 210 | 0.5637 | +0.0644 |
+| r3_svm/RBF SVM | low_variance | 322 | 0.6225 | 210 | 0.5746 | +0.0479 |
+| r4_cnn/Log-Mel CNN | logmel | 322 | 0.6556 | 210 | 0.6408 | +0.0148 |
+| r4_cnn_ablation/CNN [A4;unweighted] | logmel | 322 | 0.6724 | 210 | 0.6590 | +0.0135 |
+| r4_metadata_mlp/Metadata LR | M0 | 322 | 0.1877 | 210 | 0.2164 | -0.0287 |
+| r4_metadata_mlp/Metadata LR | M1 | 322 | 0.5702 | 210 | 0.4335 | +0.1366 |
+| r4_metadata_mlp/Metadata MLP | M0 | 322 | 0.3150 | 210 | 0.2763 | +0.0387 |
+| r4_metadata_mlp/Metadata MLP | M1 | 322 | 0.5722 | 210 | 0.4306 | +0.1416 |
+| r4_metadata_mlp/ZeroR | M0 | 322 | 0.1005 | 210 | 0.1082 | -0.0077 |
+| r4_metadata_mlp/ZeroR | M1 | 322 | 0.1005 | 210 | 0.1082 | -0.0077 |
+
+Test Macro-F1 (mean over seeds) for the songs whose artist also appears in the train split and for the others ([artist_overlap.csv](./results/integration/artist_overlap.csv)); 9 of the 13 settings score higher on the songs whose artist is in train. Artist is used for this analysis only, never as a model input, and the two groups differ in class and genre composition, so the difference is descriptive.
+
+## 8. Hypothesis H5 (CNN against the traditional models)
 
 The best CNN setting (r4_cnn_ablation/CNN [A4;unweighted], 0.6681) against the best R3 model (r3_logistic_regression/Logistic Regression (softmax) on `none`, 0.6291) differs by +0.0390; H5 is **not decided**: the difference is smaller than the width of an R3 bootstrap interval (about 0.08). The CNN reads log-Mel spectrograms and the R3 models the handcrafted features, so the result compares modalities as well as models.
 
-## 8. Limitations
+## 9. Comparison with the MERGE paper
+
+| source | model | F1 on the 70-15-15 split |
+|---|---|---:|
+| Paper | Handcrafted features + SVM (ReliefF, Bayesian search) | 70.12% |
+| Paper | Frozen wav2vec2 embeddings + dense network | 68.90% |
+| This project | r4_cnn_ablation/CNN [A4;unweighted] (log-Mel CNN) | 66.81% |
+| This project | r4_cnn/Log-Mel CNN (log-Mel CNN) | 65.15% |
+| This project | r3_logistic_regression/Logistic Regression (softmax) on `none` (best R3 on test) | 62.91% |
+| This project | r3_svm/RBF SVM on `low_variance` | 60.55% |
+
+The paper (MERGE Audio Complete, the same dataset and the MERGE 70-15-15 split) reports 70.12% for handcrafted features with an SVM and 68.90% for a deep baseline on frozen wav2vec2 embeddings. Our best CNN is 2.1 points below the paper's deep baseline and 3.3 points below its SVM; our RBF SVM on the 75 compact features is 9.6 points below the paper's SVM.
+
+These are differences of setup, not a reproduction: the paper's F1 averaging is not stated; its deep baseline reads frozen speech-pretrained embeddings while ours is a CNN trained from scratch on log-Mel spectrograms; its classical features are specialised and selected with ReliefF while ours are 75 compact features; its hyperparameters come from a Bayesian search (early stopping on validation accuracy, patience 15) while ours come from small grids declared in advance (Macro-F1, patience 10); and our test split has 532 songs, so a difference of a few points is within the uncertainty (an R3 interval is about 0.08 wide).
+
+The error pattern agrees with the paper's confusion matrix (audio only, deep baseline, MERGE Bimodal Complete): there 37.6% of the Q3 songs are predicted as Q4 and 33.3% of the Q4 songs as Q3 (Q3 and Q4 correct 55.5% and 54.9%); for our best CNN on test the shares are 47.2% and 26.4% (mean over seeds, from section 5). Both find the low-arousal pair Q3/Q4 the hardest boundary.
+
+## 10. Limitations
 
 - **One test split.** About 532 songs per evaluation; the R3 intervals show how wide the uncertainty is.
 - **Three seeds.** Seed spread is a coarse estimate, and R3 models other than the Random Forest have one seed.
+- **CNN seeds.** Seed 43 was stopped at epoch 12 with its best epoch at 2, while the other seeds peaked at epochs 32, 30: the patience ran out before the run could improve again. Its validation Macro-F1 (0.6245) is the lowest of the seeds and lowers the mean and raises the SD.
 - **Different devices.** The metadata MLP was selected on another GPU than the one used for the refit; `refit_check.csv` shows the size of the difference.
 - **Same-source metadata.** The metadata scores are not evidence that metadata is more objective than audio.
 - **No paper reproduction.** The comparison with the MERGE paper is context only.

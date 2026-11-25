@@ -4,7 +4,7 @@
 |---|---|
 | Version | v1.2 |
 | Date | 23/09/2026 |
-| Status | R1, R2 and R3 implemented; R4 in progress (metadata MLP done; CNN, ablation and test evaluation pending). |
+| Status | R1, R2, R3 and R4 implemented; the final report is done. |
 | Topic | Coursework Topic 5 — Predict the emotion of a song from audio features and metadata |
 
 ---
@@ -41,13 +41,8 @@ flowchart TD
     OUT --> EVAL["Unified model evaluation"]
 
     classDef done fill:#fde68a,stroke:#b45309,color:#000;
-    classDef todo fill:#e5e7eb,stroke:#6b7280,color:#000;
-    class DS,SPLIT,AUD,META,WAV,HF,LM,FS,CLU,ALLOW done;
-    class ML,CNN,MLP,OUT,EVAL todo;
-    class ML done;
+    class DS,SPLIT,AUD,META,WAV,HF,LM,FS,CLU,ALLOW,ML,CNN,MLP,OUT,EVAL done;
 ```
-
-Yellow: implemented in R1/R2/R3 and the R4 metadata MLP. Grey: the R4 CNN and the final cross-model evaluation, in progress.
 
 ---
 
@@ -260,7 +255,7 @@ flowchart LR
     A["Train handcrafted features"] --> B["StandardScaler"] --> C["PCA<br/>90% variance, 30 components"] --> D["K-Means / Gaussian mixture (EM)<br/>k = 2..10"] --> E["k by silhouette / BIC<br/>(label-free)"] --> F["Cluster × quadrant table,<br/>ARI, NMI, feature profiles"]
 ```
 
-Implemented in `scripts/clustering_analysis.py`; no test or validation labels are used and k is never chosen from labels. K-Means selects **k = 2** (silhouette 0.197) and the EM mixture k = 5. The silhouette values are all below 0.2, so the cluster structure is weak. The two K-Means clusters are a loud, bright group (90% Q1/Q2) and a quiet, dark group (76% Q3/Q4), matching the high/low-arousal split for 81% of train songs (ARI 0.39) and staying stable under subsampling (mean ARI 0.98); valence is not captured (agreement with the four quadrants: ARI 0.23, NMI 0.27). Details: [`r2_clustering/summary.md`](../R2-Data_Analysis_and_Exploration/r2_clustering/summary.md).
+Implemented in `scripts/features/clustering_analysis.py`; no test or validation labels are used and k is never chosen from labels. K-Means selects **k = 2** (silhouette 0.197) and the EM mixture k = 5. The silhouette values are all below 0.2, so the cluster structure is weak. The two K-Means clusters are a loud, bright group (90% Q1/Q2) and a quiet, dark group (76% Q3/Q4), matching the high/low-arousal split for 81% of train songs (ARI 0.39) and staying stable under subsampling (mean ARI 0.98); valence is not captured (agreement with the four quadrants: ARI 0.23, NMI 0.27). Details: [`r2_clustering/summary.md`](../R2-Data_Analysis_and_Exploration/r2_clustering/summary.md).
 
 ---
 
@@ -341,7 +336,7 @@ Bootstrap intervals are about 0.08 wide, so close models cannot be ranked. H1, H
 
 ### 8.1 Input Generation
 
-Implemented in `scripts/logmel_spectrogram.py`, parameters in `scripts/configs/logmel_spectrogram.yaml` (output shape **128 × 938**, float32):
+Implemented in `scripts/features/logmel_spectrogram.py`, parameters in `scripts/configs/logmel_spectrogram.yaml` (output shape **128 × 938**, float32):
 
 | Parameter | Value (the original plan suggested) |
 |---|---|
@@ -375,13 +370,20 @@ The loss uses cross-entropy; if class weights are used, they must be compared wi
 ### 8.4 Relationship to the Original Paper
 
 - 2024 arXiv v1 uses Mel spectrogram + four 2D convolutional blocks;
-- the arXiv v3 / 2026 paper changes to wav2vec2 embedding + DNN;
+- the arXiv v3 / 2026 paper changes to wav2vec2 embedding + DNN (the published IEEE TAFFC 2026 version reports 68.90% F1 for it on MERGE Audio Complete with the 70-15-15 split, against 70.12% for handcrafted features with an SVM; our comparison is in [`r4_evaluation/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md), section 9);
 - the CNN of this project follows the same direction as the v1 method, but is implemented as an independent coursework experiment;
 - we do not claim to reproduce the DL results of the latest version of the paper.
 
-### 8.5 Status (12/11/2026)
+### 8.5 R4 Result (13/11/2026)
 
-The network, the 16-run grid, the three-seed final runs, the augmentation ablation (A0 to A4 and class weights) and the evaluation tool are implemented and tested ([`r4_cnn/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/design.md), [`r4_cnn_ablation/design.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/design.md)). The official runs need the GPU machine and have not been done, so no CNN result exists yet; `scripts/nn_run_all.py` runs them, the one-time test evaluation, the unified evaluation and the summaries in one go.
+The reference CNN, the 16-run grid, the three-seed final runs, the augmentation ablation (A0 to A4 and class weights) and the one-time test evaluation were run on an RTX 5070 Ti laptop GPU:
+
+| Model (frozen) | Validation Macro-F1 | Test Macro-F1 |
+|---|---:|---:|
+| CNN, ablation selection A4 (time and frequency masks, time shift), unweighted | 0.6726 ± 0.0375 | 0.6681 ± 0.0273 |
+| CNN, grid winner (4 blocks, 32 channels, dropout 0.3, lr 3e-4) | 0.6776 ± 0.0461 | 0.6515 ± 0.0403 |
+
+The CNN has the highest test Macro-F1 of all models, 0.02 to 0.04 above the best R3 model (Logistic Regression, 0.6291), which is less than the width of an R3 bootstrap interval (about 0.08); H5 is therefore not decided. Q3 remains the weakest class (recall about 0.46 for the grid winner). The seeds differ more than for the R3 models, and none of the augmentation variants differs from no augmentation by more than the seed spread ([`r4_cnn/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/summary.md), [`r4_cnn_ablation/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn_ablation/summary.md), [`r4_evaluation/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md)).
 
 ---
 
@@ -395,7 +397,7 @@ ActualYear
 Genres
 ```
 
-Processing as implemented (`scripts/metadata_preprocessing.py`, **29 dimensions**, all parameters fitted on the official train split only):
+Processing as implemented (`scripts/features/metadata_preprocessing.py`, **29 dimensions**, all parameters fitted on the official train split only):
 
 - Duration: values that are not finite or are ≤ 0 are invalid (0 s entries exist); ActualYear: valid integers in [1800, 2026] (strings such as `195?` are not guessed). Invalid → missing, no song is dropped;
 - Duration, ActualYear: train median imputation (217 s, 1998) + standardisation, plus **two binary missing-indicator columns**;
@@ -437,9 +439,9 @@ flowchart LR
 
 The Metadata MLP is an auxiliary experiment and is not fused with the CNN. Its results are interpreted as "the predictive power of same-source non-emotion metadata" and are not used to prove that metadata is more objective than audio.
 
-### 9.5 Result on validation (12/11/2026)
+### 9.5 Result (13/11/2026)
 
-Both inputs were trained with seeds 42, 43 and 44 over a declared 36-setting grid (216 fits), chosen by the mean validation Macro-F1 over the seeds; the configurations are frozen and nothing has been evaluated on test ([`r4_metadata_mlp/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md)):
+Both inputs were trained with seeds 42, 43 and 44 over a declared 36-setting grid (216 fits), chosen by the mean validation Macro-F1 over the seeds; the configurations are frozen, and the frozen configurations were evaluated once on test (M1: MLP 0.5178 ± 0.0122, Logistic Regression 0.5174; M0: MLP 0.3016 ± 0.0110, Logistic Regression 0.1993) ([`r4_metadata_mlp/summary.md`](../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_metadata_mlp/summary.md)):
 
 | Input | Metadata MLP | Logistic Regression (same input) | ZeroR |
 |---|---:|---:|---:|
@@ -510,7 +512,7 @@ Also report:
 - [x] Completes the metadata leakage audit;
 - [x] Has an interpretable comparison against the paper baseline;
 - [x] Includes License, attribution and data distribution rules;
-- [ ] Fill in the actual model results and compute cost after implementation;
+- [x] Fill in the actual model results and compute cost after implementation (README, the stage `summary.md` files and `compute_cost.csv`);
 - [ ] Re-check the Canvas rubric and the submission details before submitting.
 
 ---
@@ -534,7 +536,7 @@ Also report:
 5. Spectrograms are generated on demand; only the train statistics are cached (`data/processed/logmel/`);
 6. feature selection and clustering (done).
 
-### Phase 3: R3
+### Phase 3: R3 *(done)*
 
 1. DT;
 2. GNB;
@@ -543,7 +545,7 @@ Also report:
 5. validation hyperparameter tuning;
 6. Interpret feature importance and Decision Tree rules.
 
-### Phase 4: R4
+### Phase 4: R4 *(done)*
 
 1. Small CNN sanity check;
 2. Full CNN + early stopping;
@@ -551,9 +553,7 @@ Also report:
 4. Metadata MLP M0/M1;
 5. Optional M2 Styles ablation.
 
-Status (12/11/2026): step 4 is done; steps 1 to 3 are implemented and tested and wait for the GPU machine; step 5 is deferred to the evaluation phase.
-
-### Phase 5: Unified Evaluation
+### Phase 5: Unified Evaluation *(done)*
 
 1. Freeze the configuration;
 2. One-time test evaluation;

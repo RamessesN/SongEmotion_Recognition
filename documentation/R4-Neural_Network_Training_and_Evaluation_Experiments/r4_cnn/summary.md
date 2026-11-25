@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Guandu ZHAO |
 | Date | 13/11/2026 |
-| Code | `scripts/nn_cnn.py`, `scripts/nn_common.py` |
+| Code | `scripts/neural/nn_cnn.py`, `scripts/neural/nn_common.py` |
 | Config | `scripts/configs/nn_cnn.yaml` |
 | Refs | [design.md](./design.md); [selected.json](./results/selected.json); [R4-allocation.md](../../overview/R4-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
@@ -35,6 +35,8 @@ The best 6 of the 16 grid runs; the full table is [grid_results.csv](./results/g
 
 Validation Macro-F1 over the 3 seeds: **0.6776 ± 0.0461** (mean ± sample SD); accuracy 0.6848 ± 0.0414. The seed SD is the spread caused by initialisation and batch order only.
 
+Seed 43 was stopped at epoch 12 with its best epoch at 2, while the other seeds peaked at epochs 32, 30: the patience ran out before the run could improve again. Its validation Macro-F1 (0.6245) is the lowest of the seeds and lowers the mean and raises the SD. The validation Macro-F1 of a run moves a lot from one epoch to the next (lowest and highest value per run: seed 42: 0.3707 to 0.7080; seed 43: 0.4266 to 0.6245; seed 44: 0.2604 to 0.7002), because the validation split is small and the learning rate is constant. The best epoch is the maximum of such a noisy curve, so the validation scores are optimistic and the seed means are a coarse estimate; the test scores are the unbiased numbers.
+
 ## 3. Per-class results and the Q3/Q4 confusion
 
 | class | precision | recall | f1 | support |
@@ -63,12 +65,12 @@ On the same validation split the best R3 setting is RBF SVM on `low_variance` (m
 - **Single validation split.** Early stopping and the selection use the validation split, so the validation scores are optimistic; the unbiased estimate is the test evaluation, done once by Yuwei on the frozen configuration.
 - **Coarse grid.** 16 runs at one seed are not an architecture search.
 - **Modality comparison.** A difference to the R3 models cannot be attributed to the model family alone.
-- **No paper reproduction.** The CNN follows the direction of the 2024 arXiv v1 (Mel spectrogram and 2D convolutions) as an independent coursework implementation; it does not reproduce the paper's deep-learning result.
+- **No paper reproduction.** The deep baseline of the published paper (IEEE TAFFC 2026) is a frozen wav2vec2 embedding with dense layers; the CNN here is an independent coursework implementation trained from scratch on log-Mel spectrograms (the master plan notes that the 2024 arXiv v1 used Mel spectrograms and 2D convolutions). The comparison is in [r4_evaluation/summary.md](../r4_evaluation/summary.md), section 9.
 - **Devices.** Results on `cuda`, `mps` and `cpu` differ slightly; all runs of this stage used the device above.
 
 ## 7. Reproduction
 
 ```bash
-python scripts/nn_common.py --build-cache --jobs 4
-python scripts/nn_cnn.py --device cuda --freeze
+python scripts/neural/nn_common.py --build-cache --jobs 4
+python scripts/neural/nn_cnn.py --device cuda --freeze
 ```

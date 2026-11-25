@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R2: One-command data preparation pipeline with MD5 verification
 Author: Yuwei ZHAO
@@ -52,19 +53,19 @@ DOCS = "documentation/R2-Data_Analysis_and_Exploration"
 
 ## @brief (name, script, extra arguments); "{jobs}" is replaced by the --jobs value.
 STEPS: list[tuple[str, str, list[str]]] = [
-    ("download", "data_download.py", []),
-    ("index", "data_index.py", []),
-    ("genre_split", "data_genre_split.py", []),
-    ("audio_quality", "audio_quality.py", ["--workers", "{jobs}"]),
-    ("audio_quality_plot", "audio_quality_plot.py", []),
-    ("audio_features", "audio_features.py", ["--jobs", "{jobs}"]),
-    ("audio_features_plot", "audio_features_plot.py", []),
-    ("logmel_stats", "logmel_spectrogram.py", ["fit-stats", "--jobs", "{jobs}"]),
-    ("logmel_plot", "logmel_spectrogram.py", ["plot"]),
-    ("pca", "pca_analysis.py", []),
-    ("clustering", "clustering_analysis.py", []),
-    ("eda", "eda_plot.py", []),
-    ("metadata_cache", "metadata_selection.py", ["--restore-cache"]),
+    ("download", "data_prep/data_download.py", []),
+    ("index", "data_prep/data_index.py", []),
+    ("genre_split", "data_prep/data_genre_split.py", []),
+    ("audio_quality", "data_prep/audio_quality.py", ["--workers", "{jobs}"]),
+    ("audio_quality_plot", "data_prep/audio_quality_plot.py", []),
+    ("audio_features", "features/audio_features.py", ["--jobs", "{jobs}"]),
+    ("audio_features_plot", "features/audio_features_plot.py", []),
+    ("logmel_stats", "features/logmel_spectrogram.py", ["fit-stats", "--jobs", "{jobs}"]),
+    ("logmel_plot", "features/logmel_spectrogram.py", ["plot"]),
+    ("pca", "features/pca_analysis.py", []),
+    ("clustering", "features/clustering_analysis.py", []),
+    ("eda", "data_prep/eda_plot.py", []),
+    ("metadata_cache", "features/metadata_selection.py", ["--restore-cache"]),
 ]
 
 ## @brief Deterministic outputs that are checksummed (paths relative to the repository root).
@@ -190,8 +191,8 @@ def main(argv: list[str] | None = None) -> int:
             run_step(name, script, extra, args.jobs)
         if args.metadata_root:
             root = str(args.metadata_root)
-            run_step("metadata_selection", "metadata_selection.py", ["--output-root", root], args.jobs)
-            run_step("metadata_selection_verify", "metadata_selection_verify.py", ["--output-root", root], args.jobs)
+            run_step("metadata_selection", "features/metadata_selection.py", ["--output-root", root], args.jobs)
+            run_step("metadata_selection_verify", "features/metadata_selection_verify.py", ["--output-root", root], args.jobs)
     if args.update_checksums:
         write_checksums(TRACKED)
         print(f"\nchecksums written to {CHECKSUMS.relative_to(ROOT)}")

@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R1/R2: Unit tests of the shared audio loader
 Author: Yuwei ZHAO
@@ -17,8 +18,8 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import audio_loader as al  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts import audio_loader as al  # noqa: E402
 
 CFG = al.load_config()
 N = al.target_length(CFG)

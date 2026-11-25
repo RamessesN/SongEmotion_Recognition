@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Kaiyuan ZHANG |
 | Date | 08/11/2026 |
-| Code | [baseline_logistic_regression.py](../../../scripts/baseline_logistic_regression.py); [baseline_common.py](../../../scripts/baseline_common.py) |
+| Code | [baseline_logistic_regression.py](../../../scripts/baselines/baseline_logistic_regression.py); [baseline_common.py](../../../scripts/baselines/baseline_common.py) |
 | Config | [baseline_logistic_regression.yaml](../../../scripts/configs/baseline_logistic_regression.yaml) |
 | Refs | [R3 allocation](../../overview/R3-allocation.md); [evaluation protocol](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [R2 results](../../R2-Data_Analysis_and_Exploration/r2_metadata_selection/summary.md) |
 
@@ -71,7 +71,7 @@ score is optimistically selected, not an unbiased final estimate.
 From the project root, after installing the existing pinned requirements:
 
 ```text
-.venv/bin/python scripts/baseline_logistic_regression.py --freeze
+.venv/bin/python scripts/baselines/baseline_logistic_regression.py --freeze
 .venv/bin/python -m unittest discover -s scripts/tests -p "test_*.py"
 .venv/bin/python scripts/run_pipeline.py --verify
 ```

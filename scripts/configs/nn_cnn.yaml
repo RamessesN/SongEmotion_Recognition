@@ -1,7 +1,7 @@
 # R4: Log-Mel CNN configuration
 # Author: Guandu ZHAO
 #
-# Parameters for scripts/nn_cnn.py. The grid is declared before the first run (see
+# Parameters for scripts/neural/nn_cnn.py. The grid is declared before the first run (see
 # documentation/R4-Neural_Network_Training_and_Evaluation_Experiments/r4_cnn/design.md)
 # and must not be changed after the results are seen. Settings are chosen on the
 # validation split only; the test split is evaluated once by Yuwei on the frozen

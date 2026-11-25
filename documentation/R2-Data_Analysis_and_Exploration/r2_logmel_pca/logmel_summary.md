@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG |
 | Date | 11/10/2026 |
-| Code | `scripts/logmel_spectrogram.py` |
+| Code | `scripts/features/logmel_spectrogram.py` |
 | Refs | [logmel_design.md](./logmel_design.md) |
 
 ---

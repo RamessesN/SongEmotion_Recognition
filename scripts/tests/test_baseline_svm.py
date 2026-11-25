@@ -1,9 +1,10 @@
+# This code was made with the help of Generative AI.
 """
 R3: Unit tests of the RBF SVM baseline
 Author: Yuwei ZHAO
 
 @brief Guard the declared grid, the selection rule with its tie-breaks, the frozen-config
-       check and the output files of scripts/baseline_svm.py. Everything runs on a small
+       check and the output files of scripts/baselines/baseline_svm.py. Everything runs on a small
        synthetic repository; no dataset is needed.
 
 @par Usage
@@ -20,9 +21,9 @@ import pandas as pd
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE.parent))
-import baseline_common as bc
-import baseline_svm as sv
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.baselines import baseline_common as bc
+from scripts.baselines import baseline_svm as sv
 from test_baseline_common import make_repo
 
 
@@ -99,7 +100,7 @@ class BaselineSvmTests(unittest.TestCase):
     def test_the_stage_never_asks_for_the_test_split(self):
         """@brief Every load_split call of the script names the train or the validation split."""
         import re
-        source = (HERE.parent / "baseline_svm.py").read_text()
+        source = (HERE.parent / "baselines" / "baseline_svm.py").read_text()
         calls = re.findall(r"load_split\(([^)]*)\)", source)
         self.assertTrue(calls)
         for args in calls:

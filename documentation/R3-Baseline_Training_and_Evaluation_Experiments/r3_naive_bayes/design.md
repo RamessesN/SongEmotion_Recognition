@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Liangkun CHEN |
 | Date | 08/11/2026 |
-| Code | `scripts/baseline_naive_bayes.py`, `scripts/baseline_common.py` |
+| Code | `scripts/baselines/baseline_naive_bayes.py`, `scripts/baselines/baseline_common.py` |
 | Config | `scripts/configs/baseline_naive_bayes.yaml` |
 | Refs | [summary.md](./summary.md); [R3-allocation.md](../../overview/R3-allocation.md); [evaluation_protocol.md](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md); [feature_dictionary.md](../../R2-Data_Analysis_and_Exploration/r2_acoustic_features/feature_dictionary.md) |
 
@@ -109,7 +109,7 @@ The analysis writes `assumption_skewness.csv`, `assumption_correlation.csv`,
 
 ## 5. Outputs
 
-All files are written by `scripts/baseline_naive_bayes.py` to
+All files are written by `scripts/baselines/baseline_naive_bayes.py` to
 `documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_naive_bayes/results/`;
 nothing is written outside this folder.
 

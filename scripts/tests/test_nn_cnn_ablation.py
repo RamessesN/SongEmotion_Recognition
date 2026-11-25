@@ -1,10 +1,11 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the CNN augmentation and class-weight ablation
 Author: Liangkun CHEN
 
 @brief Guard the declared variants, the augmentation functions (shape, region, repeatability,
        disabled state), the train-only class weights, the selection rule with its tie-breaks,
-       the frozen check and the output files of scripts/nn_cnn_ablation.py. Everything runs on
+       the frozen check and the output files of scripts/neural/nn_cnn_ablation.py. Everything runs on
        a small synthetic repository and a tiny linear model; no dataset or GPU is needed.
 
 @par Usage
@@ -23,11 +24,10 @@ import torch
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-import baseline_common as bc
-import nn_common as nc
-import nn_cnn_ablation as abl
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.baselines import baseline_common as bc
+from scripts.neural import nn_common as nc
+from scripts.neural import nn_cnn_ablation as abl
 
 SHAPE = (1, 128, 938)
 DECLARED = {
@@ -112,7 +112,11 @@ class CnnAblationTests(unittest.TestCase):
         self.assertEqual(config["seeds"], [42, 43, 44])
         self.assertEqual(config["selection"], "validation_macro_f1")
         self.assertEqual(config["class_weights"], {"unweighted": "none", "weighted": "inverse_frequency"})
-        self.assertFalse(config["frozen"])
+        if config["frozen"]:                              # frozen after the official run: the selection is a declared pair
+            self.assertIn(config["selected"]["variant"], config["variants"])
+            self.assertIn(config["selected"]["class_weights"], config["class_weights"])
+        else:
+            self.assertIsNone(config["selected"])
 
     def test_invalid_configurations_are_rejected(self):
         """@brief Version, seeds, variants, widths, weighting and frozen errors raise."""
@@ -303,7 +307,7 @@ class CnnAblationTests(unittest.TestCase):
 
     def test_the_stage_never_asks_for_the_test_split(self):
         """@brief Every load_song_table call of the script names the train or the validation split."""
-        source = (HERE.parent / "nn_cnn_ablation.py").read_text()
+        source = (HERE.parent / "neural" / "nn_cnn_ablation.py").read_text()
         calls = re.findall(r"load_song_table\(([^)]*)\)", source)
         self.assertTrue(calls)
         for args in calls:

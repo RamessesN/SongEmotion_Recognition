@@ -1,9 +1,10 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the log-Mel CNN stage
 Author: Guandu ZHAO
 
 @brief Guard the declared grid, the selection rule, the frozen configuration and the output
-       files of scripts/nn_cnn.py. Everything runs on a tiny synthetic manifest and a
+       files of scripts/neural/nn_cnn.py. Everything runs on a tiny synthetic manifest and a
        synthetic log-Mel loader on cpu; no dataset or GPU is needed.
 
 @par Usage
@@ -24,10 +25,9 @@ import pandas as pd
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-import baseline_common as bc
-import nn_cnn
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.baselines import baseline_common as bc
+from scripts.neural import nn_cnn
 
 
 @contextmanager
@@ -170,7 +170,7 @@ class NnCnnTests(unittest.TestCase):
 
     def test_the_stage_never_asks_for_the_test_split(self):
         """@brief Every load_song_table call names train or validation."""
-        source = (HERE.parent / "nn_cnn.py").read_text()
+        source = (HERE.parent / "neural" / "nn_cnn.py").read_text()
         calls = re.findall(r"load_song_table\(([^)]*)\)", source)
         self.assertTrue(calls)
         for args in calls:

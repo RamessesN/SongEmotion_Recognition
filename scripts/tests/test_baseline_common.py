@@ -1,9 +1,10 @@
+# This code was made with the help of Generative AI.
 """
 R3: Unit tests of the shared baseline interface
 Author: Yuwei ZHAO
 
 @brief Guard the protocol metrics, the refusal of the test split, the alignment checks
-       of the arrays and the format of the result files of scripts/baseline_common.py.
+       of the arrays and the format of the result files of scripts/baselines/baseline_common.py.
        Everything runs on a small synthetic repository; no dataset is needed.
 
 @par Usage
@@ -18,8 +19,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import baseline_common as bc
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.baselines import baseline_common as bc
 
 
 def make_repo(root: Path, n_train=20, n_val=8):

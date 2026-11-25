@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Liangkun CHEN |
 | Date | 08/11/2026 |
-| Code | `scripts/baseline_naive_bayes.py` |
+| Code | `scripts/baselines/baseline_naive_bayes.py` |
 | Config | `scripts/configs/baseline_naive_bayes.yaml` |
 | Refs | [design.md](./design.md); [R3-allocation.md](../../overview/R3-allocation.md) |
 

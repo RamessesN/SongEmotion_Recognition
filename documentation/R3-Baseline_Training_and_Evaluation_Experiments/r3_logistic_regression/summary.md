@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Kaiyuan ZHANG |
 | Date | 08/11/2026 |
-| Code | [baseline_logistic_regression.py](../../../scripts/baseline_logistic_regression.py) |
+| Code | [baseline_logistic_regression.py](../../../scripts/baselines/baseline_logistic_regression.py) |
 | Config | [frozen configuration](../../../scripts/configs/baseline_logistic_regression.yaml) |
 | Refs | [design.md](./design.md); [selected.json](./results/selected.json); [grid_results.csv](./results/grid_results.csv) |
 
@@ -102,7 +102,7 @@ comparison. No test or significance claim follows from these validation differen
   coefficients and recomputes their metrics; [acceptance_results.json](./results/acceptance_results.json).
 - The before-work SHA256 snapshot of 179 original project files is kept as evidence
   ([project_before_sha256.json](./results/project_before_sha256.json)). Since then only
-  `scripts/metadata_selection.py` (path-separator fix) and its run record changed, at
+  `scripts/features/metadata_selection.py` (path-separator fix) and its run record changed, at
   integration; this stage changed no R1/R2, shared module or dependency pin.
 - The six stage tests pass with the full repository test suite.
 

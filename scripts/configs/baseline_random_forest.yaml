@@ -1,7 +1,7 @@
 # R3: Random Forest baseline configuration
 # Author: Guandu ZHAO
 #
-# Parameters for scripts/baseline_random_forest.py. The grid is declared before the first
+# Parameters for scripts/baselines/baseline_random_forest.py. The grid is declared before the first
 # run (see documentation/R3-Baseline_Training_and_Evaluation_Experiments/
 # r3_random_forest/design.md) and must not be changed after the results are seen.
 # Settings are chosen on the validation split only; the test split is evaluated once by

@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG |
 | Date | 11/10/2026 |
-| Code | `scripts/pca_analysis.py` |
+| Code | `scripts/features/pca_analysis.py` |
 | Refs | [pca_design.md](./pca_design.md) |
 
 ---
@@ -50,7 +50,7 @@ a claim about validation or test accuracy.
 
 ## 3. Reproduction and verification
 
-`scripts/pca_analysis.py` fits both StandardScaler and PCA on train only.
+`scripts/features/pca_analysis.py` fits both StandardScaler and PCA on train only.
 It exports the fitted pipeline, coordinates, variance ratios, component weights
 and training scaling statistics. [pca_design.md](./pca_design.md) contains the run command,
 method and output descriptions; `run_summary.json` records input SHA256 hashes

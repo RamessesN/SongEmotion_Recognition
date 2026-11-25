@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO |
 | Date | 09/10/2026 |
-| Code | `scripts/audio_quality.py`, `scripts/audio_quality_plot.py` |
+| Code | `scripts/data_prep/audio_quality.py`, `scripts/data_prep/audio_quality_plot.py` |
 | Config | `scripts/configs/audio_preprocessing.yaml` (version 1) |
 | Refs | [design.md](./design.md) |
 

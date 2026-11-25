@@ -31,7 +31,7 @@ Paths below are relative to `documentation/` unless they start with `scripts/`, 
 
 Yuwei's prerequisites (finished before the five tasks start):
 
-- [x] `scripts/baseline_common.py` and its tests (`scripts/tests/test_baseline_common.py`): the shared interface of section 8.
+- [x] `scripts/baselines/baseline_common.py` and its tests (`scripts/tests/test_baseline_common.py`): the shared interface of section 8.
 - [x] `.gitignore` exceptions for the R3 result figures (the current rule only lets R2 figures through).
 - [x] The empty stage folders and `notebooks/R3/`, so that nobody creates folders by hand.
 - [x] The result templates in `r1_evaluation/templates/` updated to the final R3 model list and to the identifying columns `model, feature_set, split, seed`.
@@ -52,7 +52,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Deliverables
 
-- `scripts/baseline_decision_tree.py`, `scripts/baseline_random_forest.py`; `scripts/configs/baseline_decision_tree.yaml`, `baseline_random_forest.yaml`; tests `scripts/tests/test_baseline_decision_tree.py`, `test_baseline_random_forest.py`
+- `scripts/baselines/baseline_decision_tree.py`, `scripts/baselines/baseline_random_forest.py`; `scripts/configs/baseline_decision_tree.yaml`, `baseline_random_forest.yaml`; tests `scripts/tests/test_baseline_decision_tree.py`, `test_baseline_random_forest.py`
 - `r3_decision_tree/design.md`, `summary.md`, `results/`; `r3_random_forest/design.md`, `summary.md`, `results/`
 - `notebooks/R3/R3_decision_tree.ipynb`, `R3_random_forest.ipynb`
 
@@ -74,7 +74,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Deliverables
 
-- `scripts/baseline_logistic_regression.py`; `scripts/configs/baseline_logistic_regression.yaml`; `scripts/tests/test_baseline_logistic_regression.py`
+- `scripts/baselines/baseline_logistic_regression.py`; `scripts/configs/baseline_logistic_regression.yaml`; `scripts/tests/test_baseline_logistic_regression.py`
 - `r3_logistic_regression/design.md`, `summary.md`, `results/`
 - `notebooks/R3/R3_logistic_regression.ipynb`
 
@@ -95,7 +95,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Deliverables
 
-- `scripts/baseline_naive_bayes.py`; `scripts/configs/baseline_naive_bayes.yaml`; test `scripts/tests/test_baseline_naive_bayes.py`
+- `scripts/baselines/baseline_naive_bayes.py`; `scripts/configs/baseline_naive_bayes.yaml`; test `scripts/tests/test_baseline_naive_bayes.py`
 - `r3_naive_bayes/design.md`, `summary.md`, `results/`
 - `notebooks/R3/R3_naive_bayes.ipynb`
 
@@ -117,7 +117,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Deliverables
 
-- `scripts/baseline_svm.py`; `scripts/configs/baseline_svm.yaml`; `scripts/tests/test_baseline_svm.py`
+- `scripts/baselines/baseline_svm.py`; `scripts/configs/baseline_svm.yaml`; `scripts/tests/test_baseline_svm.py`
 - `r3_svm/design.md`, `summary.md`, `results/`
 - `notebooks/R3/R3_svm.ipynb`
 
@@ -132,7 +132,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### R3: Evaluation Tooling
 
-- [x] Implement `scripts/baseline_evaluation.py`, which reads the `results/predictions.csv` files of all `r3_*` stages and writes the combined tables of the evaluation protocol: overall metrics, per-class metrics, confusion matrices (raw and row-normalised), and the compute-cost table.
+- [x] Implement `scripts/baselines/baseline_evaluation.py`, which reads the `results/predictions.csv` files of all `r3_*` stages and writes the combined tables of the evaluation protocol: overall metrics, per-class metrics, confusion matrices (raw and row-normalised), and the compute-cost table.
 - [x] Q3 and Q4 analysis: counts and proportions of the Q3-to-Q4 and Q4-to-Q3 errors for every model.
 - [x] Error overlap: using Song-ID aligned predictions, show whether different models fail on the same songs.
 - [x] The two duplicate sensitivity checks: validation metrics without the 4 validation songs that have a copy in another split, and (at integration) test metrics without the 2 test songs whose copy is in validation; the Song IDs come from `duplicate_review.csv` (`cross_split = True`).
@@ -142,7 +142,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 
 ### Deliverables
 
-- `scripts/baseline_evaluation.py`; `scripts/configs/baseline_evaluation.yaml`; `scripts/tests/test_baseline_evaluation.py`
+- `scripts/baselines/baseline_evaluation.py`; `scripts/configs/baseline_evaluation.yaml`; `scripts/tests/test_baseline_evaluation.py`
 - `r3_evaluation/design.md`, `summary.md`, `results/`
 - `notebooks/R3/R3_evaluation.ipynb`
 
@@ -160,7 +160,7 @@ Yuwei's prerequisites (finished before the five tasks start):
 | Manifest | R2 | all | Song ID, labels, file paths, official split | `data/processed/index/manifest.csv` |
 | Feature arrays | R2 | all models | Train-fitted `none` / `low_variance` / `mutual_information` variants, classes Q1–Q4 = 0–3, aligned by `song_id` | `data/processed/metadata_selection/acoustic_<method>_{train,validation}.npz` |
 | Recording-grouped folds | R2 | all models | Any cross-validation inside train uses these folds, so duplicate recordings stay together | `r2_metadata_selection/results/cv_folds.csv` |
-| Shared module | Yuwei | all models, evaluation | `load_split(feature_set, split, scaled=True)` (train and validation only; `scaled=False` gives original units), `grouped_cv_splits(song_id)`, `evaluate(y_true, y_pred)`, `ResultWriter(out_dir).add_run(...)` / `.save()` for the five result files, `timer()`; constants `CLASSES`, `FEATURE_SETS`, `SEEDS` | `scripts/baseline_common.py` |
+| Shared module | Yuwei | all models, evaluation | `load_split(feature_set, split, scaled=True)` (train and validation only; `scaled=False` gives original units), `grouped_cv_splits(song_id)`, `evaluate(y_true, y_pred)`, `ResultWriter(out_dir).add_run(...)` / `.save()` for the five result files, `timer()`; constants `CLASSES`, `FEATURE_SETS`, `SEEDS` | `scripts/baselines/baseline_common.py` |
 | Result templates | R1 | all models, evaluation | Five CSV formats of the protocol | `r1_evaluation/templates/` |
 | Predictions | each member | evaluation | `song_id, split, y_true, y_pred, model, seed, config_id` for validation | `r3_<stage>/results/predictions.csv` |
 | Frozen configuration | each member | Yuwei | Selected settings, feature set, seeds, `frozen: true` once delivered | `scripts/configs/baseline_<model>.yaml` |
@@ -179,13 +179,13 @@ These rules keep the repository in the structure agreed in R1 and R2. If a rule 
 
 ### 9.2 What you may change
 
-- You may create or edit **only** the files of your own task: `scripts/baseline_<model>.py`, `scripts/configs/baseline_<model>.yaml`, `scripts/tests/test_baseline_<model>.py`, `notebooks/R3/R3_<model>.ipynb` and `R3-.../r3_<model>/`.
-- You may **not** edit: anything in `data/`; the R1 and R2 scripts, configs, tests and documents; `scripts/baseline_common.py` and `scripts/run_pipeline.py`; `requirements.txt`; `README.md`; `documentation/overview/`; `.gitignore`; `data/checksums.md5`; the result templates. If one of them has to change, tell Yuwei, who changes it in a separate commit.
+- You may create or edit **only** the files of your own task: `scripts/baselines/baseline_<model>.py`, `scripts/configs/baseline_<model>.yaml`, `scripts/tests/test_baseline_<model>.py`, `notebooks/R3/R3_<model>.ipynb` and `R3-.../r3_<model>/`.
+- You may **not** edit: anything in `data/`; the R1 and R2 scripts, configs, tests and documents; `scripts/baselines/baseline_common.py` and `scripts/run_pipeline.py`; `requirements.txt`; `README.md`; `documentation/overview/`; `.gitignore`; `data/checksums.md5`; the result templates. If one of them has to change, tell Yuwei, who changes it in a separate commit.
 - Do not move, rename or delete files that already exist, and do not create new top-level folders.
 
 ### 9.3 Names and layout
 
-- Scripts are flat in `scripts/` and named `baseline_<model>.py`; configs `baseline_<model>.yaml`; tests `test_baseline_<model>.py`; notebooks `R3_<model>.ipynb`; stage folders `r3_<model>/`, each with `design.md`, `summary.md` and a generated `results/` folder. Names are lower case with underscores.
+- Scripts live in `scripts/baselines/` and are named `baseline_<model>.py`; they import the shared code with `from scripts.baselines import baseline_common as bc` and start with the one-line repository-root bootstrap used by the existing scripts; configs `baseline_<model>.yaml`; tests `test_baseline_<model>.py`; notebooks `R3_<model>.ipynb`; stage folders `r3_<model>/`, each with `design.md`, `summary.md` and a generated `results/` folder. Names are lower case with underscores.
 - Generated files go only to your own `results/` folder; nothing is written to `data/`, to the repository root or outside the repository.
 
 ### 9.4 Documents
@@ -222,12 +222,12 @@ These rules keep the repository in the structure agreed in R1 and R2. If a rule 
 
 ### 9.9 Checks before a merge request
 
-- [ ] `python -m unittest discover -s scripts/tests -p "test_*.py"` passes.
-- [ ] Your script runs from the repository root and reproduces your `results/`.
-- [ ] `python scripts/run_pipeline.py --verify` still reports all checksums matching (your work must not change R2 outputs).
-- [ ] The notebook runs without errors and has no absolute paths.
-- [ ] Links in your documents resolve; dates are `DD/MM/YYYY`; no files outside your own paths changed (`git diff --stat origin/main` shows only your files).
-- [ ] No test data was used, the commit messages follow Conventional Commits, and nothing was committed to `main` directly.
+- [x] `python -m unittest discover -s scripts/tests -p "test_*.py"` passes.
+- [x] Your script runs from the repository root and reproduces your `results/`.
+- [x] `python scripts/run_pipeline.py --verify` still reports all checksums matching (your work must not change R2 outputs).
+- [x] The notebook runs without errors and has no absolute paths.
+- [x] Links in your documents resolve; dates are `DD/MM/YYYY`; no files outside your own paths changed (`git diff --stat origin/main` shows only your files).
+- [x] No test data was used, the commit messages follow Conventional Commits, and nothing was committed to `main` directly.
 
 ### 9.10 When something goes wrong
 

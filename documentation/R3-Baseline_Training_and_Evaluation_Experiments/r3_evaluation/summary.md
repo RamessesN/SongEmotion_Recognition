@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yiheng WANG (tooling); Yuwei ZHAO (integration, test evaluation) |
 | Date | 11/11/2026 |
-| Code | [baseline_evaluation.py](../../../scripts/baseline_evaluation.py); [baseline_test_evaluation.py](../../../scripts/baseline_test_evaluation.py) |
+| Code | [baseline_evaluation.py](../../../scripts/baselines/baseline_evaluation.py); [baseline_test_evaluation.py](../../../scripts/baselines/baseline_test_evaluation.py) |
 | Config | [baseline_evaluation.yaml](../../../scripts/configs/baseline_evaluation.yaml) |
 | Refs | [design.md](./design.md); [R3 allocation](../../overview/R3-allocation.md); [evaluation protocol](../../R1-Project_Topic_and_Direction/r1_evaluation/evaluation_protocol.md) |
 
@@ -72,7 +72,7 @@ The intervals describe the sampling uncertainty of one validation sample; they d
 
 ## 4. Test evaluation of the frozen configurations
 
-Source: [test_predictions/](./test_predictions/) (refit and predictions), [results/integration/](./results/integration/) (analysis tables). Yuwei ran [baseline_test_evaluation.py](../../../scripts/baseline_test_evaluation.py) once on 11/11/2026 and then [baseline_evaluation.py](../../../scripts/baseline_evaluation.py) with `--integration-test`. Every model was refitted on the **train split only** with the settings of its frozen config; nothing was tuned on test. The test split has 532 songs.
+Source: [test_predictions/](./test_predictions/) (refit and predictions), [results/integration/](./results/integration/) (analysis tables). Yuwei ran [baseline_test_evaluation.py](../../../scripts/baselines/baseline_test_evaluation.py) once on 11/11/2026 and then [baseline_evaluation.py](../../../scripts/baselines/baseline_evaluation.py) with `--integration-test`. Every model was refitted on the **train split only** with the settings of its frozen config; nothing was tuned on test. The test split has 532 songs.
 
 ### 4.1 Validation against test
 
@@ -150,7 +150,7 @@ The hypotheses are defined in [r2_acoustic_features/design.md](../../R2-Data_Ana
 | **H2** Q3 and Q4 hardest, Q2 easiest, errors mainly Q3 to Q4 | **Supported** | Q3 has the lowest F1 and Q2 the highest in all five models on validation and on test. Q3 to Q4 is the largest single error cell for all five models on validation (33% to 40% of Q3); for SVM and Logistic Regression Q4 to Q3 is almost as large, so the confusion is two-way there, and on test the SVM's largest error is Q4 to Q3 (44 against 42 songs). |
 | **H3** arousal-related features beat valence-related ones | **Partly supported** | By prediction: 82% to 86% of validation songs are on the correct arousal side, only 65% to 74% on the correct valence side. By feature importance: the trees are led by spectral contrast (`contrast3_mean`, `contrast2_mean`), which H3 counts among the valence-related features, while Logistic Regression puts the largest weights on rolloff, bandwidth and the first MFCC (energy-like). The hypothesis's own falsification clause (contrast strongest) is met for the trees, so H3 holds for the outcome but not cleanly for the feature ranking; contrast also carries timbre and brightness, so its classification as valence-related deserves a second look in the report. |
 | **H4** compact features will not necessarily reach the paper's 70% | **Supported** | The best validation Macro-F1 is 0.647 and the best test Macro-F1 0.629 (upper bound of its interval 0.668), below the paper's 70.12% F1. The comparison is context only: about 1,700 features and ReliefF in the paper, a different protocol and metric. |
-| **H5** CNN against traditional models | **Open** | Needs R4 under the same manifest and protocol. The R3 test results (section 4) are the traditional reference. |
+| **H5** CNN against traditional models | **Not decided** | Answered with the R4 results under the same manifest and protocol ([r4_evaluation/summary.md](../../R4-Neural_Network_Training_and_Evaluation_Experiments/r4_evaluation/summary.md), section 8): the CNN is 0.02 to 0.04 above the best R3 model on test, less than the width of an R3 bootstrap interval. |
 | **H6** removing redundant features costs almost no Macro-F1 | **Mostly supported** | Validation, `low_variance` against `none`: Decision Tree 0.0000, Random Forest +0.0027, Logistic Regression -0.0002, RBF SVM +0.0145, Gaussian Naive Bayes -0.0178. Only Naive Bayes loses visibly (and gains with `mutual_information`); the other models are unchanged or gain. All differences are inside the sampling noise of section 3. |
 
 ## 9. Reproduction and contracts
@@ -158,7 +158,7 @@ The hypotheses are defined in [r2_acoustic_features/design.md](../../R2-Data_Ana
 From the repository root, after the standard project environment and data-index setup:
 
 ```bash
-python scripts/baseline_evaluation.py
+python scripts/baselines/baseline_evaluation.py
 python -m unittest discover -s scripts/tests -p "test_baseline_*.py"
 python scripts/run_pipeline.py --verify
 ```
@@ -170,8 +170,8 @@ Outputs are deterministic for unchanged inputs and environment (the bootstrap us
 The test evaluation was produced by the paired interface of Yuwei:
 
 ```bash
-python scripts/baseline_test_evaluation.py
-python scripts/baseline_evaluation.py --integration-test \
+python scripts/baselines/baseline_test_evaluation.py
+python scripts/baselines/baseline_evaluation.py --integration-test \
     --test-predictions documentation/R3-Baseline_Training_and_Evaluation_Experiments/r3_evaluation/test_predictions/predictions.csv
 ```
 

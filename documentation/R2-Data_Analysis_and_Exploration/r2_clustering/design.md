@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Yuwei ZHAO |
 | Date | 07/11/2026 |
-| Code | `scripts/clustering_analysis.py`; tests: `scripts/tests/test_clustering_analysis.py` |
+| Code | `scripts/features/clustering_analysis.py`; tests: `scripts/tests/test_clustering_analysis.py` |
 | Config | `scripts/configs/clustering.yaml` |
 | Refs | [summary.md](./summary.md); [feature_dictionary.md](../r2_acoustic_features/feature_dictionary.md) |
 

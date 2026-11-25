@@ -1,10 +1,11 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the one-time test evaluation
 Author: Yuwei ZHAO
 
 @brief Guard the one-time rule, the refusal of unfrozen configurations, the dry run on the validation split,
        the source_stage tagging, the refit check against committed validation results and the output files of
-       scripts/nn_test_evaluation.py. Everything runs on a tiny synthetic repository on cpu.
+       scripts/neural/nn_test_evaluation.py. Everything runs on a tiny synthetic repository on cpu.
 
 @par Usage
     python -m unittest discover -s scripts/tests -p "test_*.py"
@@ -21,10 +22,10 @@ import numpy as np
 import pandas as pd
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import baseline_common as bc
-import nn_common as nc
-import nn_test_evaluation as nte
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.baselines import baseline_common as bc
+from scripts.neural import nn_common as nc
+from scripts.neural import nn_test_evaluation as nte
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 SPLIT_SIZES = (("train", 12), ("validation", 8), ("test", 8))
@@ -155,8 +156,8 @@ class NnTestEvaluationTests(unittest.TestCase):
         self.assertTrue((second["check"]["difference"].abs() < 1e-6).all())
 
     def test_output_feeds_the_unified_evaluation_in_integration_mode(self):
-        """@brief The delivered test predictions pass the final gate of scripts/nn_evaluation.py."""
-        import nn_evaluation as ne
+        """@brief The delivered test predictions pass the final gate of scripts/neural/nn_evaluation.py."""
+        from scripts.neural import nn_evaluation as ne
         dry = self.run_eval(split="validation", out=Path(self.temp.name) / "validation")
         stage_root = self.root / nte.R4
         for stage in nte.STAGES:
@@ -205,8 +206,8 @@ class NnTestEvaluationTests(unittest.TestCase):
         self.assertIsNone(nte.tag_r3(Path(self.temp.name) / "empty", out))
 
     def test_stage_never_loads_the_test_split_without_the_flag(self):
-        source = (SCRIPTS / "nn_cnn.py").read_text() + (SCRIPTS / "nn_cnn_ablation.py").read_text() \
-            + (SCRIPTS / "nn_metadata_mlp.py").read_text()
+        source = (SCRIPTS / "neural" / "nn_cnn.py").read_text() + (SCRIPTS / "neural" / "nn_cnn_ablation.py").read_text() \
+            + (SCRIPTS / "neural" / "nn_metadata_mlp.py").read_text()
         self.assertNotIn("allow_test", source)
         self.assertEqual(source.count("allow_test=True"), 0)
 

@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Guandu ZHAO |
 | Date | 07/10/2026 |
-| Code | `scripts/data_index.py`, `scripts/data_genre_split.py`, `scripts/eda_plot.py`, `notebooks/R2/R2_data_split_audit.ipynb` |
+| Code | `scripts/data_prep/data_index.py`, `scripts/data_prep/data_genre_split.py`, `scripts/data_prep/eda_plot.py`, `notebooks/R2/R2_data_split_audit.ipynb` |
 | Refs | [index_report.md](./index_report.md); [genre_split_analysis.md](./genre_split_analysis.md) |
 
 ---
@@ -22,7 +22,7 @@
 | validation | 532 | 0.1497 | 0.15 | passed |
 | test | 532 | 0.1497 | 0.15 | passed |
 
-Duplicate `song_id` within the splits table: 0. That the splits do not intersect is verified by `scripts/data_index.py` before merging.
+Duplicate `song_id` within the splits table: 0. That the splits do not intersect is verified by `scripts/data_prep/data_index.py` before merging.
 
 ## 3. Artist overlap
 
@@ -45,4 +45,4 @@ The class distribution is consistent across the splits; the genre distribution i
 
 ![Arousal-Valence](results/arousal_valence_scatter.png)
 
-Train songs plotted by the dataset's Arousal and Valence values (`scripts/eda_plot.py`). The quadrant labels are the signs of Valence and Arousal around 0.5, so each label is a direct function of the two continuous values; most songs sit well away from the boundaries, with a thinner population close to them. This agrees with the finding in [`r2_clustering/`](../r2_clustering/summary.md) that acoustic features separate arousal (the vertical axis) better than valence. Arousal and Valence are descriptive only and are never model inputs.
+Train songs plotted by the dataset's Arousal and Valence values (`scripts/data_prep/eda_plot.py`). The quadrant labels are the signs of Valence and Arousal around 0.5, so each label is a direct function of the two continuous values; most songs sit well away from the boundaries, with a thinner population close to them. This agrees with the finding in [`r2_clustering/`](../r2_clustering/summary.md) that acoustic features separate arousal (the vertical axis) better than valence. Arousal and Valence are descriptive only and are never model inputs.

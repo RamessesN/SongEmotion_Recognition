@@ -1,9 +1,10 @@
+# This code was made with the help of Generative AI.
 """
 R4: Unit tests of the summary generator
 Author: Yuwei ZHAO
 
 @brief Run the CNN and ablation stages and the evaluation on a tiny synthetic repository and check that
-       scripts/nn_report.py writes complete summaries from the saved results: header table, numbered sections,
+       scripts/neural/nn_report.py writes complete summaries from the saved results: header table, numbered sections,
        numbers taken from the files and no placeholder text.
 
 @par Usage
@@ -20,13 +21,12 @@ import pandas as pd
 import yaml
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent))
-import nn_cnn
-import nn_cnn_ablation as abl
-import nn_evaluation as ne
-import nn_report as report
-import nn_test_evaluation as nte
+sys.path.insert(0, str(HERE.parents[1]))
+from scripts.neural import nn_cnn
+from scripts.neural import nn_cnn_ablation as abl
+from scripts.neural import nn_evaluation as ne
+from scripts.neural import nn_report as report
+from scripts.neural import nn_test_evaluation as nte
 from test_nn_test_evaluation import configs, fake_loader, make_repo
 
 SCRIPTS = HERE.parent
@@ -86,6 +86,8 @@ class ReportTests(unittest.TestCase):
         self.assertIn("| Date | 12/11/2026 |", text)
         self.assertIn("Q3 songs are predicted as Q4", text)
         self.assertIn("R3 validation results are not in this checkout", text)
+        self.assertIn("moves a lot from one epoch to the next", text)
+        self.assertIn("test scores are the unbiased numbers", text)
 
     def test_ablation_summary_reports_effects_against_a0(self):
         text = report.ablation_summary(self.root, "12/11/2026")
@@ -120,8 +122,9 @@ class ReportTests(unittest.TestCase):
                         loader=fake_loader, configs=self.frozen_configs())
         ne.run(config, root=self.root, integration=True, test_predictions=[self.root / p for p in final["prediction_files"]])
         text = report.evaluation_summary(self.root, "12/11/2026")
-        self.assertComplete(text, 8)
+        self.assertComplete(text, 10)
         self.assertIn("H5 stays open", text)
+        self.assertIn("Comparison with the MERGE paper", text)
         self.assertIn("Validation Macro-F1 of every model", text)
 
 

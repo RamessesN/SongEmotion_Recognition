@@ -30,7 +30,7 @@ pad: end_zero                  ##< padding strategy for shorter clips
 normalize: none                ##< amplitude policy, see note above
 rms_target_dbfs: -20.0         ##< target level, used only when normalize == "rms"
 
-## @brief Quality-audit thresholds (used by scripts/audio_quality.py).
+## @brief Quality-audit thresholds (used by scripts/data_prep/audio_quality.py).
 audit:
   frame_length: 2048           ##< samples @ 16 kHz (128 ms) per analysis frame
   hop_length: 512              ##< samples @ 16 kHz (32 ms) between frames
