@@ -1,7 +1,6 @@
-# Data Mining and Machine Learning Group Coursework
+# Four-Quadrant Song Emotion Recognition from Audio Representations and Metadata
 
-**Group:** Undergraduate-Group-13
-**Project:** Four-Quadrant Song Emotion Recognition from Audio Representations and Metadata
+## Group Name: Undergraduate-Group-13
 
 ## Group Members
 
