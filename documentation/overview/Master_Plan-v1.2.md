@@ -4,7 +4,7 @@
 |---|---|
 | Version | v1.2 |
 | Date | 23/09/2026 |
-| Status | R1, R2, R3 and R4 implemented; the final report remains. |
+| Status | R1, R2, R3 and R4 implemented; the final report is done. |
 | Topic | Coursework Topic 5 — Predict the emotion of a song from audio features and metadata |
 
 ---

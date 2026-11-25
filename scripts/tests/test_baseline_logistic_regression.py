@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """Synthetic tests for the acoustic Logistic Regression stage.
 Author: Kaiyuan ZHANG
 

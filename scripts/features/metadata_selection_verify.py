@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R2: Acceptance check of the metadata / feature-selection outputs
 Author: Kaiyuan ZHANG

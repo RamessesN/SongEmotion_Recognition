@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """
 R2: Metadata audit and train-fitted safe encoder
 Author: Kaiyuan ZHANG

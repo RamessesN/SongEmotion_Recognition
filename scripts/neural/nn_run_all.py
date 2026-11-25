@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R4: Run everything that needs the GPU machine, in order, with one command
 Author: Yuwei ZHAO

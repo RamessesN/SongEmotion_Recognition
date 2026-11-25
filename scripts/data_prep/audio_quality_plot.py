@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# This code was made with the help of Generative AI.
 """
 R2: Audio quality figures
 Author: Yuwei ZHAO

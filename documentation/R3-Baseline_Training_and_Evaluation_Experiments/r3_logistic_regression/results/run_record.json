@@ -8,8 +8,8 @@
     "train",
     "validation"
   ],
-  "script_sha256": "0efa7b71bfa9e23733a776e0281fd0d1b49bba3d9fc8f71f4d86517204b75dc6",
-  "shared_sha256": "0c4f63dba2a5a8d5e50f259459536ada2b64673e7cce92b6bad07cf4d9f69bbf",
+  "script_sha256": "913133bcd9eb59c6ba37773dd413cf3e7ae744f68be82019eaae20ae5b108fc8",
+  "shared_sha256": "22c65a79c119ef8027a949dbde4c000feae1e333273e25fd26eb868aa180ff24",
   "fits": 60,
   "converged_fits": 60,
   "validation_samples": 532,

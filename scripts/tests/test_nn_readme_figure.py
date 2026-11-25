@@ -1,3 +1,4 @@
+# This code was made with the help of Generative AI.
 """Tests of scripts/neural/nn_readme_figure.py on a tiny synthetic result table.
 
 Run from the repository root:
